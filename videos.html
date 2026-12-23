@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="ZZH">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src 'self' file:; img-src 'self' file:">
+<title>Simulation films · EasyEmbodied Lab</title>
+<style>
+* { box-sizing: border-box }
+:root { color-scheme: light; --ink:#122f33; --dim:#486368; --line:#d2dfdd; --sea:#03695d }
+body { margin:0; font:16px/1.5 system-ui,sans-serif; color:var(--ink); background:#f4f8f7 }
+header { background:#0e3033; color:white }
+.wrap { width:min(1240px,94%); margin:auto }
+header .wrap, .row, footer { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap }
+header .wrap { min-height:66px; padding:10px 0 }
+.brand { display:flex; align-items:center; gap:10px; letter-spacing:-.4px; font-size:19px; font-weight:720 }
+.brand svg { color:#86ecd0; width:29px }
+button, a, label { cursor:pointer }
+a { color:var(--sea); text-underline-offset:3px }
+button { font:inherit; background:none; border:0; color:inherit; padding:0 }
+button:focus-visible, a:focus-visible, input:focus-visible { outline:3px solid #de7d12; outline-offset:3px }
+#language { font-size:14px; padding:5px 13px; border:1px solid #82b2aa; border-radius:8px }
+#language:hover { background:#265054 }
+main { display:grid; grid-template-columns:minmax(0,1fr) 326px; gap:clamp(20px,3vw,40px); margin:30px 0 26px }
+section, aside { min-width:0 }
+video { width:100%; display:block; aspect-ratio:16 / 9; border-radius:14px; background:#0f2729; box-shadow:0 4px 18px #122f330f }
+/* Reserve space for native playback controls below the recorded measurements. */
+@supports (width:1cqw) {
+  section { container-type:inline-size }
+  video:not(:fullscreen) { height:calc(56.25cqw + 58px); aspect-ratio:auto; object-position:center top }
+}
+#status { color:#9e3c0c }
+#meta { font-size:13px; letter-spacing:.08em; color:var(--sea); text-transform:uppercase; font-weight:720; margin:20px 0 4px }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(24px,2.4vw,32px); letter-spacing:-.6px; line-height:1.25 }
+h2 { font-size:18px }
+#toggle { border-radius:9px; color:white; font-size:15px; font-weight:650; padding:9px 20px; background:var(--sea) }
+#toggle:hover { background:#064a45 }
+#note { color:var(--dim); margin:12px 0 16px; max-width:78ch }
+#cues { display:flex; gap:8px; flex-wrap:wrap }
+#cues button { font-size:14px; padding:8px 11px; background:white; border-radius:8px; border:1px solid var(--line); text-align:left }
+time { font-variant-numeric:tabular-nums; color:var(--sea); font-size:13px; font-weight:650; margin-right:7px }
+label { display:flex; align-items:center; gap:6px; font-size:14px; color:var(--dim) }
+input { width:16px; height:16px; accent-color:var(--sea); margin:0 }
+ol { list-style:none; padding:0; margin:14px 0; display:grid; gap:9px }
+li button { display:flex; align-items:center; gap:13px; border-radius:11px; border:1px solid transparent; padding:10px; width:100%; text-align:left; line-height:1.35 }
+li button:hover,#cues button:hover { background:#e9f1ef; border-color:#92b5ae }
+li button[aria-current],#cues button[aria-current] { background:#def4ec; border-color:#409883 }
+canvas { display:block; width:96px; height:54px; border-radius:6px; background:#dceae6; flex:none }
+small { display:block; font-size:13px; color:var(--dim); margin-top:4px }
+footer { font-size:14px; padding:18px 0 28px; border-top:1px solid var(--line); color:var(--dim) }
+footer a { font-weight:600 }
+@media (max-width:950px) {
+  main { grid-template-columns:1fr; margin-top:18px }
+  ol { grid-template-columns:1fr 1fr; gap:6px }
+}
+@media (max-width:610px) {
+  ol { grid-template-columns:1fr }
+  .wrap { width:92% }
+  #toggle { padding:8px 13px }
+  .brand { font-size:17px }
+  #note { font-size:15px }
+  #meta { margin-top:14px }
+  header .wrap { min-height:55px }
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><rect x="2" y="5" width="28" height="22" rx="6"/><path d="M13 11l8 5-8 5z" fill="currentColor"/></svg>EasyEmbodied Lab</div>
+  <button id="language" lang="zh-CN">中文</button>
+</div></header>
+<div class="wrap">
+<main>
+  <section aria-labelledby="title">
+    <video controls playsinline preload="auto" aria-labelledby="title" aria-describedby="note" src="docs/media/videos/g1-refraction.mp4"></video>
+    <p id="status" role="alert"></p>
+    <p id="meta"></p>
+    <div class="row"><h1 id="title" aria-live="polite">Refraction</h1><button id="toggle">Play</button></div>
+    <p id="note"></p>
+    <div id="cues" role="group" aria-label="Jump to a moment"></div>
+    <noscript>Enable JavaScript for the playlist, or open the MP4 files in docs/media/videos directly.</noscript>
+  </section>
+  <aside>
+    <div class="row">
+      <h2 id="series">Simulation films</h2>
+      <label><input type="checkbox" id="next" checked><span id="automatic">Play next</span></label>
+    </div>
+    <ol></ol>
+    <a id="direct" href="docs/media/videos/g1-refraction.mp4">Open MP4</a>
+  </aside>
+</main>
+<footer><span id="by">EasyEmbodied Lab · Author ZZH</span><a id="lab" href="demo/index.html">Try a grasp experiment →</a></footer>
+</div>
+<script>
+// Cue times are seconds in the published cuts, including the freeze at the grip decision.
+const films = [
+  {
+    file:'g1-refraction', robot:'G1', length:22, music:true,
+    name:['Refraction','折光'],
+    note:['The score controller shifts both hands and checks which keys went down. G1 plays G5 late, skips F♯4 and rejoins 320 ms later. JEPA monitors this run. The controller makes the timing decisions.',
+          '控制器按谱移动双手，用琴键行程确认触键。G1 补上了迟到的 G5，跳过 F♯4，320 毫秒后重新入拍。JEPA 在这一局只做监测，补弹和跳过由节拍规则决定。'],
+    cues:[[3.8,'G5 arrives 80 ms late','G5 晚到 80 毫秒'],[11.4,'A 240 ms jam','卡键 240 毫秒'],[16,'Back to white keys','回到白键']]
+  },
+  {
+    file:'g1-four-octaves', robot:'G1', length:16, music:true,
+    name:['Four Octaves','四个八度'],
+    note:['The hands move in from opposite ends and switch from white to black keys. The small keyboard lights up on contact. All 49 pitches from E2 to E6 sound in this take.',
+          '两手从键盘两端向中间移动，再换到黑键。右下角的小键盘按实际触键亮起。这一遍从 E2 到 E6 的 49 个音高全部奏响。'],
+    cues:[[2.9,'Hands move in','双手靠拢'],[7.6,'Black keys','换到黑键'],[12.7,'Last group','最后一组']]
+  },
+  {
+    file:'go2-g1-gate', robot:'Go2 + G1', length:17,
+    name:['The gate relay','双机过闸'],
+    note:['Go2 has to step back onto the pressure plate. G1 signals when it reaches the doorway and presses the switch on the far side. Plate force, gate height and a message between the robots govern the handoff.',
+          'Go2 退离踏板后必须重新踩住。G1 进入闸口后发信号，让 Go2 跟上，再去按另一侧的开关。踏板压力、闸门净高和两台机器人之间的通信决定交接时机。'],
+    cues:[[4.3,'Pressure drops','踏板失压'],[6,'Go2 tries again','重新踩踏板'],[7.6,'G1 signals','G1 发信号'],[14,'Lock the gate open','按开关']]
+  },
+  {
+    file:'g1-grip-check', robot:'G1', length:16,
+    name:['Hold or lift?','继续夹紧还是抬手？'],
+    note:['The clip pauses for two seconds at frame 546. JEPA flags a prediction error. Both Fast-RUA menu orders select a 0.72 s hold, one after a tie-break. The geometry check allows it. Open case g1-0 in the experiment to compare votes.',
+          '画面在第 546 帧定格两秒。JEPA 检测到预测偏差，Fast-RUA 在两种菜单顺序下都选了补夹 0.72 秒，其中一次按菜单顺序打破同分。几何检查放行。可在抓取实验中打开 g1-0 对照投票。'],
+    cues:[[5.76,'JEPA alarm','JEPA 报警'],[7.8,'Fast-RUA vote','Fast-RUA 投票'],[8.5,'Lift the cup','抬杯']]
+  },
+  {
+    file:'g1-cup-recovery', robot:'G1', length:25,
+    name:['Righting a fallen cup','扶起倒杯'],
+    note:['The handle blocks the wrist. G1 reopens the door, takes a side grip and turns the cup upright. Geometric rules choose this sequence. The cuts follow one simulation run.',
+          '把手挡住了手腕，G1 先重新打开滑门，再侧夹杯身、转腕扶正，最后把门关好。动作顺序由几何规则决定。几个镜头都来自同一次仿真。'],
+    cues:[[1,'The cup tips','杯子被碰倒'],[4.4,'Make room','移开把手'],[13.5,'Turn the wrist','转腕扶正'],[20,'Close the door','重新关门']]
+  },
+  {
+    file:'panda-kitchen', robot:'Panda', length:29,
+    name:['The door springs back','柜门又弹开了'],
+    note:['A JEPA alarm prompts a new measurement after the tray moves. The cup is already on the coaster when the door reopens. A final state check sends the arm back to the door alone.',
+          '托盘滑动后，JEPA 报警触发复测。柜门回弹时杯子已在杯垫上，离场检查让机械臂只补做关门。'],
+    cues:[[6.4,'The tray slips','托盘滑动'],[7.4,'Rescan','复测杯位'],[20.3,'The door reopens','柜门回弹'],[22,'Retry the door','补关门']]
+  }
+]
+const $ = s => document.querySelector(s)
+const movie = $('video')
+const path = film => 'docs/media/videos/' + film.file
+const time = t => '0:' + String(Math.floor(t)).padStart(2, '0')
+let zh = new URLSearchParams(location.search).get('lang') === 'zh'
+let current = 0
+const lang = (en, cn) => zh ? cn : en
+const tr = pair => pair[Number(zh)]
+
+function mark(element, selected) {
+  if (selected) element.setAttribute('aria-current','true')
+  else element.removeAttribute('aria-current')
+}
+function progress() {
+  const cues = films[current].cues
+  const t = movie.currentTime
+  Array.from($('#cues').children).forEach((button, i) =>
+    mark(button, t >= cues[i][0] && (i + 1 === cues.length || t < cues[i+1][0])))
+}
+function controls() {
+  $('#toggle').textContent = movie.paused ? lang('Play','播放') : lang('Pause','暂停')
+  $('#status').textContent = movie.error ? lang('Keep this file with docs/media/videos and use a browser that can play H.264 MP4 files.',
+    '请保留解压后的 docs/media/videos 目录，并使用支持 H.264 MP4 的浏览器。') : ''
+}
+function play() {
+  movie.play().catch(error => {
+    controls()
+    if (error.name === 'NotAllowedError') $('#status').textContent = lang('Press Play to continue.','点击播放继续。')
+  })
+}
+function show() {
+  const f = films[current]
+  $('#title').textContent = tr(f.name)
+  document.title = tr(f.name) + ' · EasyEmbodied Lab'
+  $('#meta').textContent = [f.robot, lang('Simulation','仿真'), f.music ? lang('Piano audio','琴声') : lang('Silent','无声')].join('  /  ')
+  $('#note').textContent = tr(f.note)
+  $('#direct').href = path(f) + '.mp4'
+  $('#cues').replaceChildren()
+  f.cues.forEach(([at,en,cn]) => {
+    const button = document.createElement('button')
+    const t = document.createElement('time')
+    t.textContent = time(at)
+    t.dateTime = 'PT' + at + 'S'
+    button.append(t, lang(en,cn))
+    button.onclick = () => { movie.currentTime = at; play() }
+    $('#cues').append(button)
+  })
+  document.querySelectorAll('li button').forEach((button, i) => mark(button, i === current))
+  controls()
+  progress()
+}
+function choose(i) {
+  if (current === i) movie.currentTime = 0
+  else {
+    current = i
+    movie.src = path(films[i]) + '.mp4'
+  }
+  show()
+  play()
+}
+function translate() {
+  document.documentElement.lang = lang('en','zh-CN')
+  $('#language').textContent = lang('中文','English')
+  $('#language').lang = lang('zh-CN','en')
+  $('#series').textContent = lang('Simulation films','仿真短片')
+  $('#automatic').textContent = lang('Play next','连续播放')
+  $('#direct').textContent = lang('Open MP4','打开 MP4')
+  $('#by').textContent = lang('EasyEmbodied Lab · Author ZZH','EasyEmbodied Lab · 作者ZZH')
+  $('#lab').textContent = lang('Try a grasp experiment →','动手做抓取实验 →')
+  $('#cues').setAttribute('aria-label', lang('Jump to a moment','跳到关键时刻'))
+  document.querySelectorAll('li b').forEach((label,i) => { label.textContent = tr(films[i].name) })
+  show()
+}
+films.forEach((f,i) => {
+  const item = document.createElement('li')
+  const button = document.createElement('button')
+  const details = document.createElement('span')
+  const meta = document.createElement('small')
+  meta.textContent = f.robot + ' · ' + time(f.length) + (f.music ? ' ♫' : '')
+  details.append(document.createElement('b'), meta)
+  // Keep the playlist still while the selected film plays.
+  const thumb = document.createElement('canvas')
+  thumb.setAttribute('aria-hidden','true')
+  thumb.width = 192
+  thumb.height = 108
+  const image = new Image()
+  image.onload = () => thumb.getContext('2d').drawImage(image,0,0,192,108)
+  image.src = path(f) + '.webp'
+  button.append(thumb, details)
+  button.onclick = () => {
+    choose(i)
+    if (movie.getBoundingClientRect().top < 0) {
+      movie.focus({preventScroll:true})
+      movie.scrollIntoView({block:'start'})
+    }
+  }
+  item.append(button)
+  $('ol').append(item)
+})
+$('#language').onclick = () => { zh = !zh; translate() }
+$('#toggle').onclick = () => movie.paused ? play() : movie.pause()
+movie.onended = () => {
+  if ($('#next').checked && current + 1 < films.length) choose(current + 1)
+}
+movie.onpause = movie.onplay = movie.onerror = movie.onloadedmetadata = controls
+movie.ontimeupdate = progress
+translate()
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 **从仿真入门到前沿实验** · **作者ZZH** · [English](README.md)
 
-[打开演示](#打开演示) · [第一个实验](#第一个实验) · [模型怎样参与决策](#模型怎样参与决策) · [实验结果](#实验结果) · [项目规划](#项目规划) · [100 个学习仓库](#100-个学习仓库)
+[演示视频](#演示视频) · [打开演示](#打开演示) · [第一个实验](#第一个实验) · [模型怎样参与决策](#模型怎样参与决策) · [实验结果](#实验结果) · [项目规划](#项目规划) · [100 个学习仓库](#100-个学习仓库)
 
 EasyEmbodied Lab 想让每个人更容易入门具身智能，也能亲手检验前沿想法。先看懂一次抓取，再改一行策略，最后自己跑一次物理实验。当前只做仿真。
 
@@ -11,6 +11,23 @@ EasyEmbodied Lab 想让每个人更容易入门具身智能，也能亲手检验
 ![从同一仿真状态分叉。左侧沿用旧杯位，杯子倾倒。右侧重新测量，杯子保持直立。](docs/media/grasp-zh.gif)
 
 *两条分支从同一个 MuJoCo 快照出发，画面按实测位姿绘制。动图在分歧处暂停，后半段加速。[查看完整的模型决策面板](docs/media/decision-zh.png)。*
+
+## 演示视频
+
+**两首钢琴曲都由 G1 自动演奏。** 控制器按乐谱移动双手，用琴键行程确认触键。点击预览可打开或下载 MP4。标有 ♫ 的两段按实际触键合成琴声。
+
+| [**G1 自动弹奏《折光》** · 22 秒 ♫](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-refraction.mp4) | [**Go2 和 G1 配合过闸** · 17 秒](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/go2-g1-gate.mp4) |
+| :--- | :--- |
+| [![G1 双手沿键盘换位，从白键移到黑键](docs/media/videos/g1-refraction.webp)](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-refraction.mp4) | [![Go2 重新踩住踏板，G1 穿过闸门走向开关](docs/media/videos/go2-g1-gate.webp)](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/go2-g1-gate.mp4) |
+| G5 晚了 80 毫秒，仍能补弹。再次卡键时，G1 跳过 F♯4，在下一拍跟上。 | Go2 离开踏板，闸门落下。它重新踩住踏板，G1 趁机穿过闸门，按下常开开关。 |
+| [**G1 夹爪卡住了** · 16 秒](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-grip-check.mp4) | [**G1 扶起倒下的杯子** · 25 秒](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-cup-recovery.mp4) |
+| [![受阻的夹爪继续闭合，夹住杯子后才抬离层板](docs/media/videos/g1-grip-check.webp)](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-grip-check.mp4) | [![G1 从侧面夹住横倒的杯身，转腕扶正](docs/media/videos/g1-cup-recovery.webp)](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-cup-recovery.mp4) |
+| **0:06**，JEPA 报警。Fast-RUA 建议再夹 0.72 秒，几何检查放行。[查看投票](MODEL_GUIDE.md#八个例子逐个看)。 | 门把手挡住了手腕。G1 先移开滑门，再从侧面夹住杯身，转腕扶正。 |
+| [**G1 自动弹奏《四个八度》** · 16 秒 ♫](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-four-octaves.mp4) | [**Panda 补关柜门** · 29 秒](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/panda-kitchen.mp4) |
+| [![两手从键盘两端向中间移动，换位弹奏黑白键](docs/media/videos/g1-four-octaves.webp)](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-four-octaves.mp4) | [![Panda 把杯子放稳，柜门弹开后只重新关门](docs/media/videos/panda-kitchen.webp)](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/panda-kitchen.mp4) |
+| 看右下角随触键亮起的小键盘。双手换位，弹遍 E2 到 E6 的 49 个音高。 | 托盘滑动后，JEPA 触发复测。柜门回弹时，机械臂只补关门，保留已经摆好的杯子。 |
+
+六段都是仿真实录。抓杯演示在决策点定格两秒，扶杯片段经过剪辑。[下载项目 ZIP](https://github.com/Zhang-zu-hao/EasyEmbodied-Lab/archive/refs/heads/main.zip) 并解压，打开 [`videos.html`](videos.html) 即可离线连播、切换中英文讲解和跳到关键时刻。
 
 ## 打开演示
 

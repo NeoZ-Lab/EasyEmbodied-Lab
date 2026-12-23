@@ -2,7 +2,7 @@
 
 **From simulation basics to frontier research** · Author **ZZH** · [简体中文](README.zh-CN.md)
 
-[Try it](#try-it) · [First experiment](#first-experiment) · [Behind the decision](#behind-the-decision) · [Results](#results) · [Roadmap](#roadmap) · [100 learning repositories](#100-learning-repositories)
+[Videos](#demo-videos) · [Try it](#try-it) · [First experiment](#first-experiment) · [Behind the decision](#behind-the-decision) · [Results](#results) · [Roadmap](#roadmap) · [100 learning repositories](#100-learning-repositories)
 
 EasyEmbodied Lab helps anyone learn embodied AI and test new research ideas in simulation. Watch a robot make a decision, change one line of Python, then run a fresh physics experiment.
 
@@ -11,6 +11,23 @@ EasyEmbodied Lab helps anyone learn embodied AI and test new research ideas in s
 ![The same simulated Panda grasp runs twice. The cup tips when the arm reuses an old position and stays upright after a rescan.](docs/media/grasp-en.gif)
 
 *Two branches from one MuJoCo snapshot, drawn from measured poses. The clip pauses at the split and speeds up the remaining motion. [See the model panel](docs/media/decision-en.png).*
+
+## Demo videos
+
+**G1 plays both piano pieces automatically.** A controller reads the score, moves both hands and checks each keystroke. Click a looping preview to open or download the MP4. The two clips marked ♫ include audio synthesized from simulated keystrokes.
+
+| [**G1 plays Refraction** · 22 s ♫](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-refraction.mp4) | [**Go2 holds the gate for G1** · 17 s](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/go2-g1-gate.mp4) |
+| :--- | :--- |
+| [![G1 shifts both hands from white to black keys on a piano](docs/media/videos/g1-refraction.webp)](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-refraction.mp4) | [![Go2 returns to the pressure plate and G1 walks under the gate to the switch](docs/media/videos/go2-g1-gate.webp)](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/go2-g1-gate.mp4) |
+| G1 plays G5 80 ms late. After a longer jam it skips F♯4 and rejoins on the next beat. | Go2 steps off the plate. Watch it reopen the gate so G1 can get through and press the switch. |
+| [**G1 checks its grip** · 16 s](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-grip-check.mp4) | [**G1 rights a fallen cup** · 25 s](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-cup-recovery.mp4) |
+| [![A blocked gripper closes around a cup before lifting it off the shelf](docs/media/videos/g1-grip-check.webp)](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-grip-check.mp4) | [![G1 grasps a fallen cup from the side and turns its wrist to stand it upright](docs/media/videos/g1-cup-recovery.webp)](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-cup-recovery.mp4) |
+| At **0:06** JEPA flags an error. Fast-RUA’s 0.72 s hold passes the geometry check. [Inspect the votes](MODEL_GUIDE.en.md#a-field-guide-to-the-eight-examples). | G1 moves the door handle out of the way, grips the cup from the side and turns its wrist. |
+| [**G1 plays Four Octaves** · 16 s ♫](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-four-octaves.mp4) | [**Panda closes the door again** · 29 s](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/panda-kitchen.mp4) |
+| [![The two hands start far apart and meet in the middle of a piano keyboard](docs/media/videos/g1-four-octaves.webp)](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-four-octaves.mp4) | [![Panda puts a cup on the coaster and closes a sliding cabinet after it bounces open](docs/media/videos/panda-kitchen.webp)](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/panda-kitchen.mp4) |
+| Follow the lit keys as both hands cover all 49 pitches from E2 to E6. | JEPA triggers a rescan when the tray slips. After the door bounces open, Panda closes it without moving the cup. |
+
+All six clips show simulation. The grip check pauses for two seconds at the decision. The fallen cup sequence is edited for length. For a continuous playlist with chapter markers in English and Chinese, open [`videos.html`](videos.html) in the extracted [project ZIP](https://github.com/Zhang-zu-hao/EasyEmbodied-Lab/archive/refs/heads/main.zip).
 
 ## Try it
 

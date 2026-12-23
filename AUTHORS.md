@@ -9,6 +9,7 @@ ZZH created the experiments, controls, small simulation predictors, analysis too
 | Material | Origin and scope |
 | --- | --- |
 | [Browser comparison](demo/index.html) and [README illustrations](docs/media) | Selected simulated poses and measurements. The lab’s [drawing code](demo/src/drawing.js) reconstructs simplified tools, cups and furniture. The GIFs and screenshots capture that viewer and the visual monitor. |
+| [Demo videos](README.md#demo-videos) and [offline player](videos.html) | Edited renders of Studio simulation runs using the [camera paths](playground/static/director.js) and recorded poses. Piano audio follows simulated key presses. The clips include no robot meshes, controller weights or Studio archive. |
 | [First Lab](first_lab/data) | Project-generated observation summaries, menu scores, choices and outcomes for Panda and G1. Outcomes live in a separate file. |
 | [Panda Lab](panda_lab/data) | A lab-trained numerical state predictor, thresholds, recorded votes, verification targets and an asset checksum manifest. The [force example](panda_lab/example.html) contains output from paired physics runs. |
 | [VLA study](vla_lab/README.md), [visual monitor](vla_lab/monitor.html) and [task 5 comparisons](docs/libero-task5.csv) | Derived numeric records, a local viewer and verification code. The study uses simulated LIBERO tasks. It excludes raw camera footage, external checkpoints and network credentials. |
@@ -43,7 +44,8 @@ When adapting a lesson, you can write “Adapted from [EasyEmbodied Lab](https:/
 
 ZZH 负责本项目的仿真实验、控制与分析工具、小型预测器、交互界面和教学内容。当前结果只来自仿真。
 
-- [演示页面](demo/index.html)和首页动图按仿真实测位姿绘制，展示简化的工具、杯子与家具。[第一课](first_lab/data)保留观测摘要、投票和分支结果，结果独立存放。
+- [演示页面](demo/index.html)和首页抓取对照动图按仿真实测位姿绘制，展示简化的工具、杯子与家具。[第一课](first_lab/data)保留观测摘要、投票和分支结果，结果独立存放。
+- [演示视频](README.zh-CN.md#演示视频)和[离线播放器](videos.html)使用 Studio 仿真轨迹与[镜头脚本](playground/static/director.js)重新渲染的剪辑。钢琴声按仿真触键合成，视频中没有打包机器人网格、控制器权重和 Studio 资产包。
 - [Panda 数据](panda_lab/data)包含本项目训练的数值预测器、校准阈值、模型选择实录、复现对照和校验清单。[推力样例](panda_lab/example.html)来自同初态物理分支。机器人描述与网格由使用者另行获取。
 - [VLA 实验](vla_lab/README.md#中文)提供仿真衍生数据、页面和核验代码，未附原始视频、外部检查点或凭证。选用的 V-JEPA 视觉教师与浏览器的小型状态预测器用途不同。
 - 上表列出仿真引擎、机器人描述、LIBERO、OpenPI、JEPA-WAM、V-JEPA、Fast-RUA、预案记录和 Studio 的具体来源。引用时请同时标明实际用到的上游工作。[学习清单](learning/README.md#中文)仅含原创练习和链接。
