@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="author" content="ZZH">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Panda Lab · EasyEmbodied Lab</title>
+  <style>{{STYLE}}</style>
+</head>
+<body>
+<header>
+  <div class="wrap between">
+    <div class="brand">{{LOGO}} EasyEmbodied Lab <span id="credit">Author ZZH</span></div>
+    <button id="language" lang="zh-CN">中文</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <div id="label"></div>
+    <h1 id="title"></h1>
+    <p id="lead"></p>
+  </section>
+  <div class="picker"><b id="forceLabel"></b><div id="forces" role="group"></div></div>
+  <div class="layout">
+    <div>
+      <div class="lanes">
+        <article id="reuse">
+          <div class="caption"><span>A</span><b></b><small></small></div>
+          <div class="viewport"><div class="tool"></div><time></time><span class="result"></span></div>
+          <div class="measure"></div>
+        </article>
+        <article id="inspect">
+          <div class="caption"><span>B</span><b></b><small></small></div>
+          <div class="viewport"><div class="tool"></div><time></time><span class="result"></span></div>
+          <div class="measure"></div>
+        </article>
+      </div>
+      <div class="player">
+        <div class="line"><output id="clock" for="seek"></output><input id="seek" type="range" step="1"><span id="end"></span></div>
+        <div class="buttons"><button id="play" class="primary"></button><button id="reset"></button><button id="split"></button><button id="finish"></button><button id="camera"></button></div>
+      </div>
+      <p id="explain" aria-live="polite"></p>
+    </div>
+    <aside>
+      <div class="between"><h2 id="ruleTitle"></h2><button id="default"></button></div>
+      <p id="instruction"></p>
+      <div class="between"><label id="thresholdLabel" for="threshold"></label><output for="threshold" id="ratio"></output></div>
+      <input type="range" id="threshold" min="0.1" max="20" value="1" step="0.1">
+      <div class="between chartTop"><b id="peak"></b><span id="picked"></span></div>
+      <svg role="img" id="chart" viewBox="0 0 320 90"></svg>
+      <div class="between"><span id="frames"></span><span id="legend"></span></div>
+      <div class="comparison"><b id="ruleResult"></b><span id="rescued"></span></div>
+      <div id="role"></div>
+    </aside>
+  </div>
+  <section class="table">
+    <h2 id="tableTitle"></h2>
+    <div class="scroll"><table><thead id="heading"></thead><tbody id="data"></tbody></table></div>
+    <p id="caveat"></p>
+  </section>
+  <footer><span id="footer"></span> · <span id="author"></span></footer>
+  <noscript>Please enable JavaScript. 请开启 JavaScript。</noscript>
+</main>
+<script id="measurement" type="application/json">{{REPORT}}</script>
+<script>
+{{DRAW}}
+{{VIEW}}
+</script>
+</body>
+</html>

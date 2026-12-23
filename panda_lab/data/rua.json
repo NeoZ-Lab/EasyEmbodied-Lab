@@ -1,0 +1,1302 @@
+{
+  "schema": 1,
+  "model": "Fast-RUA-4B-SFT",
+  "index": {
+    "45e2382dd3d07305aff9a1122699646dabc3715ac448e3ec8c944504c8207e4d": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7981867790222168,
+            "inspect": 0.2018132209777832
+          },
+          {
+            "inspect": 0.5,
+            "reuse": 0.5
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.8175744414329529,
+            "inspect": 0.18242551386356354
+          },
+          {
+            "inspect": 0.3775406777858734,
+            "reuse": 0.622459352016449
+          }
+        ]
+      }
+    },
+    "93968409127f14b1a5e5d976fbcaabd9f808a8084ab5cc424d91af9e86c474ab": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.531209409236908,
+            "reuse": 0.4687906503677368
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.8175744414329529,
+            "inspect": 0.18242551386356354
+          },
+          {
+            "inspect": 0.3775406777858734,
+            "reuse": 0.622459352016449
+          }
+        ]
+      }
+    },
+    "a8fdc57088801506abf6a65d6cda7fc7520501addb35533945250de4565057b6": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7981867790222168,
+            "inspect": 0.2018132209777832
+          },
+          {
+            "inspect": 0.5,
+            "reuse": 0.5
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.3775406777858734,
+            "reuse": 0.622459352016449
+          }
+        ]
+      }
+    },
+    "56ec4dfb084ecc1f547b324d9d56f1b43d051c3241c42f40735cab273c0c8c2f": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.531209409236908,
+            "reuse": 0.4687906503677368
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.3775406777858734,
+            "reuse": 0.622459352016449
+          }
+        ]
+      }
+    },
+    "2017c0f69c1c7eda332a926bab213ef05bd03d3ccfdb984caa8b93411c7e2247": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.531209409236908,
+            "reuse": 0.4687906503677368
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.3775406777858734,
+            "reuse": 0.622459352016449
+          }
+        ]
+      }
+    },
+    "dd2c1e542c786b73f898b9d0c43bdb34afbab9e63c99003e13435c8b52d21af2": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7549149990081787,
+            "inspect": 0.24508501589298248
+          },
+          {
+            "inspect": 0.562176525592804,
+            "reuse": 0.43782350420951843
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.3775406777858734,
+            "reuse": 0.622459352016449
+          }
+        ]
+      }
+    },
+    "89a56af5900ef31cd36a0a00e349651286a0cf8b1c405ad8da610ebf3d6127db": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.5,
+            "reuse": 0.5
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.4073334336280823,
+            "reuse": 0.5926666259765625
+          }
+        ]
+      }
+    },
+    "a8c34aeaa17444cd6fd7b8ad0ef868486db6b8d5077eb2a8bec9a237371f29ac": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.562176525592804,
+            "reuse": 0.43782350420951843
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.4073334336280823,
+            "reuse": 0.5926666259765625
+          }
+        ]
+      }
+    },
+    "9e793135577d4b4f396506358f8bb8b62140689dd5d5688f711ca9cf2ff05cf3": {
+      "tool": "reuse",
+      "normal": "reuse",
+      "reverse": "reuse",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.4687906503677368,
+            "reuse": 0.531209409236908
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7981867790222168,
+            "inspect": 0.2018132209777832
+          },
+          {
+            "inspect": 0.3486451506614685,
+            "reuse": 0.6513549089431763
+          }
+        ]
+      }
+    },
+    "f1d0de71be1cbcf73bf890a32871d344c3ed9644cf08b5adb468d241257d9e0c": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7549149990081787,
+            "inspect": 0.24508501589298248
+          },
+          {
+            "inspect": 0.531209409236908,
+            "reuse": 0.4687906503677368
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7981867790222168,
+            "inspect": 0.2018132209777832
+          },
+          {
+            "inspect": 0.3486451506614685,
+            "reuse": 0.6513549089431763
+          }
+        ]
+      }
+    },
+    "054f4bddc3b3b1e22302b0a858098b4e50dc02e0f5a32a80c55e1c323f665f38": {
+      "tool": "reuse",
+      "normal": "reuse",
+      "reverse": "reuse",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7981867790222168,
+            "inspect": 0.2018132209777832
+          },
+          {
+            "inspect": 0.43782350420951843,
+            "reuse": 0.562176525592804
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7981867790222168,
+            "inspect": 0.2018132209777832
+          },
+          {
+            "inspect": 0.29421496391296387,
+            "reuse": 0.7057850360870361
+          }
+        ]
+      }
+    },
+    "5520d01727c55cbbff32033dbb8fd383c64af1a20593b8b9bcb2b057023e9ad2": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.5,
+            "reuse": 0.5
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7981867790222168,
+            "inspect": 0.2018132209777832
+          },
+          {
+            "inspect": 0.29421496391296387,
+            "reuse": 0.7057850360870361
+          }
+        ]
+      }
+    },
+    "3be37125f5ffe04d776b293907e56dfc879a5e43b44e09f6694e4d3403859f66": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.531209409236908,
+            "reuse": 0.4687906503677368
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.4073334336280823,
+            "reuse": 0.5926666259765625
+          }
+        ]
+      }
+    },
+    "36299f97d4ca57e6aa2aaf7c015b4b12633b115378a51193fed98043ee8867e4": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7549149990081787,
+            "inspect": 0.24508501589298248
+          },
+          {
+            "inspect": 0.562176525592804,
+            "reuse": 0.43782350420951843
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.4073334336280823,
+            "reuse": 0.5926666259765625
+          }
+        ]
+      }
+    },
+    "99395cd58e017b560c38467699d5fea3bb3ef7e7e32dd36477087d72100bd907": {
+      "tool": "reuse",
+      "normal": "reuse",
+      "reverse": "reuse",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7981867790222168,
+            "inspect": 0.2018132209777832
+          },
+          {
+            "inspect": 0.43782350420951843,
+            "reuse": 0.562176525592804
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7981867790222168,
+            "inspect": 0.2018132209777832
+          },
+          {
+            "inspect": 0.3208213150501251,
+            "reuse": 0.6791787147521973
+          }
+        ]
+      }
+    },
+    "000e7486e2acb355bb8b0e5713cc0927b8d91be18dfbe15d908b5932b0af6de1": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.5,
+            "reuse": 0.5
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7981867790222168,
+            "inspect": 0.2018132209777832
+          },
+          {
+            "inspect": 0.3208213150501251,
+            "reuse": 0.6791787147521973
+          }
+        ]
+      }
+    },
+    "f892daa9e2629997b739d5f4a66e3a4b8eb315b5ffb06965dee1ea5e2920431d": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.5,
+            "reuse": 0.5
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.3775406777858734,
+            "reuse": 0.622459352016449
+          }
+        ]
+      }
+    },
+    "1028f1e1e378795fe873a85994fd06156206a42aadf3489fd6dddac7828b8510": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7549149990081787,
+            "inspect": 0.24508501589298248
+          },
+          {
+            "inspect": 0.531209409236908,
+            "reuse": 0.4687906503677368
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.3775406777858734,
+            "reuse": 0.622459352016449
+          }
+        ]
+      }
+    },
+    "e219b402ae201975c87cdd3b91d3902ac7cf5e17bd9461e73016e1929a2da81c": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7981867790222168,
+            "inspect": 0.2018132209777832
+          },
+          {
+            "inspect": 0.5,
+            "reuse": 0.5
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7981867790222168,
+            "inspect": 0.2018132209777832
+          },
+          {
+            "inspect": 0.4073334336280823,
+            "reuse": 0.5926666259765625
+          }
+        ]
+      }
+    },
+    "903134b7ed98ef68f88d7507182765cebd6d8c1ab94db15868aafadd8399c096": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7549149990081787,
+            "inspect": 0.24508501589298248
+          },
+          {
+            "inspect": 0.562176525592804,
+            "reuse": 0.43782350420951843
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7981867790222168,
+            "inspect": 0.2018132209777832
+          },
+          {
+            "inspect": 0.4073334336280823,
+            "reuse": 0.5926666259765625
+          }
+        ]
+      }
+    },
+    "e63db7da2a34f34f17321cf924814bb56830a4a9b72db9f0d08d3404ab022b82": {
+      "tool": "reuse",
+      "normal": "reuse",
+      "reverse": "reuse",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.8175744414329529,
+            "inspect": 0.18242551386356354
+          },
+          {
+            "inspect": 0.43782350420951843,
+            "reuse": 0.562176525592804
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7981867790222168,
+            "inspect": 0.2018132209777832
+          },
+          {
+            "inspect": 0.29421496391296387,
+            "reuse": 0.7057850360870361
+          }
+        ]
+      }
+    },
+    "a06abec4f2bf342633342df1eafe825f3d48854a9b738b2946aaead4736ec131": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7981867790222168,
+            "inspect": 0.2018132209777832
+          },
+          {
+            "inspect": 0.5,
+            "reuse": 0.5
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7981867790222168,
+            "inspect": 0.2018132209777832
+          },
+          {
+            "inspect": 0.29421496391296387,
+            "reuse": 0.7057850360870361
+          }
+        ]
+      }
+    },
+    "e6a7b741ee44bc698ce4a59bb9a303488d6e5c6c5e2cb1424c251f5a3d2da23d": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7549149990081787,
+            "inspect": 0.24508501589298248
+          },
+          {
+            "inspect": 0.562176525592804,
+            "reuse": 0.43782350420951843
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7549149990081787,
+            "inspect": 0.24508501589298248
+          },
+          {
+            "inspect": 0.43782350420951843,
+            "reuse": 0.562176525592804
+          }
+        ]
+      }
+    },
+    "35eb2f7ea5cd916f3b2bb4b8a68c6e7e9fb30eeeea4eeed0fe8cab3d3fa36994": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7549149990081787,
+            "inspect": 0.24508501589298248
+          },
+          {
+            "inspect": 0.622459352016449,
+            "reuse": 0.3775406777858734
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7549149990081787,
+            "inspect": 0.24508501589298248
+          },
+          {
+            "inspect": 0.43782350420951843,
+            "reuse": 0.562176525592804
+          }
+        ]
+      }
+    },
+    "2e9721d902e4196fd025d5a490584c3eecc173338a36c3f8f3efc9b2ca7484ca": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7549149990081787,
+            "inspect": 0.24508501589298248
+          },
+          {
+            "inspect": 0.531209409236908,
+            "reuse": 0.4687906503677368
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.3775406777858734,
+            "reuse": 0.622459352016449
+          }
+        ]
+      }
+    },
+    "8ac8681fc905b377c53af051dde24e4f93d8d227c5f1c38499653caa7b5444a1": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7310585379600525,
+            "inspect": 0.2689414322376251
+          },
+          {
+            "inspect": 0.531209409236908,
+            "reuse": 0.4687906503677368
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.3775406777858734,
+            "reuse": 0.622459352016449
+          }
+        ]
+      }
+    },
+    "d6282872d3ee374905f30bd627c0e54fcf8efde751052e8db4aaa2b08831165b": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7549149990081787,
+            "inspect": 0.24508501589298248
+          },
+          {
+            "inspect": 0.531209409236908,
+            "reuse": 0.4687906503677368
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.3775406777858734,
+            "reuse": 0.622459352016449
+          }
+        ]
+      }
+    },
+    "7d52e7aa919734f7fbe5c0a78fa40eb2dc92f8c9ed3851bbad1612a4c2459bdb": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7549149990081787,
+            "inspect": 0.24508501589298248
+          },
+          {
+            "inspect": 0.562176525592804,
+            "reuse": 0.43782350420951843
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.3775406777858734,
+            "reuse": 0.622459352016449
+          }
+        ]
+      }
+    },
+    "dced582e017720ff69e5e7f69198ebf80eb695bf60f9300e24b87140c79b28f5": {
+      "tool": "reuse",
+      "normal": "reuse",
+      "reverse": "reuse",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7981867790222168,
+            "inspect": 0.2018132209777832
+          },
+          {
+            "inspect": 0.4687906503677368,
+            "reuse": 0.531209409236908
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7981867790222168,
+            "inspect": 0.2018132209777832
+          },
+          {
+            "inspect": 0.3208213150501251,
+            "reuse": 0.6791787147521973
+          }
+        ]
+      }
+    },
+    "fc740f674fd34731751c93bf2ae978e62850488998a6afd52d0fa16bce729793": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7981867790222168,
+            "inspect": 0.2018132209777832
+          },
+          {
+            "inspect": 0.5,
+            "reuse": 0.5
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7981867790222168,
+            "inspect": 0.2018132209777832
+          },
+          {
+            "inspect": 0.3208213150501251,
+            "reuse": 0.6791787147521973
+          }
+        ]
+      }
+    },
+    "0a5e5c0323213a24290c6da47b90ac325064dc49ad6bb7e1cd2f14081d362a46": {
+      "tool": "reuse",
+      "normal": "reuse",
+      "reverse": "reuse",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7981867790222168,
+            "inspect": 0.2018132209777832
+          },
+          {
+            "inspect": 0.43782350420951843,
+            "reuse": 0.562176525592804
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7981867790222168,
+            "inspect": 0.2018132209777832
+          },
+          {
+            "inspect": 0.3208213150501251,
+            "reuse": 0.6791787147521973
+          }
+        ]
+      }
+    },
+    "1eca5c8027e72bb887366bb09caf5c5d47d4656eb171e9d1edfec6aa95c4369c": {
+      "tool": "reuse",
+      "normal": "reuse",
+      "reverse": "reuse",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.4687906503677368,
+            "reuse": 0.531209409236908
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7981867790222168,
+            "inspect": 0.2018132209777832
+          },
+          {
+            "inspect": 0.3208213150501251,
+            "reuse": 0.6791787147521973
+          }
+        ]
+      }
+    },
+    "0086c31a4535b4a8282765509cfc6e5316099378845c88f9dd5cfc2cd68c8acc": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7981867790222168,
+            "inspect": 0.2018132209777832
+          },
+          {
+            "inspect": 0.531209409236908,
+            "reuse": 0.4687906503677368
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7549149990081787,
+            "inspect": 0.24508501589298248
+          },
+          {
+            "inspect": 0.3775406777858734,
+            "reuse": 0.622459352016449
+          }
+        ]
+      }
+    },
+    "1ae12d1883963737b96c536ea914f6515809b163c121e5b80c7ccc61bfb28968": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7549149990081787,
+            "inspect": 0.24508501589298248
+          },
+          {
+            "inspect": 0.531209409236908,
+            "reuse": 0.4687906503677368
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7549149990081787,
+            "inspect": 0.24508501589298248
+          },
+          {
+            "inspect": 0.3775406777858734,
+            "reuse": 0.622459352016449
+          }
+        ]
+      }
+    },
+    "3ceb22f5a20806c9702bca8030cab2757c764a4696050a9ffdbeb85839b93ea6": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7981867790222168,
+            "inspect": 0.2018132209777832
+          },
+          {
+            "inspect": 0.531209409236908,
+            "reuse": 0.4687906503677368
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.3775406777858734,
+            "reuse": 0.622459352016449
+          }
+        ]
+      }
+    },
+    "f7780ca7adf13083caf25d25380f0b90943524fb122ca53bd55a234473d71baf": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7549149990081787,
+            "inspect": 0.24508501589298248
+          },
+          {
+            "inspect": 0.531209409236908,
+            "reuse": 0.4687906503677368
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.3775406777858734,
+            "reuse": 0.622459352016449
+          }
+        ]
+      }
+    },
+    "de4555195b7852bbbeb39611d7d34ac89ef34b3052cbe1a5f9a386c77ce47c92": {
+      "tool": "reuse",
+      "normal": "reuse",
+      "reverse": "reuse",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7981867790222168,
+            "inspect": 0.2018132209777832
+          },
+          {
+            "inspect": 0.4687906503677368,
+            "reuse": 0.531209409236908
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.3208213150501251,
+            "reuse": 0.6791787147521973
+          }
+        ]
+      }
+    },
+    "bb64157362019f3004430e62591a69db6f347b170b3d78f3608d8b1d9943374e": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7549149990081787,
+            "inspect": 0.24508501589298248
+          },
+          {
+            "inspect": 0.531209409236908,
+            "reuse": 0.4687906503677368
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.3208213150501251,
+            "reuse": 0.6791787147521973
+          }
+        ]
+      }
+    },
+    "79b2d6a78d392df0ae3e6db5709bb0acb098c7ef459db47adc547a9e0d4438d4": {
+      "tool": "reuse",
+      "normal": "reuse",
+      "reverse": "reuse",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.4687906503677368,
+            "reuse": 0.531209409236908
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.3486451506614685,
+            "reuse": 0.6513549089431763
+          }
+        ]
+      }
+    },
+    "14fecba46fbd8106a80d8ad219f7c8321a886a836ddaeb79f875e2d016bdc924": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7549149990081787,
+            "inspect": 0.24508501589298248
+          },
+          {
+            "inspect": 0.531209409236908,
+            "reuse": 0.4687906503677368
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.3486451506614685,
+            "reuse": 0.6513549089431763
+          }
+        ]
+      }
+    },
+    "0a441e298a8f32d793b957c471a140a2767cf3b02a3b5307d95a49da4f1f8705": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.5,
+            "reuse": 0.5
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.3775406777858734,
+            "reuse": 0.622459352016449
+          }
+        ]
+      }
+    },
+    "68591651043cbbc418c72ca4d82e406ecc686960b9d29d39bf1d53da2916e872": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.531209409236908,
+            "reuse": 0.4687906503677368
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.3775406777858734,
+            "reuse": 0.622459352016449
+          }
+        ]
+      }
+    },
+    "6e6514de9ddbe96944663c01159ebab8e8b4683f58374d5f6640a4892b337d81": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.531209409236908,
+            "reuse": 0.4687906503677368
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.3775406777858734,
+            "reuse": 0.622459352016449
+          }
+        ]
+      }
+    },
+    "9b7e1ca625ef6dcc799552356afd558256d7032e0782aa776d8f9829c8e644a1": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7549149990081787,
+            "inspect": 0.24508501589298248
+          },
+          {
+            "inspect": 0.562176525592804,
+            "reuse": 0.43782350420951843
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.3775406777858734,
+            "reuse": 0.622459352016449
+          }
+        ]
+      }
+    },
+    "bf062b52213374fb316714b990aaa71dc19634f17c11a133b6deaf2c4c17a929": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7549149990081787,
+            "inspect": 0.24508501589298248
+          },
+          {
+            "inspect": 0.531209409236908,
+            "reuse": 0.4687906503677368
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7549149990081787,
+            "inspect": 0.24508501589298248
+          },
+          {
+            "inspect": 0.4687906503677368,
+            "reuse": 0.531209409236908
+          }
+        ]
+      }
+    },
+    "3d75d5903cf0b1c8b335356a86f726db8690036f96bfe31388fd4744ccf6b257": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7310585379600525,
+            "inspect": 0.2689414322376251
+          },
+          {
+            "inspect": 0.562176525592804,
+            "reuse": 0.43782350420951843
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7549149990081787,
+            "inspect": 0.24508501589298248
+          },
+          {
+            "inspect": 0.4687906503677368,
+            "reuse": 0.531209409236908
+          }
+        ]
+      }
+    },
+    "84b0dddc7962a65540e4632b22199b0d8f7b22af777684723678303fd73e7596": {
+      "tool": "reuse",
+      "normal": "reuse",
+      "reverse": "reuse",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.4687906503677368,
+            "reuse": 0.531209409236908
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.3486451506614685,
+            "reuse": 0.6513549089431763
+          }
+        ]
+      }
+    },
+    "b9683c0a7326f58d8d52167db8e0e2802069cf3018820181e3af035ee55fa519": {
+      "tool": "fallback",
+      "normal": "reuse",
+      "reverse": "inspect",
+      "scores": {
+        "with": [
+          {
+            "reuse": 0.7549149990081787,
+            "inspect": 0.24508501589298248
+          },
+          {
+            "inspect": 0.531209409236908,
+            "reuse": 0.4687906503677368
+          }
+        ],
+        "without": [
+          {
+            "reuse": 0.7772998809814453,
+            "inspect": 0.22270014882087708
+          },
+          {
+            "inspect": 0.3486451506614685,
+            "reuse": 0.6513549089431763
+          }
+        ]
+      }
+    }
+  }
+}

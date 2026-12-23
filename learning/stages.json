@@ -1,0 +1,85 @@
+{
+  "checked": "2026-12-23",
+  "stages": [
+    {
+      "en": "Python, data and neural networks",
+      "zh": "Python、数据与神经网络",
+      "goal_en": "Read a table of outcomes, plot a comparison, then train a small model.",
+      "goal_zh": "读懂一张回合结果表，画出对照图，再训练一个小模型。",
+      "tags": "python numpy plotting pandas pytorch ml basics 张量 机器学习 画图",
+      "focus": [1, 3, 4, 5]
+    },
+    {
+      "en": "Kinematics, control and motion planning",
+      "zh": "运动学、控制与运动规划",
+      "goal_en": "Explain how a target pose becomes a feasible joint trajectory.",
+      "goal_zh": "解释如何把目标位姿转成机械臂能执行的关节轨迹。",
+      "tags": "motion kinematics dynamics pid se3 control planning robotics 规划 关节 轨迹",
+      "focus": [11, 12, 13]
+    },
+    {
+      "en": "ROS 2, navigation and MoveIt",
+      "zh": "ROS 2、导航与 MoveIt",
+      "goal_en": "Follow a command from a topic to a simulated robot. Skip ahead to stage 4 for the standalone physics lab.",
+      "goal_zh": "跟踪一条消息如何变成仿真动作。只想学单机物理实验也可以直接去第 4 阶段。",
+      "tags": "ROS2 rviz nav2 slam control localization 导航 通信 建图",
+      "focus": [21, 22, 25]
+    },
+    {
+      "en": "Physics simulation and MuJoCo",
+      "zh": "物理仿真与 MuJoCo",
+      "goal_en": "Change a physical parameter and measure its effect. Try the Panda experiment after 035.",
+      "goal_zh": "改一个物理参数并量出变化。完成 035 后就可以尝试 Panda 实验。",
+      "tags": "sim simulation physics mujoco panda pybullet box2d contact 仿真 接触",
+      "focus": [34, 35]
+    },
+    {
+      "en": "Reinforcement learning and locomotion",
+      "zh": "强化学习与步态控制",
+      "goal_en": "Separate task completion from timeout, then measure tracking error on a simulated legged robot.",
+      "goal_zh": "区分任务结束与超时，再测量仿真足式机器人的跟踪误差。",
+      "tags": "RL PPO quadruped humanoid locomotion go2 g1 强化学习 四足 人形",
+      "focus": [41, 42, 48]
+    },
+    {
+      "en": "Perception, manipulation and imitation",
+      "zh": "感知、操作与模仿学习",
+      "goal_en": "Trace an image through pose estimation and a manipulation policy. Test a grasp.",
+      "goal_zh": "从图像追踪到位姿估计与操作策略，完成一次抓取测试。",
+      "tags": "vision imitation manipulation IL BC ACT diffusion grasp 操作 感知 抓取 模仿学习 视觉",
+      "focus": [51, 55, 56]
+    },
+    {
+      "en": "Datasets, tasks and evaluation",
+      "zh": "数据集、任务与评测",
+      "goal_en": "Choose a reset distribution and a success criterion before comparing policies.",
+      "goal_zh": "先选初态分布和成功标准，再比较策略。这里的 LIBERO 对应抓取复核实验。",
+      "tags": "data evaluation benchmark LeRobot LIBERO habitat house 家务 任务 数据 评测 导航",
+      "focus": [61, 63, 66]
+    },
+    {
+      "en": "JEPA and world models",
+      "zh": "JEPA 与世界模型",
+      "goal_en": "Locate the prediction target and determine when the actual observation becomes available.",
+      "goal_zh": "找到预测目标，确定真实观测最早何时可用，再回看实验中的 120 毫秒预测。",
+      "tags": "world model JEPA V-JEPA self supervised latent DINO 预测 世界模型 表征 自监督",
+      "focus": [72, 73, 74, 80]
+    },
+    {
+      "en": "Vision-language-action models (VLA)",
+      "zh": "视觉语言动作模型（VLA）",
+      "goal_en": "Trace one command through a policy and identify the action units, horizon and handoff point.",
+      "goal_zh": "追踪一条指令在策略中的传递，确认动作单位、时间跨度和控制权交接点。",
+      "tags": "VLA action language policy openpi pi0 π0 JEPA-WAM 多模态 视觉语言动作",
+      "focus": [84, 87, 90]
+    },
+    {
+      "en": "Robot-use agents (RUA) and failure analysis",
+      "zh": "机器人使用智能体（RUA）与失败分析",
+      "goal_en": "Distinguish a tool proposal from an executed action. Count successes gained and lost on matched starts.",
+      "goal_zh": "区分工具建议和实际动作，在相同初态下分别统计救回和误伤的回合。",
+      "tags": "RUA agent tool use language model benchmark intervention recovery 工具 接管 纠错 失败 智能体",
+      "focus": [92, 94, 100]
+    }
+  ]
+}

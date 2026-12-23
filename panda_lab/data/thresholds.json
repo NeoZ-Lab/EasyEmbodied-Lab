@@ -1,0 +1,188 @@
+{
+  "seeds": [
+    1080,
+    1095
+  ],
+  "q": 0.9975,
+  "factor": 1.2,
+  "scenes": {
+    "home": {
+      "door_0": {
+        "n": 160,
+        "threshold": 2.057735
+      },
+      "door_1": {
+        "n": 160,
+        "threshold": 0.060788
+      },
+      "door_10": {
+        "n": 160,
+        "threshold": 0.088138
+      },
+      "door_2": {
+        "n": 160,
+        "threshold": 0.035
+      },
+      "door_3": {
+        "n": 160,
+        "threshold": 0.035
+      },
+      "door_4": {
+        "n": 160,
+        "threshold": 0.035
+      },
+      "door_5": {
+        "n": 160,
+        "threshold": 1.351902
+      },
+      "door_6": {
+        "n": 160,
+        "threshold": 1.904228
+      },
+      "door_7": {
+        "n": 160,
+        "threshold": 0.120268
+      },
+      "door_8": {
+        "n": 160,
+        "threshold": 0.063013
+      },
+      "door_9": {
+        "n": 160,
+        "threshold": 0.054549
+      },
+      "find_0": {
+        "n": 96,
+        "threshold": 0.04342
+      },
+      "find_1": {
+        "n": 160,
+        "threshold": 0.065066
+      },
+      "find_2": {
+        "n": 160,
+        "threshold": 0.057185
+      },
+      "find_3": {
+        "n": 160,
+        "threshold": 0.058812
+      },
+      "find_4": {
+        "n": 160,
+        "threshold": 0.088921
+      },
+      "grasp_0": {
+        "n": 160,
+        "threshold": 0.101916
+      },
+      "grasp_1": {
+        "n": 160,
+        "threshold": 0.182112
+      },
+      "grasp_10": {
+        "n": 112,
+        "threshold": 0.287055
+      },
+      "grasp_2": {
+        "n": 160,
+        "threshold": 0.119988
+      },
+      "grasp_3": {
+        "n": 160,
+        "threshold": 0.151832
+      },
+      "grasp_4": {
+        "n": 160,
+        "threshold": 0.135826
+      },
+      "grasp_5": {
+        "n": 160,
+        "threshold": 1.833802
+      },
+      "grasp_6": {
+        "n": 160,
+        "threshold": 0.225471
+      },
+      "grasp_7": {
+        "n": 160,
+        "threshold": 0.29051
+      },
+      "grasp_8": {
+        "n": 160,
+        "threshold": 0.456035
+      },
+      "grasp_9": {
+        "n": 160,
+        "threshold": 0.301404
+      },
+      "place_0": {
+        "n": 160,
+        "threshold": 0.628759
+      },
+      "place_1": {
+        "n": 160,
+        "threshold": 1.090031
+      },
+      "place_10": {
+        "n": 160,
+        "threshold": 0.069068
+      },
+      "place_11": {
+        "n": 160,
+        "threshold": 0.064174
+      },
+      "place_12": {
+        "n": 112,
+        "threshold": 0.207377
+      },
+      "place_2": {
+        "n": 160,
+        "threshold": 0.76022
+      },
+      "place_3": {
+        "n": 160,
+        "threshold": 0.080811
+      },
+      "place_4": {
+        "n": 160,
+        "threshold": 0.051823
+      },
+      "place_5": {
+        "n": 160,
+        "threshold": 0.092857
+      },
+      "place_6": {
+        "n": 160,
+        "threshold": 0.340797
+      },
+      "place_7": {
+        "n": 160,
+        "threshold": 0.507659
+      },
+      "place_8": {
+        "n": 160,
+        "threshold": 0.477217
+      },
+      "place_9": {
+        "n": 160,
+        "threshold": 0.066595
+      },
+      "verify_0": {
+        "n": 160,
+        "threshold": 2.275429
+      },
+      "verify_1": {
+        "n": 160,
+        "threshold": 0.035
+      },
+      "verify_2": {
+        "n": 160,
+        "threshold": 0.035
+      },
+      "verify_3": {
+        "n": 160,
+        "threshold": 0.035
+      }
+    }
+  }
+}

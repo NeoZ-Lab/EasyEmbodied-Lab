@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="author" content="ZZH">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; media-src blob:; img-src blob: data:; connect-src 'none'; worker-src 'none'; object-src 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyEmbodied Lab · 十次决定</title>
+<link rel="icon" href="{{ICON}}">
+<style>{{STYLE}}</style>
+</head>
+<body>
+<header class="top"><div class="frame topbar">
+  <div class="logo"><img src="{{ICON}}" alt=""><b>EasyEmbodied Lab</b><span>十次决定</span></div>
+  <div id="total" aria-live="polite">0 / 10 项通过</div>
+  <button id="help" class="linkBtn">玩法说明</button>
+  <button id="lang" class="btn sm" aria-label="Switch to English">EN</button>
+</div></header>
+<main class="frame">
+  <nav id="line" aria-label="选择关卡"></nav>
+  <div id="intro"><div><span id="index">01</span><h1 id="name">扶起倒杯</h1><span id="robot"></span></div><span class="local">离线试玩 · 预计算分支</span></div>
+  <p role="alert" id="alert">正在打开本地文件…</p>
+  <div id="desk" hidden>
+    <section class="panel" id="scene">
+      <div id="tools"><div class="segment" id="camera"></div><span id="lens">左侧前视　·　右侧腕部</span><button id="lite" class="btn sm">二维</button><span id="clock"></span></div>
+      <div id="surface"><div id="stage"></div><video playsinline muted preload="auto" hidden></video><div id="stamp"></div></div>
+      <div id="player">
+        <div id="scrub"><time id="now"></time><input type="range" id="seq" min="0" step="1" aria-label="当前帧"><time id="end"></time></div>
+        <div id="transport">
+          <button id="play" class="btn green">播放</button>
+          <button id="before" class="btn sm">看前因</button>
+          <button id="pivot" class="btn sm">决定时刻</button>
+          <select aria-label="播放速度" id="speed"><option value=".5">0.5×</option><option value="1">1×</option><option value="2" selected>2×</option></select>
+          <button id="sound" class="btn sm">静音</button>
+          <button id="ending" class="btn tinted sm">跳到结局</button>
+        </div>
+        <div id="markers"></div>
+      </div>
+      <details id="modelInfo">
+        <summary><strong id="modelTitle"></strong><span id="modelHint">展开看依据</span></summary>
+        <div id="modelBody">
+          <p id="plan"></p>
+          <div class="prediction"><b id="jepa"></b><span id="signal"></span></div>
+          <p id="trace"></p>
+          <div id="votes"></div>
+          <div id="ways"></div>
+          <div id="modelSource"></div>
+        </div>
+      </details>
+    </section>
+    <section class="panel" id="story">
+      <div id="heading"><span id="status"></span><span id="seed"></span></div>
+      <h2 id="question"></h2><p id="reading"></p>
+      <button id="seeModels" aria-expanded="false" aria-controls="modelInfo"></button>
+      <div id="choices"></div>
+      <div id="result" hidden aria-live="polite"><h3></h3><p></p><div id="why"></div><div id="source"></div></div>
+      <div id="actions"><button id="redo" class="btn">回到决定</button><button id="next" class="btn green">下一关 →</button></div>
+      <div id="record"></div>
+    </section>
+  </div>
+  <footer><span id="guide">拖动视角 · 数字键选择 · 空格暂停 · 左右逐帧 · R 重选</span><span id="proof"></span></footer>
+  <div class="byline"><span>从仿真入门到前沿实验</span><b>作者ZZH</b></div>
+</main>
+<dialog><header><h2>十次决定</h2><button class="icon" id="close" aria-label="关闭">×</button></header><div id="modalBody">
+  <p>先观察现场，想知道刚刚发生了什么，点「看前因」。点一个动作或按数字键，观察后果。可以直接跳到结局，再从相同的一帧重选。已经看过的结果会留在右侧，本次打开期间有效。</p>
+  <h3>如何计分</h3><p>每关至少看完一条达到原任务成功条件的分支即计为通过。多条分支都有可能成功，请结合用时、额外动作和音符分数比较。过关后也能回来尝试。点击顶部关卡可任意跳转。</p>
+  <h3>哪些动作可以改变</h3><p>每关只改变一个决定。每个选项都从同一快照独立运行到任务结束，其余步骤交给固定策略。播放速度只影响观看。取碗采用从第 0 步到第 85 步轨迹签名均一致的三条 LIBERO 录像，其余九关使用 MuJoCo 预计算的姿态，可自由旋转或改用二维。钢琴声音由模拟琴键触发。</p>
+  <h3>模型如何参与</h3><p>先自己选，或展开画面下方的记录查看模型建议。取碗、杯位和夹杯三关可以照着建议播放，也可以用相同起点反选。绿色数字表示模型选中的动作。候选分数表示它偏向哪个动作，不能当作成功率。</p>
+  <h3>完全离线</h3><p>文件包含实测模型记录和预计算轨迹。这里不会运行大模型或发起网络请求。要实时重算，请使用 EasyEmbodied Lab 仿真服务。每关只代表一个初态。</p>
+  <details><summary>资产与许可</summary>{{CREDITS}}</details>
+</div></dialog>
+<script type="application/json" id="assets">{{DATA}}</script>
+<script type="application/json" id="settings">{{MENU}}</script>
+<script type="application/octet-stream" id="movie">{{FORK}}</script>
+<script type="module">{{SCRIPT}}</script>
+</body></html>

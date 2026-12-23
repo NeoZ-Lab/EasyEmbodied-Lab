@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Optional LIBERO research runner. The offline teaching labs do not call this.
+set -euo pipefail
+umask 077
+root=$(cd "$(dirname "$0")" && pwd -P)
+action=${1:-help}
+case "$action" in
+  help|-h|--help)
+    cat <<'HELP'
+EasyEmbodied Lab · optional LIBERO runner for Linux
+  ./lab setup                    Install the CPU simulator and pinned LIBERO source
+  ./lab check                    Run the CPU contract tests
+  ./lab run --task 5 --seed 0    Record one scripted simulation in the foreground
+  ./lab run --help               Show model, disturbance and comparison options
+  ./lab models --help            Show optional model installation choices
+  ./lab setup-swap               Download optional LIBERO-Pro layout inputs
+  ./lab suite | calibrate | audit | probe | report | ablate   Append --help for details
+See docs/libero.md before downloading models. For a zero-install start, use demo/index.html.
+HELP
+    exit 0 ;;
+  models)
+    if [[ $# -lt 2 || "${2:-}" == "-h" || "${2:-}" == "--help" ]]; then
+      echo "Choose ./lab models --env-only or specify model names: pi05-jepa teacher rua pi05"
+      echo "This installs a separate GPU environment. See docs/libero.md for sizes and source details."
+      if [[ $# -lt 2 ]]; then exit 2; fi
+      exit 0
+    fi ;;
+  setup|setup-swap|run|suite|check|calibrate|audit|probe|report|ablate) ;;
+  *) echo 'Unknown command. See ./lab --help.' >&2; exit 2 ;;
+esac
+shift
+base="${EMBODIED_DATA:-$root/data}"
+mkdir -p "$base"
+base=$(cd "$base" && pwd -P)
+cd "$root"
+mkdir -p "$base"/{cache/uv,cache/pip,config,episodes,logs,run,tmp}
+export EMBODIED_DATA="$base" TMPDIR="$base/tmp" XDG_CACHE_HOME="$base/cache"
+export XDG_CONFIG_HOME="$base/config" HF_HOME="$base/cache/hf" TORCH_HOME="$base/cache/torch"
+export UV_CACHE_DIR="$base/cache/uv" UV_PYTHON_INSTALL_DIR="$base/python" PIP_CACHE_DIR="$base/cache/pip"
+export PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONNOUSERSITE=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+unset PYTHONPATH PYTHONHOME EASYEMBODIED_FLASH_BASE_URL EASYEMBODIED_FLASH_API_KEY
+py="$base/sim-venv/bin/python"
+if [[ "$action" == setup || "$action" == models ]]; then
+  for program in uv curl sha256sum tar flock; do
+    command -v "$program" >/dev/null || { echo "Missing $program" >&2; exit 1; }
+  done
+  if [[ "$action" == models ]]; then exec bash setup_models.sh "$@"; fi
+  command -v ffmpeg >/dev/null || { echo "Install FFmpeg with libx264 support first." >&2; exit 1; }
+  exec bash setup_sim.sh
+fi
+if [[ ! -x "$py" ]]; then echo 'Run ./lab setup first. See docs/libero.md.' >&2; exit 1; fi
+case "$action" in
+  setup-swap) exec "$py" -B pro_layout.py "$@" ;;
+  check) exec "$py" -B tests/test_runtime.py "$@" ;;
+  run)
+    if [[ "${1:-}" == -h || "${1:-}" == --help ]]; then exec "$py" -B -c 'import worker;worker.parse_args(["--help"])'; fi
+    "$py" -B -c 'import sys,worker;worker.preflight(sys.argv[1:])' "$@"
+    exec "$py" -B worker.py "$@" ;;
+  suite|calibrate|audit|probe|report|ablate) exec "$py" -B "$action.py" "$@" ;;
+esac

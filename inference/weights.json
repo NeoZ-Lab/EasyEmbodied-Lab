@@ -1,0 +1,231 @@
+{
+  "pi05-jepa": {
+    "repo": "CokeAnd1ce/JEPA_WAM",
+    "revision": "ca10ccbc191d8f56b4346487913e043b2722b6d2",
+    "prefix": "checkpoints/openpi/pi05_libero_vjepa_aux/pi05_vjepa_pair32_q64_w01_seed42_fsdp2_b128/29999/",
+    "files": {
+      "_CHECKPOINT_METADATA": [
+        426,
+        "3e2a44edb85f49732b0f91d10bf8ce56b157013d"
+      ],
+      "assets/physical-intelligence/libero/norm_stats.json": [
+        1914,
+        "3829e37b7a87b75fb650e73898a25a41c0972b43"
+      ],
+      "params/_METADATA": [
+        25687,
+        "818567a266be05a99d8f49de322df282a80e3772"
+      ],
+      "params/_sharding": [
+        20521,
+        "848c1b9ffa3658c68f4584b1ee8643e02fac85c2"
+      ],
+      "params/array_metadatas/process_0": [
+        10090,
+        "4a5a16a5315a52bbaf2fa0a575f7608ae7f09207"
+      ],
+      "params/d/ed7c12599509ed698cc498a91aaa6491": [
+        72197,
+        "ce4c8d2e4b5615988303df6d3e84100c34a6d599"
+      ],
+      "params/manifest.ocdbt": [
+        120,
+        "0d68521ca7c660a92cec2a8485d45d29f64aab35"
+      ],
+      "params/ocdbt.process_0/d/1a000ae63a43c7b196f0d102e07c32a8": [
+        217,
+        "b4a4f19b626dd94b59f02e20e84bcb37282ac267"
+      ],
+      "params/ocdbt.process_0/d/1ea370c0d9f608000cf9785db7eb9e53": [
+        2239818238,
+        "34c78c881d10831f333ce8fc7a669165b33581fa07bd527e3885b0a191e63dcb"
+      ],
+      "params/ocdbt.process_0/d/2f541eeddd139a69c596028ca7b17cc2": [
+        2394924020,
+        "ab87f78fd4b54780a320e7c91ede2605a6ec834c5717f39b7c93ec95e10f83b5"
+      ],
+      "params/ocdbt.process_0/d/668cfb80fb7c0b9630dc1d8dbb9ac814": [
+        1119986264,
+        "5df86c593bbb9f1634eb2e2bf9b7efe8f02e9d3cb3eadb2fa2c0f248c3d6672a"
+      ],
+      "params/ocdbt.process_0/d/755ae692f6a3d86aa396741c2d9eae09": [
+        5700,
+        "00eaf5cca78bb02817ed2e2f0117a9d325ebbe46"
+      ],
+      "params/ocdbt.process_0/d/89eb220c14a6c5a6d4e22d366df78144": [
+        12275459,
+        "d5ac81657ce13432492eed48c2fc45e5da716f0a4ec00d8b3bf4f807174b4757"
+      ],
+      "params/ocdbt.process_0/d/c49607ac8f87a773a6d00d0b952a3bb3": [
+        2151519455,
+        "f9f3ad01e19cd17d688f35ee1671d2dbe907acd09e051ca2ae0ac2182f232c80"
+      ],
+      "params/ocdbt.process_0/d/cdb072a0e4607826062d8ca08ef3f36d": [
+        1197,
+        "a68e07fcd78e3b3ac36d311cad46b60ef48a22b7"
+      ],
+      "params/ocdbt.process_0/d/e88f867301aad5f741b455bb6ca46dd3": [
+        2307776824,
+        "2f787a32944c5f04978ff2112e1afc138bba0f16c741d56f131c0bee452bb967"
+      ],
+      "params/ocdbt.process_0/d/ebbd5ab2a834cbe3bb0a265ceb6f6b4e": [
+        2240049876,
+        "1b61833de9103c8de09ea2c2cb95cd200693a2fab765ff34fcdc41ed2983b996"
+      ],
+      "params/ocdbt.process_0/manifest.ocdbt": [
+        359,
+        "6af96b821f42aa2abbae832e09565af3ee88461e"
+      ]
+    }
+  },
+  "pi05": {
+    "repo": "CokeAnd1ce/JEPA_WAM",
+    "revision": "ca10ccbc191d8f56b4346487913e043b2722b6d2",
+    "prefix": "checkpoints/openpi/pi05_libero/repro_pi05_base_legacy_norm_b256_fsdp1_seed42/29999/",
+    "files": {
+      "_CHECKPOINT_METADATA": [
+        426,
+        "af203a4ae85a332228c661d51601f05d21cc5a53"
+      ],
+      "assets/physical-intelligence/libero/norm_stats.json": [
+        1914,
+        "3829e37b7a87b75fb650e73898a25a41c0972b43"
+      ],
+      "params/_METADATA": [
+        23497,
+        "38153ee2995836aae38081a4f1df72f0d55bb8a3"
+      ],
+      "params/_sharding": [
+        18152,
+        "dee7b906f3d22f39dcb6cbfd9ace2b27c46842ea"
+      ],
+      "params/array_metadatas/process_0": [
+        9070,
+        "cd7d761cfc471c71b47aa46f0b76895f2c0795d1"
+      ],
+      "params/d/f0eb5917d343e439ed5ee06378674c6a": [
+        42468,
+        "722f57f7133fabaee7b88e92dbe8868e5a4d7057"
+      ],
+      "params/manifest.ocdbt": [
+        120,
+        "14c6112a3ad11a2b0d5783a3c3840a5e9419d32a"
+      ],
+      "params/ocdbt.process_0/d/0293615df3119966eb0ae159cb9050d7": [
+        2239597974,
+        "1e41a63f34c42b70cac8eaee72733d3604e6d8320b2ddfa43f7f6f78490c6b97"
+      ],
+      "params/ocdbt.process_0/d/0917c65752417405a7adb2efb8620c2e": [
+        280061518,
+        "a3f41044a8b696be6c678287cddd0f1f7e36f6450b90e212613f48af09745f2d"
+      ],
+      "params/ocdbt.process_0/d/21e2548fb979f3dada5dff2c664ef0f7": [
+        1409562853,
+        "05e7a9b23b28ed12159753128e65e122bd903651fcd7c05214a6b55287e68d11"
+      ],
+      "params/ocdbt.process_0/d/4f017f0bc38b53000157e6f3f0a790af": [
+        244558662,
+        "0de355cb065545a419ef8d9f99c697233ead748e54ecb8337418bf8ebb34c8af"
+      ],
+      "params/ocdbt.process_0/d/58ba649ddccedbf63f59917c87fa232c": [
+        769398517,
+        "c5d27b9ecc362ba949797ee402441d65dfa8656c0552c3dabf5a0be3beb0db69"
+      ],
+      "params/ocdbt.process_0/d/5bcdeab99085083a95b002eedac73884": [
+        2239638228,
+        "11c00f4486d24486a0fdf67418f094cc49bf46d482b9c7cbb1838f086cdb8c6c"
+      ],
+      "params/ocdbt.process_0/d/7abd6656061236d5797e894450164baa": [
+        1711327264,
+        "88f55ec446095a2bd7b732bd08dcb089ad598e22b90bc14460ebbb952fc7f92c"
+      ],
+      "params/ocdbt.process_0/d/8643ebd04a039bd466c930cf3ed0e415": [
+        217,
+        "b4a4f19b626dd94b59f02e20e84bcb37282ac267"
+      ],
+      "params/ocdbt.process_0/d/98972cf50543cd080379031db00b0475": [
+        326507906,
+        "b30bc7874ff52bdeb64fe62ad33b03e3262cdbce56cc98bf8a9eebab8acc95c4"
+      ],
+      "params/ocdbt.process_0/d/a7e92670bd5f650324f7941cfbc415ae": [
+        524698011,
+        "7ed5bf3843c368dd4c663a5c5f26325b5a8b6bf0b5193ce4d94c81870fa68580"
+      ],
+      "params/ocdbt.process_0/d/aa24cb26969d89c0b5b4b465c6d9f154": [
+        43315,
+        "77e594ce170ae96bb22b01cc26965809125b7d5c"
+      ],
+      "params/ocdbt.process_0/d/af594b8d9b574fd52bbaa7c4aeb9b74b": [
+        244570692,
+        "eb894c1ab19de181bdc9abaab9afbc03b383380cbf9615d945a43d2dc6683a74"
+      ],
+      "params/ocdbt.process_0/d/bb33ff21cc3f2afaa15e0988e1b9d4ea": [
+        311525468,
+        "2c9980d2cd8413d86f3d5ec03bf738d7f15e9e438ba4a70990f5ff166105442e"
+      ],
+      "params/ocdbt.process_0/d/c15243e17d72ff77e8365a9d40ba58d5": [
+        4364180,
+        "ebac3bf68b2971cba7b612b0d20052dc942ddd918fb49ca8d1bf454bee51c4a2"
+      ],
+      "params/ocdbt.process_0/d/c2d4e8778e5b992621d212ab341da530": [
+        5575,
+        "08739553f8deb5988f02300c8501dd25abe815e8"
+      ],
+      "params/ocdbt.process_0/d/d5bcc0fa0f5a502ae3b2dfb70cd98cc5": [
+        489369877,
+        "797acb61ea93e01f188c988d62efb95adfccf1455333ac7594db93235783a2a6"
+      ],
+      "params/ocdbt.process_0/d/daa0c5b0c74e7c93723455de662462bc": [
+        1400150320,
+        "ff9d5f0f8cb8203e0e293018199e36a09e3879cb4629ee17c57e51725ae8e0f9"
+      ],
+      "params/ocdbt.process_0/d/de8ec41a0860a9ef8ff5d4ba4e936b19": [
+        1083,
+        "145ab1a22d5883a8cda827bcda001174282898bd"
+      ],
+      "params/ocdbt.process_0/d/f2f94751314bf97b1e24705148e83511": [
+        244711465,
+        "a9b77002c0b79a0f851235b821a9e847b0f106cfe8fdef7b079323c005eacfeb"
+      ],
+      "params/ocdbt.process_0/manifest.ocdbt": [
+        136,
+        "ef504b5ef924936ae88c6c0fddc4e16b16c0c18d"
+      ]
+    }
+  },
+  "rua": {
+    "repo": "Haodong082399/Fast-RUA-4B-SFT",
+    "revision": "80e4eac50d9a9a63e3c828af3ab6b6ec41c4d101",
+    "prefix": "",
+    "files": {
+      "chat_template.jinja": [
+        8952,
+        "c0c686f9c38d70d179fb7b5f5aa7530bc913dda3"
+      ],
+      "config.json": [
+        2991,
+        "a31a9ed3597bb33ef531815b0c9b47681e7b7bb3"
+      ],
+      "generation_config.json": [
+        164,
+        "4c865025d2ba1d93bedd5e560b7a7472660a840d"
+      ],
+      "model.safetensors": [
+        10350019328,
+        "9df2b14eab3608b60ad6dbdf07471ec4c2b64304561edd988aeeeb713123aab2"
+      ],
+      "processor_config.json": [
+        1220,
+        "43c4343ec493f200e452f87a7c6649ecdfcce1ac"
+      ],
+      "tokenizer.json": [
+        19989325,
+        "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523"
+      ],
+      "tokenizer_config.json": [
+        1164,
+        "875b7b0a3aabbd4e5e2888802dfbd5624a4a2060"
+      ]
+    }
+  }
+}

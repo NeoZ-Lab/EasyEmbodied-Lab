@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; media-src blob:; img-src blob: data:; connect-src 'none'; worker-src 'none'; object-src 'none'; form-action 'none'">
+  <meta name="author" content="ZZH">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>JEPA × Fast-RUA · EasyEmbodied Lab</title>
+  <link rel="icon" href="{{ICON}}">
+  <style>{{STYLE}}
+    .labTop .offlineBar{display:flex;height:62px;justify-content:space-between;gap:10px;padding:0}
+    .offlineBar p{font-size:12px}
+    .offlineBar .labStatus{margin-left:auto}
+    #modelHelp{max-width:min(620px,94vw);max-height:84vh;border:1px solid var(--line);border-radius:16px;padding:24px;overflow:auto}
+    #modelHelp p{margin:9px 0 14px}
+    #modelHelp pre{font:11px var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+    #modelHelp::backdrop{background:#0d221d66}
+    #modelHelp button{float:right}
+    @media(max-width:820px){.offlineBar p{display:none}.labTop .offlineBar{height:52px}}
+  </style>
+</head>
+<body>
+  <header class="top labTop"><div class="frame topbar offlineBar">
+    <div class="logo"><img src="{{ICON}}" alt=""><b>EasyEmbodied Lab</b><em class="zzhCredit">作者ZZH</em></div>
+    <div class="labStatus"><p>从仿真入门到前沿实验</p><button id="lang">EN</button></div></div></header>
+  <main class="frame" id="app"><div class="opening">正在打开离线实验</div></main>
+  <footer class="siteCredit frame"><span>离线模型对照</span><i></i><span>仅用于仿真</span><i></i><span>作者ZZH</span></footer>
+  <dialog id="modelHelp"><button id="dismiss" class="btn sm">关闭</button>
+    <h2>关于离线版</h2>
+    <p>这个文件含八个决策点、两套三维场景和整组统计。每个决策点都从同一物理快照执行了所有可选动作，播放器按你的选择切换实测分支。原始记录和传感器输入保存在文件内，无需联网或安装模型。</p>
+    <p>A 路可开关 JEPA 和 Fast-RUA，B 路固定为联动策略。空格播放，左右键逐帧，J 和 F 切换模型，R 回到决定。拖拽旋转视角，滚轮缩放。</p>
+    <p>实验设计、代码与界面由 ZZH 制作。机器人模型、模型权重及第三方软件归各自作者。</p>
+    <details><summary>第三方许可和署名</summary>{{CREDITS}}</details>
+  </dialog>
+  <script id="assets" type="application/json">{{DATA}}</script>
+  <script id="settings" type="application/json">{{MENU}}</script>
+  <script id="movie" type="application/octet-stream">{{FORK}}</script>
+  <script type="module">{{SCRIPT}}</script>
+</body>
+</html>

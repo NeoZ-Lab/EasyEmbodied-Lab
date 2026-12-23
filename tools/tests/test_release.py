@@ -1,0 +1,156 @@
+"""Regression tests for the files a reader gets from a source download."""
+from copy import deepcopy
+from pathlib import Path
+import csv
+import json
+import re
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from panda_lab import report
+from report_text import render
+from tools import build_learning, build_demo, build_monitor
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class PandaEnvironment(unittest.TestCase):
+    def test_simulators_use_distinct_pins(self):
+        from panda_lab import runtime
+        self.assertFalse(runtime.difference(dict(python="3.12.3", **runtime.pins())))
+        wrong = runtime.difference(dict(python="3.10.22", mujoco="3.2.3", numpy="1.26.4"))
+        for msg in ("3.2.3", "3.3.7", "LIBERO"):
+            self.assertIn(msg, wrong)
+
+
+class StudyGuide(unittest.TestCase):
+    def test_renamed_duplicate_repository(self):
+        guide = build_learning.read()
+        with tempfile.TemporaryDirectory() as temp, patch.object(build_learning, "LEARN", Path(temp)):
+            files = Path(temp)
+            (files / "stages.json").write_text(json.dumps(guide))
+            for field in ("id", "repo", "n"):
+                items = deepcopy(guide["entries"])
+                items[4][field] = items[3][field]
+                (files / "repositories.json").write_text(json.dumps(items))
+                with self.subTest(field=field), self.assertRaises(ValueError):
+                    build_learning.read()
+
+    def test_same_route_and_links_in_both_languages(self):
+        data = build_learning.read()
+        route = " → ".join(f"{i:03d}" for i in data["route"])
+        for lang in ("en", "zh"):
+            text = build_learning.markdown(data, lang)
+            self.assertIn(route, text)
+            self.assertEqual(text.count("<details open>"), 1)
+            self.assertEqual(text.count("https://github.com/"), 100)
+
+    def test_pages_require_no_external_scripts(self):
+        for name in ("demo/index.html", "learning/index.html", "panda_lab/example.html", "vla_lab/analysis.html",
+                     "vla_lab/monitor.html"):
+            page = (ROOT / name).read_text(encoding="utf-8")
+            self.assertNotRegex(page, r"(?i)<script\b[^>]*\bsrc\s*=")
+            self.assertNotRegex(page, r"""(?i)<(?:link|img)\b[^>]+(?:href|src)=["']https?:""")
+
+
+class ReportIntegrity(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        text = (ROOT / "panda_lab/example.html").read_text(encoding="utf-8")
+        cls.sample = json.loads(text.split('id="measurement" type="application/json">')[1].split("</script>")[0])
+
+    def test_unmatched_votes_are_rejected(self):
+        trial = deepcopy(self.sample)
+        trial["cases"][0]["votes"] = {"with": ["inspect", "reuse"]}
+        with self.assertRaisesRegex(ValueError, "cached votes"):
+            report.render(trial)
+
+    def test_mismatched_start_and_missing_frame(self):
+        for field in ("start", "pose", "gap"):
+            trial = deepcopy(self.sample)
+            path = trial["cases"][0]["paths"]["inspect"]
+            if field == "start":
+                path["start"] = ""
+            elif field == "pose":
+                path["frames"][0]["pose"][0] += .01
+            else:
+                del path["frames"][5]
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                report.render(trial)
+
+    def test_html_text_cannot_close_data_block(self):
+        trial = deepcopy(self.sample)
+        trial["note"] = "</script><script>test()</script>"
+        self.assertNotIn(trial["note"], report.render(trial))
+
+    def test_bilingual_tables_have_matching_statistics(self):
+        sample = dict(tag="sample", reference=None, trials=1, recordings=2,
+                      totals={"C": {"calibration_overlap": 1}}, paired=[], detection=[],
+                      observed_latency_ms={"rua": dict(n=3, median=10., p95=15., max=16.)},
+                      groups=[dict(fault="shift", branch="C", successes=1, n=1, alarms=0,
+                                   interventions=0, rua_calls=0, rua_steps=0, errors=0)])
+        en, zh = render(sample), render(sample, zh=True)
+        self.assertIn("diagnosis only", en)
+        self.assertIn("开发诊断", zh)
+        rows = lambda text: re.findall(r"^\| (?:shift|rua) .*$", text, re.M)
+        self.assertEqual(len(rows(en)), 2)
+        self.assertEqual(rows(en), rows(zh))
+
+    def test_task5_decisions_and_outcomes(self):
+        with (ROOT / "docs/libero-task5.csv").open(newline="", encoding="utf-8") as source:
+            rows = list(csv.DictReader(source))
+        keys = [(int(r["seed"]), r["condition"]) for r in rows]
+        self.assertEqual(keys, [(s, c) for s in (20, 21, 22) for c in ("none", "shift", "slip")])
+        self.assertEqual(sum(int(r["baseline_success"]) for r in rows), 8)
+        self.assertEqual(sum(int(r["adaptive_steps"]) - int(r["baseline_steps"]) for r in rows), 13)
+        self.assertEqual(sum(int(r["rua_calls"]) for r in rows), 6)
+        self.assertEqual(sum(bool(r["executed_tool"]) for r in rows), 2)
+        for r in rows:
+            self.assertEqual(r["baseline_success"], r["adaptive_success"])
+            self.assertEqual(r["same_through"], r["decision_step"] or r["baseline_steps"])
+            if not r["decision_step"]:
+                self.assertEqual(r["rua_calls"], "0")
+                self.assertFalse(r["forward_tool"] or r["reverse_tool"] or r["executed_tool"])
+                continue
+            self.assertEqual(r["rua_calls"], "2")
+            step = int(r["decision_step"])
+            self.assertEqual(step - int(r["first_affected"]), int(r["delay_steps"]))
+            for column in ("p90_previous_ratio", "p90_ratio"):
+                self.assertGreater(float(r[column]), 1)
+            for column in ("forward_score", "reverse_score"):
+                self.assertTrue(0 < float(r[column]) <= 1)
+            agreed = r["forward_tool"] == r["reverse_tool"]
+            self.assertEqual(r["executed_tool"], r["forward_tool"] if agreed else "")
+            self.assertEqual(int(r["tool_steps"]), 10 if agreed else 0)
+            self.assertEqual(step + int(r["tool_steps"]), int(r["handback_step"]))
+
+    def test_visual_monitor_rejects_misaligned_measurements(self):
+        data = build_monitor.read()
+        traces = data["traces"]
+        self.assertEqual(sum(len(t["checks"]) for t in traces), 106)
+        for defect, message in (("clock", "prediction time"), ("patches", "percentile"),
+                                ("decision", "signals"), ("menu", "Menu is not reversed")):
+            trace = deepcopy(traces[4])
+            point = trace["checks"][-1]
+            if defect == "clock":
+                point["due"] += 1
+            elif defect == "patches":
+                point["patches"] = "A" * 768
+            elif defect == "decision":
+                point["route"] = "C"
+            else:
+                left, _, right = trace["votes"][1]
+                left["tool"], right["tool"] = right["tool"], left["tool"]
+            with self.subTest(defect=defect), self.assertRaisesRegex(ValueError, message):
+                build_monitor.validate(trace, trace["pair"], data["p90Limit"])
+
+    def test_corrupt_demo_metadata(self):
+        sample = build_demo.read_payload()
+        sample["config"]["cases"]["shift-1"]["frame"] += 1
+        with self.assertRaisesRegex(ValueError, "Unexpected recording"):
+            build_demo.check_payload(sample)
+
+
+if __name__ == "__main__":
+    unittest.main()

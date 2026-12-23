@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use EasyEmbodied Lab, please cite the software and the upstream projects relevant to your experiment."
+title: EasyEmbodied Lab
+type: software
+repository-code: "https://github.com/Zhang-zu-hao/EasyEmbodied-Lab"
+license: MIT
+authors:
+  - name: ZZH
+abstract: >-
+  Bilingual, simulation-based exercises for studying robot decisions,
+  state prediction, action selection and the costs of intervention.
+keywords:
+  - embodied AI
+  - robotics
+  - simulation
+  - MuJoCo
+  - JEPA
+  - robot-use agents
+  - vision-language-action models
+  - reproducibility

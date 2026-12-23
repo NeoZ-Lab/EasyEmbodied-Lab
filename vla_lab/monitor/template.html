@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="author" content="ZZH">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; object-src 'none'; form-action 'none'">
+  <title>JEPA × Fast-RUA · EasyEmbodied Lab</title>
+  <link rel="icon" href="{{ICON}}">
+  <style>{{CSS}}</style>
+</head>
+<body>
+  <header><div class="wrap line">
+    <img src="{{ICON}}" alt="" width="32" height="32"><strong>EasyEmbodied Lab</strong>
+    <span id="author"></span><button id="lang">中文</button>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div><div class="kicker" id="context"></div><h1 id="title"></h1><p id="lead"></p></div>
+      <div class="totals"><div><b>8/9</b><span id="leftCount"></span></div><div><b>8/9</b><span id="rightCount"></span></div></div>
+    </div>
+    <nav id="cases">
+      <div id="shortcuts"></div><select id="pair"></select>
+    </nav>
+    <section class="paper">
+      <div class="shared"><b id="sample"></b><span id="fault"></span></div>
+      <div class="lab">
+        <div class="view">
+          <h2><span>01</span> <span id="mapTitle"></span></h2>
+          <div class="heat">
+            <canvas id="grid" width="384" height="384" role="img"></canvas>
+            <div class="bar"></div>
+            <div class="line scale"><span>0</span><span id="units"></span><span>0.5+</span></div>
+          </div>
+          <p id="mapNote"></p>
+        </div>
+        <div class="view timeline">
+          <h2><span>02</span> <span id="signalTitle"></span></h2>
+          <div class="line reading">
+            <strong id="ratio"></strong><span id="step"></span>
+          </div>
+          <div id="chart"></div>
+          <div class="line slider">
+            <button id="prev">−5</button>
+            <input id="cursor" type="range" min="0" step="1">
+            <button id="next">+5</button>
+          </div>
+          <div class="line now"><span id="signal"></span><button id="jump"></button></div>
+          <p id="clock"></p>
+        </div>
+        <div class="view votes">
+          <h2><span>03</span> <span id="voteTitle"></span></h2>
+          <div id="menus"></div>
+          <div id="choice"></div>
+        </div>
+      </div>
+      <div class="result" aria-live="polite">
+        <div class="finish"><span id="without"></span><strong id="controlFinish"></strong></div>
+        <div class="finish"><span id="with"></span><strong id="adaptiveFinish"></strong></div>
+        <div><b id="difference"></b><p id="lesson"></p></div>
+      </div>
+    </section>
+    <section class="more">
+      <details><summary id="explain"></summary>
+        <p id="guide"></p><div id="ratios"></div><p id="details"></p>
+      </details>
+      <details><summary id="limits"></summary><p id="source"></p><p id="scope"></p></details>
+    </section>
+    <footer id="footer"></footer>
+  </main>
+  <noscript>Enable JavaScript to inspect the measurements. 请启用 JavaScript 查看记录。</noscript>
+  <script type="application/json" id="records">{{DATA}}</script>
+  <script>{{JS}}</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+/* Shared by the live viewport and both independent channels of the comparison. */
+.roleStrip{
+  container:roles / inline-size;
+  flex:none;
+  background:#fbfcfa;
+  color:var(--ink);
+  border-bottom:1px solid var(--line);
+  font-size:12px;
+  line-height:1.45;
+}
+.roleCells{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.16fr) minmax(0,1fr);
+  column-gap:1px;
+  padding:11px 0 7px;
+}
+.roleCell,.roleLine,.roleLink{display:flex;align-items:center;gap:8px}
+.roleCell{
+  --role-color:#546862;
+  flex-wrap:wrap;
+  align-content:center;
+  padding:0 17px;
+  min-width:0;
+  row-gap:2px;
+  color:var(--role-color);
+}
+.roleCell+.roleCell{border-left:1px solid #dfe6e2}
+.roleCell[data-tone=plan]{--role-color:#345f88}
+.roleCell[data-tone=on]{--role-color:#07684f}
+.roleCell[data-tone=alert]{--role-color:#a74614}
+.roleCell b{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  white-space:nowrap;
+  font-weight:650;
+  font-size:13px;
+  color:var(--role-color);
+}
+.roleCell b:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.roleCell[data-tone=off] b:before{background:#b1beb8}
+.roleCell[data-tone=watch] b:before{background:#678b83}
+.roleCell[data-tone=alert] b:before{background:#df702c}
+.roleRatio,.roleFrame{font-family:var(--mono);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.roleRatio:empty{display:none}
+.roleCell[data-tone=alert] .roleRatio{background:#ffecdc;padding:0 4px;border-radius:5px}
+.roleLine{padding:0 17px 9px;line-height:1.4;min-height:28px}
+.roleFrame{font-size:11px;color:var(--muted);min-width:4ch}
+.roleAction{color:#465e58}
+.roleLine strong{font-weight:620;flex:none}
+.roleLink{flex:none;margin-left:auto;gap:4px;color:var(--green);font-weight:600}
+.roleLink:hover{text-decoration:underline}
+@container roles (max-width:730px){
+  .roleCell{padding-inline:12px;gap:5px}
+  .roleCell b{font-size:12px}
+  .roleLine{padding-inline:12px}
+}
+@container roles (max-width:590px){
+  .roleCells{padding:8px 0 6px}
+  .roleCell{align-content:flex-start;row-gap:1px}
+  .roleUse{width:100%;padding-left:12px}
+  .roleLine{font-size:11px;gap:6px;padding-bottom:7px}
+  .roleLine strong{max-width:27%}
+}
+@container roles (max-width:440px){
+  .roleCell{padding-inline:8px;font-size:11px}
+  .roleCell b{font-size:11px;gap:4px}
+  .roleCell b:before{width:5px;height:5px}
+  .roleUse{padding-left:9px}
+  .roleRatio{font-size:10px}
+  .roleLine{padding:3px 9px 7px;flex-wrap:wrap;row-gap:3px}
+  .roleAction{order:1;width:100%}
+  .roleLine strong{max-width:55%}
+}
+@container roles (max-width:315px){
+  .roleCell{padding-inline:5px;column-gap:3px}
+  .roleCell b:before{display:none}
+  .roleUse{padding-left:0}
+}
+@media(min-width:1021px) and (max-height:790px){
+  .viewport:not(:fullscreen):not(.expanded) #surface{height:clamp(320px,calc(100dvh - 407px),422px)}
+  .performance .viewport:not(:fullscreen):not(.expanded) #surface{height:clamp(262px,calc(100dvh - 477px),337px)}
+}
+.side .roleStrip{border-top:1px solid #eef1ee}
+.roleWrist canvas,.roleWrist figure>span{display:block;width:94px;height:94px;max-width:100%;image-rendering:pixelated}
+.roleWrist figure>span{background:#e7ebe7;text-align:center;line-height:76px;font-size:11px}
+#lesson .roleOffset{text-align:center;font-size:11px}
+#lesson .roleVoteSource{color:#24594e;font-weight:600}
+.roleVotes{margin:5px 0;display:grid;gap:3px 10px;grid-template-columns:auto 1fr;font-size:12px;color:#25453e}
+.roleVotes b{font-weight:600}
+#lesson .roleReason{color:#3a514c}
+#lesson .rolePicked{border-top:1px solid #cfe0d9;color:var(--green);padding-top:6px;margin-bottom:0}
+#lesson .fingerSuggestion .linkBtn{height:auto;text-align:left}
+#lesson .fingerSuggestion summary:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+#lesson .coachHead,#lesson .answerChoices button{overflow-wrap:anywhere}
+#lesson .answerChoices kbd{flex:none}
+@media(max-width:1020px){
+  #lesson .fingerSuggestion{scroll-margin-top:10px}
+}
+
+/* Wider Latin labels, especially in the compact side panels. */
+.roleWrist figcaption{position:static;text-align:center;padding-inline:0}
+.roleWrist figure{background:#fff}
+:lang(en) .fields label:first-child{grid-template-columns:64px minmax(0,1fr)}
+:lang(en) .records .panelHead{gap:6px;flex-wrap:wrap}
+:lang(en) .records .panelHead h3{font-size:14px}
+:lang(en) .records .panelHead .linkBtn{font-size:11px}
+:lang(en) .stats>div,:lang(en) .pairData>div{min-width:0;overflow-wrap:anywhere}
+:lang(en) .roleLine{flex-wrap:wrap;row-gap:3px}
+:lang(en) .roleAction{flex:1 1 42%}
+:lang(en) .roleCell{overflow-wrap:anywhere}
+:lang(en) .roleWrist figcaption{font-size:9px}
+@container roles (max-width:790px){
+  :lang(en) .roleCell{align-content:flex-start;row-gap:1px}
+  :lang(en) .roleUse{width:100%}
+}
+@container roles (max-width:600px){
+  :lang(en) .roleAction{flex-basis:100%;order:1}
+  :lang(en) .roleLine strong{max-width:48%}
+}
+@media(max-width:700px){
+  :lang(en) .taskHead .titleRow{flex-wrap:wrap}
+  :lang(en) .taskHead .robot,:lang(en) .taskHead .titleRow .divider{display:none}
+  :lang(en) #pairSeed{padding-inline:6px}
+  :lang(en) .keyPad button{padding-inline:4px;gap:4px;font-size:11px}
+  :lang(en) #studio .barBottom:has(#branch:not([hidden])){flex-wrap:wrap}
+  :lang(en) #studio .steps{flex-wrap:wrap;row-gap:8px}
+  :lang(en) #studio .step{min-width:44px}
+  :lang(en) #studio .stats b{font-size:15px}
+  :lang(en) #studio .stats>div{padding-inline:7px}
+  :lang(en) #cameraGroup button{padding-inline:4px}
+}
+@media(max-width:420px){
+  :lang(en) #cameraGroup{max-width:68%;height:auto;flex-wrap:wrap;justify-content:flex-end}
+  :lang(en) #studio .keyPad{grid-template-columns:repeat(3,minmax(0,1fr))}
+  :lang(en) #studio .keyPad button{white-space:normal}
+  :lang(en) #studio .panelHead{flex-wrap:wrap}
+  :lang(en) #studio .panelHead .linkBtn{font-size:11px}
+  :lang(en) .pairData b{font-size:12px}
+  :lang(en) .pairData>div{padding-inline:5px}
+}

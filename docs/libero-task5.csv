@@ -1,0 +1,10 @@
+seed,condition,baseline_success,adaptive_success,baseline_steps,adaptive_steps,same_through,first_affected,decision_step,delay_steps,p90_previous_ratio,p90_ratio,forward_tool,forward_score,reverse_tool,reverse_score,rua_calls,executed_tool,tool_steps,handback_step
+20,none,1,1,91,91,91,,,,,,,,,,0,,0,
+20,shift,1,1,96,109,70,41,70,29,1.0035,1.0191,inspect,0.9399,inspect,0.7058,2,inspect,10,80
+20,slip,1,1,101,101,101,41,,,,,,,,,0,,0,
+21,none,1,1,95,95,95,,,,,,,,,,0,,0,
+21,shift,1,1,104,104,60,41,60,19,1.0311,1.0299,move,0.6473,inspect,0.4754,2,,0,60
+21,slip,0,0,220,220,80,41,80,39,1.0303,1.0053,inspect,0.9466,inspect,0.5927,2,inspect,10,90
+22,none,1,1,104,104,104,,,,,,,,,,0,,0,
+22,shift,1,1,102,102,102,41,,,,,,,,,0,,0,
+22,slip,1,1,111,111,111,41,,,,,,,,,0,,0,

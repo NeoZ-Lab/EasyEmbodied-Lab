@@ -1,0 +1,24 @@
+* text=auto eol=lf
+*.png binary
+*.gif binary
+*.npz binary
+*.md text eol=lf
+*.csv text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.py text eol=lf
+*.js text eol=lf
+*.sh text eol=lf
+lab text eol=lf
+studio text eol=lf
+demo/index.html linguist-generated=true
+panda_lab/example.html linguist-generated=true
+vla_lab/analysis.html linguist-generated=true
+vla_lab/monitor.html linguist-generated=true
+vla_lab/monitor/measurements.json linguist-generated=true
+learning/index.html linguist-generated=true
+vla_lab/*.csv linguist-generated=true
+vla_lab/*.jsonl linguist-generated=true
+panda_lab/data/* linguist-generated=true
+first_lab/data/* linguist-generated=true

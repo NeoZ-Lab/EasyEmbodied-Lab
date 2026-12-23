@@ -1,0 +1,141 @@
+/* Roles are named as well as colour-coded. Badges describe the command just
+   executed, while the rail marks decisions on the resulting observation. */
+.gr-vla{--gr-ink:#205b93;--gr-paper:#e6f1fe}
+.gr-observe{--gr-ink:#7445a0;--gr-paper:#f1eafd}
+.gr-rua{--gr-ink:#06644f;--gr-paper:#dbf4ea}
+.gr-gate{--gr-ink:#884511;--gr-paper:#ffeedc}
+.gr-idle{--gr-ink:#42544f;--gr-paper:#edf2ef}
+.grGuide,.grReview,.grLive{font-size:13px;font-variant-numeric:tabular-nums}
+.grGuide{margin:0 0 13px;padding:10px 13px 8px}
+#grSteps{display:grid;gap:7px;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+#grSteps button{display:grid;text-align:left;grid-template-columns:auto 1fr;align-items:center;gap:4px 9px;border-radius:10px;padding:8px 9px;color:var(--gr-ink);border:1px solid transparent}
+#grSteps button:hover,#grSteps button[aria-current=step]{background:var(--gr-paper)}
+#grSteps button[aria-current=step]{border-color:var(--gr-ink)}
+#grSteps i{grid-row:1/3;display:grid;place-items:center;font:600 13px var(--mono);width:33px;height:33px;border-radius:9px;font-style:normal;background:var(--gr-paper)}
+#grSteps button[aria-current=step] i{color:white;background:var(--gr-ink)}
+#grSteps span{font-size:12px;color:#4d645c}
+#grSteps b{font-size:14px;font-weight:640}
+.grNow,.grTitle,#grMoment,#grQuick,.grNumbers,.grFind,.grRef{display:flex;align-items:center;flex-wrap:wrap;gap:5px 11px}
+.grNow,.grRef{justify-content:space-between}
+.grNow{padding:7px 5px 0;gap:4px 9px}
+#grMoment{color:#39544b;font-size:12px}
+#grMoment strong{font-weight:550;border-radius:5px;background:#ebefec;color:#4a625a;padding:2px 6px}
+#grMoment span+span::before,.grFind span+span::before{content:"·";margin-right:9px;color:#96a69f}
+#grQuick{margin-left:auto;gap:12px}
+#grQuick:empty{display:none}
+#grQuick a,#grQuick button,.grReview a,.grLive a{display:inline-flex;align-items:center;gap:4px;color:var(--green);font-size:12px;font-weight:620;padding:3px 0}
+#grQuick button:hover,:is(#grQuick,.grReview,.grLive) a:hover{text-decoration:underline}
+.grActor{position:absolute;top:9px;left:10px;color:var(--gr-ink);background:var(--gr-paper);border-radius:6px;padding:4px 8px;font-size:11px;font-weight:630;line-height:1.4;box-shadow:0 1px 7px #172c301f;max-width:calc(100% - 20px);pointer-events:none}
+.grActor::before{content:"";width:6px;height:6px;border-radius:50%;display:inline-block;background:var(--gr-ink);margin-right:6px;vertical-align:2px}
+.grReview{margin:14px 0 0;display:flex;align-items:center;gap:16px 23px;padding:15px 19px}
+.grRead{flex:1.45 1 350px}
+.grRead>.grTitle a,.grTitle small,.grRef a{margin-left:auto}
+.grTitle{gap:5px 9px}
+.grTitle small{font:12px var(--mono);color:var(--muted)}
+.grReview p{margin:5px 0;color:#465c54}
+.grReview p.grNote{font-size:12px;color:#63716d;line-height:1.58}
+.grTag{padding:3px 7px;color:var(--gr-ink);background:var(--gr-paper);font-size:12px;border-radius:6px;font-weight:620}
+.grFind,.grNumbers,.grRef{font-size:12px;color:#4d645c}
+.grFind,.grNumbers{margin-top:6px}
+.grNumbers span{background:#f3f5f4;padding:2px 5px;border-radius:5px}
+.grVote{min-width:0;flex:1 1 280px;max-width:530px;border-radius:12px;padding:13px;background:#f5f7f5;font-size:12px}
+.grBars{margin-block:11px}
+.grScore{display:grid;grid-template-columns:15px minmax(66px,auto) minmax(40px,1fr) 44px;align-items:center;gap:7px;padding-block:3px}
+.grScore>i{height:7px;border-radius:5px;overflow:hidden;background:#e2e9e4}
+.grScore>i>i{display:block;background:#859d92;border-radius:5px;height:100%}
+.grScore b,.grScore small{font:500 12px var(--mono)}
+.grScore b{text-align:right}
+.grScore.grPick>i>i{background:var(--mint)}
+.grScore.grPick,.grScore.grPick b{color:var(--green);font-weight:670}
+.grLive{border-top:1px solid var(--line);padding:12px 16px}
+.grLive .grTitle{font-size:12px}
+.grRef{margin-top:5px;gap:5px 13px}
+#compareMode,.replayBar .barBottom{flex-wrap:wrap}
+.study #studyPresets{flex-wrap:wrap}
+.studyLead{flex-wrap:wrap}
+@media(max-width:1100px){
+ .grGuide{padding:9px}
+ #grSteps{gap:3px}
+ #grSteps button{gap:3px 6px;padding:7px 6px}
+ #grSteps i{width:26px;height:28px;font-size:12px}
+ #grSteps b{font-size:13px}
+ #grSteps span{font-size:11px}
+ .grReview{gap:11px;flex-wrap:wrap}
+ .grReview .grRead:has(~ .grVote ~ .grVote){flex-basis:100%}
+ .grVote{flex-basis:235px}
+}
+@media(max-width:910px){
+ #grSteps button{grid-template-columns:1fr}
+ #grSteps i{grid-row:auto;width:max-content;height:auto;padding:3px 6px}
+ .grReview .grRead{flex-basis:100%}
+ .grVote{max-width:none}
+ #grMoment{flex:1 1 360px}
+}
+@media(max-width:755px){
+ .grGuide{padding:8px;margin-bottom:10px}
+ #grSteps{grid-auto-columns:auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;gap:4px}
+ #grSteps button{grid-template-columns:auto 1fr;align-items:center;background:#f7f9f7;gap:3px 6px;padding:6px}
+ #grSteps button:last-child:nth-child(odd){grid-column:1/-1;grid-template-columns:auto auto minmax(0,1fr)}
+ #grSteps button:last-child:nth-child(odd) span{text-align:right}
+ #grSteps b{font-size:12px}
+ #grSteps span{display:none}
+ #grSteps button:last-child:nth-child(odd) span{display:block}
+ #grSteps i{padding:4px;font-size:11px}
+ .grNow{padding:6px 2px 0}
+ #grQuick{gap:13px}
+ #grMoment,.grFind,.grNumbers{gap:4px 6px;font-size:11px}
+ #grMoment span+span::before,.grFind span+span::before{margin-right:6px}
+ .grActor{top:6px;left:6px;font-size:10px;line-height:1.3;padding:3px 6px}
+ .grActor::before{width:5px;height:5px;margin-right:4px}
+ .grReview{margin-top:10px;padding:12px;font-size:12px}
+ .grReview p.grNote,.grRef,.grLive .grTitle{font-size:11px}
+ .grLive{padding:9px 11px}
+ .grReview h3{font-size:14px}
+ .grVote{padding:10px}
+ .grTitle{gap:5px 7px}
+ #compareMode button{padding:5px 7px;font-size:11px}
+ .branchLab .modelActions{flex-wrap:wrap}
+}
+html[lang^=en] :is(.studyClips .clipMeta span,.forkGrid .clipHead b,.studyClips .clipResult,.branchLab .handOrigins button){white-space:normal}
+html[lang^=en] .studyClips .clipHead{flex-wrap:wrap}
+html[lang^=en] .studyClips select{max-width:100%}
+html[lang^=en] .grScore{grid-template-columns:14px minmax(94px,auto) minmax(25px,1fr) 43px;gap:5px}
+@media(max-width:755px){
+ html[lang^=en] .grGuide #grSteps button:last-child:nth-child(odd) span{display:none}
+ html[lang^=en] #handMenu{flex-wrap:wrap}
+ html[lang^=en] .study .studyTools .btn.sm{flex-basis:auto}
+ html[lang^=en] .studyClips .clipMeta span{white-space:normal}
+}
+.study .studyLinks{max-width:100%;flex-wrap:wrap}
+.study .studyLinks .linkBtn{font-size:13px}
+@media(max-width:480px){
+ .study .studyLinks .linkBtn{font-size:12px}
+ html[lang^=en] .study .studyLinks>.btn{padding:6px;font-size:11px}
+ html[lang^=en] .study .studyLinks svg{display:none}
+ html[lang^=en] .study .studyChoice{padding-right:19px;font-size:11px}
+ html[lang^=en] .study .studyFilt select{padding-right:17px;font-size:11px}
+ html[lang^=en] .study .studyMarks{justify-content:flex-start}
+ html[lang^=en] .study .rangeRow{font-size:10px}
+}
+#quizExplain:not(:empty){padding:10px 12px;border-radius:10px;background:#ecf7f1}
+#quizExplain b{margin-right:4px}
+#quizExplain span{font-variant-numeric:tabular-nums}
+.quizLinks,.quiz .colophon{flex-wrap:wrap;gap:10px}
+.quiz .colophon span{min-width:0;flex:1 1 250px}
+.quiz #quizStep{white-space:nowrap}
+@media(max-width:640px){
+ .quiz .taskHead{flex-wrap:wrap;gap:5px}
+ .quiz .taskHead .linkBtn{font-size:12px}
+ .quiz .quizSteps{gap:4px;font-size:11px}
+ .quiz .quizCompare>div{gap:6px}
+ .quiz .quizCompare i{white-space:nowrap;font-size:11px}
+ html[lang^=en] .quiz .quizFine{font-size:12px}
+ html[lang^=en] .quiz .quizStage header h2{font-size:14px}
+ html[lang^=en] .quiz .quizStage #quizStep{font-size:12px}
+ html[lang^=en] .report .group header{gap:10px}
+ html[lang^=en] .report .group h2{overflow-wrap:anywhere}
+}
+#compareMode,#studyPresets,.report .group .segment{max-width:100%}
+#compareMode{width:fit-content}
+.pairGrid .observation{min-width:0}
+html[lang^=en] .grStepUnit{display:none}

@@ -1,0 +1,22 @@
+{
+  "schema": "sim-contract-1",
+  "model": "deepseek-v4.1-flash-1214-w4a8-ascend",
+  "runs": [
+    {
+      "scene": "home",
+      "model": "deepseek-v4.1-flash-1214-w4a8-ascend",
+      "order": "normal",
+      "choice": "protect_progress",
+      "valid": true,
+      "prompt_sha": "66677cb7122d92f7409a84a9333e2b8fb3d9d75c19c7f382cc10b6a1a71038e6"
+    },
+    {
+      "scene": "home",
+      "model": "deepseek-v4.1-flash-1214-w4a8-ascend",
+      "order": "reverse",
+      "choice": "protect_progress",
+      "valid": true,
+      "prompt_sha": "bff648a42a732cd80abd29b4057448415651f7e2489afde1d730438088b2c83a"
+    }
+  ]
+}

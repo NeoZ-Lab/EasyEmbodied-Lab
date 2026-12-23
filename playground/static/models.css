@@ -1,0 +1,492 @@
+/* The attribution follows the product, never the imported robot assets. */
+.zzhCredit{font-size:11px;color:#526c65;font-style:normal;font-weight:540;white-space:nowrap;letter-spacing:.2px}
+.siteCredit{display:flex;gap:14px;align-items:center;justify-content:center;padding:12px 0 18px;color:#738681;font-size:12px}
+.siteCredit i{height:10px;border-left:1px solid var(--line)}
+#app.modelsRoom,.modelsRoom{max-width:1456px;padding-bottom:28px}
+.modelsRoom{font-variant-numeric:tabular-nums}
+.modelsRoom :is(p,h2,h3){margin:0}
+.mlTopTitle,.mlTopTitle>div,.mlLinks,.mlChoose,.mlChoose label,.mlChapters,.mlChapters button,.mlQuestion,.mlQuestion>div,.mlButtons,.mlSeek,.mlLaneHead,.mlLaneFoot,.mlToggleRow,.mlToggleRow button,.mlVerdict,.mlLabel,.mlPhotos,.mlFlowTop,.mlInput,.mlCredit,.mlMoreHead,.mlRawEvidence,.mlCompareLatent,.mlSlider{display:flex;align-items:center}
+.mlTopTitle,.mlChoose,.mlQuestion,.mlLaneFoot,.mlLabel,.mlFlowTop,.mlCredit,.mlMoreHead{justify-content:space-between}
+.mlTopTitle{padding:22px 0 17px;gap:14px}
+.mlTopTitle>div,.mlQuestion>div{gap:13px}
+.mlTopTitle h1{font-size:27px;letter-spacing:-1px}
+.mlTopTitle i{font-weight:450;font-style:normal;color:var(--mint)}
+.mlOrigin{font-size:12px;color:#516760;background:#e9ede8;border:1px solid #dce6dc;border-radius:7px;padding:4px 8px;font-weight:560}
+.mlOrigin.mlFresh{background:#ddf6e8;color:#08634d}
+.mlTopTitle .mlLinks{gap:9px}
+.mlLinks .btn.green{min-height:33px;padding:8px 12px;font-size:12px}
+.mlChoose{gap:12px;border-bottom:1px solid #dce4db;margin-bottom:18px;padding-bottom:13px}
+.mlChoose label{color:var(--muted);font-size:12px;gap:9px;white-space:nowrap}
+.mlChoose select{font-size:12px;min-height:34px;max-width:100%;padding:7px 25px 7px 10px}
+.mlChapters{gap:7px}
+.mlChapters button{font-size:13px;gap:10px;padding:9px 15px;background:#fff;border-radius:9px;white-space:nowrap;border:1px solid var(--line)}
+.mlChapters b{font:600 12px var(--mono);color:#7e8c88}
+.mlChapters button:hover{border-color:var(--mint)}
+.mlChapters button.active{border-color:#b7ded2;color:var(--green);background:#e3f4ed;font-weight:620}
+.mlChapters button.active b{color:var(--green)}
+#mlBusy{padding:70px 0;display:flex;align-items:center;justify-content:center;gap:15px;color:var(--muted)}
+.mlMain{display:grid;grid-template-columns:minmax(0,2.72fr) minmax(327px,1fr);align-items:start;gap:18px}
+.mlViewer,.mlLane,.mlDetailPanel{min-width:0}
+.mlQuestion{min-height:38px;margin-bottom:12px;gap:10px}
+.mlQuestion h2{font-size:20px;letter-spacing:-.45px}
+.mlQuestion span{font-size:12px;color:var(--muted)}
+#mlCamera{gap:0;flex-shrink:0}
+#mlCamera button{font-size:12px;padding:6px 11px}
+.mlLanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mlLane{overflow:hidden}
+.mlLaneHead{padding:12px 14px;gap:10px}
+.mlLaneHead>b,.mlToggleRow>strong,.mlToggleRow>button,.mlVerdict>b{white-space:nowrap}
+.mlLaneHead>b{width:24px;height:24px;display:grid;place-items:center;color:#44607e;border-radius:7px;background:#e5eef6;font:600 13px var(--mono)}
+#mlLaneB .mlLaneHead>b{color:var(--green);background:var(--pale)}
+.mlLaneHead strong{font-size:15px;font-weight:630;letter-spacing:-.25px}
+.mlLaneHead span{font-size:12px;margin-left:auto;color:#617775}
+#mlLaneB .mlLaneHead span,#mlLaneB .mlLaneFoot b{color:var(--green)}
+.mlPort{height:clamp(236px,min(37vh,23.8vw),405px);position:relative;isolation:isolate;background:#e1ebe7}
+.mlHost,.mlPort .stageCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.mlBanner,.mlClock{position:absolute;bottom:12px;left:12px;max-width:calc(100% - 24px);color:white;background:#142d30da;pointer-events:none;font-size:12px;padding:5px 9px;border-radius:8px}
+.mlClock{bottom:auto;top:12px;left:auto;right:12px;background:#fbfffbe6;color:#394c4b;font:600 11px var(--mono)}
+.mlBanner.mlPass{background:var(--green)}
+.mlBanner.mlFail{background:#a44421}
+.mlLaneFoot{padding:12px 16px;min-height:47px;gap:6px}
+.mlLaneFoot b{font-size:14px;flex-shrink:0}
+.mlLaneFoot span{color:var(--muted);font-size:12px;text-align:right}
+.mlControl,.mlToggle{margin-top:12px;padding:13px 16px}
+.mlSeek{gap:12px;font:12px var(--mono);color:var(--muted)}
+#mlTime{color:var(--green);font-weight:650}
+.mlSeek>div{position:relative;flex:1;display:flex;align-items:center;height:18px}
+.mlSeek i{position:absolute;top:0;height:100%;width:2px;background:#d68c48;opacity:.87;pointer-events:none}
+.mlSeek input{flex:1;width:50px}
+.mlButtons,.mlToggleRow{margin-top:9px;gap:8px;flex-wrap:wrap}
+.mlButtons button.green{min-height:34px;min-width:89px;font-size:13px;padding:8px 14px}
+.mlButtons select,.mlToggleRow select{font-size:12px;min-height:33px;padding:6px 28px 6px 10px;margin-left:auto}
+.mlToggleRow{margin:0;gap:10px}
+.mlToggleRow strong{font-size:14px;margin-right:5px}
+.mlToggleRow button{gap:10px;background:#f4f6f4;border-radius:9px;border:1px solid #dfe5df;padding:8px 11px;font-size:12px;font-weight:580;color:#65716f}
+.mlToggleRow button i{height:16px;width:28px;border-radius:30px;background:#a4b1b0;display:block;position:relative}
+.mlToggleRow button i:after{position:absolute;content:"";top:3px;left:3px;width:10px;height:10px;background:white;border-radius:50%}
+.mlToggleRow button[aria-checked=true]{background:#eff9f5;border-color:#bddfd2;color:var(--green)}
+.mlToggleRow button[aria-checked=true] i{background:#118366}
+.mlToggleRow button[aria-checked=true] i:after{left:15px}
+.mlToggleRow select{width:195px;max-width:100%}
+#mlHint,.mlVerdict{font-size:13px;line-height:1.62}
+#mlHint{margin-top:9px;color:#546762}
+.mlVerdict{gap:12px;padding:12px 15px;color:#526865;background:#e9ede9;border-radius:12px;margin-top:12px}
+.mlGood{background:#def2e8;color:#155e4b}
+.mlBad,.mlNotice.mlWarn{background:#fff0e0;color:#944420}
+.mlVerdict button{margin-left:auto;white-space:nowrap;font-size:12px}
+.mlNotice{padding:10px 14px;background:#e3f4ef;color:var(--green);font-size:13px;margin-bottom:13px;border-radius:10px}
+.mlFlow{padding:0;overflow:hidden}
+.mlFlowTop{background:#eef5f2;color:#224d42;padding:13px 19px}
+.mlFlowTop strong{font-size:15px}
+.mlFlowTop span{font-size:12px;color:#567265}
+.mlStep{padding:15px 19px;border-top:1px solid var(--line);position:relative}
+.mlStep+.mlStep:before{content:"↓";position:absolute;top:-9px;left:17px;width:18px;text-align:center;color:#79a499;font-size:14px;background:white;line-height:16px}
+.mlLabel{gap:10px;font-size:14px}
+.mlLabel b{font-size:15px;letter-spacing:-.25px}
+.mlLabel strong{color:var(--green);font-size:14px;text-align:right}
+.mlLabel strong.mlWarm,.mlWarm{color:#b45720}
+.mlLabel span{font-size:12px;color:#687f79}
+.mlStep p,.mlDetailPanel .mlFine{font-size:12px;margin:7px 0 0;line-height:1.62;color:#526762}
+.mlPlot{width:100%;height:50px;margin-top:9px;display:block}
+.mlInput{gap:10px;margin-top:11px}
+.mlPhotos{gap:4px;flex-shrink:0}
+.mlPhotos img{height:clamp(48px,4.15vw,71px);aspect-ratio:1;border-radius:7px;background:#edeee9;image-rendering:pixelated}
+.mlPhotos figcaption{font-size:10px;color:var(--muted);text-align:center;margin-top:4px}
+.mlVotes{font-size:12px;flex:1;max-width:278px}
+.mlVotes>div{display:grid;grid-template-columns:.8fr 1fr 1fr;text-align:center;padding:4px 0;border-bottom:1px solid #e6eae6}
+.mlVotes small{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.mlVotes .mlChanged{color:var(--green);background:var(--pale);border-radius:5px}
+.mlVotes span{color:#556966}
+.mlTie{padding-left:3px;color:#ab5d22;font-size:10px}
+.mlFinal{background:linear-gradient(130deg,#f8fcfa,#e9f7f1)}
+.mlFinal .mlLabel b{color:var(--green)}
+.mlFinal p{color:#32594b}
+.mlDetails{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.mlMoreHead{gap:10px;margin-bottom:12px}
+.mlMoreGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.mlDetailPanel{padding:19px 21px}
+.mlDetailPanel>p,.mlMeta p,.mlRawEvidence p{margin-top:8px;font-size:13px;color:#536863}
+.mlVector{width:100%;height:104px;margin:9px 0;display:block}
+.mlCompareLatent{margin-top:14px;gap:15px}
+.mlCompareLatent small{color:#3368bc;font-size:12px;font-weight:590}
+.mlCompareLatent small+small{color:#b15b20}
+.mlCompareLatent small:before{content:"";margin-right:5px;display:inline-block;height:3px;width:11px;border-radius:4px;background:currentColor;vertical-align:middle}
+.mlCompareLatent span{margin-left:auto;font-size:12px;color:#71837f}
+.mlFour{display:grid;grid-template-columns:repeat(4,1fr);background:#f2f6f3;border-radius:10px;gap:8px;padding:10px 14px}
+.mlFour div{display:grid;gap:5px}
+.mlFour span{font-size:11px;color:#60716f}
+.mlFour b{font:600 14px var(--mono)}
+.mlSlider{margin:19px 0;gap:16px;font-size:12px;color:#526762}
+.mlSlider input{flex:1}
+.mlScoreWrap{overflow:auto}
+.mlTable{width:100%;margin:13px 0;border-collapse:collapse;text-align:left;}
+.mlTable :is(th,td){font-size:12px;padding:9px 8px;white-space:nowrap}
+.mlTable .mlTop{color:#02664a;font-weight:600}
+.mlBar{position:relative;border-radius:4px;min-width:70px;background:#f4f6f5;padding:4px;overflow:hidden;text-align:center}
+.mlBar i{position:absolute;inset:0 auto 0 0;background:#dee7e5}
+.mlTop .mlBar i{background:#bae7d7}
+.mlBar b{font-size:11px;position:relative;font-weight:510}
+.mlTop .mlBar b{font-weight:660}
+.mlRawEvidence{gap:19px;margin-top:15px}
+.mlRawEvidence img{width:76px;height:76px}
+.mlRawEvidence p{margin:0}
+.mlMeta{margin-top:12px}
+.mlMeta summary{cursor:pointer;font-size:14px;font-weight:600;padding:14px 19px}
+.mlMeta>div{padding:0 20px 16px}
+.mlMeta>div>p:first-child{margin-top:0}
+.mlCredit{gap:9px;margin-top:17px;color:#657771;font-size:12px;flex-wrap:wrap}
+.mlPlan code{overflow-wrap:anywhere}
+.modelsRoom [inert]{opacity:.55}
+
+/* Shared navigation, and a smaller version of the same experiment on the front page. */
+.labTop .topbar{height:62px;gap:clamp(14px,3.3vw,55px)}
+.labTop .logo .zzhCredit{font-size:12px;padding-left:12px;margin-left:4px;border-left:1px solid #d7e2db}
+.labTop #nav{gap:clamp(12px,1.65vw,29px)}
+.labStatus{display:flex;align-items:center;margin-left:auto;gap:21px}
+#lang{font:620 12px var(--sans);min-width:42px;border:1px solid #c8d9d2;border-radius:9px;padding:7px 8px;color:var(--green);white-space:nowrap;background:#f8fcf9}
+#lang:hover{background:var(--pale);border-color:#98cabe}
+.siteCredit{flex-wrap:wrap;font-size:12px}
+.siteCredit b{font-weight:600}
+.siteCredit .zzhCredit{font-size:12px}
+#app.library:has(.mlHome){max-width:1392px}
+#firstExperiment{min-height:60vh}
+.mlHome .mlDetails{display:none}
+.mlHome .mlTopTitle{padding:16px 0 12px}
+.mlHome .mlChoose{margin-bottom:14px}
+.mlHome h1{font-size:25px}
+.mlHome .mlPort{height:clamp(205px,min(31vh,21vw),345px)}
+.mlHome .mlLaneHead,.mlHome .mlLaneFoot{padding:9px 14px;min-height:40px}
+.mlHome .mlStep{padding:13px 17px}
+.mlHome .mlVerdict{margin-top:10px;padding:9px 15px}
+.mlHome .mlToggle,.mlHome .mlControl{padding:10px 14px;margin-top:10px}
+.mlHome .mlButtons{margin-top:5px}
+.mlHome .mlQuestion{margin-bottom:9px}
+.mlUnavailable{display:flex;align-items:center;gap:20px;padding:20px;margin-top:20px;flex-wrap:wrap}
+.labRoutes{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:22px 0 6px}
+.labRoutes section{border:1px solid #d0e4dc;background:#edf7f3;padding:19px 22px;border-radius:16px}
+.labRoutes section+section{border-color:#d9e1ed;background:#eff3f9}
+.labRoutes section>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.labRoutes small{font:600 13px var(--mono);color:#4b7a71}
+.labRoutes p{font-size:14px;color:#546762;margin:6px 0 14px}
+.labRoutes a{color:#056c53;font-size:13px;font-weight:620;margin-right:15px}
+.labRoutes section+section :is(a,small){color:#385c88}
+.labRoutes a:hover{text-decoration:underline}
+.taskCard .taskRole{display:inline-block;margin-top:10px;color:#2e6458;padding:3px 7px;background:#eff6f2;border-radius:6px;font-size:11.5px;font-weight:570}
+.mlLaneHead>b{flex-shrink:0}
+.mlLaneHead span{flex-shrink:0;text-align:right}
+.mlLaneFoot,.mlLaneHead{line-height:1.36}
+.mlBanner,.mlClock,.mlLaneHead,.mlLaneFoot{z-index:1}
+.mlStep .mlPhotos img{height:clamp(45px,4vw,63px)}
+.mlVotes>div{gap:3px}
+.mlPhotos figure{margin:0;min-width:0}
+.mlRawEvidence img{width:82px;height:82px}
+.mlCredit code{word-break:break-all}
+.mlVerdict .linkBtn{padding:3px 0;text-decoration:underline;background:none;color:inherit}
+.mlSlider input[type=range]{min-width:20px;width:100%}
+.mlToggleRow select{width:201px}
+.mlFour,.mlVotes,.mlLaneHead,.mlLaneFoot,.mlSlider,.mlCompareLatent,.mlQuestion,.mlLabel,.mlSeek,.mlButtons{font-variant-numeric:tabular-nums}
+.mlFlow,.mlFlow p,.mlDetails{overflow-wrap:anywhere}
+.mlStep p,.mlDetailPanel p,.mlMeta p{text-wrap:pretty}
+:lang(en).mlStep .mlPhotos img{height:46px}
+:lang(en).mlVotes small{font-size:10.5px}
+:lang(en).mlVotes>div{grid-template-columns:1fr 1fr 1fr}
+:lang(en).mlVotes>div>:first-child{white-space:nowrap}
+:lang(en).mlInput{flex-wrap:wrap;gap:7px}
+:lang(en).mlInput .mlVotes{min-width:167px;font-size:11.5px}
+:lang(en).mlStep .mlPhotos figcaption{font-size:9.5px}
+:lang(en).mlLaneHead strong{font-size:14px}
+:lang(en).mlStep p{line-height:1.48}
+:lang(en).mlToggleRow select{width:208px}
+:lang(en).mlLaneFoot b{flex-shrink:1}
+:lang(en).mlLaneFoot span{max-width:55%}
+:lang(en).mlChapters button{padding-inline:11px}
+:lang(en).mlButtons{gap:6px}
+:lang(en).mlButtons .btn.sm{padding-inline:8px}
+:lang(en).mlChoose label{max-width:39%}
+:lang(en).mlQuestion h2{font-size:18px}
+:lang(en).mlLabel span{text-align:right}
+:lang(en).mlPhotos figcaption{font-size:10px}
+@media(min-width:981px) and (max-height:840px){
+ .labTop .topbar{height:54px}
+ .mlTopTitle,.mlHome .mlTopTitle{padding:12px 0 9px}
+ .mlTopTitle h1{font-size:23px}
+ .mlChoose,.mlHome .mlChoose{margin-bottom:10px;padding-bottom:10px}
+ .mlChapters button{padding-block:7px}
+ .mlQuestion,.mlHome .mlQuestion{margin-bottom:8px}
+ .mlPort,.mlHome .mlPort{height:clamp(182px,min(31vh,21vw),266px)}
+ .mlLaneHead,.mlHome .mlLaneHead,.mlLaneFoot,.mlHome .mlLaneFoot{padding:7px 12px;min-height:37px}
+ .mlControl,.mlToggle,.mlHome :is(.mlControl,.mlToggle){padding:8px 12px;margin-top:8px}
+ .mlButtons,.mlHome .mlButtons{margin-top:4px}
+ .mlVerdict,.mlHome .mlVerdict{margin-top:8px;padding:8px 12px}
+ #mlHint{margin-top:6px}
+ .mlStep,.mlHome .mlStep{padding:10px 15px}
+ .mlStep p{margin-top:5px;line-height:1.49}
+ .mlFlowTop{padding:11px 15px}
+ .mlPlot{height:43px;margin-top:6px}
+ .mlInput{margin-top:7px}
+ .labRoutes{margin-top:15px}
+}
+@media(max-width:1220px){
+ .mlMain{gap:14px;grid-template-columns:minmax(0,1fr) minmax(327px,30%)}
+ .mlLanes{gap:10px}
+ .mlHome .mlStep,.mlStep{padding-inline:15px}
+ .mlLaneHead span,.mlLaneFoot span{font-size:11px}
+ .mlStep .mlPhotos img{height:46px}
+ .mlDetailPanel{padding:16px}
+ .mlLaneHead{gap:7px}
+ .mlLaneHead strong{font-size:14px}
+ .labTop .topbar{gap:23px}
+ .labTop #nav{gap:18px}
+ .labStatus{gap:16px}
+ .mlQuestion>div:first-child{flex-wrap:wrap;gap:1px 12px}
+ .mlToggleRow,.mlButtons{gap:7px}
+ .mlToggleRow strong{margin-right:0}
+ .mlToggleRow select{width:min(185px,100%)}
+ :lang(en).labTop #network{display:none}
+ :lang(en).mlStep .mlPhotos img{height:43px}
+}
+@media(max-width:1100px){
+ .labTop #network{display:none}
+ .mlLaneHead,.mlHome .mlLaneHead{padding-inline:10px}
+ .mlLaneFoot,.mlHome .mlLaneFoot{padding-inline:11px}
+ .mlLaneHead{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto;gap:2px 8px;min-height:56px}
+ .mlLaneHead>b{grid-row:1/3}
+ .mlLaneHead span{text-align:left;margin-left:0}
+ .mlToggleRow button{padding:8px;gap:5px}
+ .mlInput{gap:7px}
+ .mlToggleRow select,:lang(en).mlToggleRow select{width:156px}
+ .mlChapters button,:lang(en).mlChapters button{padding-inline:10px}
+ :lang(en).mlButtons .btn{font-size:11px;padding:7px 8px}
+}
+@media(max-width:980px){
+ .labTop .topbar{height:57px;gap:19px;justify-content:space-between}
+ .labStatus{margin-left:0}
+ .labTop #nav{gap:15px}
+ .labTop #nav>*{font-size:13px}
+ .labTop .logo b{font-size:19px}
+ .labTop .logo img{width:29px}
+ .labTop .logo .zzhCredit{margin:0;padding-left:8px;font-size:11px}
+ .mlMain{grid-template-columns:minmax(0,1fr)}
+ .mlLaneHead,.mlHome .mlLaneHead{padding:9px 12px}
+ .mlLaneFoot,.mlHome .mlLaneFoot{min-height:41px;padding:9px 13px}
+ .mlQuestion h2{font-size:18px}
+ .mlTopTitle h1,.mlHome h1{font-size:22px}
+ .mlTopTitle,.mlHome .mlTopTitle{padding:14px 0 11px}
+ .mlChoose,.mlHome .mlChoose{margin-bottom:11px;flex-wrap:wrap}
+ .mlChoose label,:lang(en).mlChoose label{max-width:100%}
+ .mlChapters{flex-wrap:wrap}
+ .mlChapters button{font-size:12px;gap:6px}
+ .mlPort,.mlHome .mlPort{height:clamp(182px,31vw,300px)}
+ .mlFlow{display:grid;grid-template-columns:1fr 1fr}
+ .mlFlowTop{grid-column:1/-1}
+ .mlStep+.mlStep:before{display:none}
+ .mlStep:nth-of-type(odd){border-left:1px solid var(--line)}
+ .mlStep:nth-of-type(2){grid-column:1/3}
+ .mlStep:nth-of-type(5){grid-column:1/3}
+ .mlStep .mlPhotos img{height:49px}
+ .mlInput{justify-content:center}
+ .mlMoreGrid{grid-template-columns:1fr}
+ .mlToggleRow select{width:192px}
+ .mlHome .mlControls,.mlButtons,.mlToggleRow{gap:7px}
+ .mlDetailPanel{padding:18px}
+ .mlFlowTop,.mlStep,.mlHome .mlStep{padding:11px 15px}
+ .mlStep p{margin-top:5px}
+ .mlMoreHead h2{font-size:17px}
+ .labRoutes{margin-top:16px}
+}
+@media(max-width:895px){
+ .labTop .topbar,.labTop .topbar:has([data-page=pair]:not([hidden])){height:auto;display:grid;grid-template-columns:1fr auto;row-gap:3px;padding-top:11px}
+ .labTop .topbar .logo b,.labTop .topbar:has([data-page=pair]:not([hidden])) .logo b{display:block}
+ .labTop #nav,.labTop #nav:has([data-page=pair]:not([hidden])){grid-column:1/3;grid-row:2;height:39px;justify-content:flex-start;gap:clamp(12px,4vw,27px);overflow-x:auto;scrollbar-width:none}
+ .labTop #nav::-webkit-scrollbar{display:none}
+ .labStatus{gap:16px}
+ .labTop .labStatus #network{display:flex}
+ .mlStep .mlPhotos img{height:42px}
+ .mlStep .mlVotes small{font-size:10px}
+ .mlStep .mlVotes{font-size:11px}
+ .mlInput,.mlLabel{flex-wrap:wrap;gap:6px}
+ .mlInput .mlVotes{min-width:156px}
+ :lang(en).mlInput .mlVotes{min-width:168px}
+ .mlLabel b,.mlLabel strong{font-size:14px}
+ .mlTopTitle .mlLinks{gap:6px}
+ .mlChoose{gap:8px}
+ .mlTopTitle>div{gap:9px}
+ .mlOrigin{font-size:11px}
+ .mlToggleRow select,:lang(en).mlToggleRow select{width:165px}
+}
+@media(max-width:700px){
+ .labTop #nav>*,.labTop #nav>a{font-size:12px}
+ .labTop #nav,.labTop #nav:has([data-page=pair]:not([hidden])){justify-content:space-between;gap:12px}
+ .labTop .labStatus #network{display:none}
+ .labTop .logo{gap:7px}
+ .labTop .logo b{font-size:18px}
+ .labTop .logo img{width:25px}
+ .mlTopTitle,.mlHome .mlTopTitle{gap:8px;flex-wrap:wrap;padding:13px 0 9px}
+ .mlTopTitle>div{flex-wrap:wrap;gap:6px}
+ .mlTopTitle h1,.mlHome h1{font-size:20px}
+ .mlOrigin{font-size:10px;padding:3px 6px}
+ .mlLinks .btn.sm,.mlLinks .btn.green{font-size:11px;min-height:30px;padding:7px 9px}
+ .mlChoose{border-bottom:none;padding-bottom:0;display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+ .mlChapters{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ .mlChapters button,:lang(en).mlChapters button{padding:8px 9px;justify-content:flex-start;font-size:12px}
+ .mlChapters b{font-size:11px}
+ .mlChoose label{display:flex;font-size:11px;gap:7px}
+ .mlChoose select{min-width:0;flex:1;width:1px;min-height:32px;padding-block:5px}
+ .mlQuestion,.mlHome .mlQuestion{align-items:center;flex-wrap:wrap;margin-bottom:8px;min-height:auto;gap:6px}
+ .mlQuestion h2,:lang(en).mlQuestion h2{font-size:16px;letter-spacing:-.15px}
+ .mlQuestion span{font-size:11px}
+ #mlCamera{width:100%;padding:2px}
+ #mlCamera button{padding:6px 8px;font-size:11px;flex:1}
+ .mlLanes{gap:7px}
+ .mlLane{border-radius:12px}
+ .mlLaneHead,.mlHome .mlLaneHead{padding:8px;gap:3px 6px}
+ .mlLaneHead>b{font-size:11px;width:20px;height:20px}
+ .mlLaneHead strong,:lang(en).mlLaneHead strong{font-size:12px}
+ .mlLaneHead span{font-size:10.5px}
+ .mlLaneFoot,.mlHome .mlLaneFoot{display:block;padding:8px;min-height:51px}
+ .mlLaneFoot b{font-size:12px}
+ .mlLaneFoot span,:lang(en).mlLaneFoot span{max-width:none;display:block;text-align:left;margin-top:3px}
+ .mlPort,.mlHome .mlPort{height:clamp(131px,38vw,217px)}
+ .mlClock,.mlBanner{font-size:10px;padding:4px 6px;bottom:6px;left:6px;max-width:calc(100% - 12px)}
+ .mlClock{top:6px;bottom:auto;right:6px;left:auto}
+ .mlButtons,.mlToggleRow,.mlHome .mlButtons,.mlHome .mlToggleRow{gap:6px}
+ .mlButtons .btn.sm,.mlButtons button.green,:lang(en).mlButtons .btn,.mlButtons select,.mlToggleRow select,:lang(en).mlToggleRow select{min-width:0;font-size:11px;min-height:32px}
+ .mlButtons .btn.sm,.mlButtons button.green{padding:7px 9px}
+ .mlButtons select,.mlToggleRow select,:lang(en).mlToggleRow select{width:auto;padding-block:5px;padding-right:23px}
+ .mlToggleRow select,:lang(en).mlToggleRow select{flex:1 0 170px}
+ .mlToggleRow button{gap:7px;padding:8px 10px;font-size:11px}
+ .mlToggleRow strong{font-size:12px;margin-right:auto}
+ #mlHint,.mlVerdict{font-size:12px}
+ .mlVerdict,.mlHome .mlVerdict{flex-wrap:wrap;gap:4px 10px;padding:9px 12px}
+ .mlVerdict>span{flex-basis:78%;flex-grow:1}
+ .mlControl,.mlToggle,.mlHome .mlToggle,.mlHome .mlControl{padding:9px 10px;margin-top:8px;border-radius:12px}
+ .mlSeek{gap:8px;font-size:11px}
+ .mlFlow{display:block}
+ .mlFlow .mlStep{border-left:0}
+ .mlInput{gap:14px;justify-content:flex-start}
+ .mlStep .mlPhotos img{height:clamp(43px,14vw,62px)}
+ .mlInput .mlVotes{font-size:12px}
+ .mlPhotos figcaption{font-size:10px}
+ .mlStep+.mlStep:before{display:block}
+ .mlMoreHead{flex-wrap:wrap}
+ .mlDetails{padding-top:13px;margin-top:18px}
+ .mlDetailPanel,.mlHome .mlStep,.mlStep{padding:12px}
+ .mlDetailPanel>p,.mlMeta p,.mlRawEvidence p{font-size:12px}
+ .mlRawEvidence{flex-wrap:wrap;gap:8px}
+ .mlCompareLatent,.mlSlider{gap:9px;flex-wrap:wrap}
+ .mlCompareLatent small,.mlCompareLatent span,.mlFour span{font-size:10.5px}
+ .mlFour{padding:10px 9px;gap:5px}
+ .mlFour b{font-size:12px}
+ .mlMeta summary{font-size:13px;padding:14px 13px}
+ .mlMeta>div{overflow:auto;padding:0 13px 12px}
+ .mlCredit{font-size:11px}
+ .mlCredit code{font-size:10px}
+ .labRoutes{grid-template-columns:1fr;gap:10px}
+ .labRoutes section{padding:15px 16px}
+ .labRoutes p{font-size:13px}
+ .siteCredit{font-size:11px;gap:6px 10px;text-align:center}
+ .siteCredit .zzhCredit{font-size:11px}
+ .mlPhotos img{max-width:100%}
+}
+@media(max-width:390px){
+ .labTop #nav,.labTop #nav:has([data-page=pair]:not([hidden])){gap:9px}
+ .labTop #nav>*{font-size:11px}
+ .labTop .logo b{font-size:16.5px}
+ .mlButtons .btn.sm{padding-inline:6px}
+ .mlLaneHead,.mlHome .mlLaneHead{gap:2px 4px;padding-inline:6px}
+ .mlLaneHead strong,:lang(en).mlLaneHead strong{font-size:11.5px}
+ .mlToggleRow button{padding-inline:7px}
+ .mlTopTitle h1,.mlHome h1{font-size:19px}
+ .mlFour{grid-template-columns:1fr 1fr}
+ .mlPhotos figcaption{font-size:9px}
+ .siteCredit i{display:none}
+}
+
+.mlVerified{display:flex;align-items:center;gap:6px 14px;justify-content:space-between;background:#e8f6ef;padding:9px 11px;flex-wrap:wrap;border-radius:9px;font-size:12px;color:#0d6551;margin:10px 0}
+.mlVerified b:before{content:"✓";padding-right:6px}
+.mlInner{margin:12px 0 0;border-top:1px solid var(--line);padding-top:9px}
+.mlInner summary{font-size:13px;color:var(--green);cursor:pointer;font-weight:600;line-height:1.8}
+.mlInner p,.mlPrompts label{font-size:12px;margin:7px 0;color:#526864}
+.mlInner select{font-size:12px;margin-left:10px;padding:6px 27px 6px 10px;min-height:31px}
+.mlPrompts pre,.mlX{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;font:12px/1.62 var(--mono);background:#f4f6f5;padding:13px;color:#233c36;border-radius:9px}
+.mlPrompts pre{margin:9px 0 1px}
+.mlX>div{display:grid;grid-template-columns:54px 1fr;gap:5px}
+.mlX>div+div{border-top:1px solid #d8e1dc;margin-top:7px;padding-top:7px}
+.mlX b{color:#426a62}
+.mlX>div:last-child b{color:#af5b29}
+#mlPromptInfo code{word-break:break-all}
+.mlDetailPanel{align-self:start}
+#firstExperiment:has(.mlUnavailable){min-height:auto}
+.labWordmark{display:grid;gap:4px}
+.labWordmark small{color:#58736c;font-size:10px;letter-spacing:.55px;line-height:1.2}
+.labWordmark:lang(en) small{letter-spacing:0}
+.labWordmark b{font-size:20px}
+.labTop .logo .zzhCredit{color:#405f55;letter-spacing:0}
+@media(max-width:1024px){.labWordmark small{display:none}}
+@media(max-width:895px) and (min-width:421px){.labWordmark small{display:block}}
+
+.filmNote{display:flex;align-items:center;gap:18px;justify-content:space-between;padding:15px 20px;background:#edf6f2;border-bottom:1px solid #deebe6}
+.filmNote>div{display:flex;align-items:center;gap:8px}
+.filmNote b{font-size:15px;color:#0b6c54}
+.filmNote p{color:#425e54;font-size:13px;margin-top:6px;line-height:1.57}
+@media(max-width:1050px){.filmNote>div{flex-wrap:wrap}}
+@media(max-width:700px){.filmNote{align-items:flex-start;flex-direction:column;gap:11px;padding:14px}}
+.labTop .topbar,.labTop .logo,#nav{min-width:0}
+.labTop .topbar{grid-template-columns:minmax(0,1fr) auto}
+@media(max-width:389px){
+ .labTop .topbar,.labTop .topbar:has([data-page=pair]:not([hidden])){column-gap:5px;grid-template-columns:minmax(0,1fr) auto}
+ .labTop .logo{gap:5px}
+ .labTop .logo .zzhCredit{padding-left:5px;font-size:10px}
+ .labTop .logo b{font-size:15px}
+ .labTop #lang{min-width:35px;font-size:11px;padding:6px}
+ .labTop .logo img{width:20px}
+ .labTop #nav,.labTop #nav:has([data-page=pair]:not([hidden])){gap:8px}
+ .labTop #nav>a{font-size:11px}
+}
+
+@media(max-width:1080px){
+ .library:lang(en) .intro{display:block}
+ .library:lang(en) .intro p{margin-bottom:12px}
+ .library:lang(en) #filters{width:max-content;max-width:100%;flex-wrap:wrap}
+}
+@media(max-width:520px){
+ .library:lang(en) #filters{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .library:lang(en) #filters button{font-size:12px;min-width:0;padding:8px 3px;white-space:normal}
+ .library:lang(en) #filters button:nth-child(4){grid-column:span 2}
+ .library:lang(en) .libTitle{gap:9px;flex-wrap:wrap}
+}
+
+.mlSide{min-width:0}
+.mlCohort{padding:12px 16px;margin-top:11px;color:#36534c;background:#fff}
+.mlCohort>div:first-child{display:flex;justify-content:space-between;gap:9px;font-size:13px;align-items:center;flex-wrap:wrap}
+.mlCohort small{font-size:11px;color:#57716b}
+.mlCounts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
+.mlCounts>*{padding:5px 7px;border-radius:7px;display:flex;gap:5px;align-items:center;justify-content:space-between;background:#f3f6f5}
+.mlCounts span{font-size:11.5px;line-height:1.4;text-align:left}
+.mlCounts b{font:650 15px var(--mono)}
+.mlCounts button:hover{box-shadow:inset 0 0 0 1px currentColor}
+.mlCounts button:first-child{background:#e8eef9;color:#406599}
+.mlCounts button:nth-child(2){background:#e2f5ee;color:#116850}
+.mlCounts button:last-child{background:#fdf1e1;color:#a45525}
+@media(max-height:840px) and (min-width:981px){
+ .mlCohort{padding:9px 13px;margin-top:8px}
+ .mlCounts{margin-top:6px}
+}
+@media(min-width:701px) and (max-width:980px){
+ .mlCounts>*{justify-content:center;gap:14px}
+}
+@media(max-width:400px){
+ .mlCounts>*{padding-inline:5px}
+ .mlCounts span{font-size:10.5px}
+}
+
+.mlTopTitle,.mlTopTitle>div,.mlTopTitle .mlLinks,.filmSteps{flex-wrap:wrap}
+.filmSteps{display:flex;gap:8px;margin-top:11px}
+.filmSteps .btn.sm{min-height:30px;font-size:12px}
+.filmNote>.btn.green{font-size:13px}
+@media(max-width:700px){
+ .mlTopTitle .mlLinks{gap:7px}
+ .mlLinks .btn.sm{font-size:11px}
+ .mlLinks .mlVideoLink span{font-size:10px}
+ .filmSteps{display:grid;grid-template-columns:1fr 1fr}
+}

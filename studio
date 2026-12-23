@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+cd -P "$(dirname "$0")"
+EMBODIED_DATA=$(realpath -m -- "${EMBODIED_DATA:-$PWD/data}")
+export EMBODIED_DATA
+unset PYTHONHOME PYTHONPATH
+base="$EMBODIED_DATA/playground"
+export STUDIO_DEV_PREVIEW="${STUDIO_DEV_PREVIEW:-0}"
+export STUDIO_VLA="${STUDIO_VLA:-0}"
+export STUDIO_RUA="${STUDIO_RUA:-0}"
+export UV_CACHE_DIR="$EMBODIED_DATA/cache/uv" UV_PYTHON_INSTALL_DIR="$EMBODIED_DATA/python"
+export PYTHONNOUSERSITE=1
+export TMPDIR="$EMBODIED_DATA/tmp" XDG_CACHE_HOME="$EMBODIED_DATA/cache" XDG_CONFIG_HOME="$EMBODIED_DATA/config"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1
+unset EASYEMBODIED_FLASH_API_KEY EASYEMBODIED_FLASH_BASE_URL EASYEMBODIED_FLASH_CONNECT_IP EASYEMBODIED_FLASH_LOCAL_PROXY
+port="${STUDIO_PORT:-7861}"
+if [[ ! "$port" =~ ^[1-9][0-9]{0,4}$ ]] || ((port > 65535)); then echo "Invalid STUDIO_PORT" >&2; exit 2; fi
+name="easyembodied-lab-$port"
+py="$base/venv/bin/python"
+# Reusing a port across checkouts must not start or stop a different lab.
+instance=""
+case "${1:-start}" in
+  start|status|stop|restart)
+    if tmux has-session -t "=$name" 2>/dev/null; then
+      if [[ "$(tmux show-environment -t "=$name" EASYEMBODIED_PROJECT 2>/dev/null)" != "EASYEMBODIED_PROJECT=$PWD" ||
+            "$(tmux show-environment -t "=$name" EMBODIED_DATA 2>/dev/null)" != "EMBODIED_DATA=$EMBODIED_DATA" ]]; then
+        echo "Another checkout or data folder owns $name. Choose a different STUDIO_PORT." >&2
+        exit 1
+      fi
+      badge=$(tmux show-environment -t "=$name" EASYEMBODIED_INSTANCE)
+      instance=${badge#*=}
+      [[ "$instance" =~ ^[0-9a-f]{32}$ ]] || { echo 'Unknown Studio instance' >&2; exit 1; }
+    fi ;;
+esac
+case "${1:-start}" in
+  setup|start|serve|restart)
+    if [[ ! -f "$base/assets/packs/index.json" || ! -d "$base/vendor/three" ]]; then
+      printf '%s\n' 'The full Studio needs the separate CPU assets. See docs/studio.md.' \
+        'To start with this checkout, open demo/index.html or run python -m first_lab.' >&2
+      exit 1
+    fi ;;
+esac
+mkdir -p "$base/logs" "$base/assets/thumbs" "$TMPDIR" "$UV_CACHE_DIR"
+if [[ ! -x "$py" && "${1:-start}" != setup && "${1:-start}" != stop && "${1:-start}" != status ]]; then
+  echo 'Studio environment missing. Run ./studio setup with the local assets present.' >&2
+  exit 1
+fi
+case "${1:-start}" in
+  setup)
+    if ! command -v uv >/dev/null; then echo "uv is required" >&2; exit 1; fi
+    if [[ ! -x "$py" ]]; then uv venv --python 3.12 "$base/venv"; fi
+    uv pip install --python "$py" -r playground/requirements.txt
+    uv pip check --python "$py"
+    exec ./studio doctor ;;
+  doctor) shift; exec "$py" -Bu -m playground.doctor "$@" ;;
+  pack) "$py" -Bu -m playground.auditkit; exec "$py" -Bu -m playground.release ;;
+  evidence) exec "$py" -Bu -m playground.auditkit ;;
+  models) shift; exec "$py" -Bu -m playground.model_demo "$@" ;;
+  challenge) shift; exec "$py" -Bu -m playground.challenge "$@" ;;
+  portable) shift; exec "$py" -Bu -m playground.portable "$@" ;;
+  serve) exec "$py" -Bu -m uvicorn playground.server:app --host 127.0.0.1 --port "$port" --no-access-log --ws-max-size 4096 --ws-max-queue 32 --ws-ping-timeout 60 ;;
+  evaluate) shift; exec "$py" -Bu -m playground.evaluate "$@" ;;
+  bake) exec "$py" -Bu -m playground.geometry ;;
+  test) exec "$py" -Bu -m pytest -p no:cacheprovider -q playground/tests ;;
+  stop) if tmux has-session -t "=$name" 2>/dev/null; then tmux send-keys -t "=$name:" C-c; fi ;;
+  status) exec python3 -BI playground/service_check.py "$port" --instance "$instance" ;;
+  restart)
+    ./studio stop
+    for _ in {1..60}; do
+      if ! tmux has-session -t "=$name" 2>/dev/null; then break; fi
+      sleep .15
+    done
+    exec ./studio start ;;
+  start)
+    if [[ -z "$instance" ]]; then
+      instance=$(python3 -BI playground/service_check.py "$port" --allocate)
+      tmux new-session -d -s "$name" -c "$PWD" -e "EASYEMBODIED_PROJECT=$PWD" -e "EASYEMBODIED_INSTANCE=$instance" \
+        -e "EMBODIED_DATA=$EMBODIED_DATA" -e "STUDIO_PORT=$port" -e "STUDIO_RUA=$STUDIO_RUA" -e "STUDIO_VLA=$STUDIO_VLA" -e "STUDIO_DEV_PREVIEW=$STUDIO_DEV_PREVIEW" \
+        'exec ./studio serve >> "$EMBODIED_DATA/playground/logs/studio-$STUDIO_PORT.log" 2>&1'
+    fi
+    for _ in {1..180}; do
+      if python3 -BI playground/service_check.py "$port" --instance "$instance" >/dev/null 2>&1; then
+        echo "Ready  http://127.0.0.1:$port/"
+        exit 0
+      fi
+      tmux has-session -t "=$name" 2>/dev/null || break
+      sleep .25
+    done
+    tail -15 "$base/logs/studio-$port.log"
+    exit 1 ;;
+  *) echo "Usage  ./studio [start|status|restart|stop|doctor|test|evaluate|serve|setup|bake|portable|challenge|models|pack|evidence]"; exit 2 ;;
+esac

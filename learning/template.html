@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="author" content="ZZH">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; form-action 'none'">
+  <title>100 learning repositories · EasyEmbodied Lab</title>
+  <style>
+    :root{--ink:#142d31;--dim:#51686b;--paper:#f5f6f2;--line:#dbe4df;--green:#076c57;--pale:#e1f4eb;--mint:#98edd1;--navy:#143c39;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+    *{box-sizing:border-box}
+    body{font:15px/1.55 system-ui,sans-serif;color:var(--ink);background:var(--paper);margin:0}
+    h1,h2,p{margin:0}button,a,select,input{font:inherit}
+    button,select,input[type=checkbox]{cursor:pointer}
+    button,a,select{touch-action:manipulation}
+    :focus-visible{outline:3px solid #2987cb;outline-offset:2px}
+    button,select,input[type=search]{background:white;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:9px 13px;min-height:40px}
+    button:hover,select:hover{border-color:var(--green);color:var(--green)}
+    .wrap{max-width:1240px;margin:auto;padding:0 36px}
+    header{border-bottom:1px solid var(--line);background:#fff}
+    header .wrap,.brand,.line,.filters,.stage,.meters{display:flex;align-items:center}
+    header .wrap,.line{justify-content:space-between;gap:12px}
+    header .wrap{height:64px}
+    .brand{font-size:20px;font-weight:800;letter-spacing:-.7px;gap:10px}
+    .brand small{font-size:12px;font-weight:500;letter-spacing:0;color:var(--dim);margin-left:3px;border-left:1px solid var(--line);padding-left:13px}
+    #language{font-size:14px;color:var(--green);font-weight:650;min-height:34px;padding:5px 10px}
+    .intro{display:grid;grid-template-columns:1fr 320px;align-items:center;gap:30px;padding:32px 0 25px}
+    h1{font-size:clamp(27px,3.1vw,44px);font-weight:770;line-height:1.18;letter-spacing:-1.5px;text-wrap:balance}
+    .eyebrow{color:var(--green);font:700 12px var(--mono);letter-spacing:1.6px;text-transform:uppercase;margin-bottom:10px}
+    .intro p{color:var(--dim);margin-top:10px;max-width:69ch}
+    .progress{padding:19px 21px;border-radius:18px;background:var(--navy);color:white}
+    #score{font-size:25px;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+    #progressTitle{font-weight:600}
+    .meters{gap:5px;margin:10px 0}
+    .meter{flex:1;overflow:hidden;height:9px;background:#ffffff32;border-radius:3px}
+    .meter i{display:block;height:100%;background:var(--mint)}
+    #saved{color:#cde5df;font-size:12px}
+    .filters{gap:8px;flex-wrap:wrap;border-block:1px solid var(--line);padding:15px 0}
+    #query{flex:1;min-width:150px;font-size:16px;padding:8px 13px}
+    #show{min-width:140px}
+    .filters button{font-size:14px;font-weight:600}
+    .filters button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+    #mobile{display:none}
+    .study{display:grid;grid-template-columns:260px minmax(0,1fr);gap:34px;padding-top:22px}
+    aside{position:sticky;align-self:start;top:14px;max-height:calc(100vh - 20px);overflow:auto}
+    .stage{width:100%;gap:10px;border-color:transparent;background:transparent;text-align:left;font-size:14px;font-weight:580;line-height:1.35;padding:11px 10px}
+    .stage span{flex:1}
+    .stage i,.stage b{font:12px var(--mono);color:var(--dim)}
+    .stage[aria-pressed=true]{background:#dceee5;color:var(--green)}
+    .stage[aria-pressed=true] i,.stage[aria-pressed=true] b{color:var(--green)}
+    #counter{font-weight:600;color:var(--dim);font-size:14px}
+    #clear{border:none;padding:2px;background:none;color:var(--green);font-size:14px;min-height:25px;text-decoration:underline;text-underline-offset:3px}
+    section{padding:18px 0 26px}
+    .chapter{display:flex;align-items:baseline;gap:12px}
+    .chapter span{font:600 13px var(--mono);border-radius:6px;padding:5px 7px;color:#0b705d;background:var(--pale);white-space:nowrap}
+    h2{font-size:23px;line-height:1.3;letter-spacing:-.55px;text-wrap:balance}
+    section p{margin:8px 0 15px;color:var(--dim);text-wrap:pretty}
+    .cards{border:1px solid var(--line);background:white;border-radius:16px;overflow:hidden}
+    .row{display:grid;grid-template-columns:40px 34px minmax(0,1fr);align-items:center;gap:10px;padding:15px 16px 15px 8px}
+    .row+.row{border-top:1px solid var(--line)}
+    .row:has(:checked){background:#eff9f3}
+    .row label{cursor:pointer;display:grid;place-items:center;min-height:44px}
+    input[type=checkbox]{width:20px;height:20px;accent-color:var(--green);margin:0}
+    .number{color:var(--dim);font:14px var(--mono)}
+    .row a{color:var(--green);text-decoration:none;overflow-wrap:anywhere;font-weight:690}
+    a:hover{text-decoration:underline;text-underline-offset:3px}
+    .row a::after{content:" ↗";font:14px var(--mono)}
+    .row p{font-size:14px;margin:3px 0 0;overflow-wrap:anywhere;color:#314c51}
+    #empty{padding:32px 0;color:var(--dim)}
+    footer{margin-top:22px;padding:20px 0 32px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+    @media(max-width:910px){
+      .wrap{padding:0 22px}.intro{grid-template-columns:1fr 255px;gap:17px}
+      .study{display:block}aside{display:none}#mobile{display:block;order:-1;width:100%}
+      .stage{font-size:13px}.progress{padding:13px 15px}
+    }
+    @media(max-width:700px){
+      .wrap{padding:0 14px}header .wrap{height:55px}.brand{font-size:17px;gap:7px}.brand svg{width:26px}
+      .brand small{font-size:11px;padding-left:7px;margin:0}
+      .intro{display:block;padding:22px 0 16px}h1{letter-spacing:-.9px}
+      .intro p{font-size:14px}.progress{margin-top:16px}#score{font-size:20px}.meters{margin:6px 0}
+      #query{flex-basis:100%}#show{min-width:0;flex:1}
+      .filters button,select{font-size:13px;padding:7px 9px}.filters{gap:6px;padding:12px 0}
+      .study{padding-top:13px}.row{grid-template-columns:32px minmax(0,1fr);gap:2px 8px;padding:12px 13px 12px 6px}
+      .row div{grid-area:1/2/3/3}.row label{min-height:28px;align-self:end}.number{align-self:start;text-align:center;font-size:11px}
+      .chapter{align-items:flex-start;gap:9px}h2{font-size:19px}section{padding:15px 0}.chapter span{font-size:11px}
+    }
+    @media(max-width:365px){.brand small{display:none}#show{flex-basis:100%}.filters button{flex:1}}
+    @media print{aside,.filters,#clear,#language,.progress{display:none}.wrap{padding:0}.study,.intro{display:block}body{background:white}.row{break-inside:avoid}h2{break-after:avoid}}
+  </style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">
+    <svg width="32" height="32" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+      <rect x="1" y="1" width="32" height="32" rx="9" fill="#143c39"/>
+      <path d="m17 6 9 5-9 5-9-5 9-5Z" fill="#8aedc1"/>
+      <path d="m8 16 9 5 9-5m-18 6 9 5 9-5" stroke="#8aedc1" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    EasyEmbodied Lab <small id="credit">Author ZZH</small>
+  </div>
+  <button id="language" lang="zh-CN">中文</button>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><div class="eyebrow" id="label"></div><h1 id="title"></h1><p id="intro"></p></div>
+    <div class="progress">
+      <div class="line"><span id="progressTitle"></span><b id="score"></b></div>
+      <div class="meters" id="meters" aria-hidden="true"></div>
+      <div id="saved"></div>
+    </div>
+  </div>
+  <div class="filters">
+    <input type="search" id="query" autocomplete="off" spellcheck="false">
+    <select id="mobile"></select>
+    <select id="show"></select>
+    <button id="route" aria-pressed="false"></button>
+    <button id="focus" aria-pressed="false"></button>
+  </div>
+  <div class="study">
+    <aside><nav id="stages"></nav></aside>
+    <div>
+      <div class="line"><span role="status" id="counter"></span><button id="clear"></button></div>
+      <div id="choices"></div>
+    </div>
+  </div>
+  <noscript>Enable JavaScript or read the learning list at the end of README.md. 也可以直接查看 README.zh-CN.md 末尾的学习清单。</noscript>
+  <footer id="disclaimer"></footer>
+</main>
+<script id="learning" type="application/json">{{LEARNING_DATA}}</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("learning").textContent);
+const {entries, stages} = data;
+const path = new Set(data.route), focusSet = new Set(stages.flatMap(g => g.focus));
+const progressKey = "easyembodied.study.v1";
+const languageKey = "easyembodied.lang.v1";
+const pad = n => String(n).padStart(3,"0");
+const norm = s => s.normalize("NFKC").toLowerCase().replace(/[\s/_.-]+/g,"");
+const make = (tag, css="", text="") => {
+  const el = document.createElement(tag);el.className = css;el.textContent = text;return el;
+};
+const words = {
+  en: {
+    credit:"Author ZZH", label:"Study guide · 10 stages", title:"100 repositories for embodied AI",
+    intro:"Pick a stage and try one exercise. For a shorter path, choose the grasp experiment or the first steps in each stage.",
+    progressTitle:"Exercises completed", saved:"Saved in this browser on this device.",
+    temporary:"Storage unavailable. Progress lasts for this tab only.",
+    query:"Search JEPA, ROS 2, grasping or 034…", all:"All stages", filters:["All exercises","To do","Completed"],
+    show:"Filter by progress", route:"Grasp route", focus:"First steps", clear:"Clear filters", done:"Mark exercise complete",
+    empty:"No matching exercises. Clear filters to see the whole list.", single:"exercise", plural:"exercises",
+    disclaimer:"Public repositories checked on "+data.checked+". Your checklist works offline. Only the repository links open GitHub in a new tab. Check each project’s setup and terms before running it. Use simulation for the exercises."
+  },
+  zh: {
+    credit:"作者ZZH", label:"学习指南 · 10 个阶段", title:"具身智能的 100 个学习仓库",
+    intro:"选一个阶段，动手做一道题。想先走短路线，可以选「抓取实验」或「各阶段起步」。",
+    progressTitle:"已完成练习", saved:"进度保存在本设备的当前浏览器。", temporary:"本地存储不可用，进度仅在本次打开时有效。",
+    query:"搜索 JEPA、ROS 2、抓取或 034…", all:"全部阶段", filters:["全部练习","未完成","已完成"],
+    show:"按进度筛选", route:"抓取实验", focus:"各阶段起步", clear:"清除筛选", done:"标记练习完成",
+    empty:"没有匹配的练习。清除筛选即可浏览完整清单。", single:"项练习", plural:"项练习",
+    disclaimer:"公开仓库核对日期 "+data.checked+"。本页支持离线使用，只有点击仓库链接才会在新标签页打开 GitHub。运行前请查看各项目的配置与许可要求。建议在仿真中练习。"
+  }
+};
+let lang = "en", section = -1, slice = "", statusFilter = 0, saved = true;
+const ids = new Set(entries.map(e=>e.id));
+const complete = new Set();
+try {
+  if(localStorage.getItem(languageKey)==="zh")lang="zh";
+  const a = JSON.parse(localStorage.getItem(progressKey)||"[]");
+  if(Array.isArray(a)) for(const id of a) if(ids.has(id)) complete.add(id);
+  localStorage.setItem(progressKey,JSON.stringify([...complete]));
+} catch { saved=false; }
+const requested = new URLSearchParams(location.search).get("lang");
+if(["en","zh"].includes(requested))lang=requested;
+function store(){
+  try {
+    localStorage.setItem(progressKey,JSON.stringify([...complete]));
+    saved=true;
+  } catch { saved=false; }
+}
+function stats(){
+  const w = words[lang];
+  $("score").textContent = complete.size+" / "+entries.length;
+  $("saved").textContent = saved ? w.saved : w.temporary;
+  $("meters").replaceChildren();
+  stages.forEach((g,i) => {
+    const n = entries.slice(i*10,i*10+10).filter(e=>complete.has(e.id)).length;
+    const bar = make("div","meter"), fill = make("i");
+    fill.style.width = n*10+"%";bar.append(fill);$("meters").append(bar);
+    $("stage"+i).querySelector("b").textContent = n+"/10";
+  });
+  $("stage-1").querySelector("b").textContent = complete.size+"/100";
+}
+function matches(e,g,q){
+  if(statusFilter===1 && complete.has(e.id) || statusFilter===2 && !complete.has(e.id))return false;
+  if(slice==="route"&&!path.has(e.n) || slice==="focus"&&!focusSet.has(e.n))return false;
+  if(!q)return true;
+  if(/^\d{1,3}$/.test(q))return e.n===Number(q);
+  return norm([g.en,g.zh,g.tags,e.en,e.zh,e.repo].join(" ")).includes(norm(q));
+}
+function row(e,group){
+  const box = make("div","row"), label = make("label"), mark = make("input");
+  mark.type = "checkbox";mark.checked = complete.has(e.id);mark.id = "repo"+e.n;
+  mark.setAttribute("aria-label",words[lang].done+" · "+pad(e.n)+" · "+e.repo);
+  mark.onchange = () => {
+    if(mark.checked)complete.add(e.id);else complete.delete(e.id);
+    store();
+    if(!statusFilter){stats();return}
+    const boxes = [...$("choices").querySelectorAll("input")];
+    const index = boxes.indexOf(mark);
+    show();
+    const remaining = $("choices").querySelectorAll("input");
+    (remaining[Math.min(index,remaining.length-1)]||$("show")).focus({preventScroll:true});
+  };
+  label.append(mark);
+  const link = make("a","",e.repo), body=make("div");
+  link.href = "https://github.com/"+e.repo;link.target="_blank";link.rel="noopener noreferrer";
+  body.append(link,make("p","",e[lang]));
+  box.append(label,make("span","number",pad(e.n)),body);
+  group.append(box);
+}
+function show(){
+  const w = words[lang], q = $("query").value.trim();
+  for(const id of ["route","focus"])$(id).setAttribute("aria-pressed",id===slice);
+  $("mobile").value=section;
+  for(const b of $("stages").children)b.setAttribute("aria-pressed",Number(b.dataset.stage)===section);
+  $("choices").replaceChildren();
+  let count = 0;
+  stages.forEach((g,i)=>{
+    if(section>=0 && section!==i)return;
+    const list = entries.slice(i*10,i*10+10).filter(e=>matches(e,g,q));
+    if(!list.length)return;
+    count+=list.length;
+    const area = make("section"), title = make("div","chapter"), group = make("div","cards");
+    title.append(make("span","",pad(i*10+1)+"–"+pad(i*10+10)),make("h2","",g[lang]));
+    for(const e of list)row(e,group);
+    area.append(title,make("p","",g["goal_"+lang]),group);
+    $("choices").append(area);
+  });
+  $("counter").textContent = count+" "+(count===1?w.single:w.plural);
+  if(!count){
+    const blank=make("p","",w.empty);blank.id="empty";$("choices").append(blank);
+  }
+  stats();
+}
+function topOfList(){
+  if($("query").getBoundingClientRect().top<0)$("query").closest(".filters").scrollIntoView({block:"start"});
+}
+function selectStage(i){
+  section = i;slice = "";$("query").value="";show();topOfList();
+}
+function build(){
+  const w = words[lang];
+  document.documentElement.lang=lang==="zh"?"zh-CN":"en";
+  document.title=w.title+" · EasyEmbodied Lab";
+  $("language").textContent=lang==="zh"?"EN":"中文";
+  $("language").lang=lang==="zh"?"en":"zh-CN";
+  for(const id of ["label","title","credit","intro","progressTitle","route","focus","clear","disclaimer"])
+    $(id).textContent=w[id];
+  $("query").placeholder=w.query;$("query").setAttribute("aria-label",w.query);
+  $("show").setAttribute("aria-label",w.show);
+  $("show").replaceChildren(...w.filters.map((t,i)=>new Option(t,i)));
+  $("show").value=statusFilter;
+  $("mobile").setAttribute("aria-label",w.all);$("stages").setAttribute("aria-label",w.all);
+  $("mobile").replaceChildren();$("stages").replaceChildren();
+  for(let i=-1;i<stages.length;i++){
+    const n = i<0?"∷":String(i+1).padStart(2,"0"), name=i<0?w.all:stages[i][lang];
+    const b = make("button","stage");b.dataset.stage=i;b.id="stage"+i;
+    b.append(make("i","",n),make("span","",name),make("b"));
+    b.onclick=()=>selectStage(i);
+    $("stages").append(b);$("mobile").append(new Option((i<0?"":n+" · ")+name,i));
+  }
+  show();
+}
+$("query").oninput = ()=>{section=-1;slice="";show()};
+$("show").onchange = e=>{statusFilter=Number(e.target.value);show()};
+$("mobile").onchange=e=>selectStage(Number(e.target.value));
+for(const id of ["route","focus"])$(id).onclick=()=>{
+  slice=slice===id?"":id;section=-1;$("query").value="";show();
+};
+$("clear").onclick=()=>{statusFilter=0;$("show").value=0;selectStage(-1)};
+$("language").onclick=()=>{
+  lang=lang==="en"?"zh":"en";
+  try{localStorage.setItem(languageKey,lang)}catch{}
+  build();
+};
+build();
+</script>
+</body>
+</html>

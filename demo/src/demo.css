@@ -1,0 +1,27 @@
+.labTop .offlineBar{display:flex;height:60px;justify-content:space-between;gap:10px;padding-block:0}
+.offlineBar p{font-size:12px}
+.offlineBar .labStatus{margin-left:auto}
+#modelHelp{max-width:min(620px,94vw);max-height:84vh;border:1px solid var(--line);border-radius:16px;padding:24px;overflow:auto;color:var(--ink)}
+#modelHelp p{margin:9px 0 14px}
+#modelHelp::backdrop{background:#0d221d66}
+#modelHelp button{float:right}
+#modelHelp code{font:12px var(--mono);overflow-wrap:anywhere;color:var(--green)}
+.mlPort .stageCanvas{cursor:grab;touch-action:pan-y}
+.mlPort .stageCanvas:active{cursor:grabbing}
+.mlPort .stageCanvas.flat{cursor:default}
+.mlLinks button#mlHelp{border-color:#b6d9c8;background:#f5faf6;color:var(--green)}
+#mlDeck .mlLaneHead{line-height:1.33}
+@media(max-width:820px){
+ .offlineBar p{display:none}
+ .labTop .offlineBar{height:52px}
+ .labTop .logo .zzhCredit{display:inline-block}
+}
+@media(max-width:380px){
+ .labTop .offlineBar .logo{gap:6px}
+ .labTop .offlineBar .logo b{font-size:15px}
+ .labTop .offlineBar .logo .zzhCredit{padding-left:6px}
+ .labTop .offlineBar .logo img{width:22px}
+}
+@media(prefers-reduced-motion:reduce){
+ *{transition:none!important;scroll-behavior:auto!important}
+}

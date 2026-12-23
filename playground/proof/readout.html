@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyEmbodied Lab · 干预与结果</title>
+<style>
+:root{--ink:#1a3233;--dim:#5b706f;--line:#dbe4df;--deep:#075c50;--green:#138767;--orange:#d56730;--mute:#edf2ef;--round:17px;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:var(--ink);font:14px/1.58 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+button,select,input{color:inherit;font:inherit}button,select{cursor:pointer;border:1px solid var(--line);background:white;border-radius:9px}button:hover{border-color:var(--green)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #156e8e;outline-offset:3px}
+button{padding:8px 13px}select{padding:8px 12px;max-width:100%}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3.3vw,32px);letter-spacing:-.04em;line-height:1.25}h2{font-size:17px}h3{font-size:14px}p,small{color:var(--dim)}small{font-size:12px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+main,.bar{width:min(1184px,calc(100% - 72px));margin:auto}
+.bar,.flex,.controls,.tags,.top,nav,.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar,.top{justify-content:space-between}.bar{min-height:68px;padding:14px 0}
+.brand b{font-size:21px;letter-spacing:-.05em}.brand span{border-left:1px solid var(--line);padding-left:13px;color:var(--dim)}
+nav{gap:3px}nav button{color:var(--dim);border:0;font-weight:600}nav button.on{background:#def4e9;color:var(--deep)}
+main{padding:32px 0 35px}.top{margin-bottom:18px}.top p{max-width:860px;margin-top:8px}.k{font:600 12px var(--mono);color:var(--deep);letter-spacing:.05em}
+.box{padding:20px 22px;background:white;border:1px solid var(--line);border-radius:var(--round)}
+.controls{gap:11px 18px;min-height:63px;background:#e6ede7;border:1px solid #dbe5dd;padding:12px 17px;border-radius:14px}
+.controls label{display:flex;align-items:center;gap:10px;font-weight:540}.controls select{font-weight:500;min-width:170px}.controls button{font-size:13px}
+input[type=checkbox],input[type=range]{accent-color:var(--green)}input[type=checkbox]{width:17px;height:17px}output{font:600 15px var(--mono);min-width:33px;color:var(--deep)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:15px 0}
+.stat{padding:15px 20px;display:flex;align-items:baseline;justify-content:space-between;gap:5px 9px;flex-wrap:wrap;border-radius:13px}
+.stat b{font:650 25px var(--mono);letter-spacing:-.06em}.stat span{color:var(--dim);font-size:13px}.good{color:var(--green)}.bad{color:#b54822}
+.cols{display:grid;grid-template-columns:1.37fr 1fr;gap:15px;align-items:start}.cols>div{display:grid;gap:15px;min-width:0}
+.box p{font-size:13px;line-height:1.7;margin-top:7px}.box h2+p{margin-bottom:13px}.heat{display:grid;grid-template-columns:74px repeat(8,minmax(0,1fr));gap:4px;align-items:center;margin:14px 0}
+.heat.fingers{grid-template-columns:repeat(12,minmax(0,1fr))}.heat button{border:none;font:600 12px var(--mono);padding:0 1px;min-height:28px;color:#42645a;background:#dcebe2;border-radius:6px}
+.heat .miss,.mark.miss{color:#7b7166;background:#eeeae4}.heat .win,.mark.win{background:#0c8465;color:white}.heat .loss,.mark.loss{background:#d56835;color:white}
+.heat button:hover,.heat button:focus,.heat button.current{outline:2px solid var(--ink);outline-offset:1px;z-index:1}.heat button.act{box-shadow:inset 0 -3px #153a4459}
+.heat span,.heat label{color:var(--dim);font-size:12px}.heat span{text-align:center}.heat span:first-child{text-align:left}.heat .groupGap{grid-column:1/-1;height:3px}
+.tags{gap:9px 12px;color:var(--dim);font-size:12px}.tags span{display:flex;align-items:center;gap:6px}.mark{display:inline-block;border-radius:4px;width:13px;height:13px;background:#dcebe2}
+.bars{display:grid;gap:5px}.bars button{display:grid;grid-template-columns:100px 1fr 55px;align-items:center;gap:11px;text-align:left;font-size:12px;padding:5px;border-color:transparent;border-radius:5px}
+.bars button:hover,.bars .active{background:#f2f6f4;border-color:#cfdfd6}.bars strong{text-align:right;font:600 12px var(--mono)}
+.rail{border-radius:5px;background:#e8eeeb;height:12px;display:flex;position:relative}.rail i{background:var(--green);border-radius:3px;height:100%}
+.rail.dual{justify-content:center}.rail.dual:after{content:"";position:absolute;left:50%;top:-3px;width:1px;bottom:-3px;background:#607573}
+.rail.dual i{position:absolute}.rail .minus{right:50%;background:var(--orange)}.rail .plus{left:50%}
+td,th{text-align:right;padding:8px 5px;border-bottom:1px solid #eef1ef;white-space:nowrap;font-variant-numeric:tabular-nums}th{color:var(--dim);font-size:12px;font-weight:550}
+td:first-child,th:first-child{text-align:left}tr.active{color:var(--deep);background:#edf6ef;font-weight:650}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:7px}.scroll{overflow:auto}.box .scroll+small{display:block;margin-top:10px}
+#focus{border-top:1px solid var(--line);margin-top:17px;padding-top:16px}#focus h3{font-size:16px}#focus a{color:var(--deep);font-weight:650;text-decoration:none}#focus code{font-size:12px}
+#note{margin-top:16px}.mini{display:flex;gap:8px;flex-wrap:wrap;margin:11px 0 0}.mini span{border-radius:7px;padding:6px 10px;background:#f0f4f1;font-size:12px}
+footer{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:18px 0 0;color:var(--dim);font-size:12px}
+footer a{color:var(--deep);text-decoration:none}footer button{font-size:12px}
+@media(max-width:960px){main,.bar{width:calc(100% - 34px)}.cols{grid-template-columns:1fr}.strip{grid-template-columns:repeat(2,1fr)}.top .k{display:none}.stat{padding:12px 16px}}
+@media(max-width:600px){main,.bar{width:calc(100% - 24px)}.brand b{font-size:19px}.bar{gap:7px}.bar nav{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}nav button{padding:7px 1px;font-size:13px}.box{padding:15px 13px;max-width:100%;min-width:0}.strip{gap:8px}.stat b{font-size:21px}.stat{display:grid;gap:2px;padding:10px 12px}.stat span{font-size:12px}.controls{padding:10px;font-size:13px;gap:7px 12px}.controls label{flex-wrap:wrap}.heat{grid-template-columns:57px repeat(8,minmax(0,1fr));gap:3px}.heat button{font-size:10px;min-height:26px}.heat span,.heat label{font-size:10px}.heat.fingers{grid-template-columns:repeat(6,minmax(0,1fr))}.bars button{grid-template-columns:85px 1fr 45px;gap:6px;font-size:11px}main{padding:23px 0}.top p{font-size:13px}.cols{gap:11px}.cols>div{gap:11px}.top{margin-bottom:13px}footer{flex-wrap:wrap}}
+nav{margin-left:auto}
+#lang{min-width:44px;color:var(--deep);font-size:13px;font-weight:600}
+.byline{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:5px 14px;font-size:12px;color:var(--dim);padding-top:22px}
+.controls label{min-width:0}
+.box,.bars button{min-width:0}
+html:lang(en) .bars button{grid-template-columns:minmax(105px,36%) 1fr 55px;line-height:1.25}
+html:lang(en) .heat:not(.fingers){grid-template-columns:90px repeat(8,minmax(0,1fr))}
+@media(max-width:830px){
+  .bar{gap:10px;padding:10px 0}
+  .bar nav{order:3;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+  .bar nav button{padding:7px 3px;font-size:13px;line-height:1.3}
+}
+@media(max-width:600px){
+  .brand{gap:7px}.brand b{font-size:18px}.brand span{display:none}
+  .bar nav button{font-size:12px}
+  .byline{font-size:11px}
+  html:lang(en) .heat:not(.fingers){grid-template-columns:68px repeat(8,minmax(0,1fr))}
+  html:lang(en) .bars button{grid-template-columns:96px 1fr 47px}
+  html:lang(en) .controls label:first-child{width:100%;justify-content:space-between}
+  .controls label:first-child select{flex:1;min-width:155px}
+  .controls input[type=range]{max-width:35vw}
+  .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#075c50"/><path d="M5 17L16 23 27 17M5 22L16 28 27 22" stroke="#a2e7c7" stroke-width="2.2" fill="none"/><path d="M5 11L16 5 27 11 16 17Z" fill="#e2f6e3"/></svg><b>EasyEmbodied Lab</b><span>配对实验</span></div>
+<nav aria-label="研究问题"><button data-tab="cost">预算与误伤</button><button data-tab="vision">闭爪反馈</button><button data-tab="fingers">G1 手指</button></nav>
+<button id="lang" aria-label="Switch to English">EN</button></div></header>
+<main>
+<div class="top"><div><h1></h1><p id="intro"></p></div><span class="k" id="scope"></span></div>
+<div id="tools" class="controls"></div>
+<section id="stats" class="strip" aria-live="polite"></section>
+<div class="cols"><div><section id="outcomes" class="box"></section><section class="box" id="insight"></section></div>
+<div><section class="box" id="summary"></section><section class="box" id="extra"></section></div></div>
+<div class="box" id="note"></div>
+<footer><span>本地计算　·　原始实验来自仿真。换序和试算不会执行新动作。</span><span id="home"></span><button id="save">导出当前对照 CSV</button></footer>
+<div class="byline"><span>从仿真入门到前沿实验</span><b>作者ZZH</b></div>
+</main>
+<script id="dataset" type="application/json">{{ROWS}}</script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const {cases,branches,grips,totals}=JSON.parse($("#dataset").textContent);
+const online=location.protocol==="http:"||location.protocol==="https:";
+const ordered=Object.fromEntries(cases.map(q=>[q.key,q]));
+for(const c of cases)c.end={};
+for(const r of branches)ordered[r[0]].end[r[2]]={ok:r[7],frame:r[6]};
+const method={C:"继续原策略",H:"重新采样",B:"首次动作后交还",hold:"闭爪 5 步",retry:"合法时重抓",P3:"RUA 与闭爪反馈",guard:"两种顺序一致",alarm:"仅告警时干预",post:"试探后学习选择",state:"本体信息门控",jepa:"加入预测信号",fusion:"融合门控",fusion2:"提高误伤代价"};
+const view={C:"继续原策略",B:"首次动作后交还",D:"事前选定",P0:"原有观测",P1:"补本体状态",P2:"再补视觉",P3:"再补预测偏差",swap:"替换预测偏差",reverse:"反转候选顺序",mask:"遮罩对照",alarm:"仅告警时干预"};
+const late={C:"继续原策略",redraw:"重新采样",inspect:"检查",back:"后撤",normal:"原序",reverse:"反序",consensus:"双序一致"};
+const hand={lift:"直接抬手",hold:"等待",align:"总是重抓",gap:"只看间距",geometry:"间距与测距",jepa:"超限就重抓",blind:"不提供预测值",raw:"RUA 原序",reverse:"RUA 反序",fusion:"双序一致",six:"六序概率平均",flash:"受限组合策略",best:"事后最优"};
+const desc={C:"继续",B:"首次技能后交还",H:"重采样",D_retry:"直接重抓",hold:"闭爪 5 步后交还",P_more:"再闭爪 5 步",P_retry:"试探后重抓",redraw:"重新采样",inspect:"检查",back:"后撤",lift:"直接抬手",align:"重新定位"};
+const conditions={clean:"干净",slip_short:"8 步",slip_long:"15 步"};
+const delay={lift:0,hold:.72,align:3.64},action={lift:"直接抬手",hold:"多等 0.72 秒",align:"退回重抓"};
+const modes={cost:"P3",vision:"P3",fingers:"flash"};
+let tab="cost",limit=10,free=false,reads=false,selected="d01",finger="0",swap=0,rows=[],schema={},queue=cases;
+const sum=(a,f)=>a.reduce((t,r)=>t+Number(f(r)),0);
+const plus=x=>x>0?"+"+x:String(x),tint=x=>x===0?"":x>0?"good":"bad";
+const one=(value,label,tone="")=>'<div class="box stat"><span>'+label+'</span><b class="'+tone+'">'+value+'</b></div>';
+const h=(title,body="")=>'<h2>'+title+'</h2>'+(body?'<p>'+body+'</p>':'');
+const opts=(menu,v)=>Object.entries(menu).map(([id,label])=>'<option value="'+id+'"'+(v===id?' selected':'')+'>'+label+'</option>').join("");
+const grid=(head,body,active=-1)=>'<div class="scroll"><table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join("")+'</tr></thead><tbody>'+body.map((r,i)=>'<tr'+(i===active?' class="active"':'')+'>'+r.map(x=>'<td>'+x+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
+const ab=(d,k)=>'<b class="'+tint(k)+'">'+d+'</b>';
+function result(records){
+  const ok=sum(records,r=>r.ok),gain=sum(records,r=>r.diff===1),harm=sum(records,r=>r.diff===-1);
+  return {ok,gain,harm,delta:gain-harm,used:sum(records,r=>r.applied),calls:sum(records,r=>r.calls),extra:sum(records,r=>r.extra),steps:sum(records,r=>r.steps),want:sum(records,r=>r.want)};
+}
+function cost(c,mode){
+  if(mode==="C")return [false,"C",0,0];
+  if(mode==="H")return [true,"H",3,0];
+  if(!c.selected)return [false,"C",0,0];
+  if(mode==="B"||mode==="hold")return [true,mode,0,0];
+  if(mode==="retry")return [true,c.legal.includes("P_retry")?"P_retry":"hold",0,0];
+  if(["P3","guard","alarm"].includes(mode)){
+    const disagree=c.votes.P3.choice!==c.votes.reverse.choice;
+    return [mode!=="alarm"||c.alarm==="R",mode==="guard"&&disagree?"hold":c.paths.P3,mode==="guard"?2:1,4];
+  }
+  const m=c.folds[mode==="post"?"fusion":mode];
+  return [mode==="post"||m.take,m.post,["post","fusion","fusion2"].includes(mode)?2:0,mode==="state"?0:4];
+}
+function pick(mode,cap,charge,source=queue){
+  let units=cap===null?360:Math.floor(source.length*cap/100),room=cap===null?source.length:units;
+  return source.map((c,i)=>{
+    let [want,path,calls,extra]=cost(c,mode);
+    const applied=want&&room>0&&units>=(mode==="H"?3:2)+(charge?extra:0);
+    if(applied){room--;units-=calls+(charge?extra:0)}
+    else{path="C";calls=extra=0}
+    const tools=path==="C"||path==="H"?0:(c.selected==="regrip"?20:15)+({B:0,hold:5,P_more:10,P_retry:20}[path]);
+    const ok=c.end[path].ok;
+    return {key:c.key,c,idx:i+1,want,applied,path,calls,extra,steps:tools,ok,diff:ok-c.end.C.ok};
+  });
+}
+function plain(mode,delayed=false){
+  return cases.map((c,i)=>{
+    const path=(delayed?c.late_paths:c.paths)[mode],ok=c.end[path].ok;
+    return {key:c.key,c,idx:i+1,path,ok,diff:ok-c.end.C.ok,want:path!=="C",applied:path!=="C",calls:0,steps:0,extra:0};
+  });
+}
+function fingerPick(mode){
+  return grips.map((c,i)=>{
+    const path=c.picked[mode],trial=c.trials[path];
+    return {key:String(c.index),idx:i+1,c,path,ok:+trial.ok,diff:+trial.ok-Number(c.trials.lift.ok),applied:path!=="lift",steps:Math.round(delay[path]*25),extra:0,calls:0,want:path!=="lift"};
+  });
+}
+function shuffle(){
+  queue=cases.slice();
+  for(let n=queue.length-1;n>0;n--){
+    const j=Math.floor((n+1)*Math.random());
+    [queue[j],queue[n]]=[queue[n],queue[j]];
+  }
+  swap++;
+  paint();
+}
+
+function header(){
+  const isCost=tab==="cost",isHand=tab==="fingers";
+  schema=isCost?method:isHand?hand:view;
+  const title=isCost?"七次干预，能多救回几局？":isHand?"抬手前，夹住了吗？":"闭爪后的反馈改变了什么？";
+  $("h1").textContent=title;
+  $("#intro").textContent=isCost?"沿同一队列分配预算。每个决定只能看当时的观测，额度用完就继续原策略。试着换一次顺序。":isHand?"同一夹爪状态，分别试着抬手、等待或重抓。比较使用两种传感器与询问模型的结果。":"固定闭爪试探和执行规则，逐项添加观测，再调换候选顺序。未满足接管条件的回合也算入分母。";
+  $("#scope").textContent=isHand?"G1  /  12 × 5":"LIBERO  /  3 × 8 × 3";
+  $$("[data-tab]").forEach(b=>{b.classList.toggle("on",b.dataset.tab===tab);b.setAttribute("aria-pressed",String(b.dataset.tab===tab))});
+  $("#tools").innerHTML='<label>方法<select id="mode">'+opts(schema,modes[tab])+'</select></label>'+
+    (isCost?'<label>每百局<input id="limit" type="range" min="0" max="100" step="1" value="'+limit+'"><output id="amount"></output></label>'+
+    '<label><input type="checkbox" id="free"'+(free?' checked':'')+'>不限额</label>'+
+    '<label><input type="checkbox" id="reads"'+(reads?' checked':'')+'>加计观测</label><button id="permute">换序试算</button><button id="reset">恢复原序</button>':
+    isHand?'<small>共 180 条动作后缀，三个选项从同一物理快照出发</small>':'<small>48 局做试探，24 局没有合法的首次动作</small>');
+  $("#mode").onchange=e=>{modes[tab]=e.target.value;paint()};
+  if(isCost){
+    $("#limit").oninput=e=>{limit=+e.target.value;paint()};
+    $("#free").onchange=e=>{free=e.target.checked;paint()};
+    $("#reads").onchange=e=>{reads=e.target.checked;paint()};
+    $("#permute").onclick=shuffle;
+    $("#reset").onclick=()=>{queue=cases;swap=0;paint()};
+  }
+  paint();
+}
+function bars(menu,calc,den,kind="net"){
+  let out='<div class="bars">';
+  for(const [k,name] of Object.entries(menu)){
+    const r=result(calc(k)),delta=r.delta;
+    const bar=kind==="net"?'<div class="rail dual"><i class="minus" style="width:'+r.harm/den*50+'%"></i><i class="plus" style="width:'+r.gain/den*50+'%"></i></div>':'<div class="rail"><i style="width:'+r.ok/den*100+'%"></i></div>';
+    out+='<button data-policy="'+k+'" class="'+(modes[tab]===k?"active":"")+'"><span>'+name+'</span>'+bar+'<strong>'+(kind==="net"?ab(plus(delta),delta):r.ok+" / "+den)+'</strong></button>';
+  }
+  return out+'</div>';
+}
+function square(r){
+  const tag=r.diff>0?"win":r.diff<0?"loss":r.ok?"ok":"miss";
+  const desc=r.diff>0?"救回":r.diff<0?"误伤":r.ok?"都成功":"都失败";
+  return '<button class="'+tag+(r.applied?' act':'')+'" data-key="'+r.key+'" title="'+r.key+' · '+desc+'" aria-label="'+r.key+' '+desc+'">'+(r.key[0]==='d'?r.key.slice(1):r.key)+'</button>';
+}
+function heat(){
+  const isHand=tab==="fingers";
+  let html=h(isHand?"60 次夹杯判断":"72 个开发回合",isHand?"与立即抬手比较。点编号看间距、预测偏差和三种动作的结局。":"与原策略 C 比较。列是初态，行是任务和松爪时长。点格子看具体分支。");
+  html+='<div class="heat'+(isHand?' fingers':'')+'">';
+  if(isHand)html+=rows.map(square).join("");
+  else{
+    html+='<span>任务 / 干扰</span>'+Array.from({length:8},(_,i)=>'<span>'+(42+i)+'</span>').join("");
+    for(const t of [3,5,8]){
+      if(t!==3)html+='<div class="groupGap"></div>';
+      for(const [k,text] of Object.entries(conditions)){
+        html+='<label>'+t+' · '+text+'</label>';
+        for(let seed=42;seed<=49;seed++)html+=square(rows.find(r=>r.c.task===t&&r.c.seed===seed&&r.c.condition===k));
+      }
+    }
+  }
+  $("#outcomes").innerHTML=html+'</div><div class="tags"><span><i class="mark win"></i>救回</span><span><i class="mark loss"></i>误伤</span><span><i class="mark"></i>都成功</span><span><i class="mark miss"></i>都失败</span><span>下划线表示执行了干预</span></div><div id="focus"></div>';
+  $$("[data-key]").forEach(el=>el.onclick=()=>{if(isHand)finger=el.dataset.key;else selected=el.dataset.key;focusRow()});
+  focusRow();
+}
+function focusRow(){
+  const isHand=tab==="fingers",key=isHand?finger:selected;
+  const r=rows.find(x=>x.key===key),c=r.c;
+  $$("[data-key]").forEach(el=>{el.classList.toggle("current",el.dataset.key===key);el.setAttribute("aria-pressed",String(el.dataset.key===key))});
+  const tag=r.diff>0?"救回":r.diff<0?"误伤":r.ok?"两种都成功":"两种都失败";
+  const link=isHand?"/#/g1?task=kitchen-watch&mode=coach&seed="+key:"/#/study?case="+key+"&a=C&b="+(r.path==="C"?(c.selected?"B":"H"):r.path)+"&frame="+(c.probe||c.first);
+  let html='<div class="top" style="margin-bottom:6px"><h3>'+(isHand?"初态 "+key:key+"　任务 "+c.task+" · 初态 "+c.seed+" · "+conditions[c.condition])+"　"+ab(tag,r.diff)+'</h3>'+(online?'<a href="'+link+'">进入对应回合 ↗</a>':'')+'</div>';
+  if(isHand){
+    html+='<p>第 546 帧。指间距 '+c.gap+' mm，俯视偏差 '+(c.offset==null?"未知":c.offset+" mm")+'，预测误差为阈值的 '+c.ratio.toFixed(2)+' 倍。选中「'+action[r.path]+'」。</p>';
+    const act=Object.keys(action);
+    html+=grid(["动作","终局","跌倒","仿真秒数"],act.map(a=>[action[a],c.trials[a].ok?"完成":"失败",c.trials[a].fallen?"是":"否",(c.trials[a].frames*.04).toFixed(2)]),act.indexOf(r.path));
+    html+='<p>原序建议'+action[c.ranked.normal]+'，反序建议'+action[c.ranked.reverse]+'。观测摘要 <code>'+c.code.slice(0,14)+'</code>。</p>';
+  }else{
+    const cost=tab==="cost";
+    html+='<p>原策略'+(c.end.C.ok?"成功":"失败")+"。"+(r.applied?"执行「"+desc[r.path]+"」，在第 "+c.end[r.path].frame+" 步"+(r.ok?"成功。":"未完成。"):cost&&r.want?"预算不能再接受本次干预，保留原策略。":c.selected?"保留原策略。":"首次技能不可用，保留原策略。")+'</p>';
+    html+='<div class="mini">'+[cost?"队列第 "+r.idx+" 局":"首次边界 "+c.first+" 步",c.probe?"试探后 "+c.probe+" 步":"无试探",...(cost?["调用 "+r.calls,"额外读出 "+r.extra,"工具 "+r.steps+" 步"]:[])].map(t=>'<span>'+t+'</span>').join("")+'</div>';
+    const choices=c.legal;
+    html+=grid(["已运行的分支","结束步","结果"],choices.map(a=>[desc[a]||a,c.end[a].frame,c.end[a].ok?"完成":"失败"]),choices.indexOf(r.path));
+    html+='<p>首个共同快照 <code>'+c.anchors.first.digest.slice(0,16)+'</code>。'+(c.probe?"原序走「"+desc[c.paths.P3]+"」，反序走「"+desc[c.paths.reverse]+"」。":"相同前缀在此没有合适的恢复动作。")+'</p>';
+  }
+  $("#focus").innerHTML=html;
+}
+
+function paint(){
+  const isCost=tab==="cost",isHand=tab==="fingers",mode=modes[tab];
+  const recalc=isCost?tag=>pick(tag,free?null:limit,reads):isHand?fingerPick:tag=>plain(tag);
+  rows=recalc(mode);
+  const r=result(rows);
+  $("#stats").innerHTML=one(r.ok+" / "+rows.length,"全程完成")+one(r.gain,"救回","good")+one(r.harm,"误伤","bad")+one(plus(r.delta),"净成功数",tint(r.delta));
+  heat();
+  if(isCost){
+    $("h1").textContent=free?"不设总预算时，干预值得吗？":"最多干预 "+Math.floor(72*limit/100)+" 局，能多救回几局？";
+    $("#amount").textContent=free?"不限":limit;
+    $("#limit").disabled=free;
+    $("#reads").disabled=free;
+    $("#reset").disabled=!swap;
+    $("#summary").innerHTML=h("当下预算的净变化","橙色向左是误伤，绿色向右是救回。数字为净成功数，点一行切换方法。")+bars(method,recalc,24);
+    const clock=[0,10,25,50,100,null];
+    const tabRows=clock.map(n=>{
+      const x=result(pick(mode,n,reads));
+      return [n===null?"不限":n,x.used,x.calls,x.extra,x.ok,ab(plus(x.delta),x.delta)];
+    });
+    $("#insight").innerHTML=h("换一档预算，结果怎样",method[mode]+"。"+(swap?"第 "+swap+" 次随机排序，每行重新分配额度。":"沿实验原始次序，每一行都从首局重新分配额度。"))+
+      grid(["每百局","干预","计费","额外读出","成功","净变化"],tabRows,clock.indexOf(free?null:limit))+
+      '<small>预算只改变动作选择。已完成的初态和分支后果保持不变。</small>';
+    const ci=totals[mode].free.interval;
+    $("#extra").innerHTML=h("这一轮的账单","申请 "+r.want+" 局，实际接受 "+r.used+" 局。共同预算"+(free?"不限。":"为 "+Math.floor(limit*.72+1e-7)+" 份。"))+
+      grid(["项目","用量"],[["计费单位",r.calls],["额外读出",r.extra],["实际扣减",r.calls+(reads&&!free?r.extra:0)],["工具动作",r.steps+" 步"],["干净组误伤",rows.filter(x=>x.diff<0&&x.c.condition==="clean").length]])+
+      '<p>该方法在原序、不限额时净成功率变化的 95% 区间为 ['+ci.join(", ")+'] 个百分点。按任务、初态分组抽样，只有三个任务。</p>';
+    $("#note").innerHTML=h("读懂预算","每百局额度乘 72 再向下取整，同时限制干预局数。重新采样预留并扣 3，其余方案先预留 2，再扣实际使用的 0–2 份，余额释放给后续局。加计观测时相应方法还要预留并扣除 4 次额外读出。每局工具最多 40 步。冻结的学习门控来自跨任务留出预测。可以换序，但不能根据结果挑下一局。");
+  }else if(isHand){
+    const entries=Object.keys(hand);
+    $("#summary").innerHTML=h("选择方式与完成数","点一行比较。事后最优读取了真实结局，仅表示可达到的上限。")+bars(hand,fingerPick,60,"count");
+    const stats=entries.map(m=>{
+      const v=fingerPick(m);
+      return [hand[m],...["lift","hold","align"].map(p=>v.filter(x=>x.path===p).length),sum(v,q=>q.c.trials[q.path].fallen),(.04*sum(v,q=>q.steps)/60).toFixed(3)];
+    });
+    $("#insight").innerHTML=h("各动作的代价","额外仿真时间只计动作。每次等待 0.72 秒，重抓 3.64 秒。")+grid(["方法","抬手","等待","重抓","跌倒","平均额外 s"],stats,entries.indexOf(mode));
+    const changed=sum(grips,q=>q.ranked.normal!==q.ranked.reverse);
+    $("#extra").innerHTML=h("顺序与输入","互换两个候选的排列后，有 "+changed+" 次改选。只加入手指 JEPA 偏差时有 "+sum(grips,q=>q.picked.raw!==q.picked.blind)+" 次改选。组合策略与间距加测距在这批数据中选择相同。");
+    $("#note").innerHTML=h("这批夹取有多难","每个物理初态分别运行正常闭合、暂时阻塞、短阻塞后恢复、伸手偏短以及偏短并阻塞。G1 配备自制夹具，杯子和手指位置来自合成相机。两种检测方式在简单几何判断上持平，仍需更复杂、独立的布置检验。");
+  }else{
+    $("#summary").innerHTML=h("增加一项观测后","均与继续执行的 49 局成功比较。橙色表示误伤，绿色表示救回。")+bars(view,recalc,24);
+    const pairs=[["P0","P1"],["P1","P2"],["P2","P3"],["P3","swap"],["P3","reverse"]];
+    $("#extra").innerHTML=h("48 个试探点的改选次数")+grid(["输入变化","改选","改路径"],pairs.map(([a,b])=>{
+      const q=cases.filter(c=>c.probe);
+      return [view[b],sum(q,x=>x.votes[a].choice!==x.votes[b].choice),sum(q,x=>x.paths[a]!==x.paths[b])];
+    }))+'<p>在这批样本里，换序改变了 32 次选择。额外的预测数值没有改变任何一次选择。</p>';
+    $("#insight").innerHTML=h("等到稍后再判断","同一批 72 局，先检测到松脱再延后 30 步复查。20 次符合触发条件，未触发的保持原动作。")+grid(["方法","成功","救回","误伤","净变化"],Object.keys(late).map(k=>{
+      const v=result(plain(k,true));return [late[k],v.ok,v.gain,v.harm,ab(plus(v.delta),v.delta)];
+    }));
+    $("#note").innerHTML=h("哪些信息进了模型","P0 只有闭爪前的观测，P1 更新本体状态，P2 再更新图像，P3 再加入预测偏差。遮罩和顺序对照共享同一执行器。每个初态有三个条件。初始介入窗口使用实验日程，晚复查则是后续探索。尚未在独立验证集上评估。");
+  }
+  $$("[data-policy]").forEach(b=>b.onclick=()=>{modes[tab]=b.dataset.policy;header()});
+}
+for(const btn of $$("[data-tab]"))btn.onclick=()=>{tab=btn.dataset.tab;header()};
+if(online)$("#home").innerHTML='<a href="/#/results">其他实验</a>　<a href="/download/evidence" download>下载脚本和数据</a>';
+$("#save").onclick=()=>{
+ const records=[["queue","study","method","rate","extra_billed","id","wanted","applied","path","ok","net","calls","readouts","tool_ticks"]];
+ rows.forEach(r=>records.push([r.idx,tab,modes[tab],tab==="cost"?(free?"free":limit):"na",Number(tab==="cost"&&!free&&reads),r.key,+r.want,+r.applied,r.path,r.ok,r.diff,r.calls,r.extra,r.steps]));
+ const url=URL.createObjectURL(new Blob([records.map(r=>r.join(",")).join("\n")+"\n"],{type:"text/csv;charset=utf-8"}));
+ const a=document.createElement("a");a.href=url;a.download="embodied-"+tab+"-"+modes[tab]+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+header();
+</script>
+<script type="module">
+{{LANGUAGE}}
+initI18n(proofEn);
+</script>
+</body></html>

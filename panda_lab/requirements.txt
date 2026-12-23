@@ -1,0 +1,3 @@
+# Direct dependencies for the tested CPU experiment.
+mujoco==3.3.7
+numpy==2.2.6

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+<meta name="author" content="ZZH">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; media-src blob:; img-src blob: data:; connect-src 'none'; worker-src 'none'; object-src 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EasyEmbodied Lab · 离线对照</title>
+  <link rel="icon" href="{{ICON}}">
+  <style>{{STYLE}}</style>
+</head>
+<body>
+  <header class="top">
+    <div class="frame topbar">
+      <div class="logo"><img src="{{ICON}}" alt=""><b>EasyEmbodied Lab</b><span>离线对照</span></div>
+      <nav aria-label="机器人选择" id="tabs"></nav>
+      <button id="help">说明</button>
+      <button id="lang" class="btn sm" aria-label="Switch to English">EN</button>
+    </div>
+  </header>
+  <main class="frame">
+    <section class="summary">
+      <div><h1 id="title">还原物理轨迹</h1><p id="hint">正在打开本地文件</p></div>
+      <select id="cases" aria-label="演示情境"></select>
+    </section>
+    <section id="desk" hidden>
+      <div id="tools">
+        <div id="channels" class="segment" aria-label="显示策略"><button data-side="ab" class="active">双路</button><button data-side="a">只看 A</button><button data-side="b">只看 B</button></div>
+        <button id="seeModels" class="btn sm tinted" aria-expanded="false" aria-controls="modelInfo" hidden>模型记录</button>
+        <span class="grow"></span>
+        <div id="camera" class="segment" aria-label="机位"></div>
+        <button id="lite" class="btn sm">二维</button>
+      </div>
+      <div id="views">
+        <article class="panel stage" id="a"></article>
+        <article class="panel stage" id="b"></article>
+      </div>
+      <section class="player panel">
+        <div class="scrub"><time id="current">00:00.00</time><input type="range" id="seek" min="0" value="0" aria-label="回放时间"><time id="end"></time></div>
+        <div class="transport">
+          <button class="btn green" id="play">开始</button>
+          <button class="btn sm" id="prev" aria-label="前一帧">−1 帧</button>
+          <button class="btn sm" id="next" aria-label="下一帧">+1 帧</button>
+          <select id="speed" aria-label="速度"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>1.5×</option><option>2×</option></select>
+          <select id="ear" aria-label="声音"><option value="0">听 A</option><option value="1" selected>听 B</option><option value="-1">静音</option></select>
+          <span class="grow"></span>
+          <div id="cue"></div>
+        </div>
+      </section>
+      <div class="foot"><span id="sync"></span><span id="guide">拖动旋转 · 滚轮缩放 · 空格播放 · 左右逐帧</span></div>
+    </section>
+    <section id="fork" class="panel" hidden>
+      <video playsinline controls preload="metadata"></video>
+      <div><button data-t="4" class="btn sm">第 80 步</button><button data-t="4.25" class="btn sm">第 85 步</button>
+        <button data-t="8.05" class="btn sm">第 161 步</button><button data-t="11" class="btn sm">结束</button>
+        <a download="LIBERO-37.mp4" id="save" class="btn sm">导出视频</a></div>
+    </section>
+    <details id="modelInfo" hidden>
+      <summary><strong id="modelTitle"></strong><span id="modelHint">展开看依据</span></summary>
+      <div id="modelBody">
+        <p id="plan"></p>
+        <p id="roles"></p>
+        <div id="votes"></div>
+      </div>
+    </details>
+    <p id="status" role="alert"></p>
+    <div class="byline"><span>从仿真入门到前沿实验</span><b>作者ZZH</b></div>
+  </main>
+  <dialog><header><h2>离线三维回放</h2><button id="close" class="icon">×</button></header><div id="modalBody">
+    <h3>看哪一组</h3>
+    <p>先看四足。两只 Go2 同时转身，一边沿用预选方向，另一边按测距选路。点「选路」跳到决定时刻。用下拉框切到「G1 · 从开柜到离场」，点「卡住」观察第一次失抓，再选择单路 B，点「补关」看它如何保住放稳的杯子。钢琴「四个八度」可以切换声道和机位。</p>
+    <h3>重新看一个决定</h3>
+    <p>可以切换双路或单路、变更镜头、拖动时间轴。两条轨迹按原始的仿真时钟对齐，先结束的一边保持最后一帧。钢琴按真实的虚拟琴键行程发声。抓取使用前视与腕部同步录像。</p>
+    <h3>离线文件的范围</h3>
+    <p>这里存放预先算好的仿真轨迹与简化网格。此文件不联网，在新版本 Chrome 或 Edge 中打开即可。要实时手控、制造新干扰、从指定帧继续仿真或自己编曲，请打开服务器上的 EasyEmbodied Lab。</p>
+    <h3>模型与数据</h3>
+    <p>Flash 离线选择预案。每路上方显示 JEPA 在当前帧的预测偏差与阈值之比，超过 1 表示超限。只有标为参与决策的控制器会用它选动作。展开下方记录，查看 Fast-RUA 在杯位和取碗任务中的建议。所有片段都是指定初态的示例。</p>
+    <details><summary>所用资产与软件许可</summary><p>针对本地查看，这里将原始网格转换并简化为显示几何。控制器和语言模型权重不包含在本文件内。抓取场景来自 LIBERO，其他场景为自建仿真任务。</p>{{CREDITS}}</details>
+  </div></dialog>
+  <script type="application/json" id="assets">{{DATA}}</script>
+  <script type="application/json" id="settings">{{MENU}}</script>
+  <script id="movie" type="application/octet-stream">{{FORK}}</script>
+  <script type="module">{{SCRIPT}}</script>
+</body></html>
