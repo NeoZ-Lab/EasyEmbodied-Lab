@@ -2,9 +2,11 @@
 
 **Author ZZH** · [简体中文](vla-study.zh-CN.md) · [Design](../easyembodied/vla_study/protocol.py) · [CUDA runner](../easyembodied/vla_study/runner.py) · [Offline audit](../easyembodied/vla_study/audit.py)
 
-A vision-language-action policy sees two images, the robot state and an instruction. It proposes 50 commands at a time. **Which would you expect to work better, executing 5, 10 or 25 before looking again?** A shorter interval should cost more inference time per control. The prediction for task success was deliberately open.
+SmolVLA sees two images, the robot’s state and a written instruction. It proposes 50 commands at once. Should the robot carry out 5, 10 or 25 before looking again?
 
-This is a separate, simulation-only experiment with a fixed checkpoint. It runs independently of the scheduling and recovery experiments. There is no training or live robot connection.
+We expected more frequent planning to cost more time per step. We had no prediction about which interval would give the most successful runs.
+
+We used the same pretrained policy in every simulation. We didn’t train it further or connect to a physical robot. You can run the experiment without the scheduling and recovery modules.
 
 ## Match starts before comparing outcomes
 

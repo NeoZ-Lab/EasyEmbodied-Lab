@@ -2,11 +2,15 @@
 
 Author ZZH · [简体中文](jepa-forecast.zh-CN.md)
 
-At tick 60, by how many millimetres will the observed cup surface move by tick 72? This experiment fits two continuous displacement outputs to frozen V-JEPA 2.1 features. The [earlier risk experiment](jepa-study.md) asked whether reusing an old cup measurement would lead to task failure. Here the physical rollout stops before the robot decides to rescan. No action is selected and no grasp success is inferred.
+Pause at frame 60. By frame 72, how many millimeters will the visible center of the cup surface have moved?
+
+In the [risk study](jepa-study.md), we asked whether the old cup position would lead to a failed task. Here we keep V-JEPA 2.1 frozen and fit a model that predicts two numbers, the horizontal and vertical displacement in the measurement plane. We stop before the arm chooses whether to measure again. These results tell us how close the prediction was, without testing the grasp.
 
 ## What happened
 
-Across 320 new simulated cases, the four-frame V-JEPA head averaged **3.22 mm** endpoint error. A ridge head on coarse RGB pixels averaged **2.60 mm**. The paired difference was **+0.616 mm**, with a layout-bootstrap 95% interval of **[+0.454, +0.785] mm**. V-JEPA had lower error in 119 cases and higher error in 201. On the 240 cases with force magnitudes absent from training, the gap was +0.741 mm [+0.544, +0.948].
+On 320 new cases, the four-frame model missed the measured position by **3.22 mm** on average. A simpler method, ridge regression on low-resolution RGB pixels, missed by **2.60 mm**. V-JEPA was closer in 119 cases and farther away in 201.
+
+Subtracting the pixel baseline’s error from V-JEPA’s gave a mean paired difference of **+0.616 mm**. Resampling layouts gave a 95% interval of **[+0.454, +0.785] mm**. For the 240 cases with pushes absent from training, the difference was +0.741 mm [+0.544, +0.948].
 
 | Input and method | Mean error (mm) | Median (mm) | p95 (mm) |
 | --- | ---: | ---: | ---: |

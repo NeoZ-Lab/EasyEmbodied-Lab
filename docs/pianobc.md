@@ -2,7 +2,11 @@
 
 **Author ZZH** · [简体中文](pianobc.zh-CN.md) · [Home](../README.md) · [First piano exercise](piano-setup.md) · [Data contract](training.md)
 
-Can a robot learn when to release a key after an interrupted strike? The pianist reads a score and requests **five right-hand buttons at 25 Hz**. An existing G1 controller keeps the robot standing and drives the finger joints with PD control. MuJoCo simulates contact with the keys. Physical onsets determine the score. The student learns button requests. It receives no motor torques, fault flags, hit labels or future physical states.
+A finger tries to press a key and gets stuck. Can a robot learn when to let go by watching an expert play?
+
+We train a policy to read the score and decide which of five keys to press with the right hand. It makes that choice at **25 Hz**. G1’s existing controller keeps it upright and uses PD control to move the fingers. MuJoCo handles contact. A note counts when the key actually goes down.
+
+The policy learns the expert’s press requests. It has no access to motor torques, fault flags, hit labels or future physical states.
 
 ## Try a trained policy
 

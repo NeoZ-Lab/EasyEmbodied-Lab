@@ -2,9 +2,9 @@
 
 **作者ZZH** · [English](libero.md) · [项目首页](../README.zh-CN.md) · [离线预算实验](../vla_lab/README.md#中文) · [上游来源](../AUTHORS.md#中文)
 
-要运行原生 LeRobot 数据集、SmolVLA 和标准评测，请看 [LeRobot 与 LIBERO 实验](lerobot-libero.zh-CN.md)。下文保留原有的分叉实验。
+这份指南用原来的 LIBERO 程序，比较同一次抓取中选不同动作会有什么结果。如果要读取 LeRobot 原生数据集或评测 SmolVLA，请看 [LeRobot 与 LIBERO 实验](lerobot-libero.zh-CN.md)。
 
-在 Linux 研究机上用 [`./lab`](../lab) 从头运行仿真。此入口独立于 Studio，在前台执行并把记录写到磁盘。想直接查看已有数据，可以在本地打开 [analysis.html](../vla_lab/analysis.html)，无需安装任何环境。
+只想查一局为什么失败，双击本地的 [analysis.html](../vla_lab/analysis.html) 就能看记录，不用安装环境。想从头跑仿真，在 Linux 上用 [`./lab`](../lab)。它会一直在当前终端运行，把结果写到磁盘，不需要启动 Studio。
 
 进度提示默认英文。在终端设置 `export EMBODIED_LANG=zh` 可切换成中文。实验报告会同时生成中英文两版。
 

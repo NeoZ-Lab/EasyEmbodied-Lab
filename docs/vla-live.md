@@ -2,17 +2,19 @@
 
 **Author ZZH** · [简体中文](vla-live.zh-CN.md) · [Recorded input study](vla-inputs.md) · [CPU worker](../easyembodied/vla_live/worker.py) · [Tests](../easyembodied/tests/test_vla_live.py)
 
-Open `/live-vla.html?lang=en&frame=1` on the running local workbench. Pick one of 24 recorded simulator observations and run two new predictions. The CPU loads the checkpoint on the first request. Each click computes both action blocks again, even if the inputs are identical.
+Open `/live-vla.html?lang=en&frame=1` in your local workbench. Choose one of 24 saved observations. The first time you press Run the CPU loads SmolVLA. Each click makes two fresh predictions, even when you give both sides identical inputs.
 
 ## Try a controlled change
 
-1. Start with Spatial row 4, tick 30. A receives both original views, the eight robot state values and the original instruction. B starts with the wrist image blacked out. Click **Run A and B on CPU**. Watch the gripper signal, then move the slider from command 1 to command 10.
-2. Select **Both views unchanged** and **Original**. A and B should match. This is a useful control for a real model call.
-3. Click **Another task**, clear the text, or write a short instruction. Editing the text restores the original images. If you then black out a camera, both factors change together. The model receives the text directly, with no translation. It reads at most 48 tokens including the checkpoint processor's newline.
+1. Choose Spatial start 4, tick 30. A gets both original images, the eight robot state values and the original instruction. B gets a black image in place of the wrist view. Click **Run A and B on CPU**. Follow the gripper curve as you move the slider from command 1 to command 10.
+2. Select **Both views unchanged** and **Original**. With identical inputs and noise, the commands from A and B should match.
+3. Try **Another task**, erase the text or type a short instruction. Changing the text restores the original images so you can see the effect of the words alone. Masking a camera afterward changes two things at once. The model reads your text directly, without translation. It can read up to 48 tokens, including the newline added by its processor.
 
-A and B always share a CPU-generated float32 Gaussian noise tensor and the same current state. The CPU uses the numeric seed from the recorded frame. The GPU and CPU generators may produce different values from the same seed. Use the noise digest and the model revision under **Trace this prediction** to compare CPU runs.
+Both sides use the same robot state and the same float32 Gaussian noise, drawn once on the CPU. The seed comes from the recorded frame. A CPU and a GPU can produce different samples from the same seed. When you repeat a CPU run, open **Trace this prediction** to check the noise digest and model revision.
 
-The output contains 50 proposed seven-component commands. The default queue keeps the first 10. The first command, the tenth alone, commands 1–10 and commands 1–50 can give different answers. MAE averages the absolute differences in postprocessed values before clipping. Arm MAE excludes the seventh axis. Gripper flips count switches between positive and nonpositive commands. No simulator step or robot movement occurs. These values cannot establish contact or success.
+Each prediction contains 50 commands with seven values apiece. The controller would normally keep the first 10. Compare command 1, command 10 alone, the first 10 together and the full 50. A change that stands out in one window can disappear in another.
+
+MAE is the mean absolute difference between the commands after postprocessing and before clipping. Arm MAE leaves out the seventh value, which controls the gripper. A gripper flip means the value was positive on one side and zero or negative on the other. These commands never move the robot. To check contact or success, you need a simulation that executes them.
 
 ## One measured example
 
@@ -20,13 +22,13 @@ The local browser test used frame 1, CPU seed 4072 and two PyTorch threads. All 
 
 | Change in B | First 10 MAE | Gripper flips |
 |---|---:|---:|
-| Black wrist, unchanged text | 0.4746 | 7/10 |
+| Wrist camera masked, unchanged text | 0.4746 | 7/10 |
 | Both views, “pick up the alphabet soup and place it in the basket” | 0.1671 | 3/10 |
 | Original inputs | 0 | 0/10 |
 | Empty instruction | 0.1324 | 2/10 |
 | Both views, “把黑色碗放到盘子上。” | 0.1196 | 1/10 |
 
-These rows share one frame. The last two prompts change wording or language, so differences alone establish neither language comprehension nor better task performance.
+All rows use one frame. The last two change wording or language. Different commands tell us the input mattered. To test comprehension or task performance, we’d need more examples and actual outcomes.
 
 ## Local setup and command line
 

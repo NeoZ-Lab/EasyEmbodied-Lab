@@ -1,38 +1,49 @@
-# The eight-case experiment
+# One grasp, two choices
 
 **Author ZZH** · [中文](#中文) · [Project](../README.md) · [Model guide](../MODEL_GUIDE.en.md)
 
-Open [index.html](index.html) from a downloaded copy in a recent browser. You can move that file on its own. It needs JavaScript and built-in gzip decompression. It works without a web server and makes no API requests. The page starts in English. The language button also works offline.
+Open [index.html](index.html) in a recent browser. The English and Chinese versions share one file. You can move it anywhere and use it offline, as long as your browser supports JavaScript and gzip decompression.
 
-## Make a prediction before clicking Outcome
+## Which action would you take?
 
-| Case | Try this | Question |
-| --- | --- | --- |
-| `shift-1` | Select **See split**. Watch the old wrist views, the spike and both menu orders. | Which vote changed when the error became visible? |
-| `shift-447` | Choose **JEPA only** on A. Keep the combined policy on B. | When does a unanimous vote override a useful alert? |
-| `g1-6` and `g1-3` | Compare the identical 114 mm gap and the signed offsets. | Why does the controller accept one hold and reject the other? |
-| `normal-1` | Compare a rescan with the original target. | Can two different decisions produce the same motion? |
-| `g1-0`, `g1-2`, `g1-4` | Open **Episode** and inspect the tool scores. | How do ties, a quiet detector and a cleared jam affect the decision? |
+Before you click **Outcome**, pick an action. Then see what happened when the robot tried it.
 
-Space plays or pauses, the arrow keys step through frames, `J` and `F` toggle JEPA and Fast-RUA on A and `R` returns to the decision. Drag to rotate and scroll to zoom. Try the 2D view on a small device.
+| Case | What to try |
+| --- | --- |
+| `shift-1` | Click **See split**. The wrist camera images are old. Did showing Fast-RUA the prediction error change both votes or just one? |
+| `shift-447` | Choose **JEPA only** on A. Leave B as it is. Both Fast-RUA votes agree. Which policy gets the cup? |
+| `g1-6` and `g1-3` | The jaws are 114 mm apart in both cases. Compare how far the cup is off center. Why is it safe to wait in only one of these simulations? |
+| `normal-1` | Try measuring again, then try the old position. Watch what happens when the second measurement gives the same target. |
+| `g1-0`, `g1-2`, `g1-4` | Open **Episode**. Look for a tie, a case with no alert and a jam that cleared before the robot had to choose. |
 
-## What travels with the file
+Press Space to play or pause. Use the arrow keys to step through frames and `R` to return to the decision. On A, `J` toggles JEPA and `F` toggles Fast-RUA. Drag to rotate, scroll to zoom, or switch to 2D on a small screen.
 
-The local [renderer](src/drawing.js) draws a simplified scene from measured rigid-body positions and orientations. The [predictor code](../playground/static/predictor.js) recomputes 34 forecasts from bundled measurements and small state or gripper predictors for each case. The large-model decisions are recorded. The interactive comparisons choose between measured continuations. Exported JSON includes the outcomes, so keep the full export away from a policy under test.
+## What your browser calculates
 
-Run `python tools/build_demo.py --check` from the repository root. [The builder](../tools/build_demo.py) combines the teaching shell, shared viewer code and embedded records. Running without `--check` updates the page from its current packets. Regenerating those packets from raw state requires a separate Studio recording archive. You can independently [run new Panda trajectories](../panda_lab/README.md#test-your-own-tray-disturbance).
+Each case starts at a point where we saved the simulator state and tried every available action. The [viewer](src/drawing.js) draws the gripper and nearby objects from their recorded positions and orientations. If you change the action, you see the corresponding run.
+
+The [small JEPA predictors](../playground/static/predictor.js) run in your browser. They make 34 forecasts per case from recorded measurements. Flash and Fast-RUA answers were saved in advance.
+
+The JSON export includes the answers. A policy under test should see only the information available before the robot made its choice.
+
+To verify the page, run `python tools/build_demo.py --check` from the project root. Without `--check`, the [builder](../tools/build_demo.py) rebuilds the page using the records already inside it. Recreating those records requires a separate Studio archive. You can [run your own Panda simulation](../panda_lab/README.md#test-your-own-tray-disturbance) without that archive.
 
 ## 中文
 
-**作者ZZH** · [中文首页](../README.zh-CN.md) · [模型指南](../MODEL_GUIDE.md)
+**作者 ZZH** · [中文首页](../README.zh-CN.md) · [模型指南](../MODEL_GUIDE.md)
 
-下载后在本地双击 [index.html](index.html)，右上角切换中文。可以单独复制此文件。使用支持 JavaScript 与内置 gzip 解压的近期浏览器，无需服务器或 API。
+双击 [index.html](index.html)，在右上角切换到中文。只要浏览器支持 JavaScript 和 gzip 解压，单独复制这个文件就可以离线用。
 
-- `shift-1` 先看旧腕部图像，再点「看分歧」。加入预测误差后，改变的是哪一票？
-- `shift-447` 让 A 只用 JEPA，对照 B 的联动决策。两次模型建议都一样，为什么仍会错？
-- `g1-6` 和 `g1-3` 的指距都是 114 毫米。比较杯位偏移，解释为什么同样建议等待，一次通过，一次被否决。
-- `normal-1` 观察复测和沿用旧位置的轨迹。其余三局 `g1-0`、`g1-2`、`g1-4` 用来检查同分、未触发报警和阻塞已解除的情况。
+看结局前，先想想你会选哪个动作。
 
-空格播放或暂停，方向键逐帧，`J` 和 `F` 切换 A 的两种模型，`R` 回到决策时刻。拖动旋转，滚轮缩放。手机上也能切换二维视角。
+- `shift-1`　点「看分歧」。腕部相机拍的两张照片都已经有点旧了。把预测误差告诉 Fast-RUA 后，它改了几次答案？
+- `shift-447`　让 A 只用 JEPA，B 保持原样。Fast-RUA 两次回答都一样，最后哪边抓稳了杯子？
+- `g1-6` 和 `g1-3`　两局的夹爪都张开了 114 毫米。看看杯子各偏了多少，为什么只有一局可以继续等？
+- `normal-1`　比较「重新测量」和「沿用旧位置」。第二次测到的位置没变，接下来的动作会变吗？
+- `g1-0`、`g1-2` 和 `g1-4`　看每局的动作分数，找找哪局出现了平票，哪局没有报警，哪局在做决定前就已经不卡了。
 
-画面按仿真实测位姿绘制，浏览器从每局的测量数据重新计算 34 帧预测。大模型选择来自实录。导出的 JSON 含结局，评测策略时不要将整份导出记录作为输入。在仓库根目录运行 `python tools/build_demo.py --check` 核对文件。去掉 `--check` 可从当前嵌入的数据包重新构建页面。从头生成这些数据包需要 Studio 记录，但可以独立[运行新的 Panda 轨迹](../panda_lab/README.md#中文)。
+按空格播放或暂停，用方向键逐帧看，按 `R` 回到做决定的那一刻。`J` 和 `F` 分别控制 A 的 JEPA 和 Fast-RUA。拖动画面可以旋转，滚轮可以缩放。手机上也可以切换到二维视图。
+
+**浏览器算了什么？** 每个案例都从同一个仿真状态试过所有可选动作。你选哪个动作，页面就按记录的位置和姿态画出相应的轨迹。浏览器会用小型 JEPA 模型重新计算 34 次预测，Flash 和 Fast-RUA 的回答则是先前保存的。导出的 JSON 包含结局，测策略时只能把机器人当时看到的信息交给它。
+
+在项目根目录运行 `python tools/build_demo.py --check` 核对页面。去掉 `--check`，脚本会用页面内的记录重新生成文件。要重新采集这些记录，需要单独准备 Studio 档案。你也可以[自己跑一次 Panda 仿真](../panda_lab/README.md#中文)，不用等完整档案。

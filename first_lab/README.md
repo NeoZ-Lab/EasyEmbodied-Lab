@@ -2,7 +2,9 @@
 
 **Author ZZH** · [简体中文](README.zh-CN.md) · [Model guide](../MODEL_GUIDE.en.md) · [EasyEmbodied Lab](../README.md)
 
-Run these commands from the repository root with Python 3.10 or later. Use the standard library on a CPU. No downloads, keys or simulator are needed.
+The cup has moved. Should the robot reach for the old position or take another measurement? Change one line of Python and see which attempts turn out differently.
+
+Run these commands from the project root with Python 3.10 or later. The exercise uses the standard library and the records in this checkout. You can run it offline on CPU without a simulator or an API key.
 
 ```bash
 python -m first_lab
@@ -13,39 +15,56 @@ python -m first_lab --lang zh
 
 ## Change one decision
 
-Read the `mine` row for Panda shifted. Reusing the old cup location succeeds **17/24** times. Open [my_policy.py](my_policy.py). Replace the Panda return line in `choose(obs)` with this line.
+Find `mine` in the **Panda shifted** table. That’s your policy. It always chooses `reuse`, so the arm reaches for the last measured position. It succeeds **17/24** times.
+
+Open [my_policy.py](my_policy.py). In `choose(obs)`, replace Panda’s `return "reuse"` with the line below. Leave the G1 rule alone for now.
 
 ```python
 return "inspect" if obs.ratio > 1 else "reuse"
 ```
 
-Run `python -m first_lab` again. Expect **24/24** on shifted cups. Keep the G1 return line unchanged to isolate the edit. Then try returning `obs.with_jepa[0].choice` and check what the first Fast-RUA vote would do.
+Run `python -m first_lab` again. The arm now checks the cup position when the prediction error exceeds the threshold. You should see **24/24** in the same row.
 
-Inspect `shift-447`. Both vote orders choose `reuse` despite an alert. The combined policy fails at 5.48 s. A fresh scan succeeds at 17.44 s. Compare `shift-1`, where the two votes disagree and the threshold takes over. On G1, compare `g1-6` with `g1-3`. Both votes say to wait in both cases. The cup offset changes which action the local controller allows.
+Next, try `return obs.with_jepa[0].choice`. That gives Fast-RUA’s first answer the final say. Which outcomes change?
+
+Start with `shift-447`. JEPA flags a problem, yet Fast-RUA chooses `reuse` both times. Following that advice ends in failure at 5.48 s. Looking again lets the robot finish at 17.44 s.
+
+In `shift-1`, reversing the options changes Fast-RUA’s answer. The controller uses the JEPA threshold to break the tie.
+
+Now compare `g1-6` with `g1-3`. Fast-RUA consistently recommends waiting in both cases. Check how far the cup is off center to see why the controller accepts the advice only once.
 
 ## Read the evidence
 
-Use [inputs.json](data/inputs.json) to inspect the measurements. The [evaluator](evaluation.py) passes only a frozen observation to your function. It validates all selected actions before opening [outcomes.json](data/outcomes.json). Write trusted, stateless Python. The function runs locally with your permissions.
+The [evaluator](evaluation.py) reads [inputs.json](data/inputs.json) and passes your function a read-only observation, `obs`. It checks every policy’s choices before opening [outcomes.json](data/outcomes.json).
 
-- Choose `reuse` or `inspect` on `panda`. Choose `lift`, `hold` for 0.72 s, or `align` for a new grasp on `g1`.
-- Read `obs.ratio` as JEPA prediction error relative to a calibrated threshold. Panda caps each of the last 19 ratios at 6 and takes the maximum. G1 divides the mean of the last four errors by its threshold. G1 also supplies `gap_mm` and signed `offset_mm`.
-- Compare `obs.with_jepa` and `obs.without_jepa`. Each holds forward and reversed menu votes. Inspect each vote's `order`, `scores` and `choice`. Scores measure menu preference. Exact ties favor the first tied entry.
+Your function runs with your local permissions. Only run code you trust, and keep the state of one trial from affecting later trials.
 
-Reuse the recorded JEPA measurements, Fast-RUA scores and simulated outcomes for 108 decisions and 276 branches. Recompute only the choices and statistics. The G1 household plan from V4.1 Flash stays fixed. This exercise makes no model calls.
+| Robot | Available actions |
+|---|---|
+| `panda` | `reuse` reaches for the last position. `inspect` measures the position again. |
+| `g1` | `lift` raises the hand. `hold` waits another 0.72 s. `align` lines up a new grasp. |
+
+`obs.ratio` tells you how large the prediction error is relative to a calibrated threshold. Panda takes the last 19 ratios, caps each at 6 and uses the largest. G1 averages the last four errors before dividing by its threshold. G1 also reports the jaw opening (`gap_mm`) and how far the cup is off center (`offset_mm`). The sign tells you the direction.
+
+Compare `obs.with_jepa` with `obs.without_jepa` to see what changes when Fast-RUA can see the error ratio. In each set we asked twice, reversing the options on the second pass. Read `order` for the options, `scores` for the model’s preferences and `choice` for the selected action. When several actions tie for first, the earliest one in that list wins.
+
+The exercise covers 108 decisions and 276 recorded outcomes. We saved the JEPA measurements and Fast-RUA scores in advance. G1 uses a fixed household plan from V4.1 Flash. Your run recalculates choices and statistics without calling any models.
 
 ## Interpret the rows
 
 | [Rule](policy.py) | How it chooses |
 |---|---|
-| `mixed` | Panda accepts agreement and uses the JEPA threshold on disagreement. G1 lifts at or below 1. Above 1 it checks both votes against geometry. |
+| `mixed` | Panda follows Fast-RUA if both answers agree. Otherwise it uses the JEPA threshold. G1 lifts when the ratio is at most 1. Above 1, it considers both answers and checks the jaw opening and cup position. |
 | `jepa` | Rescan or realign when the ratio exceeds 1. Otherwise reuse or lift. |
-| `mask` | Hide the ratio from Fast-RUA. Keep the JEPA trigger and fallback. |
-| `no_jepa` | Also disable the trigger and fallback. Reuse on Panda disagreement. Keep the G1 geometry checks. |
-| `geometry` | On G1, realign for missing offset, absolute offset over 42 mm or gap below 55 mm. Otherwise hold for a gap over 83 mm and lift for smaller gaps. |
+| `mask` | Fast-RUA can’t see the ratio. The controller still uses it to decide when to ask and what to do if the answers differ. |
+| `no_jepa` | Neither Fast-RUA nor the controller sees the JEPA signal. Panda uses the old position if the answers differ. G1 still checks the geometry. |
+| `geometry` | G1 only. Realign if the offset is missing, its magnitude exceeds 42 mm or the gap is under 55 mm. Otherwise wait if the gap exceeds 83 mm, and lift in all other cases. |
 
-Compare each row against `mixed` on matching decisions. Count different actions, wins and losses for that row. Average **mixed time minus row time** only when both succeed. Positive means faster. Time runs from reset to episode end at 25 Hz and excludes inference latency.
+Use `mixed` as the reference. **Changed** counts cases where the row chose a different action. A **win** means this row succeeded where `mixed` failed. A **loss** means the opposite.
 
-Keep related starts together. Panda tests the same 24 starts twice. G1 tests five conditions on each of 12 starts. The 60 G1 decisions give identical actions for `mixed`, `no_jepa`, `mask` and `geometry`. They establish no gain over geometry alone. Treat changes here as exploratory.
+**Saved s** averages the time taken by `mixed` minus the time taken by this row, using only cases where both succeeded. A positive number means this row was faster. We count simulated time from reset to the end at 25 Hz and exclude inference time.
+
+The two Panda conditions share 24 starts. G1 has 12 starts with five conditions each. Keep trials from the same start together when analyzing the results. On all 60 G1 trials, `mixed`, `no_jepa`, `mask` and `geometry` chose identical actions. These cases give us no evidence that consulting the model improves on geometry alone.
 
 ## Check the records
 
@@ -55,6 +74,6 @@ python -m first_lab --case g1-0 --json
 python -m unittest discover -s first_lab/tests
 ```
 
-Read the JSON for case IDs, start groups and extra controls. Compare `base` and `always` for constant choices. Use `raw` and `reverse` for each order with the ratio, or `blind` for the forward order without it.
+The JSON includes case IDs, groups of related starts and a few more policies. `base` always picks the first option and `always` picks the last. With the ratio visible, `raw` follows the original order and `reverse` follows the reversed order. `blind` takes the first answer with the ratio hidden.
 
 Maintainers with the separate recording archive can run `python -m first_lab.export ./recordings/models --check`. Point the command at the directory containing `index.json` and 108 `*.bin.gz` files. It verifies the recordings, forecasts, votes, decisions and paired summaries. Omit `--check` to rebuild the two bundled JSON files.

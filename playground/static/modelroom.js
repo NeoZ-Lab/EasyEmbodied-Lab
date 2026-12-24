@@ -13,16 +13,16 @@ const mlNames={
   geometry:"只看几何",raw:"只按 RUA 正序建议",reverse:"只按 RUA 倒序建议",blind:"无误差的 RUA 正序",always:"每次都复测"
 };
 const mlExplain={
-  base:"保留原定动作，跳过本次复查。",
+  base:"照原计划做，这次不复查。",
   jepa:"不问 Fast-RUA。JEPA 超限时直接复测，否则继续。",
   no_jepa:"不给 Fast-RUA 预测误差，也不使用 JEPA 触发或回退。保留双序检查。",
-  mask:"保留 JEPA 触发和回退规则。只从 Fast-RUA 的输入里拿掉预测误差。",
+  mask:"Fast-RUA 看不到预测误差。控制器仍用它判断是否报警，以及两次回答不同时怎么办。",
   mixed:"执行本次联动策略。两个窗口会选中同一路径。",
-  geometry:"仅看两指间距和俯视测量，不读取模型预测。",
-  raw:"提供预测误差，只取正序得分最高的技能，跳过后续检查。",
-  reverse:"提供预测误差，只取倒序得分最高的技能，跳过后续检查。",
-  blind:"隐藏预测误差，只按正序最高分行动。",
-  always:"不管观测如何都重新测量。"
+  geometry:"只看夹爪张开多宽、杯子在俯视图里的位置。",
+  raw:"给模型看误差，直接执行原顺序里得分最高的动作，不再检查。",
+  reverse:"给模型看误差，把选项倒过来，直接执行得分最高的动作，不再检查。",
+  blind:"不给模型看误差，按原顺序选择得分最高的动作。",
+  always:"每次都再测一次杯子的位置。"
 };
 const mlPaths=c=>c.hand?["lift","hold","align"]:["reuse","inspect"];
 const mlMetric=c=>c.hand?c.evidence.ratio:c.evidence.peak;
@@ -34,12 +34,12 @@ function mlMethod(c,k){
 function mlWhy(c,k){
   const d=c.methods[k],e=c.evidence;
   if(!["mixed","mask","no_jepa"].includes(k))return mlExplain[k];
-  if(d.reason==="fallback")return "正反序意见不同。回到 JEPA 阈值，"+(e.peak>1?"超限，重新测量。":"在范围内，沿用旧位置。");
-  if(d.reason==="veto")return (e.offset==null?"看不清杯子。":Math.abs(e.offset)>42?"杯子偏离夹指 "+Math.abs(e.offset).toFixed(1)+" mm，超过 42 mm。":"夹爪开度不支持建议的动作。")+"几何检查改选"+mlAction[d.action]+"。";
-  if(d.reason==="disagree")return "正反序意见不同。按指间距和杯位选择"+mlAction[d.action]+"。";
-  if(d.reason==="quiet")return "末帧偏差未超限，沿用原动作。下方 RUA 分数只用于对照。";
-  if(d.reason==="abstain")return "两个顺序不同，保留原动作。";
-  if(d.reason==="agreed")return c.hand?"两次建议一致，且通过指间距和杯位检查。":"两次建议一致，采纳 Fast-RUA 的选择。";
+  if(d.reason==="fallback")return "换个顺序，模型的答案也变了。控制器一查，"+(e.peak>1?"JEPA 误差超过了阈值，于是重新测量。":"JEPA 误差没有超标，于是沿用旧位置。");
+  if(d.reason==="veto")return (e.offset==null?"看不清杯子。":Math.abs(e.offset)>42?"杯子偏离夹指 "+Math.abs(e.offset).toFixed(1)+" mm，超过 42 mm。":"夹爪现在张开的宽度不适合这个动作。")+"控制器改选"+mlAction[d.action]+"。";
+  if(d.reason==="disagree")return "两次答案不同。根据夹爪间距和杯子的位置，控制器选择"+mlAction[d.action]+"。";
+  if(d.reason==="quiet")return "最后一帧的误差没有超过阈值，机器人照原计划做。下方的 RUA 分数没有参与这次决定。";
+  if(d.reason==="abstain")return "换个顺序问，答案就变了。机器人按原计划做。";
+  if(d.reason==="agreed")return c.hand?"两次建议相同，夹爪间距和杯子的位置也允许这样做。":"Fast-RUA 两次都选了这个动作，控制器接受了建议。";
   return "";
 }
 function mlRoute(c,k){
@@ -58,12 +58,12 @@ function mlInput(c){
 function mlGuide(c,k){
   const a=c.methods[k],b=c.methods.mixed;
   const hand=c.hand,hot=mlMetric(c)>1;
-  if(k==="mixed")return "A 和 B 已使用相同策略。试着关掉 A 的一个模型，看动作是否改变。";
-  if(k==="no_jepa"&&!hand&&b.reason==="fallback"&&a.reason==="agreed")return "A 的两次建议相同。B 加入 JEPA 峰值后，正反序不再一致，最后按误差阈值决定。";
-  if(k==="jepa")return hand?"JEPA 超限就重新抓一次。B 还会询问能否原地补救。":"A 只按误差阈值复测。B 允许 Fast-RUA 在两次一致时改变这个选择。";
+  if(k==="mixed")return "两边现在用的是同一套策略。关掉 A 的一个模型，看看它会不会改选。";
+  if(k==="no_jepa"&&!hand&&b.reason==="fallback"&&a.reason==="agreed")return "A 问了两遍，答案相同。B 多给了一个 JEPA 误差峰值。这时调换选项顺序，模型就改了答案，最后由阈值规则决定。";
+  if(k==="jepa")return hand?"JEPA 一报警，A 就重新抓。B 还会问 Fast-RUA 能不能先不松手。":"A 只看预测误差有没有超过阈值。B 还会问 Fast-RUA，如果两次答案相同，就按它的建议做。";
   if(k==="no_jepa"||k==="mask")return k==="mask"?mlExplain.mask:
-    (hand?"A 每次都询问，不给误差，保留几何检查。B 只在末帧超限时采用模型建议。":"A 只给两张旧图和原始测量。B 还提供 JEPA 峰值，两个顺序冲突时按阈值处理。");
-  if(k==="raw"&&b.reason==="veto")return "两边都看见了模型建议。B 加上几何检查，不在错误的位置继续夹。";
+    (hand?"A 每次都问模型，但不告诉它预测误差，之后还会检查夹爪和杯子的位置。B 只在最后一帧误差超标时才考虑模型建议。":"A 只给模型看两张旧照片和上次测到的位置。B 还会告诉它 JEPA 的最大误差。要是调换选项后答案变了，B 就按阈值做决定。");
+  if(k==="raw"&&b.reason==="veto")return "两边都拿到了相同的建议。B 还会检查杯子是不是夹在两指之间，再决定要不要继续夹。";
   if(k==="base")return "A 跳过纠错。B "+(hand&&!hot?"本次也不接管。":"在同一帧读取证据，再决定要不要干预。");
   return mlExplain[k];
 }
@@ -109,7 +109,7 @@ function mlImages(c){
   return c.evidence.views.map((_,i)=>'<figure><img alt="'+(c.hand?"俯视分割":"腕部搜索图")+(i+1)+'" src="'+mlPicture(c.evidence,c.hand,i)+'"><figcaption>'+
     (c.hand?(i?"闭爪后":"闭爪前"):c.evidence.image_ages[i]*40+" ms 前")+'</figcaption></figure>').join("");
 }
-function mlTie(r){return r.ties.length>1?'<small class="mlTie" title="并列最高，取菜单里先出现的项">同分</small>':""}
+function mlTie(r){return r.ties.length>1?'<small class="mlTie" title="最高分相同，按列表顺序选第一个">同分</small>':""}
 function mlVoteRows(c){
   const table=c.ballots;
   return '<div class="mlVotes"><div><small>动作顺序</small><small>隐藏误差</small><small>提供误差</small></div>'+
@@ -125,7 +125,7 @@ function mlVotesDetail(c){
     ["without","with"].map(which=>c.ballots[which].map((r,i)=>'<tr><td>'+(which==="with"?"提供":"隐藏")+'</td><td>'+mlOrder[i]+'</td>'+
       acts.map(k=>'<td class="'+(k===r.choice?"mlTop":"")+'"><div class="mlBar"><i style="width:'+r.scores[k]*100+'%"></i><b>'+String.fromCharCode(65+r.order.indexOf(k))+' · '+mlPercent(r.scores[k])+'</b></div></td>').join("")+
       '<td>'+mlShort[r.choice]+mlTie(r)+'</td></tr>').join("")).join("")+
-    '</tbody></table></div><p class="mlFine">字母是本次菜单中的位置。分数是候选字母之间归一化后的模型偏好，不能当成任务成功率。'+(tie?'同分时按程序取菜单中先出现的一项。':'')+'改变顺序是为了检查模型是否偏爱某个位置。</p>';
+    '</tbody></table></div><p class="mlFine">字母表示动作在列表里排第几。分数经过归一化，只反映模型偏向哪个选项，不能拿来估计成功率。'+(tie?'最高分并列时，选排在前面的那个。':'')+'调换顺序后再问，是想看看模型会不会偏爱排在某个位置的动作。</p>';
 }
 function mlEvidence(c){
   const e=c.evidence;
@@ -140,7 +140,7 @@ function mlEvidence(c){
     mlTrend(c)+'<p>预测 120 ms 后的状态表示。'+limit+'，以 1× 为界。'+(hand?"只用闭爪末帧判断。":"原始峰值 "+Math.max(...c.latent.slice(-19).map(x=>x.ratio)).toFixed(2)+"×，传入上限 6×。")+'</p></div>'+
     '<div class="mlStep"><div class="mlLabel"><b>Fast-RUA</b><span>'+(quiet?"本局跳过 · 仅对照":"4B · 已存推理")+'</span></div>'+
     '<div class="mlInput"><div class="mlPhotos">'+mlImages(c)+'</div>'+mlVoteRows(c)+'</div>'+
-    '<p>'+(hand?"两张俯视图和指间距 "+e.gap.toFixed(1)+" mm。橙色是杯子，蓝色是两指。":"两张旧腕部图和历史杯位。提供误差时只加入峰值及阈值说明。")+'</p></div>'+
+    '<p>'+(hand?"两张俯视图和指间距 "+e.gap.toFixed(1)+" mm。橙色是杯子，蓝色是两指。":"两次拍到的腕部相机画面和上次测到的杯子位置。显示误差时，模型还会看到最大误差和阈值的含义。")+'</p></div>'+
     '<div class="mlStep mlFinal"><div class="mlLabel"><b>'+mlRoute(c,"mixed")+'</b><strong>'+mlAction[current.action]+'</strong></div><p>'+mlWhy(c,"mixed")+'</p></div>';
 }
 function mlVector(row){
@@ -194,22 +194,22 @@ function mlDetail(c,config){
   const family=c.id.split("-")[0];
   const group=config.stats[family];
   const lines=[["base","原动作"],["jepa","仅用 JEPA"],["no_jepa","关掉 JEPA"],["mask","仅移除提示中的误差"],["raw","RUA 正序"],...(hand?[["geometry","仅用几何检查"]]:[]),["mixed","联动策略"]];
-  return '<div class="mlMoreHead"><h2>模型究竟看到了什么</h2><button id="mlExport" class="btn sm">导出本次证据</button></div>'+
+  return '<div class="mlMoreHead"><h2>模型依据什么做决定？</h2><button id="mlExport" class="btn sm">导出这局记录</button></div>'+
     '<div class="mlMoreGrid"><section class="panel mlDetailPanel"><h3>JEPA 的预测与实测</h3><p>输入为最近三帧的'+fld+'。横轴是编码维度，两条线的距离决定这一帧的误差。</p>'+
     '<div id="mlChart">'+mlCharts(c,idx)+'</div><label class="mlSlider">回看最后 '+c.latent.length+' 帧<input id="mlEarlier" aria-label="查看决策前不同帧的预测误差" type="range" min="0" max="'+idx+'" value="'+idx+'"></label>'+
-    mlProof(c)+'<p class="mlFine">'+(hand?'闭爪结束时，最后四个 RMSE 的均值除以健康验证集的标定阈值。提供给模型的数值保留三位小数。':'每帧误差除以该阶段阈值，最高记为 6×。控制器读取最近 19 帧峰值。实测编码包含俯视传感器观测，主画面和两张旧图均不直接输入 JEPA。')+'</p></section>'+
-    '<section class="panel mlDetailPanel"><h3>Fast-RUA 的四次选择</h3><p>四次使用相同的图像与测量。分别隐藏和提供 JEPA 数值，选项正序和倒序各运行一次。</p>'+
+    mlProof(c)+'<p class="mlFine">'+(hand?'夹爪合拢时，先把最后 4 帧的均方根误差（RMSE）取平均，再除以用正常抓取记录校准的阈值。模型看到的比值保留三位小数。':'每帧误差除以当时的阈值，超过 6 倍就记成 6。控制器看最近 19 帧中最大的比值。JEPA 的输入包含俯视传感器的测量值。主画面和两张腕部照片都没有直接传给它。')+'</p></section>'+
+    '<section class="panel mlDetailPanel"><h3>Fast-RUA 的四次选择</h3><p>四次都用同样的图和测量值。先把 JEPA 误差藏起来，按原顺序和倒序各问一次。再给模型看误差，重复这两次提问。</p>'+
     mlVotesDetail(c)+'<div class="mlRawEvidence"><div class="mlPhotos">'+mlImages(c)+'</div><p>'+
     (hand?'间距 '+e.gap.toFixed(2)+' mm，杯宽约 68 mm。单独的几何检查还会读纵向偏差 '+(e.offset==null?'不可见':e.offset.toFixed(2)+' mm')+'。这个偏差没有直接写进提示。':
      '历史杯位 ['+mlText(e.estimated_xyz_mm.join(", "))+'] mm。相机上一次读取在 '+e.image_ages[1]*40+' ms 前，复测时才会拿到新图。')+
      '</p></div>'+mlPromptPane(c)+'</section></div>'+
     '<details class="panel mlMeta"><summary>V4.1 Flash 如何指定任务，以及哪些事由程序决定</summary><div>'+
     '<p>同一项家务，候选为「只做一次」与「保护进度」。V4.1 Flash 在准备阶段交换顺序各选一次，两次均为 <code>'+mlText(plan.plan.id)+'</code>。'+
-    (hand?'本局 G1 沿用 Panda 家务的目标，未为人形单独询问 Flash。':'本次复查位于取杯预案的下爪前。')+'手指阈值、动作菜单和几何检查由代码定义，Flash 没有发关节指令。模型预案与本地默认选择相同。</p>'+
+    (hand?'本局 G1 沿用 Panda 家务的目标，未为人形单独询问 Flash。':'本次复查位于取杯预案的下爪前。')+'Flash 和本地默认方案选得一样。程序负责检查夹爪和杯子的位置，设定阈值和可选动作，最后控制关节。</p>'+
     '<div class="mlPlan"><p><b>模型标识</b> '+mlText(plan.model)+'</p><p><b>预案内容</b> '+mlText(plan.plan.probe)+'，'+mlText(plan.plan.recover)+'</p>'+
     plan.runs.map(r=>'<p><b>'+(r.order==="normal"?"正序":"倒序")+'</b> '+mlText(r.choice)+' · '+(r.elapsed_ms/1000).toFixed(2)+' s · 请求摘要 <code>'+r.prompt_sha.slice(0,16)+'</code></p>').join("")+'</div></div></details>'+
     '<details class="panel mlMeta" id="mlStats"><summary>换一批初态，还能提高成功率吗？查看'+(hand?' 60 次 G1 夹持':family==="shift"?' 24 次杯位滑动':' 24 次杯位稳定')+'的原始对照</summary><div>'+
-    '<p>'+(hand?'联动与几何规则在这批数据中选择相同。单用 JEPA 也全部成功，但更常重新定位。':'杯位滑动时，联动完成 23/24，单用 JEPA 完成 24/24。稳定组均完成 24/24。')+'示例由人工挑选，以下数据来自已记录的全部对应初态。仅统计成功回合的平均仿真时间，不含加载和推理时间。</p>'+
+    '<p>'+(hand?'联动与几何规则在这批数据中选择相同。单用 JEPA 也全部成功，但更常重新定位。':'杯位滑动时，联动完成 23/24，单用 JEPA 完成 24/24。稳定组均完成 24/24。')+'上面选了几个方便观察的例子。下表列出这组的全部结果。平均用时只算成功的回合，计入仿真时间，不计模型加载和推理时间。</p>'+
     '<table class="mlTable"><thead><tr><th>决策方式</th><th>成功 / 总数</th><th>完成用时</th></tr></thead><tbody>'+
     lines.map(([k,t])=>'<tr><td>'+t+'</td><td>'+group[k].ok+' / '+group[k].n+'</td><td>'+group[k].mean.toFixed(2)+' s</td></tr>').join("")+'</tbody></table></div></details>'+
     '<div class="mlCredit"><span>同一快照 <code>'+c.start.slice(0,12)+'</code> · 观测 <code>'+c.digest.slice(0,12)+'</code></span><span>MuJoCo · 25 帧 / 秒 · 仅仿真</span></div>';
@@ -231,7 +231,7 @@ function mlFrame(cfg,online,compact){
       return cases.length?'<optgroup label="'+label+'">'+cases.map(k=>mlOption(k,label+" · "+k.split("-")[1])).join("")+'</optgroup>':"";
     }).join("")+'</select></label></div>'+
     '<div class="mlNotice" id="mlNotice" role="status" hidden></div>'+
-    '<div id="mlBusy"><i class="spinner"></i><span>读取同一快照的模型输入与轨迹</span></div>'+
+    '<div id="mlBusy"><i class="spinner"></i><span>正在读取模型当时看到的画面和机器人走过的轨迹</span></div>'+
     '<div id="mlDeck" hidden><div class="mlMain"><div class="mlViewer">'+
     '<div class="mlQuestion"><div><h2></h2><span></span></div><div id="mlCamera" class="segment">'+
     [["close","近景"],["wide","全景"],["top","俯视"],["lite","二维"]].map(([k,s])=>'<button data-ml-camera="'+k+'">'+s+'</button>').join("")+
@@ -347,7 +347,7 @@ class ModelRoom {
     this.note("");
     q("#mlCases").value=k;
     q("#mlDeck").hidden=true;q("#mlBusy").hidden=false;
-    q("#mlBusy span").textContent="读取同一快照的模型输入与轨迹";
+    q("#mlBusy span").textContent="正在读取模型当时看到的画面和机器人走过的轨迹";
     for(const b of this.qa("[data-ml-chapter]")){
       b.classList.toggle("active",b.dataset.mlChapter===k);
       b.setAttribute("aria-pressed",b.dataset.mlChapter===k);
@@ -414,7 +414,7 @@ class ModelRoom {
     }catch(e){
       if(this.epoch!==epoch||stamp!==this.revision)return;
       if(!this.lite){
-        this.note("当前浏览器无法打开三维视图，已使用相同轨迹的二维视图。");
+        this.note("这里无法显示三维画面，已经切换到同一段动作的二维视图。");
         this.lite=true;return this.build(stamp);
       }
       throw e;
@@ -532,10 +532,10 @@ class ModelRoom {
     }else{
       l.className="mlVerdict";
       if(this.identicalMotion){
-        l.innerHTML='<b>轨迹重合</b><span>复测读到的位置没有变化。两路作了不同决定，后续姿态逐帧相同。</span>';
+        l.innerHTML='<b>轨迹重合</b><span>又测了一次，杯子的位置没变。两边选的动作不同，机器人接下来的每一帧却都一样。</span>';
         return;
       }
-      l.innerHTML='<b>'+(same?"本次同选":"同步对照")+'</b><span>'+(same?"两种方式选择了相同动作。可以换一个 A 路策略，或到下方核对模型分数。":this.lite?"两路共用决定前的全部状态。拖动时间线，或点击「看分歧」比较动作。":"两路共用决定前的全部状态。拖动视角，或点击「看分歧」比较动作。")+'</span>';
+      l.innerHTML='<b>'+(same?"动作相同":"同步对照")+'</b><span>'+(same?"A 和 B 选了同一个动作。换一条 A 的规则再试，或往下看模型给每个动作的分数。":this.lite?"做决定前，A 和 B 看到的情况完全一样。拖动时间线，或点「看分歧」比较动作。":"做决定前，A 和 B 的情况完全一样。拖动画面换个角度，或点「看分歧」比较动作。")+'</span>';
     }
   }
   paint(t,reset=false){

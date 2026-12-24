@@ -2,7 +2,9 @@
 
 **Author ZZH** · [简体中文](intervention.zh-CN.md) · [Home](../README.md) · [Earlier force pilot](results.md) · [Training plan](training.md)
 
-At frame 72 the Panda can descend using its old cup measurement or scan again. **Predicting a surprising event and predicting whether another scan will help are different tasks.** Here a small neural network learns the difference between the two measured outcomes. It chooses one high-level action. The original MuJoCo controller still plans the motion, closes the gripper, transfers the cup and closes the door.
+At frame 72, Panda can reach for the last cup position or look again. A large prediction error tells us that something changed. Would a new measurement improve the outcome enough to justify the extra check?
+
+We try both actions from the same MuJoCo state and score each result. A small neural network learns to predict the difference between the two scores. It makes this one choice. The original controller plans the motion, closes the gripper, moves the cup and shuts the door.
 
 ## Run a paired study
 
@@ -94,7 +96,6 @@ The reference runs used MuJoCo 3.3.7, NumPy 2.2.6 for physics and PyTorch 2.9.1 
 
 Each CPU monitor update including a depth read took a median 1.07 ms and a 95th percentile of 1.58 ms. One of 29,376 updates exceeded the 40 ms period. A first rescan took a median 1.35 ms in the control function. The joint value MLP took about 0.088 ms per call. These measurements exclude startup, branch rollouts and the rest of the control loop. They do not measure end-to-end robot performance.
 
-
 ## Does broader force coverage help?
 
 After seeing the first panel's failures, we started a [separate experiment](../easyembodied/intervention/coverage.py). It uses new families, a separate split lock and independently fitted models. It does not modify the first study. Run the following in the same shell.
@@ -126,7 +127,6 @@ The declared comparison is `varied/joint` minus `grid/joint` on 576 fresh positi
 **Randomizing the force did not improve average utility in this comparison.** It fixed seven failures and introduced seven others. One failure persisted. Rescans increased by 63 and mean utility changed by −0.00068 [−0.01481, +0.01521]. The simple original JEPA rule retained all successes at the cost of more rescans. Reconsidering the cutoff from training data saved 83 rescans but lost one success. The comparison depends on the stated prices.
 
 Both curricula selected seed 29 by validation utility. Its test results were the weakest among the three joint checkpoints for each curriculum. Success counts in seed order 17, 29, 43 were 573, 568, 572 for grid and 575, 568, 572 for varied. We kept the validation picks. More independent validation layouts and explicit calibration of rescue scores are reasonable follow-ups. A future comparison needs fresh families. These studies only cover simulated cup locations in a single workcell.
-
 
 ## Reproduction checks and limits
 

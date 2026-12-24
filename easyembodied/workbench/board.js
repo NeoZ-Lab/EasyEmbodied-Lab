@@ -9,7 +9,7 @@ const ui={
  piano:["G1 piano","G1 钢琴"],panda:["Panda grasp","Panda 抓杯"],study:["Evidence","实测结果"],
  gru:["GRU · 8 frames","GRU · 8 帧"],mlp:["MLP · 1 frame","MLP · 单帧"],score_gru:["GRU · score only","GRU · 仅读谱"],
  clock:["GRU-17 + clock","GRU-17 + 时钟"],rule:["GRU-17 + contact / time","GRU-17 + 触键与时钟"],
- rule_keep:["Contact rule · keep","触键规则 · 保留"],rule_release:["Contact rule · release","触键规则 · 松开"],
+ rule_keep:["Contact + clock · keep","触键与时钟 · 保留"],rule_release:["Contact + clock · release","触键与时钟 · 松开"],
  clock_keep:["Clock · keep","时钟规则 · 保留"],clock_release:["Clock · release","时钟规则 · 松开"],
  ppo:["GRU-17 + PPO","GRU-17 + PPO"],gru17:["GRU-17 · fixed","固定 GRU-17"],ppo_keep:["PPO · keep","PPO · 保留"],ppo_release:["PPO · release","PPO · 松开"],
  dropped:["PPO · lost command","PPO · 丢指令"],blocked:["PPO · jam","PPO · 阻塞"],
@@ -22,9 +22,9 @@ const ui={
  pair:["Value · drift + JEPA","价值 · 位移 + JEPA"],visual:["Drift > 8 mm","位移超过 8 mm"],
  threshold:["JEPA > 1×","JEPA 超过 1 倍"],reuse:["Reuse","沿用旧杯位"],inspect:["Rescan","复测杯位"],
  amma:["AMMA · depth","AMMA · 深度"],amma_pair:["AMMA · drift","AMMA · 位移"],
- cut_jepa:["Calibrated JEPA","标定 JEPA"],L:["Local action","本地动作"],J:["JEPA + learned value","JEPA + 价值头"],T:["JEPA + threshold","JEPA + 阈值"],
- failure:["Failure case","看失败例"],gate:["Adaptive call","按需调度"],planned:["Planner call","规划调度"],repeat:["Repeated note","重复音"],other:["Second phrase","另一乐句"],
- agreed:["Use the timely consensus","采纳按时到达的一致票"],conflict:["Split vote","分票"],tie:["Tied ballot","平票"],invalid:["Invalid reply","无效答复"],
+ cut_jepa:["Calibrated JEPA","校准后的 JEPA"],L:["Local choice","本地选择"],J:["JEPA + learned value","JEPA + 收益预测"],T:["JEPA + threshold","JEPA + 阈值"],
+ failure:["Failure case","看一次失败"],gate:["Adaptive call","按需调用"],planned:["Saved plan","已存计划"],repeat:["Repeated note","重复音"],other:["Second phrase","另一乐句"],
+ agreed:["Both votes arrived in time and agreed","两票一致，按时采纳"],conflict:["Votes differed","两次答案不同"],tie:["Tied scores","得分相同"],invalid:["Invalid reply","答复无效"],
  pay:["Gain exceeds price","预计收益超过成本"],save:["Keep local choice","保留本地判断"],expired:["Deadline missed","超时，保留本地判断"],
  wide:["3D overview","三维全景"],close:["Near field","近景"],top:["Overhead","俯视"],diagram:["Sensor view","传感器视图"],
 };
@@ -69,18 +69,18 @@ function clean(){
 function intro(){
   if(task==="study"&&catalog.study.charts){
     $("#intro").innerHTML=`<div><h1>${t("Compare simulation results","仿真实验对照")}</h1>
-      <p>${t("Choose a study and a metric. Click a bar to change the reference. These are measured summaries. No model runs in this view.",
-      "选择实验和指标，点击任意条形切换比较基准。这里展示实测汇总，不会调用模型。")}</p></div>`+
-      tag(t("Recorded · simulation","已记录 · 仅仿真"));
+      <p>${t("Pick a study and a metric, then click a bar to compare the rest with it. The chart uses recorded results. No models run here.",
+      "先选实验和指标，再点图中的一行，其他行就会显示和它相差多少。图表使用已记录的结果，不会调用模型。")}</p></div>`+
+      tag(t("Simulation results","仿真实验记录"));
     return;
   }
   const data={
     piano:[t("Can the robot get back on beat?","错过一个音，还能跟上节拍吗？"),
-      t("Two policies play the same 16 notes. Trace a late key back to its command.","两条策略弹奏同一段 16 音短曲。找到迟到的琴键，查看触发它的按键指令。")],
-    panda:[t("Is a second look worth it?","要为这次抓杯再看一眼吗？"),
-      t("One decision just before descent. Compare each choice with the other physical branch from the same snapshot.","下降前只做一次决定。从同一快照运行两个物理分支，比较实际效果和干预代价。")],
-    study:[t("What changed in the paired trials?","配对实验里哪些结果发生了变化？"),
-      t("Frozen policies, paired starts and measured outcomes. A repeated run is still the same starting condition.","固定策略并按初态配对，保留失败和不确定性。重复运行不重复计数。")]
+      t("Both policies play the same 16 notes. If a note starts late, check when the controller asked for it.","让两套策略弹同样的 16 个音。如果有个音晚了，看看控制器是什么时候发出指令的。")],
+    panda:[t("Should the arm check the cup position again?","抓杯子之前，要再看一眼吗？"),
+      t("Start just before the arm descends. Try both choices and compare the outcome and time taken.","从机械臂即将落下的那一刻开始，两种选择各试一次。看看哪次能抓稳，又各花了多久。")],
+    study:[t("How did the policies compare?","从同一个起点出发，哪种做法更好？"),
+      t("Each policy faced the same starting conditions. Repeating a trial leaves the number of distinct starts unchanged.","各策略面对相同的起始条件。同一局重复跑几遍，仍然只算一个起点。")]
   }[task];
   const source=task==="study"?t("Recorded study","实测记录"):stored?t("Recorded simulation","仿真实录"):t("New MuJoCo run","现场运行 MuJoCo");
   $("#intro").innerHTML=`<div><h1>${data[0]}</h1><p>${data[1]}</p></div><div class="tags">${tag(source,task==="study"||stored?"":"ok")}${task==="study"?"":tag("25 Hz")}</div>`;
@@ -404,22 +404,22 @@ function pianoTrace(s,f){
   }).join("");
   const ppo=s.method==="ppo",g=f.gate;
   const control=s.method==="clock"||s.method==="rule";
-  const rule=control?(s.method==="clock"?t("Cancel at phase 2 or later.","第 2 帧偏移起取消补按。"):
-    t("Cancel after a contact or if phase exceeds 2.","本格已触键或帧偏移大于 2 时取消补按。"))+
+  const rule=control?(s.method==="clock"?t("Cancel retries from the second tick after the scheduled press.","到了计划按键后的第 2 帧，就取消补按。"):
+    t("Cancel retries once the key has gone down or more than 2 ticks have passed.","如果已经触键，或距计划按键时刻超过 2 帧，就取消补按。"))+
     (g?" "+t("Phase ","帧偏移 ")+g.phase+" → "+L(src):""):"";
   const choice=g?t(g.seen?"Contact seen":"No contact yet",g.seen?"本格已触键":"尚未触键")+" · "+t("P(release)","取消概率")+" "+fmt(g.release_probability,4)+" → "+L(f.source):
-    src==="ppo_release"?t("An earlier PPO decision is still holding this key up.","本格前面的 PPO 决定仍在抑制重复按键。"):
+    src==="ppo_release"?t("PPO already chose to skip another press on this note.","PPO 之前已经决定这个音不再补按。"):
     t("GRU-17 proposes presses. PPO only decides on a possible retry.","固定 GRU-17 提议按键，出现补按机会时 PPO 才会决定。");
   const logit=f.scores?(ppo||control?"GRU-17 · ":"")+t("Press scores","按键分数")+" ≥ "+fmt(s.threshold,2):t("Binary request","二值按键");
   return `<div class="row"><h3>${L(src)}</h3><span class="micro">${signal}　${f.ms==null?"":fmt(f.ms,3)+" ms"}</span></div>
     <p class="micro">${t("Target","目标音")} ${i==null?"—":notes[i]+"5"}　·　${logit}</p>
     <div class="mini">${prob}</div>
     <p class="micro">${control?esc(rule):ppo?esc(choice):src==="release_guard"?t("The GRU held the repeated key. The rule released it for the next beat.","GRU 请求继续按住重复琴键，规则在换拍前将它松开。"):s.muted?t("Physical feedback replaced by its training mean. The previous command is still known.","以训练均值替代物理反馈，保留上一拍的请求。"):src==="queue"?t("Taken from the last ACT chunk. No new network call.","取自上一次 ACT 动作块，本帧未重新推理。"):
-      s.method==="score_gru"||s.method==="score"?t("Score and clock only. No physical feedback.","只读谱面和时钟，不读取物理反馈。"):
-      s.model?t("The low-level PD controller still moves the fingers.","低层仍由 PD 控制器驱动手指。"):t("The controller selects presses without a learned policy.","规则控制器自行选择要按的键。")}</p>`;
+      s.method==="score_gru"||s.method==="score"?t("This policy reads the score and the clock. It cannot feel the keys.","这条策略只看乐谱和时间，不知道琴键有没有被按下。"):
+      s.model?t("A PD controller moves the fingers in response to the request.","模型选好要按的键，再由 PD 控制器带动手指。"):t("A rule chooses which keys to press.","按哪个键由规则决定。")}</p>`;
 }
 function graph(d){
-  if(!d.queried)return `<p class="micro">${t("No prediction call. No residuals to display.","没有调用预测器，本路没有误差曲线。")}</p>`;
+  if(!d.queried)return `<p class="micro">${t("This policy skipped the predictor, so there’s no error curve.","这次没有调用预测模型，所以没有误差曲线。")}</p>`;
   const vals=d.signals.map(s=>s.ratio),max=Math.max(1.2,...vals)*1.07,pt=v=>50-46*v/max;
   return `<svg class="signal" viewBox="0 0 380 54" preserveAspectRatio="none" role="img" aria-label="State-JEPA"><path d="M0 ${pt(1)}H380" stroke="#c37136" stroke-dasharray="5 3"/>
   <polyline fill="none" stroke="currentColor" stroke-width="2" points="${vals.map((v,j)=>j*380/(vals.length-1)+","+pt(v)).join(" ")}"/></svg>
@@ -488,14 +488,14 @@ function raw(){
     observation:isMusic()?undefined:sensors,lanes:values});
 }
 function guidance(){
-  const notes=t("Digits 0–4 are C5 through G5. Change a note in the strip or edit all 16 digits. The block affects both controllers equally. The timeline shows physical key contacts.",
-    "0–4 对应 C5 到 G5。可以点上方每个格子换音，也可以改整段 16 位曲谱。两路都受相同阻塞。时间轴显示实际琴键触发。");
-  const learn=isMusic()&&run.sides.some(s=>s.method==="ppo")?t(" The seed for PPO selects its actor. The GRU-17 base stays fixed. Drop +2 removes one command two control ticks after the scheduled press."," 种子控制 PPO 的权重，底层按键模型固定为 GRU-17。「丢帧 +2」在计划按键后两个控制步移除一次命令。"):"";
-  const guide=stored?t("This file replays a completed run. Use the Python workbench for new simulations.","此文件回放一次已完成的实验。如需更改设置重新仿真，请启动 Python 工作台。"):
-    t("Changing a policy runs a new pair. Play and scrubbing revisit the completed simulation.","切换策略会重新仿真两路。播放和拖动时间轴查看刚才完成的仿真。");
-  const cup=t("The two wrist views predate the decision. An overhead depth sensor measured ","决定前的两张腕图已经有延迟。另一台俯视深度相机测得杯面位移 ")+
-      fmt(run.observation?.displacement_mm,2)+t(" mm of cup drift. ΔU is the utility of rescanning minus reusing. A positive value favors a rescan. The Flash prior is recorded. Each scheduler starts with one available call. No network or Fast-RUA request.",
-      " 毫米。ΔU 为复测效用减去沿用效用，正值支持复测。Flash 使用已存预案。每次调度从一次可用额度开始。此处不联网，也不调用 Fast-RUA。");
+  const notes=t("Digits 0–4 stand for C5 through G5. Click a note or edit all 16 digits. Both sides face the same disturbance. The timeline shows when each key actually went down.",
+    "数字 0–4 对应 C5 到 G5。可以点格子换一个音，也可以直接编辑 16 个数字。两边遇到的干扰一样，时间轴标出了琴键实际按下的时刻。");
+  const learn=isMusic()&&run.sides.some(s=>s.method==="ppo")?t(" The seed selects the PPO policy. The underlying GRU-17 stays the same. Drop +2 removes one command two ticks after the scheduled press."," 切换训练种子会换一套 PPO 权重，底层仍用同一个 GRU-17。「丢帧 +2」会在计划按键后的第 2 帧丢掉一条指令。"):"";
+  const guide=stored?t("This page replays a saved run. Open the Python workbench to change a setting and simulate it again.","这里回放的是已完成的仿真。想改个参数重新跑，可以打开 Python 工作台。"):
+    t("Switch policies to run the comparison again. Use Play or drag the timeline to review the last run.","换一个策略，两边都会重新跑。点击播放或拖动时间轴，可以回看刚才的动作。");
+  const cup=t("Both wrist images were taken earlier. A depth camera above the table recorded ","腕部相机的两张照片都是之前拍的。桌子上方的深度相机测得杯面移动了 ")+
+      fmt(run.observation?.displacement_mm,2)+t(" mm of movement. ΔU is the score for checking again minus the score for using the old position. A positive value favors checking. Each scheduler has one call here. The Flash plan was saved earlier. This page uses neither a remote API nor Fast-RUA.",
+      " 毫米。用重新测量的得分减去沿用旧位置的得分，就得到 ΔU。大于零时，复测更划算。每个调度器在这一局都能调用一次预测模型。Flash 计划已提前保存，这里不会联网或调用 Fast-RUA。");
   const cams=isMusic()?"":`<div class="cams">${run.observation.wrist_age.map(age=>`<figure><canvas></canvas><figcaption>−${age*40} ms</figcaption></figure>`).join("")}</div>`;
   $("#explain").innerHTML=`<article class="paper"><div class="row"><h2>${t("Read the experiment","如何读这次实验")}</h2><code>${t("Paired","配对")} · ${run.fingerprint.slice(0,14)}</code></div>
    <div class="explain">${cams}<p>${isMusic()&&!stored?notes:isMusic()?t("One hand, five keys. Inspect the measured key onsets.","单手五键。查看实测起音。"):cup}${learn} ${guide}</p></div>
@@ -537,7 +537,7 @@ function receipts(records){
       <p>${answers}　${r.votes.map(x=>fmt(100*x,1)+"%").join(" / ")}</p>
       <div class="micro">${t("Menu probabilities do not predict grasp success.","选项偏好不能当成抓取成功率。")}</div></section>
     <section><h3>${t("Executed","实际执行")} · ${act(r.executed)}</h3>
-      <p>${accepted?t("RUA agreed in time","双序及时达成一致"):L(r.reason)}</p>
+      <p>${accepted?t("Both votes agreed before the deadline","两次回答相同，都在时限内返回"):L(r.reason)}</p>
       <div class="micro">${t("Adaptive arm","自适应组")} · ${L(r.adaptive)} · ${t("Expected gain","预计收益")} ${signed(r.adaptive_gain)}</div></section></div>
     <div class="what"><label for="allow">${t("Try another deadline · hypothetical","假设改变截止时间")} <output id="deadline"></output></label>
        <input type="range" id="allow" min="0" max="${Math.ceil(max)}" value="${r.deadline}" step="1">
@@ -551,7 +551,7 @@ function receipts(records){
     const due=+probe.value;
     const could=yes&&r.received<=due;
     $("#deadline").textContent=due+" ms";
-    $("#whatif").textContent=t("Using the saved reply and the same two physical outcomes, the hypothetical choice is ","只用已存答复与两条实测物理轨迹推算，假设选择为 ")+act(could?r.verdict:r.local)+" · "+
+    $("#whatif").textContent=t("With this time limit, the saved reply and recorded outcomes give ","把时限改成这样，根据已有答复和两次仿真的结果，机器人会选 ")+act(could?r.verdict:r.local)+" · "+
       (could?t("advisor","咨询结果"):t("local action","本地建议"))+" · "+t("No new inference or simulation.","未重新推理或仿真。");
   };
   $("#late").onclick=()=>{probe.value=Math.ceil(r.received);probe.oninput()};
@@ -562,15 +562,15 @@ function receipts(records){
 function lessonLink(key){
   const name=catalog.lessons?.[key];
   const map={
-    jepa:t("Compare four frames with one repeated frame","比较四帧视频和重复的单帧"),
-    forecast:t("Predict the next 480 ms before revealing the outcome","亲手预测 480 毫秒后的杯面位置"),
+    jepa:t("Compare four frames with four copies of the last one","比较四帧画面和重复四次的末帧"),
+    forecast:t("Guess where the cup will be in 480 ms","猜猜 480 毫秒后杯子在哪"),
     vla_inputs:t("Remove a camera or change the instruction","遮住一台相机或换一条指令"),
     rua_lab:t("Reverse the two choices and inspect both ballots","调换选项，查看两轮投票"),
-    vla:t("Scrub through the first different command","逐步查看首条不同的指令"),
+    vla:t("Find the first command that changed","找出第一条不同的指令"),
     piano_rl:t("Trace the retry decision","查看 PPO 是否允许补按"),
-    amma:t("Try an adaptive decision","试一例按需调度"),
-    planner:t("Compare the selected plan with local control","用入选计划对比本地控制"),
-    rua_cal:t("Inspect the threshold and compare rescan decisions","检查阈值与复测决策"),
+    amma:t("See why the controller asked JEPA","这次为什么要问 JEPA？"),
+    planner:t("Try the saved plan alongside local control","把已存计划和本地策略放在一起试"),
+    rua_cal:t("Change the threshold and see when the arm checks again","调一下阈值，看机械臂什么时候会复测"),
     pi:t("Compare two checkpoints or mask a camera","对照两套权重，或遮挡相机"),
   };
   let url=name?name+"?lang="+lang:"";
@@ -606,7 +606,7 @@ function downloads(){
   const code=t("Code","源码"),data=t("Evidence","实测证据");
   const sets=order.filter(k=>p[k+"-source.zip"]);
   const groups=catalog.study?.groups||{};
-  box.innerHTML=`<h2>${t("Take the lab with you","带走这组实验")}</h2>
+  box.innerHTML=`<h2>${t("Download the experiments","下载实验文件")}</h2>
    <p>${t("Unpack one evidence ZIP and open OPEN.html to explore the recorded study. For a numerical check, unpack the matching source into the same folder and follow START.md. Fresh runs need separate models and assets.","单独解压一份实测证据，打开 OPEN.html 即可探索实验记录。需要复算时，将配套源码解压到同一目录，按照 START.md 操作。重新运行需另备模型和仿真资产。")}</p>
    <div class="lesson">${linkToFile("EasyEmbodied-Lab-demos.zip",t("Offline demos","离线演示"))}${linkToFile("EasyEmbodied-Lab-policies.zip",t("CPU policies","CPU 策略"))}</div>
    ${sets.map(k=>`<div class="archive"><b>${esc(groups[k]?t(...groups[k].title):k)}</b>${linkToFile(k+"-source.zip",code)}${linkToFile(k+"-evidence.zip",data)}</div>`).join("")}

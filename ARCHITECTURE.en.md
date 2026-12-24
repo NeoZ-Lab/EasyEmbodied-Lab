@@ -2,15 +2,19 @@
 
 **Author ZZH** · [简体中文](ARCHITECTURE.md) · [Start here](README.md) · [Model guide and results](MODEL_GUIDE.en.md) · [Studio guide](docs/studio.md)
 
-EasyEmbodied Lab studies decisions in simulation. Sections 1 and 2 describe runnable code and its dependencies. Sections 3 and 4 propose a shared interface. Section 5 separates recorded results from experiments to test them. The final sections cover reproducibility, additional tasks and the limits of simulation.
+To add a grasp rule, first find out what the robot can see when it chooses an action and which controller moves the arm afterward.
 
-## Current implementation decision
+Sections 1 and 2 describe the working code and dependencies. Sections 3 and 4 preserve the earlier interface proposal. Section 5 distinguishes completed experiments from hypotheses still to test. The last sections cover reproduction, new tasks and the limits of simulation.
 
-The [ecosystem and reuse plan](docs/ecosystem.md) supersedes the packaging and interface sketches below. Start with LeRobot and LIBERO for research, First Lab for offline lessons, and the native Panda and piano controllers for physical counterfactuals. AMMA is optional. Keep model loading, standard datasets and evaluation with the upstream frameworks.
+## Where to start reading
 
-### What actually runs
+For the offline lessons, start with First Lab. To change how the robot moves, go to the Panda or G1 piano controller. LeRobot and LIBERO handle datasets, policy loading and standard evaluation. AMMA is a separate experiment you can leave out.
 
-Use [the runnable guide](docs/experiments.md) and [the measured support and limitations](docs/results.md) for current behavior. The shell entry is `python -m easyembodied`. [The CLI](easyembodied/__main__.py) loads a JSON preset and delegates to the existing task loop. Core selection, records, reports and the first lesson run with the standard library. There is no required planner or model service.
+Where the older sketches below differ from the implementation, follow the [current framework choices](docs/ecosystem.md).
+
+### How a command starts an experiment
+
+Run `python -m easyembodied`. The [command-line program](easyembodied/__main__.py) reads a JSON preset and calls the existing runner for that task. Selecting a policy, saving a run, building a report and taking the first lesson require only the Python standard library. No planner or model service is required. See [the commands](docs/experiments.md) and [what we tested](docs/results.md).
 
 | Binding | Controller or model | Decision interface | Limits |
 |---|---|---|---|
@@ -22,9 +26,17 @@ Use [the runnable guide](docs/experiments.md) and [the measured support and limi
 | [libero](easyembodied/smolvla.py) | [Pretrained SmolVLA](docs/lerobot-libero.md), upstream processors and `eval_policy` | Native Gymnasium wrapper at 20 Hz with a queued seven-dimensional relative action | Separate CPU environment. No local menu policy or recovery in the benchmark |
 | [External CartPole](examples/cartpole.py) | Two local baselines and an external feedback policy | `cart.push` at 50 Hz, native Gymnasium reset and step | Demonstrates extension through an explicit trusted file |
 
-[Task and Run](easyembodied/config.py) bind a task name, embodiment, native backend, action contract, control frequency, compatible methods, devices and validated parameters. The adapter lists available fields for that configuration. A local policy declares the compatible port, required inputs and frequency. `begin_episode()` clears optional local memory. JSON cannot name executable files. LeRobot policies keep their native interfaces. A new task can provide its own `TASK` through `--adapter`. The main dispatch never inspects robot type or model weights.
+[Task and Run](easyembodied/config.py) describe the task, robot, simulator, compatible methods, device and settings. Before a run, the program checks whether the policy can get the observations it needs, issue actions the robot understands and keep the controller’s schedule.
 
-[Records](easyembodied/records.py) preserve the observation, decision, source, chosen action, outcomes, optional time series and provenance. Comparisons operate on common cases. Keep aggregate metrics separate from verified trajectory identity. The [report](easyembodied/report.html) visualizes completed experiments. [Studio](docs/studio.md) supports live interaction. [The gallery](tools/gallery.py) indexes local reports. Dataset collection uses [native LeRobot writers](easyembodied/data.py), with a separate manifest for family assignment and pairing. A task that depends on a different simulator can leave these implementations untouched.
+The adapter lists the observations available in this configuration. A local policy declares its action port, inputs and update rate. `begin_episode()` clears any memory between trials. LeRobot policies use their native interfaces.
+
+To load a new task, use `--adapter` to point to a file that provides `TASK`. JSON cannot select executable files. The dispatcher doesn’t have to know individual robot models or load weights.
+
+The [run record](easyembodied/records.py) says what the robot observed, which model or rule decided, which action it chose and how the task ended. It also stores source file hashes and optional time series. Two policies can get the same success rate on different trials. To check a reproduction, compare each trajectory at the same start.
+
+Use the [report](easyembodied/report.html) for completed runs, [Studio](docs/studio.md) for live interaction and the [gallery](tools/gallery.py) to index local reports.
+
+The [LeRobot writer](easyembodied/data.py) saves demonstrations. A separate manifest groups related scores and identifies paired cases. You can reuse these tools with another simulator.
 
 ## 1. Trace one decision across three entry points
 
@@ -64,7 +76,7 @@ The [model guide](MODEL_GUIDE.en.md) walks through `shift-1`, where a split vote
 
 ## 3. Proposed architecture
 
-The diagram sketches a broader AMMA experiment. The [current scheduler](docs/amma.md) covers one grasp boundary, optional prediction and early advice. Online replanning, a shared actuator scheduler across tasks and hardware deployment remain open. The directory sketches below are historical.
+The diagram shows the broader AMMA proposal. The [current scheduler](docs/amma.md) handles one choice before a grasp. It can make a prediction on demand or request advice while the arm moves. Online replanning, sharing actuators across tasks and running on hardware still need testing. The directory examples below are from the earlier design.
 
 ```mermaid
 flowchart TD
@@ -93,7 +105,7 @@ flowchart TD
 
 **Information available to the policy.** Send only measurements available at decision time, permitted skills, task constraints and remaining budget. The evaluator retains outcomes, fault labels, case identifiers, random seeds, future frames and all-branch summaries. Match cached entries by their sensor inputs, model version, prompt, action order and calibration version. A case ID locates a recording in the viewer.
 
-**Optional components.** A vision-language-action model (VLA) can produce continuous action sequences. Fast-RUA selects a discrete skill from a fixed menu in the cup examples. JEPA predicts a future representation and yields an error only once the target observation arrives. A controller can also operate from a single sensor. Each record should indicate whether a component was absent, observing or influencing the action.
+You can run these components separately. A VLA can propose several continuous actions at once. In the grasp task, Fast-RUA picks one skill from a fixed list. JEPA predicts a future representation. The error becomes available when the corresponding observation arrives. A controller can also work from one sensor alone. Each record should tell you whether a model ran, whether the controller saw its output and whether it affected the action.
 
 **Where to separate responsibilities.** Keep the recorded implementation and checksums available for verification. Introduce an adapter around one existing task and test it on a second before extracting reusable code. The paths below are proposed locations, except for the existing `playground/` directory.
 

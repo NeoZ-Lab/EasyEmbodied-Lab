@@ -43,8 +43,27 @@ class StudyGuide(unittest.TestCase):
         for lang in ("en", "zh"):
             text = build_learning.markdown(data, lang)
             self.assertIn(route, text)
-            self.assertEqual(text.count("<details open>"), 1)
+            self.assertNotIn("<details open", text)
+            self.assertEqual(text.count("<details>"), 1 + len(data["stages"]))
             self.assertEqual(text.count("https://github.com/"), 100)
+
+    def test_readmes_show_experiments_and_collapse_lessons(self):
+        for name in ("README.md", "README.zh-CN.md"):
+            text = (ROOT / name).read_text(encoding="utf-8")
+            visible, _, rest = text.partition("<details>")
+            with self.subTest(name=name):
+                self.assertTrue(rest)
+                self.assertNotRegex(text, r"(?i)<details\b[^>]*\bopen\b")
+                for link in ("demo/index.html", "studies/index.html", "docs/vla-study",
+                             "docs/rua-calibration", "docs/jepa-forecast", "docs/piano-rl"):
+                    self.assertIn(link, visible)
+                self.assertIn("docs/media/videos/", visible)
+                for marker in ("first_lab/my_policy.py", "$easyembodied-lab",
+                               "python -m panda_lab fetch", "001 → 003"):
+                    before, found, _ = text.partition(marker)
+                    self.assertTrue(found, marker)
+                    self.assertGreater(before.count("<details>"), before.count("</details>"), marker)
+                self.assertEqual(text.count("<details>"), text.count("</details>"))
 
     def test_pages_require_no_external_scripts(self):
         for name in ("demo/index.html", "learning/index.html", "panda_lab/example.html", "vla_lab/analysis.html",

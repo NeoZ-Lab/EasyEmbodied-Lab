@@ -2,7 +2,9 @@
 
 **Author ZZH** · [简体中文](piano-setup.zh-CN.md) · [Home](../README.md)
 
-Run a fresh MuJoCo simulation of a standing G1 playing a 16-note phrase. The right hand stays over C5–G5. A policy requests five binary presses at 25 Hz. The existing PD controller moves the joints, and physical key travel determines when each note sounds. This example needs no GPU, API key, Studio server, private dataset or trained policy.
+G1 stands at a piano with its right hand over C5–G5. Run the 16-note phrase in MuJoCo and watch one key. A policy tells each finger to press or release 25 times a second. The PD controller moves the joints. A note starts only when the key travels far enough.
+
+You can run this on CPU without a trained policy, Studio server, private dataset or API key.
 
 ## Run on CPU
 

@@ -1,12 +1,16 @@
-# EasyEmbodied Lab · AMMA and the price of another prediction
+# EasyEmbodied Lab · When should a robot ask another model?
 
 **Author ZZH** · [简体中文](amma.zh-CN.md) · [Workbench](phase4.md) · [Panda value models](intervention.md)
 
-Adaptive Multi-Model Agent (AMMA) is an optional research method. Its first question is narrow. A grasp policy can act now, or spend part of a fixed budget on new model evidence. **Does that request change the decision enough to pay for itself?** On the primary panel the answer is inconclusive. The platform also runs [video prediction](jepa-study.md), [Fast-RUA input tests](rua-study.md) and [SmolVLA control](vla-study.md) independently.
+The arm has to decide whether to measure the cup position again. A small local model can already make that call. If a second model rarely changes the decision, how much time should we spend asking it?
+
+We call this experiment **Adaptive Multi-Model Agent (AMMA)**. In the main test the local policy and AMMA both succeeded 623 times in 624 trials. Asking for extra predictions saved a few measurements, but we couldn’t establish a net gain after accounting for their cost.
+
+AMMA is optional. The [video experiment](jepa-study.md), [Fast-RUA input tests](rua-study.md) and [SmolVLA control study](vla-study.md) all run on their own.
 
 ## Reproduce a local routing study
 
-First complete the full [paired Panda study](intervention.md). Keep `sim` and `root` in that shell. Each new run uses a fresh directory. No GPU or API is needed for this section. Preserve the association between `fit` and the results.
+Complete the [Panda comparison](intervention.md) first, including training and testing. Keep `sim` and `root` in that shell and use the `fit` directory from the same run. Choose a fresh output directory each time. This part runs on CPU and needs no API key.
 
 ```bash
 export CUDA_VISIBLE_DEVICES="" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
@@ -19,17 +23,23 @@ out=$(mktemp -d "$EMBODIED_DATA/amma.XXXXXXXX")
 
 [Configuration](../examples/amma.json) · [Fork](../easyembodied/amma/opportunity.py) · [Gate](../easyembodied/amma/routing.py) · [Verifier](../easyembodied/amma/verify.py)
 
-At tick 72 the robot receives the same observation in every condition. A cheap value network predicts ΔU, the utility of inspecting minus reusing. The selector can request the last 19 **realized** errors of a three-step State-JEPA forecast. The CPU re-encodes the causal history on demand and passes the uncapped peak to a second value network. Skipping that request runs no predictor. The [video encoder](jepa-study.md) is a separate experiment. Every branch uses the same saved high-level plan and the same controller. No VLA, online language model or RL policy is active in this comparison.
+At tick 72 every policy sees the same observations and gets the same choice. The first network estimates how much better the arm would score if it checked again instead of reaching for the old position. We call that difference ΔU.
 
-We seal the action before measuring both complete futures. Utility starts at one for success and zero for failure. We charge 0.004 per simulated second (64 seconds on failure), 0.025 for the initial rescan, 0.005 per realignment and 0.04 per violation. A State-JEPA request adds 0.001 plus 0.004 times the pooled median extra seconds on calibration, totaling 0.00100382742 here. These are assumed utility costs. The workbench displays each branch's physical utility before model fees. The tables here include fees.
+The scheduler then decides whether to call State-JEPA. If it does, the CPU uses only the history available at that point. It compares predictions made three steps earlier with the observations that have since arrived. A second network gets the largest of the last 19 errors, without clipping. If the scheduler skips the call, the predictor never runs.
 
-- Calibration uses 72 layouts (5000–5071), nine pushes each. Estimate the mean paired gain of following the extra model in each 2 mm displacement bin, with eight zero-gain pseudo-observations. An empty bin has zero estimated gain. Ask when the gain exceeds the fee.
-- Test on 48 disjoint layouts (5200–5247), 13 pushes each. Shuffle with seed 812 and form 156 consecutive groups of four. Each constrained policy gets a separate one-request allowance per group. No carry. `fixed` uses the first slot, `margin` the first absolute ΔU at or below the calibration 25th percentile, `adaptive` the first profitable slot. The always and never controls are unrestricted.
-- The timer covers the current selection, including any forecast. After 40 ms discard the additional advice. No local misses were observed. A synchronous Python call can overrun. This measures a retirement rule and offers no hard timing guarantee.
+All methods use the same saved high-level plan and controller. This comparison uses no VLA, remote language model or RL policy. We test the [video encoder](jepa-study.md) separately.
+
+We record the choice before running either action to completion. Then we run both from the same state. Success earns 1 point and failure earns 0. To calculate utility U, subtract 0.004 per simulated second, counting a failure as 64 seconds. The initial rescan costs 0.025, each realignment costs 0.005 and each violation costs 0.04.
+
+Calling State-JEPA costs another 0.001 plus 0.004 times the median extra seconds measured during calibration, or 0.00100382742 in this run. These charges are scoring assumptions. The workbench shows the score for one trial before model costs. The tables below include them.
+
+- **Calibration.** We tried nine pushes on each of 72 layouts (5000–5071). We grouped trials by how far the cup moved, in 2 mm intervals. Within each group we calculated the mean paired gain from using the extra prediction. We added eight hypothetical zero-gain observations to each group, so groups with no data start at zero. The scheduler asks only when the estimated gain exceeds the fee.
+- **Testing.** We held out 48 layouts (5200–5247) and tried 13 pushes each. A shuffle with seed 812 produced 156 groups of four. Each budgeted policy could make one call per group, with no carryover. `fixed` uses the first case. `margin` waits for the first case where absolute ΔU is at or below the calibration 25th percentile. `adaptive` waits for the first case where the expected gain covers more than the fee. The always and never controls have no cap.
+- **Timing.** We timed the decision, including any prediction it requested. The controller discards advice that takes more than 40 ms. None of the local calls missed that deadline here. A synchronous Python call can still block, so the time limit governs which replies we use. It cannot guarantee when the code will finish.
 
 ## Held-out routing results
 
-`surface` uses visible depth features and adds `joint` on request. `depth` uses only displacement magnitude and adds `pair`. ✓ counts successful episodes, ↻ counts initial rescans.
+Read `surface` as the visible depth features. A call adds JEPA to those inputs (`joint`). The `depth` rows start with displacement alone and add JEPA on demand (`pair`). ✓ counts completed tasks. ↻ counts checks before the first grasp.
 
 | | JEPA | ✓ / 624 | ↻ | Net U | p95 ms |
 |---|---:|---:|---:|---:|---:|
@@ -44,9 +54,13 @@ We seal the action before measuring both complete futures. Utility starts at one
 | depth_margin | 94 | 624 | 313 | 0.915105 | 1.034 |
 | depth_adaptive | 87 | 623 | 282 | 0.914503 | 0.976 |
 
-AMMA with depth features changed five actions relative to never requesting the model. Three fewer rescans offset most of the query fee. Mean ΔU was **−0.00000860**, with a paired layout-bootstrap 95% interval of **[−0.000230, +0.000261]**. It used 529 fewer requests than always asking. With only displacement the adaptive policy lost one success to the local baseline. Report both.
+With depth features available, AMMA used 529 fewer requests than asking every time. Compared with never asking, it changed five actions and avoided three rescans. Those savings nearly covered the cost of the extra predictions.
 
-`summary.json` includes earlier and unseen pushes plus 128 reordered replays. The optional [equal-count comparison](../easyembodied/amma/matched.py) reallocates exactly 95 or 87 recorded calls over 10,000 schedules. The depth-feature policy beat expected random allocation by 0.000382 U. The central 95% of replay gaps included zero. These replays measure sensitivity to allocation on a fixed stream and add no independent trials.
+Mean ΔU was **−0.00000860**. The paired 95% interval from resampling layouts was **[−0.000230, +0.000261]**. It spans zero. When the local model could see only displacement, the adaptive policy finished one fewer task than local control.
+
+You can check the familiar and unseen pushes separately in `summary.json`. It also reports 128 ways of reordering the cases. The [equal-count comparison](../easyembodied/amma/matched.py) asks whether AMMA picked good moments to call. It fixes the total at 95 or 87, depending on the inputs, and tries 10,000 random allocations.
+
+With depth features, AMMA scored 0.000382 U above the expected random allocation. The middle 95% of replay differences included zero. The runs all reuse the same cases. They tell us how much call timing matters on this stream, without adding any new physical trials.
 
 ## Can a local Fast-RUA finish in time?
 
@@ -58,15 +72,27 @@ CUDA_VISIBLE_DEVICES="${RUA_GPU:?}" "$sim" -B -m easyembodied.amma rua \
 "$sim" -B -S -m easyembodied.amma verify --fit "$fit" --out "$out/rua"
 ```
 
-On separate calibration and test panels of 16 layouts × six forces each, the request starts at tick 60. The input contains two wrist views (the older view was 39 ticks old on 36 test cases and 42 on 60, the newer view was 15 ticks old), the existing target estimate and the **then available** JEPA peak. The call gate uses observed drift. The model does not receive that extra drift measurement. The arm advances twelve steps at 25 Hz. At tick 72 we check identity, input digest, both reversed menus, strict agreement and a 480 ms wall-clock deadline. A tie, conflict, missing response or timeout keeps the local action. Adaptive and always-ask routes run separate physical forks. A skipped request does no advisor work.
+The arm keeps moving while Fast-RUA considers the two options. At tick 60 we send two wrist images, the last target estimate and the largest JEPA error available by then. The scheduler also reads the measured displacement. Fast-RUA never receives that extra number.
 
-**0/96** always-ask responses met the deadline. The median was 5,288 ms, p95 6,310 ms and peak allocation 10,489 MiB. Serial BF16 inference used the fallback kernels on a shared GPU. Eventual replies contained 37 ties, 15 disagreements and 44 strict votes for reuse. Local and adaptive both completed 96/96 with 40 rescans and 0.91616 U. Adaptive learned to make zero calls. Always asking retained the same physical result and paid 0.006 per request. Charging extra waiting and using eventual consensus on the measured branches gave 80/96 and 0.69780 U. That last row is retrospective. The committed action stays unchanged.
+Calibration and testing each use 16 different layouts with six pushes apiece. In the test set the older image was 39 ticks old in 36 cases and 42 ticks old in 60 cases. The newer one was always 15 ticks old.
+
+After 12 more ticks at 25 Hz, the controller has to decide. At tick 72 it checks the request ID, input digest, both option orders and the 480 ms wall-clock deadline. Both votes must have a clear winner and agree. Otherwise, including a missing or late reply, the arm follows the local policy. The adaptive and always-ask policies run separate simulations. When the scheduler skips a request, Fast-RUA does no work on that trial.
+
+**None of the 96 requests finished in time.** The median wait was 5,288 ms and p95 was 6,310 ms. We ran the two BF16 passes in sequence on a shared GPU using fallback kernels. Peak allocation was 10,489 MiB. When the replies eventually arrived, 37 pairs had a tie, 15 disagreed and 44 agreed to reuse the old position.
+
+The adaptive policy learned to make zero calls. It and the local policy both succeeded 96/96 times with 40 rescans and 0.91616 U. Asking every time gave the same physical results and cost another 0.006 per request.
+
+What if the arm had waited for an answer? We matched late agreements to the measured outcomes and charged for the extra wait. That gave 80/96 successes and 0.69780 U. This calculation leaves the actions actually taken unchanged.
 
 ## Precompute the expensive decision
 
-We designed this follow-up **after** the first routing panel. The [planner](../easyembodied/amma/plans.py) sees only aggregate gains in 12 contexts from 432 development cases, layouts 5000–5047. Cross drift bands below 5 mm, 5 to below 15 mm and at least 15 mm with four local ΔU bands ending at −0.02, 0, 0.05 and infinity. Within each band the upper bound is inclusive for ΔU. Each model sees both menu orders. L keeps the local action. J buys a fresh State-JEPA window and uses the learned value head. T buys a window and uses the earlier JEPA cutoff of 6.5508×. Disagreement or empty bins keep L.
+After seeing the first results, we tried preparing the expensive decisions before the arm moved. The [planner](../easyembodied/amma/plans.py) saw only aggregate gains from 432 development cases on layouts 5000–5047. We divided these into 12 groups. The three displacement ranges were below 5 mm, 5 to below 15 mm, and at least 15 mm. We split the local ΔU into four ranges at −0.02, 0 and 0.05, including the upper endpoint in each range.
 
-The prompt supplies the rule explicitly. Divide each total gain by count plus eight and subtract the query fee. **A deterministic table can do this calculation without any API.** We compare against that table. We rank the five Qwen text endpoints available in this gateway on 216 further development examples (5048–5071), averaging utility over both sensor settings. A candidate needs valid plans in both directions for both settings. We locked the chosen Qwen before measuring any new test layout. The baseline was DeepSeek V4.1 Flash. These IDs are the gateway's reported model aliases.
+For each group we presented the choices in both orders. **L** keeps the local choice. **J** runs State-JEPA and asks the trained value model. **T** runs the same predictor and uses the previously calibrated 6.5508× cutoff. If the answers differ or the group is empty, the controller keeps L.
+
+The prompt already tells the model how to calculate the score. Divide each group’s total gain by the number of cases plus eight, then subtract the cost of a call. A local table can do that arithmetic, so we included it as a baseline.
+
+The gateway offered five Qwen text models. We ranked them on 216 other development cases (5048–5071), using mean utility across the two sensor settings. A model qualified only if both orders gave valid plans in both settings. We picked the Qwen model before testing any new layout and used DeepSeek V4.1 Flash for comparison. The names in the table are aliases reported by the gateway.
 
 | Endpoint | Dev U | Full · L/J/T | Drift · L/J/T | Disputed bins / 24 |
 |---|---:|---|---|---:|
@@ -79,7 +105,11 @@ The prompt supplies the rule explicitly. Divide each total gain by count plus ei
 
 After the six one-shot format probes and before the 24 planning requests, we adjusted parsing uniformly to accept one empty thinking-template delimiter preceding the JSON. No attempts were repeated. Nonempty explanations and multiple arrays still failed validation. Probe choices did not enter ranking. A model revision from its probe was required. The current probe command uses that adjusted parser.
 
-Qwen3.8-27B led the eligible Qwen candidates by this criterion. It tied DeepSeek. This is a small structured decision task, with no claim about general language ability. The registered development ranking charges for JEPA calls and excludes the one-time planning expense. In a post-hoc check, spreading preparation across just 216 decisions per view puts Flash-Next (0.916526) ahead of 27B (0.916435). At 832 decisions 27B leads by just 0.00000212 on development. This sensitivity does not change the locked selection. The transfer table includes preparation. Qwen3-32B and 8B failed the response contract on the probe and all four attempts. Their recorded fallback rows retain the local action and still pay the planning costs. We exclude them from model comparisons.
+Under the rule we set before testing, Qwen3.8-27B finished first among the eligible Qwen models and tied DeepSeek. That ranking covers this structured task on this gateway.
+
+We charged for JEPA calls in the original ranking and left out the one-time cost of preparing a table. In a later check, spreading that cost over 216 decisions per sensor setting put Flash-Next (0.916526) ahead of 27B (0.916435). At 832 decisions, 27B led by only 0.00000212 on the development set. We kept the original model selection. The transfer results below include the preparation cost.
+
+Qwen3-32B and 8B failed the format check on the probe and on all four planning requests each. The fallback rows show the local actions that ran and include the failed request costs. They cannot tell us how well either model would have chosen an action.
 
 ### New layouts
 
@@ -95,7 +125,9 @@ Qwen3.8-27B led the eligible Qwen candidates by this criterion. It tied DeepSeek
 | Qwen3.8-Flash-Next | 819 / 111 / 349 / 0.896401 | 830 / 207 / 510 / 0.908484 |
 | Qwen2.5-14B | 827 / 0 / 389 / 0.906699 | 831 / 120 / 508 / 0.910398 |
 
-The primary follow-up with full features kept every local action. Qwen lost 0.000062 U to preparation. With only drift, the selected Qwen avoided 63 rescans with no change in success. Net ΔU versus local was +0.002006, paired 95% layout interval [+0.001589, +0.002424]. **The empirical rule and DeepSeek chose exactly the same actions as Qwen on the drift panel.** All three had operating U 0.910778 before plan preparation. The measured benefit is consistent with the routing calculation alone.
+With full depth features, the selected Qwen plan kept every local decision. Preparing the table reduced utility by 0.000062.
+
+When the arm knew only how far the cup had moved, the plan saved 63 rescans without losing a success. Net ΔU was +0.002006, with a paired 95% interval across layouts of [+0.001589, +0.002424]. **The local table, DeepSeek and Qwen chose the same action in every one of those cases.** Before preparation costs, each scored 0.910778. The scheduling rule alone can explain the gain.
 
 ### How stable was the choice?
 
@@ -110,7 +142,9 @@ python3 -B -S -m easyembodied.amma.sensitivity --cpu "$out/cpu" \
 
 ### Online timing check
 
-[Live code](../easyembodied/amma/live.py) used eight other opportunities from four layouts (6100–6103). Each endpoint received the same motion magnitude, image ages and current JEPA summary at tick 60. Both answered correctly formatted requests 8/8 times. **Neither delivered any usable answer by 480 ms.** Qwen3.8-27B p50/p95 were 1,791/8,502 ms. DeepSeek p50/p95 were 2,017/8,447 ms. The physical policy always kept the local action. Latency depends on network and service load. Eight observations are insufficient to rank providers.
+For the [live test](../easyembodied/amma/live.py) we used eight more cases on four layouts (6100–6103). At tick 60 both models got the displacement, the age of each wrist image and the JEPA summary. Each returned 8/8 valid replies. **None arrived within 480 ms.** The arm followed its local decision every time.
+
+Median and p95 latency were 1,791 and 8,502 ms for Qwen3.8-27B, and 2,017 and 8,447 ms for DeepSeek. Network and service load affect both. Eight trials can’t establish which provider is faster.
 
 ### Optional network procedure
 
@@ -129,8 +163,12 @@ plan_run live --allow-api
 plan_run verify
 ```
 
-For an existing study run only `plan_run verify` with matching paths. The verifier recompiles the stored plans, checks sources and frozen evidence, recomputes decisions, fees and paired statistics. Network replies and wall times cannot be regenerated exactly. This run made one catalog lookup and 46 generation attempts (6 format probes, 24 planning, 16 live). At most 24 live attempts are possible in the default design, depending on the selected candidate. There are no automatic retries. The prompts contain synthetic aggregates or numeric simulation cues only. Logs keep parsed choices, deployment identifiers, timing, token counts and hashes. No raw text, private reasoning, headers, images or credentials are needed.
+If you already have the run, set the paths and use only `plan_run verify`. It rebuilds the plans from saved replies, checks the source and the frozen records, then recomputes the decisions, fees and paired statistics. Calling the service again can give different replies and latencies.
+
+We queried the model catalog once, then made 46 generation attempts. These included 6 format probes, 24 planning requests and 16 live requests. The default design allows up to 24 live requests depending on which model qualifies. There are no automatic retries.
+
+The service receives only simulation summaries or numerical cues. Logs retain parsed choices, deployment IDs, timing, token counts and hashes. The client discards raw replies, reasoning text, headers, images and credentials.
 
 ## Reuse the evidence
 
-[Workbench instructions](phase4.md) cover `--gate`, `--plan` and `--study`. Try the adaptive and saved-plan examples, look at the local choice and check whether the second model changed what the arm did. Each interactive request starts with a fresh single allowance. Use the stream results above for budget comparisons. [The tests](../easyembodied/tests/test_planning.py) use fabricated protocol messages and no network.
+The [workbench](phase4.md) explains `--gate`, `--plan` and `--study`. Compare **Adaptive call** and **Saved plan** with the local recommendation. Find the command that changed after the second prediction. Each interactive example starts with one available call. Use the full study to compare budgets. The [tests](../easyembodied/tests/test_planning.py) use synthetic replies and run offline.

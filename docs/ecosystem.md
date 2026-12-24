@@ -4,9 +4,11 @@
 
 ## Decision for the first research environment
 
-Use LeRobot first for learning and LIBERO first for a standard manipulation benchmark. Keep the small record lesson usable without either package. Run the existing MuJoCo tasks through adapters until a replacement demonstrates the same physical behavior and offers a reason to switch. AMMA is an optional research direction. No lesson or benchmark depends on it. [Independent studies](phase4.md) use native inference, training and simulation. Their exported cards are for display only.
+We use LeRobot to load data and policies, and LIBERO to test manipulation. The first lesson needs neither. For Panda and piano, adapters call the existing MuJoCo controllers. Before switching controllers, we need a reason to switch and a test that checks whether the new controller reproduces the motion.
 
-This decision supersedes the original proposal for a separate model API, trainer, plugin directory and dataset format. The only common layer needed here is a local experiment selection, a few observation and action checks, and a comparison record. Each framework retains its own native lifecycle. The diagram shows ownership. Dashed lines are proposed work.
+You can use every baseline and lesson without AMMA. The [independent experiments](phase4.md) run their own training, simulation and inference code. The workbench reads the results for display.
+
+The first design proposed a model API, trainer, plugin directory and dataset format. The working version leaves those jobs with the existing frameworks. EasyEmbodied Lab selects the experiment, checks that the policy can read the observations and issue valid actions, and records enough to compare runs. Dashed lines in the diagram mark proposed work.
 
 ```mermaid
 flowchart TD

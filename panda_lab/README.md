@@ -2,7 +2,7 @@
 
 **From simulation basics to frontier research** · Author ZZH · [中文](#中文) · [Model comparison guide](../MODEL_GUIDE.en.md)
 
-The cup moved after the last wrist measurement. Should the arm reuse the old position or look again? Run both choices from one freshly simulated MuJoCo state. The experiment needs no display, GPU, API key or running server.
+After the wrist camera took a picture, the cup moved. Have the arm try both options from the same instant in MuJoCo. In one run it reaches for the old position. In the other it looks again. This works on CPU without a display, GPU, API key or server.
 
 ## Run your first pair
 
@@ -26,14 +26,14 @@ The destination is `$EMBODIED_DATA/playground/deps/menagerie/panda` when you set
 
 ## Read the result
 
-In `shift-1`, the simulation advances to frame 72 at 25 Hz. Both branches restore the same MuJoCo integration state, controller memory and force bias. The arm and cabinet keep moving under the original controller. Times include the shared 2.88 s before the decision.
+In the default case, `shift-1`, MuJoCo runs at 25 Hz up to frame 72. We save the physical state, the controller’s memory and the force bias. Before trying each option we restore all three. The original controller drives the rest of the task, including the cabinet door. Times include the first 2.88 s that both runs share.
 
 | Action | Target immediately after the choice in mm | Outcome | Final frame | Simulation time |
 |---|---|---|---:|---:|
 | `reuse` | 579.7, 226.4, 72.4 | Cup tips or falls | 136 | 5.44 s |
 | `inspect` | 580.4, 201.4, 72.4 | Cup placed, door closed and retreat checked | 436 | 17.44 s |
 
-**PASS** means the experiment reproduced both expected outcomes, including the failure. The program advances each branch through the physics engine. It loads no saved trajectory or video.
+**PASS** means you reproduced both results. One grasp is supposed to fail. MuJoCo calculates the motion frame by frame from the restored state. No video or saved path drives the robot.
 
 - **V4.1 Flash** chose `protect_progress` in two recorded menu orders. The local default is the same. The program reads those votes once per case and uses the local controller for motion.
 - **JEPA** runs locally on the CPU. A small predictor uses three sensor frames and an issued command to predict a representation three frames ahead. The largest error ratio over the last 19 frames is about 16.95× the calibrated threshold here. The recorded prompt capped it at 6×.
@@ -50,14 +50,14 @@ python -m unittest -v panda_lab.test_lab
 
 Compare `normal-1` with `shift-1` to isolate the tray disturbance. In `shift-447`, both Fast-RUA orders recommend the old position despite the alert. The combined policy accepts that vote and fails. JEPA alone picks the successful rescan. In JSON, inspect `cases[0].scores`, `votes`, `reason` and `paths`. Each pair of score tables is ordered forward, then reverse. The values do not estimate success probabilities.
 
-The 48 decisions use the same 24 seeds, 0–7 and 440–455, once with a stable cup (`normal`) and once with a moved cup (`shift`). Each decision produces two actual runs. JEPA and the combined policy select between those runs. The table counts successful episodes in this controlled set.
+We used 24 seeds, 0–7 and 440–455. Each seed gives one trial in which the cup stays put (`normal`) and one in which it moves (`shift`). At each of those 48 decision points we ran both actions. The table counts how often the action selected by each policy succeeded.
 
 | Condition | Reuse | Inspect | JEPA only | Combined |
 |---|---:|---:|---:|---:|
 | Stable, 24 | 24 | 24 | 24 | 24 |
 | Moved, 24 | 17 | 24 | 24 | 23 |
 
-These cases establish no advantage over always rescanning or using the threshold alone. They cover one simulated task. No physical robot was tested.
+For this one task, combining the models didn’t improve on checking every time or using the JEPA threshold alone. We ran these tests in simulation only.
 
 ## Test your own tray disturbance
 
@@ -92,7 +92,7 @@ Run `python tools/check.py --physics` from the root in the Panda environment. Th
 
 **从仿真入门到前沿实验** · 作者ZZH · [模型对照指南](../MODEL_GUIDE.md)
 
-杯子在腕部测量后移动了。机械臂该沿用旧位置还是再看一眼？本实验在 CPU 上从头运行 MuJoCo，保存同一物理快照，再分两路执行。不需要显卡、显示器、模型密钥或网页服务。
+腕部相机拍完照片，杯子才开始滑。用 CPU 跑一次 MuJoCo，把机械臂准备伸手那一刻的状态保存下来。一次让它直接抓，另一次让它先看一眼。整个过程不需要显卡、显示器、API 密钥或网页服务。
 
 ### 第一次运行
 
@@ -112,14 +112,14 @@ python -m panda_lab
 
 ### 读懂结果
 
-默认案例 `shift-1` 在第 72 帧暂停。两路恢复同一套物理状态、控制器记忆和力偏置。每秒 25 帧，用时包含决定前共同经历的 2.88 秒。
+默认案例 `shift-1` 在第 72 帧暂停。程序会记下仿真器的物理状态、控制器的记忆和力偏置。试每种抓法前，都把这三项恢复到同一时刻。仿真每秒走 25 帧，用时包含两次抓取在做决定前共同经历的 2.88 秒。
 
 | 动作 | 选择后的目标位置，单位毫米 | 结果 | 末帧 | 仿真时间 |
 |---|---|---|---:|---:|
 | `reuse` 沿用旧位置 | 579.7, 226.4, 72.4 | 杯子倾倒或掉落 | 136 | 5.44 秒 |
 | `inspect` 重新测量 | 580.4, 201.4, 72.4 | 放好杯子、关门并撤手复查 | 436 | 17.44 秒 |
 
-**PASS** 表示成功和失败两种预期结局都已复现。程序逐帧推进两条物理分支，不加载回放轨迹或视频。
+**看到 PASS 时，其中一次抓取应该是失败的。** 只有两种结果都和预期一致，才算复现成功。这里的动作由 MuJoCo 逐帧重算，没有播放录像，也没有让机器人照着已存轨迹走。
 
 - **V4.1 Flash** 在历史记录中按正反两种顺序都选了 `protect_progress`，与本地默认预案相同。具体运动由本地控制器执行。
 - **JEPA** 在 CPU 上实时计算。轻量预测器使用三帧传感器数据和已发出的指令，预测三帧后的状态表征。本例最近 19 帧的误差峰值约为标定阈值的 16.95 倍，历史提示中上限为 6 倍。
@@ -134,20 +134,22 @@ python -m panda_lab --all --workers 4 --strict
 python -m unittest -v panda_lab.test_lab
 ```
 
-先比较 `normal-1` 和 `shift-1`，观察同一种子下托盘扰动的影响。再看 `shift-447`，两序都错误地选择沿用旧位置，联动采纳建议后失败，单用 JEPA 反而成功。JSON 的 `cases[0]` 中，`scores` 按正序、倒序排列，`votes` 为建议，`reason` 为决策依据，`paths` 为分支结局。
+先看 `normal-1` 和 `shift-1`。种子相同，只改托盘受到的扰动。再看 `shift-447`。Fast-RUA 两次都建议按原位置抓，听了建议的机械臂失败了。只用 JEPA 的那次反而成功。
 
-种子 0–7 和 440–455 各跑稳定、移动两种条件，共 48 个决定、96 条真实续跑。JEPA 和联动方案从对应的两条分支中选择。下表为成功回合数。
+在 JSON 里打开 `cases[0]`。`scores` 先列原顺序的分数，再列倒序的分数。`votes` 是模型建议，`reason` 说明控制器为什么这么选，`paths` 记录选每个动作会得到什么结果。
+
+我们用了 24 个种子，编号为 0–7 和 440–455。每个种子测两次，一次杯子不动，一次杯子滑开。总共 48 个决定点，每个点都把两种动作分别跑完，所以有 96 次仿真结果。下表按各策略选中的动作统计成功次数。
 
 | 条件 | 沿用 | 复测 | 仅 JEPA | 联动 |
 |---|---:|---:|---:|---:|
 | 稳定 24 局 | 24 | 24 | 24 | 24 |
 | 移动 24 局 | 17 | 24 | 24 | 23 |
 
-这组仿真没有显示联动优于每次复测或单用阈值。测试仅覆盖一个任务，尚未在真机验证。
+在这个任务里，把两个模型一起用，成功率没有超过每次复测或只看 JEPA 阈值。我们还没用真机验证。
 
 ### 试试自己设置的托盘推力
 
-在本地打开 [example.html](example.html)，切到中文。文件包含下面第一条命令生成的 9 组分支，看报告无需仿真器。要重新计算，请先完成环境配置，给文件起一个没用过的名字，程序会拒绝覆盖已有文件。
+在本地打开 [example.html](example.html)，切到中文。这里有 9 组现成的对照，来自下面第一条命令，查看时无需安装仿真器。想换推力重跑，先按上面的步骤配好环境。输出文件要换个名字，程序不会覆盖已有结果。
 
 ```bash
 python -m panda_lab.explore --seed 19 --forces 0 0.1 0.25 0.4 0.5 0.75 0.95 1.06 1.5 --out trial.html

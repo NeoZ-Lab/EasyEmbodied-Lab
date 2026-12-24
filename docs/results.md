@@ -2,11 +2,11 @@
 
 **Author ZZH** · [简体中文](results.zh-CN.md) · [Home](../README.md) · [Run these examples](experiments.md) · [Next experiments](training.md)
 
-These first integration and reproducibility checks predate AMMA. The teaching cases and four LIBERO tasks were inspected during development. They cannot estimate performance on unseen tasks. See the [subsequent experiments](phase4.md) for trained policies, independent GPU studies and [optional model scheduling](amma.md).
+These checks came before AMMA. We used the teaching cases and four LIBERO tasks during development, so we can describe what happened here but can’t estimate success on unfamiliar tasks. See the [later studies](phase4.md) for trained policies, GPU experiments and [model scheduling](amma.md).
 
 ## 1. What did the predictor add to a grasp?
 
-On these 24 pairs a simple depth rule matched the JEPA threshold. **We found no success gain from the more complex selector.** Fast-RUA used recorded votes when the observation digest matched. The state predictor ran in Python during MuJoCo execution.
+On these 24 paired starts, the depth rule did as well as the JEPA threshold. Adding a more complex selector did not raise the success rate. The state predictor ran in Python during the MuJoCo simulation. We used recorded Fast-RUA votes only when the observation digest matched.
 
 | Policy | Cup still | Cup moved | Rescues / losses vs reuse on moved cups |
 |---|---:|---:|---:|
@@ -26,7 +26,9 @@ Reproduce with [the fixed Panda panel](../examples/panda-panel.json) and `python
 
 ### Does a larger prediction error justify another scan?
 
-We varied [tray force](../examples/panda-forces.json) from 0 to 1.5 N at nine levels per start. **At the same success count, the depth rule used 27 fewer scans than the JEPA threshold.** There were 12 independent resets with nine related conditions each. Every policy had the same two actions at tick 72. Inputs excluded the force, seed and branch results. Off, monitor and control had identical shared observations and physical outcomes case by case.
+We tried nine [tray forces](../examples/panda-forces.json) from 0 to 1.5 N at each of 12 new starts. Both methods succeeded 108 times. **The depth rule needed 27 fewer rescans than JEPA.** These are 12 independent starts with nine related conditions apiece.
+
+All policies chose between keeping the old position and measuring again at frame 72. They couldn’t see the force, seed or either outcome. The common observations and both simulated continuations matched case by case with JEPA off, monitoring or in control.
 
 | Selector | Success | Rescans | Rescued / lost vs reuse |
 |---|---:|---:|---:|
@@ -35,7 +37,9 @@ We varied [tray force](../examples/panda-forces.json) from 0 to 1.5 N at nine le
 | Visible surface moved more than 8 mm | 108/108 | 55 | 32 / 0 |
 | JEPA peak above 1, legacy or raw | 108/108 each | 82 each | 32 / 0 each |
 
-On `pulse-901-0.25`, the JEPA peak was 4.729 times its threshold while the visible surface moved just 3.08 mm. Both actions succeeded at tick 436. All 27 disagreements ended in success at the same tick for both branches. Their final physical state hashes matched in 24 cases and differed in three. Over the 76 joint successes, both selectors saved an average of 0.83 simulated seconds versus reuse. The experiment did not measure the cost of activating a sensor.
+Take `pulse-901-0.25`. The JEPA error peaked at 4.729 times its threshold, yet the cup surface moved just 3.08 mm. Both choices succeeded at frame 436.
+
+In all 27 cases where the methods disagreed, both choices finished on the same frame. The final state digests matched in 24 cases and differed in 3. In the 76 cases where either choice worked, both the depth rule and JEPA saved 0.83 simulated seconds on average compared with using the old position. We didn’t measure how long a separate camera would take to start.
 
 In Research, give each success 100 points, each failure zero and each scan a hypothetical 10-point penalty. Mean scores are 94.91 for depth and 92.41 for JEPA. Setting the penalty to zero gives both 100. No recorded votes matched any of the 108 cases, so `mixed` always fell back to JEPA. This panel cannot estimate the contribution of RUA. Reuse alone succeeded 0/12 times at 0.95 N and 5/12 at each of 1.06 N and 1.5 N. Risk did not increase monotonically with force. These development cases do not establish generalization.
 
@@ -69,7 +73,7 @@ A third pass used a separate environment installed offline from 124 local wheels
 
 **An action can exceed the declared range.** In 2,597 of 3,919 steps at least one command sent to [the LIBERO integration](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/sim/integrations/libero.py) was outside [−1, 1]. The gripper accounted for 2,593 steps, the vertical axis for five, with one overlap. Peak magnitude was 1.08714. Robosuite limits and scales motion inputs. The Panda gripper uses their sign. The trace retains the actual command. It cannot establish the magnitude of motor effort.
 
-The pinned demonstration dataset lists only a training split. All four evaluation instructions also occur in its task list. The episode under evaluation is a new simulation. Success here does not establish transfer to an unseen instruction or tell us which specific starts the checkpoint encountered during training.
+The pinned demonstration dataset lists only a training split. All four instructions are in its task table. We ran the episodes again in simulation, but we can’t infer which starts the pretrained policy saw or how it would respond to an unfamiliar instruction.
 
 ## 4. Can a user bring a method or a new task?
 

@@ -2,7 +2,9 @@
 
 Author ZZH · [简体中文](pi-study.zh-CN.md)
 
-Would replacing the checkpoint change the first five commands, the final outcome, or both? Run the released π₀.₅ and π₀.₅-JEPA policies on two native LIBERO Spatial bowl tasks. Repeat each start with the center of the front camera blocked for one simulated second. The study runs independently of AMMA. It uses the existing [worker](../worker.py), [policy controller](../policy.py) and [simulator](../sim.py). No monitor, teacher, fallback or resampling is active.
+How soon does a change of policy show up in the arm’s motion? We ran π₀.₅ and π₀.₅-JEPA on two LIBERO Spatial tasks that involve picking up a bowl. We compared the first five commands and the final result. Then we repeated each start with the middle of the front camera image obscured for one simulated second.
+
+Both policies use the same [worker](../worker.py), [controller](../policy.py) and [simulator](../sim.py). We ran without AMMA and turned off monitoring, the teacher model, fallback actions and resampling.
 
 ## Read the recorded comparison
 

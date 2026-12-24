@@ -14,14 +14,14 @@
   <span class="credit" data-t="Author ZZH|作者 ZZH"></span><button id="lang">中文</button>
 </div></header>
 <main class="wrap">
-<h1 data-t="Change an input. Predict both actions.|改变一个输入，比较两次预测"></h1>
-<p data-t="Pick a recorded LIBERO observation. The CPU computes two new 50-step predictions with identical sampling noise. Neither prediction moves the robot.|选择一帧 LIBERO 仿真记录。CPU 使用完全相同的采样噪声，重新预测两组 50 步动作。两组动作都不会驱动机器人。"></p>
+<h1 data-t="How does SmolVLA react to a different input?|换个输入，SmolVLA 会怎么做？"></h1>
+<p data-t="Choose a frame from a LIBERO run. The CPU predicts 50 steps for A and 50 for B using the same random noise. You can compare the commands here without moving the robot.|从 LIBERO 记录里选一帧。CPU 用同一份随机噪声，分别为 A 和 B 预测 50 步动作。这里可以比较指令，机器人不会跟着动。"></p>
 <div class="layout">
 <section>
 <fieldset id="inputs">
   <legend data-t="A · Original observation|A · 原始观测"></legend>
   <div class="pair">
-    <label><span data-t="Task and start|任务与初态"></span><select id="case"></select></label>
+    <label><span data-t="Task and starting state|任务和起点"></span><select id="case"></select></label>
     <label><span data-t="Control tick|控制时刻"></span><select id="tick"></select></label>
   </div>
   <div class="pair cams">
@@ -29,13 +29,13 @@
     <figure><img id="wrist" alt="Wrist" width="256" height="256"><figcaption data-t="Wrist|腕视"></figcaption></figure>
   </div>
   <p id="original" lang="en"></p>
-  <div class="sectionTitle" data-t="B · Your comparison|B · 你的对照"></div>
+  <div class="sectionTitle" data-t="B · What would you change?|B · 你想改什么？"></div>
   <label><span data-t="Instruction · English recommended|指令 · 建议用英文"></span><textarea id="prompt" spellcheck="false" rows="3" maxlength="160"></textarea></label>
   <div class="row quick">
     <button id="restore" data-t="Original|原指令"></button><button id="swap" data-t="Another task|换任务"></button><button id="clear" data-t="Empty|清空"></button><small id="counter"></small>
   </div>
-  <label><span data-t="Black out a view in B|对照组相机置黑"></span><select id="mask"></select></label>
-  <p class="hint" data-t="A always uses both original images. Masking sets the selected RGB pixels to zero. The camera slot stays present.|A 始终使用两张原图。置黑会将选中视角的 RGB 设为零，保留相机输入位置。"></p>
+  <label><span data-t="Which view should B lose?|在 B 里遮住哪台相机？"></span><select id="mask"></select></label>
+  <p class="hint" data-t="A keeps both original images. B still receives an image for each camera, but every RGB value in the masked view is zero.|A 始终看到两张原图。B 也会收到两张图，但被遮住的那张图所有 RGB 值都是零。"></p>
   <button id="run" data-t="Run A and B on CPU|在 CPU 上运行 A 和 B"></button>
 </fieldset>
 <p class="hint" id="status" role="status"></p>
@@ -43,28 +43,28 @@
 <section class="outputs">
   <h2 data-t="What did the model predict?|模型预测了什么？"></h2>
   <div id="intro">
-    <span id="badge" data-t="Waiting for a prediction|等待推理"></span>
+    <span id="badge" data-t="Ready to run|等你开始"></span>
     <h3 data-t="Try the wrist camera first|先试试腕部相机"></h3>
-    <p data-t="Keep the instruction and black out the wrist view in B. Will the gripper command stay on the same side of zero?|保留原指令，把 B 的腕视图设为全黑。夹爪指令还能保持相同的正负号吗？"></p>
+    <p data-t="Keep the instruction and mask the wrist camera on B. Will the gripper commands still have the same sign?|保留原指令，只遮住 B 的腕部相机。两边算出来的夹爪指令，正负号还一样吗？"></p>
     <div class="diagram">
       <div><strong class="green">A</strong><span data-t="Two views + original text|双视角 + 原始指令"></span></div>
       <div><strong class="blue">B</strong><span id="change"></span></div>
     </div>
     <p id="seed"></p>
-    <p class="hint" id="combined" hidden data-t="Two inputs changed together. Keep both images unchanged to isolate the text.|两类输入同时改变了。若只研究文字，请保留两路原图。"></p>
+    <p class="hint" id="combined" hidden data-t="You changed the text and a camera view. Restore both images to test the text alone.|你同时改了指令和相机画面。只想看文字的影响，请选「保留两路原图」。"></p>
     <button id="runNow" data-t="Predict on CPU|开始 CPU 推理"></button>
     <p class="hint" id="upperStatus"></p>
-    <p class="hint" data-t="The first click loads a local 450M-parameter checkpoint. Every click runs two fresh predictions. Editing inputs clears the previous result.|首次点击会加载约 4.5 亿参数的本地模型。每次点击都重新预测两次。编辑输入后会清除之前的结果。"></p>
+    <p class="hint" data-t="The first click loads a local model with about 450 million parameters. Each run recalculates both predictions. Editing an input clears the old result.|第一次运行要先加载本地模型，它有约 4.5 亿个参数。每次运行都会重新计算 A 和 B。改动输入后，上一次的结果会清空。"></p>
     <div class="stateBox">
       <strong data-t="Eight state values shared by A and B|A 和 B 共用的八维状态"></strong>
       <div id="stateValues"></div>
-      <p class="hint" data-t="These are the recorded robot inputs before normalization. They stay fixed even when both images are black.|这里展示归一化前的机器人状态。即使两路图像都置黑，模型仍会读到这八个数。"></p>
+      <p class="hint" data-t="These eight numbers describe the recorded robot state before normalization. The model still sees them even if you mask both cameras.|下面八个数是记录里的机器人状态，还没有做归一化。就算挡住两台相机，模型也能读到它们。"></p>
     </div>
   </div>
   <div id="result" hidden>
     <div class="numbers">
       <div><span data-t="First 10 · 7D MAE|前 10 步 · 七维 MAE"></span><strong id="mae"></strong></div>
-      <div><span data-t="Gripper flips|夹爪跨零"></span><strong id="flip"></strong></div>
+      <div><span data-t="Gripper flips|夹爪指令变号"></span><strong id="flip"></strong></div>
       <div><span data-t="Request time|请求耗时"></span><strong id="elapsed"></strong></div>
     </div>
     <div class="row legend">
@@ -75,9 +75,9 @@
     <canvas id="plot" role="img"></canvas>
     <label class="slider"><span id="current"></span><input type="range" min="1" max="50" step="1" value="1" id="step"></label>
     <div id="values"></div>
-    <p class="hint" data-t="The shaded first 10 form the default queue. The other 40 are usually discarded. No command is executed here.|阴影区前 10 步是默认队列，后 40 步通常会被丢弃。此处所有指令均未执行。"></p>
+    <p class="hint" data-t="The controller normally keeps the first 10 commands, shown in the shaded area, and discards the other 40. This page only compares predictions.|阴影里的前 10 步是控制器通常会保留的指令，后 40 步通常不用。这里仅比较预测，不执行动作。"></p>
     <div id="table"></div>
-    <p class="hint" data-t="MAE is the mean absolute change in command values. Arm MAE omits the seventh component. A flip switches between a positive and a nonpositive gripper command.|MAE 是指令数值的平均绝对差。机械臂 MAE 排除第七维。夹爪跨零按第七维在正值与非正值之间切换计数。"></p>
+    <p class="hint" data-t="MAE averages the absolute differences between A and B. Arm MAE uses the first six values. The seventh controls the gripper. We count a flip when it’s positive on one side and zero or negative on the other.|MAE 表示 A 和 B 的指令平均差了多少，计算时先取绝对值。机械臂 MAE 只看前六个数。第七个数控制夹爪，一边为正、另一边为零或负数，就算一次变号。"></p>
     <div class="meta"><p id="timing"></p><p id="tokens"></p><p id="caution"></p></div>
     <details><summary data-t="Trace this prediction|核对本次推理"></summary><div id="details"></div></details>
   </div>
@@ -85,8 +85,8 @@
 </div>
 <footer>
   <strong data-t="Where the inputs come from|输入来自哪里"></strong>
-  <p data-t="24 frames from eight simulated starts in the recorded LIBERO input study. Only the images, robot state, instruction and seed are reused. The CPU draws its own noise. A seed shared with the GPU recording does not imply identical samples.|输入来自 LIBERO 观测消融实验的 8 个仿真初态、24 帧记录。这里只复用图像、机器人状态、原指令和种子。CPU 独立采样，即使种子与 GPU 实录相同，噪声值也可能不同。"></p>
-  <p data-t="Predicted differences describe sensitivity. They do not establish motion, contact or task success. Keep private text out of the instruction.|预测差异只反映输入敏感度，无法证明发生了运动、接触或任务成功。请勿输入私密内容。"></p>
+  <p data-t="These 24 frames come from eight LIBERO starts. We reuse the images, robot state, instruction and seed. The CPU draws fresh noise. Even with the same seed it can differ from the original GPU sample.|这 24 帧来自 LIBERO 输入实验的 8 个起点。图像、机器人状态、指令和种子取自记录，噪声由 CPU 重新生成。种子相同，噪声也可能和原来在 GPU 上生成的不同。"></p>
+  <p data-t="To know whether the gripper touched the object or the task succeeded, you’d need to run the commands in simulation. Keep private information out of your prompt.|模型给出了动作，但要知道夹爪有没有碰到物体、任务有没有完成，还得在仿真里执行这些指令。请勿输入私密内容。"></p>
   <code id="source"></code>
 </footer>
 </main>

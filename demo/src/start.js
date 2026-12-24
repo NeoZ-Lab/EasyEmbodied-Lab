@@ -1,20 +1,15 @@
 const $ = s => document.querySelector(s);
 const words = {
-  "根据仿真位姿重绘": "Motion drawn from recorded poses",
-  "第一次玩": "First try",
+  "根据仿真记录绘制": "Drawn from recorded poses",
+  "第一次试，先看这里": "Try a grasp",
   "关于离线版": "How to play",
   "从仿真入门到前沿实验": "From simulation basics to frontier research",
-  "取杯前，杯子滑开了。先点「看分歧」，再看结局。把 A 的 JEPA 打开，关掉 Fast-RUA，再试一次。第四局里，两次模型建议都错了。":
-    "The cup moved before the grasp. Choose See split, then Outcome. Turn on JEPA and turn off Fast-RUA on A. Try again. In the fourth example both votes are wrong.",
-  "空格播放，左右键逐帧，J 与 F 开关模型，R 回到决定。拖动画面可以旋转，滚轮可以缩放。":
-    "Press Space to play, arrows to step, J and F to toggle the models and R to return to the decision. Drag to rotate or scroll over the scene to zoom.",
-  "我看到的是什么": "What is running?",
-  "画面按实测位姿绘制，只画工具和任务物体。杯子姿态、夹爪开度和结局来自相同初始状态的 MuJoCo 分支。图示隐去了机器人身体和部分家具。":
-    "The diagrams show the tool and task objects. Cup poses, gripper openings and outcomes come from MuJoCo runs that share a starting state. Robot bodies and some furniture are omitted.",
-  "浏览器使用自研的小型 JEPA 权重，从观测和控制指令复算 34 帧预测。Flash 预案和 Fast-RUA 候选分数来自实录。切换策略会切换已模拟过的分支。":
-    "Your browser runs the lab’s small JEPA predictors on recorded observations and controls for 34 frames. Flash plans and Fast-RUA scores are recorded. Changing policies selects an existing branch.",
-  "这八个例子经过挑选。总表覆盖 108 个决策点。每个 G1 初态重复五种条件。导出的记录含结局，研究时请只向策略传递决定前可见的信息。":
-    "These eight cases were selected for teaching. Tables cover 108 decisions. Each G1 starting state has five conditions. Exports include answers. Give your policy only the evidence available at decision time.",
+  "先别看结局。杯子刚滑了一下，你会让机械臂再看一眼吗？点「看分歧」，再看结果。打开 A 的 JEPA，关掉 Fast-RUA，试试第 4 个案例。": "The cup just moved. Would you ask the arm to check again? Click See split before you look at the outcome. In case 4, try turning JEPA on and Fast-RUA off for A.",
+  "空格播放或暂停，左右键逐帧看，R 回到做决定的那一帧。J 控制 A 的 JEPA，F 控制 A 的 Fast-RUA。拖动旋转，滚轮缩放。": "Press Space to play or pause, use the arrows to step through frames and press R to return to the decision. J toggles JEPA on A and F toggles Fast-RUA. Drag to rotate and scroll to zoom.",
+  "哪些是现在算的？": "What runs in this browser?",
+  "每次都从同一个 MuJoCo 仿真状态开始。画面按记录重现夹爪和杯子的动作。为了看得清楚，省略了机器人身体和部分家具。": "Each run starts from the same MuJoCo state. We draw the gripper and cup from recorded poses and leave out the robot’s body and some furniture so you can see the grasp.",
+  "浏览器用记录的观测和指令重新做 34 次 JEPA 预测。Flash 的计划和 Fast-RUA 的分数已经存好。换一种策略，就会看到它选的动作在仿真里产生了什么结果。": "The browser uses the recorded observations and commands to make 34 new JEPA predictions. We saved the Flash plan and Fast-RUA scores in advance. Changing a policy shows the recorded run for its chosen action.",
+  "这里选了 8 个教学案例。下方的统计表覆盖 108 次决定，G1 的每个起点各测了 5 种情况。导出的文件里有结局，测试策略时只把做决定前能看到的信息交给它。": "We picked 8 cases for this lesson. The full tables cover 108 decisions, with 5 conditions per G1 start. Exports include outcomes. Give your policy only what the robot could see before it chose.",
   "仿真夹爪和杯子": "Simulated gripper and cup",
   "离线模型对照": "Offline comparison",
   "作者ZZH": "Author ZZH",

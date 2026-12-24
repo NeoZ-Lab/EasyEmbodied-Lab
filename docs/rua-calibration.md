@@ -2,9 +2,11 @@
 
 **Author ZZH** · [简体中文](rua-calibration.zh-CN.md) · [Input study](rua-study.md) · [Decision rules](../easyembodied/rua_calibration/plan.py)
 
-In the [first 36 Panda decisions](rua-study.md), showing an uncapped JEPA peak changed 24 reversed ballots and zero final actions. The controller required two untied winners to agree. Can we use both scores and choose a threshold on those earlier cases?
+In the [first 36 Panda cases](rua-study.md), showing the full JEPA error peak changed 24 answers when the options were reversed. **It never changed the arm’s action.** The controller followed Fast-RUA only when both orders produced the same outright winner.
 
-This follow-up treats all 36 earlier decisions as **development data**. It freezes rules before simulating a new panel. The model is a local BF16 Fast-RUA checkpoint. The physical outcomes come from paired MuJoCo branches, and scoring replays the new votes offline. The experiment needs no separate scheduler, remoting service, API key or model training.
+Could the scores still be useful? This time we average them and use those earlier cases to decide how high a score should trigger another measurement.
+
+We used all 36 earlier cases for development and fixed the rules before simulating the new cases. Fast-RUA ran locally in BF16. For each new start, MuJoCo ran both possible actions. We matched the new votes to those outcomes offline. No model training, scheduler, remote service or API key is required.
 
 ## Read the experiment
 

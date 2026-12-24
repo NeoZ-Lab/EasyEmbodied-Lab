@@ -14,7 +14,6 @@ END = "<!-- learning:end -->"
 SLUG = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9-]*/[a-zA-Z0-9_.-]+")
 ROUTE = (1, 3, 12, 34, 35, 63, 74, 84, 94)
 
-
 def read():
     entries = json.loads((LEARN / "repositories.json").read_bytes())
     groups = json.loads((LEARN / "stages.json").read_bytes())
@@ -39,7 +38,6 @@ def read():
             raise ValueError("Focus entries belong to another stage")
     return {**groups, "entries": entries, "route": ROUTE}
 
-
 def markdown(data, lang):
     zh = lang == "zh"
     route = " → ".join(f"{i:03d}" for i in ROUTE)
@@ -47,33 +45,37 @@ def markdown(data, lang):
     if zh:
         out = [
             "## 100 个学习仓库", "",
-            "每阶段按建议顺序列出 10 个仓库，每个仓库配一个能检查结果的小练习。"
-            "初学者从 001 开始，已掌握的内容可以跳过。只想读懂这次抓取实验，可以走下面的短路线。", "",
+            "<details>",
+            "<summary><strong>展开学习清单，按 10 个阶段选练习</strong></summary>", "",
+            "不必从头到尾装完 100 个项目。每个阶段有 10 个仓库，每个仓库配一道能动手验证的小题。"
+            "刚开始学 Python 可以从 001 做起。想先弄懂机械臂为什么会抓偏，可以按下面的顺序选做 9 题。", "",
             f"**抓取实验路线**　{route}", "",
-            "下载后打开 [离线学习清单](learning/index.html)，按编号或关键词搜索，切换中英文，勾选完成进度。"
-            "另见[分方向学习建议](learning/README.md#中文)。", "",
-            f"于 {checked} 核对了 100 个不同的 GitHub 公开仓库。练习由本项目设计，未逐项安装全部项目。"
-            "训练、权重、硬件和许可要求请查看各仓库说明。先在仿真中练习。", "",
+            "解压后打开[离线学习清单](learning/index.html)，可以搜题、切换语言、勾选做过的练习。"
+            "想学 ROS 2 或四足机器人，可以看看[分方向学习建议](learning/README.md#中文)。", "",
+            f"我们在 {checked} 核对了这 100 个公开 GitHub 仓库的链接。题目由本项目设计，我们没有逐个安装所有项目。"
+            "请先在仿真里练习，训练环境、权重、硬件和许可要求以各仓库的说明为准。", "",
         ]
         heading = "| 顺序 | 仓库 | 动手做什么 |"
     else:
         out = [
             "## 100 learning repositories", "",
-            "Each stage has ten repositories in a suggested order and one exercise per repository. "
-            "Start at 001 or skip familiar topics. To follow the grasp experiment, try the short route below.", "",
+            "<details>",
+            "<summary><strong>Browse exercises by topic across 10 stages</strong></summary>", "",
+            "Each stage has ten projects with one exercise apiece. If you’re new to Python, start at 001. "
+            "To understand how a robot misses a cup, try these nine exercises first.", "",
             f"**Grasp experiment route**　{route}", "",
-            "After downloading, open the [offline checklist](learning/index.html) to search by topic or number, "
-            "switch languages and mark progress. See the [study paths](learning/README.md) for other routes.", "",
-            f"Checked 100 distinct public GitHub repositories on {checked}. We designed the exercises and verified "
-            "the links. We have not installed all 100 projects. Check each upstream project for training, weight, "
-            "hardware and license requirements. Practice in simulation first.", "",
+            "Open the [offline checklist](learning/index.html) in the extracted folder to search, switch languages "
+            "and mark your progress. For ROS 2 or legged robots, see [other study paths](learning/README.md).", "",
+            f"We checked the links to these 100 public GitHub repositories on {checked}. "
+            "We wrote the exercises but haven’t installed every project. Start in simulation and check the "
+            "upstream instructions for training, weights, hardware and licenses.", "",
         ]
         heading = "| Step | Repository | Try this |"
     for i, group in enumerate(data["stages"]):
         first = i * 10
         name = f'{first+1:03d}–{first+10:03d} · {group[lang]}'
         out += [
-            "<details open>" if i == 0 else "<details>",
+            "<details>",
             f"<summary><strong>{name}</strong></summary>", "",
             group[f"goal_{lang}"], "",
             heading, "| ---: | --- | --- |",
@@ -83,8 +85,8 @@ def markdown(data, lang):
             task = e[lang].replace("vla_lab/paired.csv", "`vla_lab/paired.csv`")
             out.append(f'| {e["n"]:03d} | [{repo}](https://github.com/{repo}) | {task} |')
         out += ["", "</details>", ""]
+    out += ["</details>", ""]
     return "\n".join(out)
-
 
 def make_files(data):
     result = {}
@@ -105,7 +107,6 @@ def make_files(data):
     result[LEARN / "index.html"] = source.replace(tag, encoded)
     return result
 
-
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--check", action="store_true", help="Verify generated files without writing")
@@ -119,7 +120,6 @@ def main():
     if changed and args.check:
         raise SystemExit("Stale files: " + ", ".join(changed) + ". Run python tools/build_learning.py")
     print("100 repositories · 10 stages · 2 languages · " + (", ".join(changed) or "up to date"))
-
 
 if __name__ == "__main__":
     main()

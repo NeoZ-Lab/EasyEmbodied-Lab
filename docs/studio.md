@@ -2,9 +2,9 @@
 
 **Author ZZH** · [简体中文](studio.zh-CN.md) · [Start here](../README.md) · [Model guide](../MODEL_GUIDE.en.md) · [Architecture](../ARCHITECTURE.en.md)
 
-Studio runs physics on a Linux host and sends simulation states to your browser. You can pause before a grasp, inspect the measurements, try a different action and follow the rest of the episode. All tasks use simulated robots.
+The Linux host runs the simulation. Your browser shows what the robot is doing. Pause before a grasp, check the last measurement, choose a different action and see whether the robot finishes the task. All robots here are simulated.
 
-**The repository includes Studio source code. Running the full service requires a separate, matching `studio-cpu-assets.tar.gz` research archive of about 978 MiB.** The archive is outside Git and has no public download. Setup checks for existing assets and installs Python dependencies. If you do not have the archive, choose one of the first four entries below.
+**Before you install Studio**, check whether you have the matching `studio-cpu-assets.tar.gz` archive (about 978 MiB). The repository includes the source. The installer checks for the archive locally and installs Python dependencies. The archive has no public download yet. If you don’t have it, the first four options below still work.
 
 ## Choose a starting point
 

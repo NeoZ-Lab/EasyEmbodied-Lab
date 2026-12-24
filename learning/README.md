@@ -2,11 +2,13 @@
 
 **Author ZZH** · [中文](#中文) · [All 100 exercises](../README.md#100-learning-repositories)
 
-Open [index.html](index.html) in your local copy. Select **First steps** for 31 exercises across ten stages, or **Grasp route** for nine stops. Search by number, repository name, technology or topic. Each external link opens the project's GitHub page. Checking a box stores the repository ID locally when browser storage is available. Moving the HTML file or using another browser can start a new checklist.
+For a short introduction, open [index.html](index.html) and choose **Grasp route**. Those nine exercises follow a cup from its first measurement to a decision about whether to look again. If you’d like to sample all ten stages, **First steps** picks 31 exercises.
+
+Search by number, repository name, technology or topic. Each name links to GitHub. When local storage is available the browser saves the IDs of projects you check off. Moving the HTML file or changing browsers may start a new checklist.
 
 ## Where to start
 
-| Goal | Suggested order | Evidence you can bring back |
+| I want to… | Try these in order | What to check when you finish |
 | --- | --- | --- |
 | Learn a first policy | 001 → 003 → 004 → 005 → [First Lab](../first_lab/README.md) | A bar chart and a rule that changes one decision |
 | Read a simulated arm | 011 → 012 → 013 → 034 → 035 → [Panda Lab](../panda_lab/README.md) | A pose, a target and two trajectories from the same state |
@@ -15,7 +17,9 @@ Open [index.html](index.html) in your local copy. Select **First steps** for 31 
 | Study learned control | 055 → 056 → 059 → 060 → 061 → 063 → 084 → 087 | A description of what the policy sees, predicts and executes |
 | Investigate prediction and takeover | 073 → 074 → 080 → 090 → 092 → 094 → 098 → [VLA study](../vla_lab/README.md) | A prediction timeline and a matched table of rescues and harm |
 
-Use upstream examples and documentation as references. You can read the model interfaces without buying hardware or downloading large weights. For exercise 004, filter [paired.csv](../vla_lab/paired.csv) by `level`, group by `mode` and sum `win`. Each level repeats the same 72 episodes per policy. Combining levels would overcount the trials.
+You can start with the example code and model interfaces without buying hardware or downloading weights.
+
+In exercise 004, open [paired.csv](../vla_lab/paired.csv). Pick one `level`, group the rows by `mode` and sum `win`. Each policy sees the same 72 episodes at every budget. If you add the budgets together you’ll count the same episodes more than once.
 
 ## Maintaining the list
 
@@ -25,9 +29,11 @@ Use upstream examples and documentation as references. You can read the model in
 
 ## 中文
 
-本地打开 [index.html](index.html)，点击右上角「中文」。选「各阶段起步」可走 31 项精简路线，选「抓取实验」可走 9 项短路线。支持按编号、仓库名、技术和主题搜索。点击仓库名才会打开 GitHub。勾选进度保存在本地浏览器，换浏览器或移动文件后可能需要重新记录。[全部 100 个练习](../README.zh-CN.md#100-个学习仓库)也在中文首页末尾。
+想先看懂抓杯实验？在本地打开 [index.html](index.html)，点右上角「中文」，再选「抓取实验」。沿着 9 道题做下去，你会看到模型如何根据观测给出动作建议。想每个方向都试一试，选「各阶段起步」，十个阶段一共 31 题。[全部 100 个练习](../README.zh-CN.md#100-个学习仓库)也列在中文首页末尾。
 
-| 想学什么 | 建议顺序 | 做完留下什么 |
+可以按编号、仓库名、技术或主题搜索。点仓库名才会打开 GitHub。进度存在当前浏览器里，换浏览器或移动文件后，之前的勾选可能就看不到了。
+
+| 想学什么 | 建议顺序 | 做完以后，试着检查一下 |
 | --- | --- | --- |
 | 第一条策略 | 001 → 003 → 004 → 005 → [第一课](../first_lab/README.zh-CN.md) | 一张对照图和一条改变选择的规则 |
 | 仿真机械臂 | 011 → 012 → 013 → 034 → 035 → [Panda](../panda_lab/README.md#中文) | 一个位姿、一个目标和同初态下两条轨迹 |
@@ -36,6 +42,8 @@ Use upstream examples and documentation as references. You can read the model in
 | 学习型控制 | 055 → 056 → 059 → 060 → 061 → 063 → 084 → 087 | 说明策略看见什么、预测什么、执行什么 |
 | 预测与接管 | 073 → 074 → 080 → 090 → 092 → 094 → 098 → [VLA 实验](../vla_lab/README.md#中文) | 一张预测时间线和配对的救回、误伤表 |
 
-算力有限时可先看接口和上游示例。第 004 题可用 [paired.csv](../vla_lab/paired.csv)，选一个 `level`，按 `mode` 分组，对 `win` 求和。不同预算重复使用同样的 72 局，不能把它们加起来当作独立样本。
+现在没有机器人或显卡也可以先看代码，找出模型接收哪些输入、输出什么动作。
+
+比如第 004 题，打开项目自带的 [paired.csv](../vla_lab/paired.csv)。先选定一个 `level`（预算），再按 `mode`（策略）分组，把每组的 `win` 加起来。每换一种预算，都要把同样的 72 局再算一遍。如果把不同预算下的结果加在一起，就把同一局重复算了。
 
 维护时修改 [repositories.json](repositories.json) 和 [stages.json](stages.json)，保留 GitHub 的规范名称、数字 ID、双语练习和先后顺序。核对整份清单后再更新核对日期。在仓库根目录运行 `python tools/build_learning.py`，会同步生成两版首页和离线页。`python tools/build_learning.py --check` 只核验本地一致性，不联网检查 GitHub。

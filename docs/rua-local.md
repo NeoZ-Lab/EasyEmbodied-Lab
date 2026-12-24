@@ -2,7 +2,9 @@
 
 **Author ZZH** · [简体中文](rua-local.zh-CN.md) · [Experiments](experiments.md) · [Model guide](../MODEL_GUIDE.en.md)
 
-Why ask twice? The same two choices may get different answers if their order changes. This optional [worker](../easyembodied/rua_local.py) sends the original Panda wrist images and a short prompt to a local model. It asks once with **reuse** first and once with **inspect** first. It reports both votes and returns `fallback` on disagreement. The caller controls whether to trust a vote or let it expire. The worker cannot move the arm. No cloud API, trajectory outcomes, recorded ballots or simulator access are needed by the model process.
+What if the model picks the first option just because it comes first? The local [worker](../easyembodied/rua_local.py) sends the same Panda wrist images and a short prompt twice. It puts **reuse** first on one pass and **inspect** first on the other.
+
+The worker reports both votes. If they disagree, it returns `fallback`. The caller decides whether to use a recommendation or discard a late reply. The worker cannot move the arm. It needs no cloud API, simulator access, earlier votes or knowledge of the outcomes.
 
 ## Run a local comparison
 

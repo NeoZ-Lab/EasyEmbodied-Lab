@@ -143,7 +143,7 @@ const make = (tag, css="", text="") => {
 const words = {
   en: {
     credit:"Author ZZH", label:"Study guide · 10 stages", title:"100 repositories for embodied AI",
-    intro:"Pick a stage and try one exercise. For a shorter path, choose the grasp experiment or the first steps in each stage.",
+    intro:"Want to understand the cup experiment? Start with the nine exercises on the Grasp route. First steps gives you a taste of all ten stages.",
     progressTitle:"Exercises completed", saved:"Saved in this browser on this device.",
     temporary:"Storage unavailable. Progress lasts for this tab only.",
     query:"Search JEPA, ROS 2, grasping or 034…", all:"All stages", filters:["All exercises","To do","Completed"],
@@ -153,12 +153,12 @@ const words = {
   },
   zh: {
     credit:"作者ZZH", label:"学习指南 · 10 个阶段", title:"具身智能的 100 个学习仓库",
-    intro:"选一个阶段，动手做一道题。想先走短路线，可以选「抓取实验」或「各阶段起步」。",
-    progressTitle:"已完成练习", saved:"进度保存在本设备的当前浏览器。", temporary:"本地存储不可用，进度仅在本次打开时有效。",
+    intro:"想看懂抓杯实验，选「抓取实验」做 9 道题。想每个方向都试一试，选「各阶段起步」。",
+    progressTitle:"已完成练习", saved:"进度保存在当前浏览器里。", temporary:"浏览器无法保存进度，关掉这个页面后，勾选记录会消失。",
     query:"搜索 JEPA、ROS 2、抓取或 034…", all:"全部阶段", filters:["全部练习","未完成","已完成"],
     show:"按进度筛选", route:"抓取实验", focus:"各阶段起步", clear:"清除筛选", done:"标记练习完成",
-    empty:"没有匹配的练习。清除筛选即可浏览完整清单。", single:"项练习", plural:"项练习",
-    disclaimer:"公开仓库核对日期 "+data.checked+"。本页支持离线使用，只有点击仓库链接才会在新标签页打开 GitHub。运行前请查看各项目的配置与许可要求。建议在仿真中练习。"
+    empty:"没找到合适的练习。清除筛选后可以看到全部 100 题。", single:"项练习", plural:"项练习",
+    disclaimer:"我们在 "+data.checked+" 核对了仓库链接。清单离线就能用，点仓库名称才会打开 GitHub。建议先在仿真里做练习，动手前看一下各项目的配置和许可要求。"
   }
 };
 let lang = "en", section = -1, slice = "", statusFilter = 0, saved = true;

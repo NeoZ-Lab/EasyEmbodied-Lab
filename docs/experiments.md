@@ -2,19 +2,19 @@
 
 **Author ZZH** · [简体中文](experiments.zh-CN.md) · [Home](../README.md) · [Research environment](lerobot-libero.md) · [Data and training](training.md)
 
-A useful first question is whether a robot should look again before lowering its gripper. You can answer it three ways. Choose on a recorded observation, replay a fresh physical fork, or add a decision rule and find the cases it changes. Each route works without an API key. The first needs only Python 3.10 or later.
+The gripper is about to descend. Should the arm trust the cup position it measured earlier? Try a rule on the recorded cases first. With Python 3.10 or later that’s enough to see which grasps you’d save. If you want to watch the physics change, run the same decision in MuJoCo. Neither route needs an API key.
 
-For the next step, open the [policy workbench](phase4.md). It compares new MuJoCo pairs, links to the eight independent GPU studies and offers a separate [SmolVLA CPU input experiment](vla-live.md).
+The [workbench](phase4.md) also lets you compare trained policies and browse eight GPU studies. To change an instruction or hide a camera without moving the robot, try [SmolVLA on CPU](vla-live.md).
 
 ## 1. Start with the small offline lesson
 
-From the repository root, run the comparison below. `-S` disables installed site packages. The command needs no internet, GPU, model download, package manager or simulator.
+Run this from the project root. The `-S` flag leaves installed packages out of the Python search path. The lesson reads local files and works offline without a GPU, model download or simulator.
 
 ```bash
 python -B -S -m easyembodied lesson --methods base,jepa,mixed --policy examples/recheck.py
 ```
 
-Add `--lang zh` for Chinese console text. To inspect the evidence in a browser, use a new directory for each run. The commands below use a temporary directory if you have not set `EMBODIED_DATA`. For persistent work set it to a writable directory on your data volume first.
+Add `--lang zh` for Chinese terminal output. To open a report in the browser, save each run in a new directory. If you don’t set `EMBODIED_DATA`, this example uses temporary storage. To keep your files, set the variable to a writable directory on your data drive.
 
 ```bash
 export EMBODIED_DATA="${EMBODIED_DATA:-$(mktemp -d)}"
@@ -23,17 +23,19 @@ runs=$(mktemp -d "$EMBODIED_DATA/reports/compare.XXXXXXXX")
 python -B -S -m easyembodied lesson --policy examples/recheck.py --out "$runs/lesson"
 ```
 
-Open the printed `index.html`. Open **Try first** to see only the observations and available choices. Choose a skill to reveal the measured result. Switch between English and Chinese, **Learn** and **Research** to compare methods. Try `#case=shift-447&a=jepa&b=mixed&view=research` after the file name. The report reads the completed run locally. It can show a recorded decision, a live model call made during the run, or an action taken from a model's queue.
+Open the `index.html` path printed in your terminal. **Try first** hides the outcome until you choose an action. Switch to **Research** to compare policies, or append `#case=shift-447&a=jepa&b=mixed&view=research` to the file name to open a specific comparison. You can switch back to **Learn** or change languages at any point.
+
+The page reads a finished run. It shows when a policy relied on a saved decision, made a new prediction during that run, or used an action left in the queue.
 
 1. Compare the two votes with the error ratio. Both votes favor keeping the old measurement. The error threshold asks for another look.
 2. Only then open the two outcomes. Reusing the observation misses in this case. The fresh measurement works.
 3. Look for counterexamples on the other starts. The lesson has 108 decisions and 276 recorded outcomes. Panda shares 24 starts across two conditions. G1 has 12 starts with five related cases each. These are teaching examples.
 
-The lesson uses the original [First Lab](../first_lab/README.md) planner. It computes choices first, then opens the outcome file. Its Panda ratio is the rounded prompt feature capped at six. The exact peak above this limit cannot be reconstructed from that recording. A recorded Fast-RUA ballot is a preference between choices, not a calibrated success probability.
+As in [First Lab](../first_lab/README.md), the program asks for every choice before it opens the file of outcomes. The old Panda prompt rounded the error ratio and capped it at 6. If you see 6, the recording cannot tell you how much larger the original ratio was. The Fast-RUA scores describe which option the model preferred. They don’t tell you how often that action succeeds.
 
 ## 2. Add your own strategy
 
-Copy an example into a new file, change its rule, and pass the path explicitly. For example, compare a different threshold while leaving the original `mine` policy untouched.
+Copy the example, change a threshold in the copy, and give Python the new file path. Keep `mine` as a reference.
 
 ```bash
 cp examples/recheck.py "$runs/try.py"
@@ -42,7 +44,9 @@ python -B -S -m easyembodied lesson --policy "$runs/try.py" --check
 python -B -S -m easyembodied lesson --policy "$runs/try.py" --out "$runs/changed"
 ```
 
-Use `--json` for the full record on stdout. `--check` only validates the binding. It does not fetch assets or run inference. JSON accepts `task`, `embodiment`, `methods`, `seed`, `device` and `parameters`. Copy a file from [examples](../examples) and pass its path in place of the preset name. `--seed` and the comma-separated `--methods` override the configuration. The first selected method is the paired reference. The fixed lesson has no random sampling. Select a single recorded ID through `parameters.case`.
+Add `--json` to print the full record. To check whether the settings work together, use `--check`. It validates the configuration without fetching files or running a model.
+
+To save your own settings, copy a file from [examples](../examples) and pass its path instead of a preset name. The available JSON fields are `task`, `embodiment`, `methods`, `seed`, `device` and `parameters`. The command-line values of `--seed` and `--methods` take precedence. Separate method names with commas and put the reference first. The lesson always uses the same cases. Set `parameters.case` to inspect just one.
 
 | Local policy | What is visible at the decision | Return value |
 | --- | --- | --- |
@@ -51,11 +55,15 @@ Use `--json` for the full record on stdout. `--check` only validates the binding
 | [keys.py](../examples/keys.py) on `key.intent5` | Upcoming score phase, current and next key, completed tick, measured hinge angles and velocities, finger positions, previous request | Five binary presses ordered C5 through G5 at 25 Hz. G1 balance, fingers, contact and scoring stay in Studio |
 | [balance.py](../examples/balance.py) on `cart.push` | Native cart position, velocity, pole angle and angular velocity | 0 or 1 at 50 Hz |
 
-Declare `PORTS`, `REQUIRES` and `HZ` in the file. Use `None` for an event. Implement `choose(obs)` as a stateless function or supply a no-argument `reset()` to clear memory before each trial. Never access outcomes or private simulator fields. Explicit `--policy` and `--adapter` arguments execute local Python and require trusted code. A Python module is not an isolation boundary. JSON cannot select a file to execute.
+In your Python file, use `PORTS` to say what the policy controls, `REQUIRES` to list the observations it needs and `HZ` to set how often it acts. Use `None` if it acts only when an event occurs. A rule without memory needs just `choose(obs)`. If it remembers earlier steps, add `reset()` with no arguments to clear that memory before each trial.
+
+The policy may use only the observations available at the decision. Keep outcome labels and private simulator fields out of it. Both `--policy` and `--adapter` execute Python with your local permissions, without a sandbox. Only run files you trust. JSON cannot choose executable files.
 
 ### Compare two versions of the same policy
 
-Copy [recheck.py](../examples/recheck.py) to a new local `my_rule.py` in the checkout. Change only `ratio > 1.0` to `ratio > 6.0`. Use the first lesson report from step 1. All paths below are local. The [comparison tool](../tools/compare_runs.py) reads both records without executing the policy files. It checks the seed, trial order, initial observations and available branches. It rejects missing cases. Compare native LIBERO repeats separately with [the trace audit](lerobot-libero.md).
+In the project root, make a copy of [recheck.py](../examples/recheck.py) named `my_rule.py`. Change just `ratio > 1.0` to `ratio > 6.0`. Remember the cap in the old recordings. Can any of those ratios now trigger a check?
+
+Keep the report from step 1. The [comparison tool](../tools/compare_runs.py) reads both reports without executing either policy. It checks that the seed, case order, starting observations and possible actions match. A missing case stops the comparison. For native LIBERO runs, use the [trace audit](lerobot-libero.md).
 
 ```bash
 python -B -S -m easyembodied lesson --policy my_rule.py --out "$runs/edited"
@@ -79,11 +87,19 @@ python -B -m easyembodied piano --policy examples/keys.py --out "$runs/keys"
 python -B tools/check_parity.py --require-all --json > "$runs/parity.json"
 ```
 
-**Panda.** The task clock offers two physical options at frame 72. The legacy practice screen can also offer a shortcut to the threshold rule. Turning the model off removes its inference and any dependent ballot lookup. Monitoring logs its predictions but hides them from the decision. Control mode makes both the uncensored and legacy features available. A policy that requires missing information fails preflight. Both continuations execute from the same restored state. `visual` uses the change in a visible surface centroid on the calibrated simulator depth and segmentation camera. It has access to an extra sensor compared with a wrist-only policy. All methods share the same available physical alternatives.
+**Panda.** At frame 72 every policy can use the old position or take another measurement. MuJoCo restores the same state before trying each action. The original exercise also offers a shortcut to the threshold rule.
+
+- With JEPA off, the runner skips both prediction and any vote lookup that needs it.
+- In monitor mode, the runner logs the prediction and hides it from the policy.
+- In control mode, the policy can read the full ratio and the earlier capped feature. The runner rejects a policy that needs a missing field before the trial begins.
+
+The `visual` rule tracks the center of the visible cup surface using a depth camera and a simulation mask. It has an extra sensor compared with a wrist-camera-only policy. Both still have the same two actions.
 
 **Force sweep.** Open `forces/index.html#view=research&case=pulse-901-0.25&a=visual&b=raw_peak&cost=10`. Find the reason for the disagreement, then move the cost slider. It rescales the saved results for A and B across all conditions using `(100 × successes − penalty × rescans) / cases`. Actions, elapsed time and success rates stay fixed. To change the experiment, copy [the configuration](../examples/panda-forces.json) and keep `scene="both"`. `panel.starts` counts consecutive starts from `seed` through at most 99999. Supply two to nine distinct forces in `panel.forces` between 0 and 1.5 N, including a zero baseline. Rerun into a new directory.
 
-**Piano.** The request at observation `t` is processed at `t+1`. The actuator can block the request, and a note sounds only when the key crosses a measured threshold. Try comparing `auto` and `retry` on `delay6-8-0`. Check false positives and note F1 even if both episodes pass. Passing requires F1 ≥ 0.90 and a stable stance. A clean 16-note phrase is an instrument and interface check. The new strategy is a user rule, not a trained imitation policy.
+**Piano.** The policy sees the state at `t` and requests a press. The controller processes it at `t+1`. If the actuator jams, the key may stay up. We count a note only when the key moves past its threshold.
+
+Compare `auto` and `retry` on `delay6-8-0`. Both can pass with F1 ≥ 0.90 and a stable stance. Check for an extra strike even when both pass. The clean 16-note phrase tests the instrument and the interface. This example uses a hand-written rule. See [imitation learning](pianobc.md) to train a policy.
 
 ## 4. Load a different simulator
 
@@ -97,7 +113,7 @@ The cart succeeds only when it survives 500 controls and the environment truncat
 
 ## 5. Read and repeat a result
 
-Each output has a resolved `config.json`, an evidence record `run.json` and a standalone `index.html`. Reuse the configuration with the same trusted files and a different `--out` path. Local module contents are identified by SHA-256. File paths are deliberately absent from the saved config. Re-supply `--adapter` and `--policy` when applicable.
+Each run saves three files. Open `index.html` to review it, `run.json` to check individual decisions, or `config.json` to see the exact settings. To repeat a run, use the same configuration and trusted code with a new `--out` directory. The report identifies modules by SHA-256. The saved configuration leaves out local paths, so pass `--adapter` and `--policy` again if you used them.
 
 - `trials` contains the observed inputs, committed actions, sources, outcomes and any per-step stream. The initial identifier refers to the MuJoCo integration state for physical forks and to an observation fingerprint for LIBERO. A matching observation alone cannot establish that every hidden simulator variable is equal.
 - `metrics` counts wins and losses against the first method within each group. A win means only the alternative succeeded. Saved seconds are averaged only over joint successes. A dash means the quantity is unavailable. A different name counts as a change only if the selected action or delivered command sequence changed.

@@ -2,7 +2,9 @@
 
 **Author ZZH** · [简体中文](piano-rl.zh-CN.md) · [G1 imitation](pianobc.md) · [Workbench](phase4.md)
 
-The last command requested a key press. The sensor now shows a released key and the frozen policy wants to press again. That can be exactly right after a short jam, or a duplicate after an earlier contact. This independent experiment trains a small **PPO policy over a frozen GRU-17**. It runs without AMMA or an online model.
+The key is up. Did the finger miss, or did the note already sound? The frozen GRU-17 wants to press again. A retry can catch a note after a brief jam, but it can also play the same note twice.
+
+We keep GRU-17 fixed and train a small PPO policy to decide when to cancel that retry. You can run this experiment without AMMA or an online service.
 
 ## Reproduce
 

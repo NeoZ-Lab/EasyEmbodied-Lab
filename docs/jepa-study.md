@@ -2,9 +2,13 @@
 
 **Author ZZH** · [简体中文](jepa-study.zh-CN.md) · [Code](../easyembodied/jepa_study/) · [Launcher](../tools/jepa_study.sh)
 
-Panda measured a cup, then the tray may have moved. Four overhead RGB frames end **480 ms before** Panda must decide whether to rescan. Can a frozen V-JEPA 2.1 encoder predict failure if Panda keeps the old position?
+Panda measured the cup, but the tray may have moved since then. An overhead camera supplies four RGB images. The last arrives **480 ms** before the arm has to decide whether to measure again. Can those images warn the arm that trusting its old measurement might cause the task to fail?
 
-In 384 paired MuJoCo trials, the video probe completed **362 tasks**, the repeated-last-frame probe **327**, and a simple pixel probe **374**. History helped relative to the last frame. The primary comparison found no clear advantage over pixels. The study runs independently of scheduling, language models, saved votes and the State-JEPA monitor.
+We keep the V-JEPA 2.1 encoder fixed and train a small predictor on the features it produces.
+
+On the same 384 MuJoCo cases, the arm finished **362** tasks with four frames, **327** with four copies of the last frame and **374** with a simple predictor that used pixels directly. The earlier images helped. The main comparison found no clear advantage over pixels.
+
+You can run the study on its own. It needs no scheduler, language model, recorded votes or State-JEPA monitor.
 
 ## Try a case
 

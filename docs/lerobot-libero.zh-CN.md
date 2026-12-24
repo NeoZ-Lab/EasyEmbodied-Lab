@@ -2,11 +2,15 @@
 
 **作者 ZZH** · [English](lerobot-libero.md) · [首页](../README.zh-CN.md) · [实测结果](results.zh-CN.md) · [原有分叉实验](libero.zh-CN.md)
 
-本实验使用 [LeRobot 官方评测器](https://huggingface.co/docs/lerobot/en/libero)、预训练策略和新产生的仿真观测。先对示范里的一帧做预测，再让策略实际控制 LIBERO 里的机械臂，查看指令如何改变下一帧。两部分都能用 CPU 跑。只想先体验一次判断，可以从[零安装的实录课程](experiments.zh-CN.md)开始。
+先从示范里取一帧交给 SmolVLA。模型会给出动作，但这一帧画面不会变。接着用 [LeRobot 官方评测器](https://huggingface.co/docs/lerobot/en/libero)让模型在 LIBERO 里控制机械臂。这次机器人在仿真里执行指令，下一帧看到什么，取决于刚才怎么动。这就是闭环。
+
+两步都可以用 CPU 跑。如果想先试一道题再决定装不装环境，可以打开[离线练习](experiments.zh-CN.md)。
 
 ## 1. 配置隔离环境
 
-需要 Linux x86-64、Bash、[uv](https://docs.astral.sh/uv/)、Python 3.12、Mesa 软件 EGL 设备和 DRI 驱动。从仓库根目录运行。第一行创建临时目录，长期使用时请换成数据盘绝对路径。保持同一终端和环境变量。安装和首次下载需能连接包索引、PyTorch 官方软件包服务器和 Hugging Face。无需登录、API 密钥、完整 Studio 资产或 GPU。
+在 Linux x86-64 上准备 Bash、[uv](https://docs.astral.sh/uv/) 和 Python 3.12。渲染画面需要 Mesa 软件 EGL 和 DRI 驱动。安装和首次下载时，需要能访问软件包索引、PyTorch 官方下载站和 Hugging Face。无需登录，也不用 API 密钥、完整 Studio 资源包或 GPU。
+
+进入项目根目录，在同一个终端里依次执行下面的命令。第一行会创建临时目录。打算长期保留文件的话，把变量设成数据盘上的绝对路径。
 
 ```bash
 export EMBODIED_DATA="$(mktemp -d)"
@@ -73,7 +77,7 @@ python3 -B -S tools/check_libero.py "$runs/first" --repeat "$runs/again"
 
 ## 4. 复现四任务检查
 
-沿用上面的终端，为每个实验创建独立目录。把 `max_steps` 保持为 null 才会使用完整原生时限。
+继续用上面的终端，给每次实验新建一个目录。保留 `max_steps` 的默认值 `null`，每个任务就能跑到 LIBERO 原来规定的步数上限。
 
 ```bash
 python3 -B -S - "$runs" <<'PY'

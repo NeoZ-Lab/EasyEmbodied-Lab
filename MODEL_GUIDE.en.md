@@ -2,16 +2,22 @@
 
 **Author ZZH** · [简体中文](MODEL_GUIDE.md) · [Start here](README.md) · [Studio](docs/studio.md) · [Architecture](ARCHITECTURE.en.md)
 
-**The cup moved after the wrist camera took its pictures. Should the arm trust the old position?** Open [demo/index.html](demo/index.html) from your local copy in a recent browser. The file works offline. You can rotate a geometric reconstruction of the gripper and task objects drawn from recorded MuJoCo poses. The illustrations omit robot bodies and some furniture.
+The wrist camera took a picture. Then the cup moved. How can the arm tell whether it needs a new measurement?
+
+Open [demo/index.html](demo/index.html) locally in a recent browser. You can rotate the scene to see the gripper and cup from above. We drew them from recorded MuJoCo poses and left out the robot’s body and some furniture to keep the grasp visible. The file works offline.
 
 ## Your first comparison
 
-1. Select shortcut 01, `shift-1`. At frame 72 both sides share one physical snapshot. A starts with JEPA off and Fast-RUA on. B holds the combined policy fixed. Select **See split**, then **Outcome**. A uses the old position and fails. B rescans and finishes.
-2. Turn on JEPA for A. Both sides rescan. Turn off Fast-RUA on A. The threshold alone also succeeds. To see why B rescanned, inspect the two vote orders. Adding the error changed one vote, and the disagreement returned the decision to the threshold.
-3. Choose shortcut 04, `shift-447`, with **JEPA only** on A. Both Fast-RUA votes favor the old position despite the alert. B follows the votes and fails. A rescans and succeeds.
-4. Compare `g1-6` and `g1-3`. Both have a 114 mm finger gap and matching votes to hold. Look at the cup’s position relative to the fingers. Only one suggestion passes the local check.
+Change the policy on A. Leave B on the original combination of models and rules. Up to the decision, both sides have exactly the same history.
 
-Press `Space` to play or pause, `←` and `→` to step, `J` and `F` to toggle JEPA and Fast-RUA on A, and `R` to return to the decision. Drag to rotate and scroll to zoom. Switching languages preserves recorded values and original prompts. Four numbered shortcuts open the main examples. Use the **Episode** menu for all eight teaching cases. The group statistics cover all 108 decisions.
+1. Select 01 (`shift-1`). Both sides start at frame 72. A starts with JEPA off and Fast-RUA on. Click **See split**, then **Outcome**. A reaches for the old position and misses. B measures again and finishes the task.
+2. Turn on JEPA for A. Now both arms check the position. Turn off Fast-RUA on A and the threshold rule still works. Why did B rescan? Showing Fast-RUA the error changed one answer. With the votes split, the threshold rule decided.
+3. Choose 04 (`shift-447`) and set A to **JEPA only**. JEPA raises an alert. Fast-RUA still recommends the old position in both votes. B follows that advice and fails. A measures again and succeeds.
+4. In **Episode**, compare `g1-6` and `g1-3`. The fingers are 114 mm apart in both. Fast-RUA consistently recommends holding. Look down from above. Where is the cup between the fingers in the one case where the controller allows that action?
+
+Press `Space` to play or pause and `←` or `→` to step through frames. `R` takes you back to the decision. `J` and `F` toggle JEPA and Fast-RUA on A. Drag to rotate and scroll to zoom.
+
+The four numbered shortcuts open selected cases. The **Episode** menu lists all eight. Group statistics cover 108 decisions. Switching languages leaves measurements and original model prompts unchanged.
 
 ## What runs on your computer
 
@@ -31,17 +37,19 @@ python -m first_lab --lang zh
 python -m first_lab --json
 ```
 
-Edit [first_lab/my_policy.py](first_lab/my_policy.py) and rerun the exercise. For example, try returning `"inspect"` on Panda when `obs.ratio > 1` and `"reuse"` otherwise. Leave the G1 branch in place to isolate the change. The [evaluator](first_lab/evaluation.py) reads outcomes after all choices have been made. The shifted-cup result for `mine` should move from 17/24 to 24/24. The browser export includes the answers, so keep it out of the policy input.
+In [first_lab/my_policy.py](first_lab/my_policy.py), change only Panda’s rule. Return `"inspect"` when `obs.ratio > 1` and `"reuse"` otherwise. Run it again. In the shifted group, `mine` should improve from 17/24 to 24/24.
+
+The [evaluator](first_lab/evaluation.py) collects every choice before it reads the outcomes. Browser exports include those outcomes, so keep the full file away from your policy.
 
 To run new physical branches, follow the [Panda setup](panda_lab/README.md) with Python 3.12. You may supply compatible local assets or explicitly choose the external download. Then run `python -m panda_lab --case shift-447`. This recomputes the physics and the small predictor. It uses stored Fast-RUA scores only on a matching observation. None of these three entry points requires a GPU, an upstream model checkpoint or a cloud API.
 
 ### Try a new disturbance
 
-The [nine-force report](panda_lab/example.html) is a separate MuJoCo sweep with one seed. Move the threshold across 1×, 12× and 20×. Note the rescan count as well as the success count. The report uses the uncapped error peak for your rule. Its observations have no matching Fast-RUA scores. [Run the sweep with another seed](panda_lab/README.md#test-your-own-tray-disturbance) to test whether the pattern persists.
+In the [nine-force report](panda_lab/example.html) the tray gets nine different pushes from the same start. Set the threshold to 1×, 12× and 20×. How many checks can you save before you lose a grasp? This page uses the full error peak. There were no matching Fast-RUA scores for these observations. Try [another seed](panda_lab/README.md#test-your-own-tray-disturbance) to see if the same rule holds up.
 
 ## A field guide to the eight examples
 
-The times below are simulated seconds from reset to episode end. A failed episode can end early. Compare elapsed times directly only on joint successes. Measure model loading, inference and network latency separately.
+Times run from reset to the end of the episode in simulated seconds. A failure can end early. Compare times only when both attempts succeed. Model loading, inference and network waits are separate.
 
 | Example and frame | What to inspect | Who decided and what happened |
 |---|---|---|
@@ -56,20 +64,26 @@ The times below are simulated seconds from reset to episode end. A failed episod
 
 ## Follow the signal from prediction to execution
 
-**V4.1 Flash supplies a plan.** During preparation, Flash chose between two household plans in forward and reversed order. Both selected `protect_progress`, which is also the local default. G1 reuses this goal. The controller supplies trajectories and geometric limits. Replaying the saved plan sends no Flash request.
+**Flash picks a plan.** Before the experiment we showed V4.1 Flash two household plans. We reversed their order and asked again. Both times it chose `protect_progress`, which means keeping the work already done. That’s also the local default. G1 reuses the same goal. The controller plans the motion and enforces physical limits. Replaying this plan makes no new Flash request.
 
-**JEPA predicts a future representation.** The project's [arm predictor](playground/predict.py) and [finger predictor](playground/finger_watch.py) use observations at `t−2`, `t−1` and `t` with the issued command. The predictor takes the latest encoding, two successive differences and the normalized command. It adds a predicted residual to the latest encoding. At 25 Hz, the target at `t+3` arrives 120 ms later. Only then can the code compare its target encoding with the prediction using root mean square error (RMSE).
+**JEPA predicts a few steps ahead.** At tick `t`, the model predicts what the robot will sense at `t+3`. The controller runs at 25 Hz, so we have to wait 120 ms to find out how close the prediction was.
 
-- **Panda** uses end-effector and gripper state plus landmarks derived from segmentation and depth. Each error is divided by a phase-specific threshold, capped at 6 and rounded to three decimals. The maximum over the last 19 frames becomes the decision input. This explains why a chart peak can exceed the number in the prompt.
-- **G1** uses finger joint positions, velocities and closing target. At closure, the mean of the last four RMSE values is divided by a threshold calibrated at the 99th percentile of healthy validation runs. The record keeps five decimals. The geometry check also uses the jaw gap and a signed image-based cup offset. The distance to the coaster describes a separate goal.
-- **Verification** in [predictor.js](playground/static/predictor.js) checks time alignment and compares predicted and observed vectors, raw RMSE and smoothed scores with the archive. Maximum absolute differences must be below 0.00015. The final ratio must agree within 0.00055 and the alert decision must match. **1× marks the calibration boundary.** A ratio above 1 triggers the threshold rule. The ratio has no probability interpretation.
+The [arm predictor](playground/predict.py) and [finger predictor](playground/finger_watch.py) encode the observations at `t−2`, `t−1` and `t` as vectors. They use the latest vector, the two changes between consecutive vectors and the normalized command already sent. The model predicts a change and adds it to the latest vector. When the observation at `t+3` arrives, the code compares its encoding to the prediction using root mean square error (RMSE).
 
-**Fast-RUA ranks a fixed menu.** Each case has four recorded ballots. They combine two input variants, with and without the JEPA scalar, with forward and reversed menu order. The images and other measurements stay fixed. Scores are normalized preferences over the candidate letters. A score of 0.9 does not mean the action succeeds 90% of the time. Exact ties go to the first tied entry in that ballot. The 432 ballot records across 108 cases can include reused model outputs.
+- **Panda** uses the state of the arm tip and gripper, plus landmarks from depth and segmentation. Each frame’s error is divided by the threshold for that phase. The resulting ratio is capped at 6 and rounded to three decimal places. The decision uses the largest ratio from the last 19 frames. That’s why the graph can show a higher peak than the prompt.
+- **G1** uses finger joint positions, velocities and the closing target. When the jaws close, the controller averages the last four RMSEs and divides by a threshold set at the 99th percentile of normal validation episodes. It records five decimal places. The grip check also uses jaw spacing and a signed offset from the fingers to the cup center. Distance to the center of the coaster is a separate measurement.
+- **To check the numbers**, [predictor.js](playground/static/predictor.js) aligns the times and compares the predicted and measured vectors, raw RMSE and smoothed scores with the archive. The maximum absolute difference must be below 0.00015. The final ratio must match within 0.00055 and produce the same alert. A ratio of 1× is right at the threshold. Anything above 1 triggers the rule. The ratio doesn’t estimate failure probability.
 
-**The controller decides what runs.** Read [the executable policies](first_lab/policy.py) alongside the scores.
+**Fast-RUA chooses from a list.** Each case has four votes. We show or hide the JEPA error, then try both orders of the actions for each setting. Images and other measurements stay fixed.
 
-- On Panda, matching votes choose `reuse` or `inspect`. A disagreement returns control to the JEPA threshold.
-- On G1, a ratio at or below 1 keeps `lift`. Above 1, disagreement falls back to geometry. The [geometry rule](playground/finger_policy.py) selects `align` for a missing offset, an absolute offset above 42 mm or a gap below 55 mm. Otherwise, a gap above 83 mm selects `hold`, and a gap from 55 through 83 mm selects `lift`. A proposed lift needs the local lift verdict. A proposed hold is vetoed when geometry requires realignment. A proposed realignment is allowed.
+Scores are normalized preferences for the candidate letters. A score of 0.9 doesn’t mean the action has a 90% chance of succeeding. If several actions tie for first, the earliest of them in that list wins. The 432 votes across 108 cases can include repeated use of a prediction for identical inputs.
+
+**The controller makes the final decision.** You can follow these rules in the [policy code](first_lab/policy.py).
+
+- Panda follows `reuse` or `inspect` if both votes agree. When they differ, it compares the JEPA error with the threshold.
+- G1 keeps `lift` when the ratio is at most 1. Above 1, a split vote sends the decision to the [geometry rule](playground/finger_policy.py). It chooses `align` if it cannot measure the offset, its magnitude exceeds 42 mm or the finger gap is below 55 mm. Otherwise, it chooses `hold` for a gap over 83 mm and `lift` for a smaller gap or exactly 83 mm.
+
+Even with matching votes, G1 checks the recommendation. It lifts only when the geometry rule also allows a lift. It rejects a hold if the rule calls for a new grasp. It always allows a recommendation to realign.
 
 ## Compare the right policies
 
@@ -93,11 +107,13 @@ Each entry counts successful simulated episodes. All methods within one row use 
 | Panda moved (24) | 17 | 24 | 24 | 17 | 17 | 17 | — | 23 |
 | G1 grasp (60) | 24 | 60 | 60 | 60 | 60 | 36 | 60 | 60 |
 
-**Read the direction of each comparison.** The viewer reports gains for B against A. First Lab counts wins and losses for the selected policy against `mixed`. A positive `mean_saved_s` in First Lab means the selected policy finished sooner on joint successes. The full list of reference methods appears in the JSON output.
+**Which policy is the reference?** The browser reports how B did against A. First Lab compares each row with `mixed`. There, a positive `mean_saved_s` means the row was faster on average in the cases where both succeeded. The JSON output includes all the reference methods.
 
-In 23 of 24 shifted Panda cases, disagreement returned control to the threshold. The remaining case was the wrong consensus. Compared with `no_jepa`, B changed 23 actions and completed six more episodes. Compared with `jepa`, B completed one fewer.
+In 23 of 24 trials with a moving cup, Fast-RUA disagreed with itself and the threshold decided. In the one case where both votes agreed, both were wrong. Compared with `no_jepa`, B changed 23 actions and finished 6 more tasks. Compared with `jepa`, it finished 1 fewer.
 
-G1 had 13 quiet cases, 12 accepted recommendations, 13 disagreements and 22 geometry vetoes. The final action matched geometry alone in every case. The combined policy finished about 1.25 simulated seconds sooner on average than JEPA alone. These 60 decisions cover five conditions at each of 12 starting states. The results establish behavior on these recordings. Transfer to unseen layouts and physical robots remains untested.
+G1 had 13 cases with no alert, 12 accepted suggestions, 13 split votes and 22 suggestions rejected by the grip check. Combining the models saved about 1.25 simulated seconds on average over JEPA alone. The geometry rule on its own picked the same action as the combined policy in every case.
+
+These 60 decisions came from 12 starts with 5 conditions each. Performance on new layouts and real robots remains untested.
 
 ## Check VLA interventions
 

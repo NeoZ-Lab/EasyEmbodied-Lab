@@ -8,7 +8,7 @@ const text=x=>Array.isArray(x)?tr(...x):String(x);
 const fmt=x=>x.toFixed(4);
 const sec=x=>(x/1000).toFixed(2)+" s";
 const suites={libero_spatial:"Spatial",libero_object:"Object",libero_goal:"Goal",libero_10:"LIBERO-10"};
-const masks={none:["Both views unchanged","保留两路原图"],front:["Black front view","前视置黑"],wrist:["Black wrist view","腕视置黑"],both:["Black both views","双视置黑"]};
+const masks={none:["Both views unchanged","保留两路原图"],front:["Front camera masked","遮住前视相机"],wrist:["Wrist camera masked","遮住腕部相机"],both:["Both cameras masked","遮住两台相机"]};
 const axes=["X","Y","Z",["Rotation X","旋转 X"],["Rotation Y","旋转 Y"],["Rotation Z","旋转 Z"],["Gripper","夹爪"]];
 const bands={first:["First","首步"],tenth:["10th only","仅第 10 步"],prefix10:["First 10","前 10 步"],full50:["All 50","全 50 步"]};
 let frame=query.has("frame")?Number(query.get("frame")):1;
@@ -103,7 +103,7 @@ function results(){
   byId("elapsed").textContent=sec(r.elapsed_ms);
   const table=document.createElement("table");
   const header=table.createTHead().insertRow();
-  for(const title of [["Window","范围"],["7D MAE","七维 MAE"],["Arm MAE","机械臂 MAE"],["Flip rate","跨零率"]]){
+  for(const title of [["Window","范围"],["7D MAE","七维 MAE"],["Arm MAE","机械臂 MAE"],["Flip rate","变号比例"]]){
     const th=document.createElement("th");th.scope="col";th.textContent=text(title);header.append(th);
   }
   const body=table.createTBody();

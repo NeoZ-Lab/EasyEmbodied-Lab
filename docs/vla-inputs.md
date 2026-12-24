@@ -2,7 +2,9 @@
 
 **Author ZZH** · [简体中文](vla-inputs.zh-CN.md) · [Design](../easyembodied/vla_inputs/protocol.py) · [CUDA runner](../easyembodied/vla_inputs/runner.py) · [Audit](../easyembodied/vla_inputs/audit.py)
 
-The [execution-length study](vla-study.md) changed how often the robot looked again. Here we ask a narrower question. **At exactly the same observation, how much does the predicted command change when the instruction, an image or the sampling noise changes?** Only the baseline controls the simulator. Every alternate prediction stays offline.
+In the [replanning experiment](vla-study.md) we changed how often the robot looked at its surroundings. Here we pause at one observation. If you cover the wrist camera, change the instruction or draw fresh noise, how much does the next command change?
+
+Only the original policy’s commands reach the simulator. The other predictions let us compare the model’s responses without moving the robot.
 
 ## Hold a frame fixed
 

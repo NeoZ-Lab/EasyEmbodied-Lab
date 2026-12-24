@@ -2,7 +2,11 @@
 
 **Author ZZH** · [简体中文](rua-study.zh-CN.md) · [Local worker](../easyembodied/rua_local.py) · [Panda setup](../panda_lab/requirements.txt)
 
-A Panda arm is about to lower its open gripper. It has two old wrist images and an earlier target. Would you spend a second measurement? The [standalone experiment](../easyembodied/rua_study/) gives one local checkpoint four views of the same decision. You can inspect its two votes, apply a fixed fallback and compare the full simulated consequences. No scheduling experiment, trained selector, cloud service or API key is needed.
+Panda is about to lower its open gripper. The wrist camera took two photos earlier, and the arm still has the cup position it measured then. Is it worth looking again?
+
+This [experiment](../easyembodied/rua_study/) shows one local model four versions of the information available at that moment. For each version, we ask twice with the options in opposite orders. Inspect the votes and see when the controller falls back to the old position. Then compare what happened when the arm tried both actions in simulation.
+
+You don’t need a scheduler, a trained selector, a cloud service or an API key.
 
 ## Try the question first
 

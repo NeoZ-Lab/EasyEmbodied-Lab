@@ -69,7 +69,10 @@ def check_learning():
             tail = content.split(build_learning.START)[1]
             listed = re.findall(r"^\| (\d{3}) \| \[([^\]]+)\]\(https://github\.com/([^)]+)\)", tail, re.M)
             expected = [(f"{row['n']:03d}", row["repo"], row["repo"]) for row in data["entries"]]
-            require(listed == expected and tail.count("</details>") == 10, f"List mismatch in {path.name}")
+            require(listed == expected, f"List mismatch in {path.name}")
+            sections = len(data["stages"]) + 1  # The list itself and each of its stages.
+            require(tail.count("<details>") == tail.count("</details>") == sections,
+                    f"Expected a collapsed learning list and stages in {path.name}")
     print("Learning  100 unique repositories · 10 stages · two READMEs and one offline checklist", flush=True)
 
 

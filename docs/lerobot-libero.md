@@ -2,11 +2,15 @@
 
 **Author ZZH** · [简体中文](lerobot-libero.zh-CN.md) · [Home](../README.md) · [Results](results.md) · [Legacy forks](libero.md)
 
-This experiment uses the [LeRobot evaluator](https://huggingface.co/docs/lerobot/en/libero), a pretrained policy and freshly simulated observations. First, make a prediction on one frame of a demonstration. Then close the loop in LIBERO and inspect how the next view changes after each command. Both parts work on CPU. For a first lesson without installing anything, use [the recorded comparison](experiments.md).
+First give SmolVLA a frame from a demonstration. You get a prediction, but the picture stays the same. Now let the model control the arm in LIBERO using the [LeRobot evaluator](https://huggingface.co/docs/lerobot/en/libero). This time the simulated arm executes each command, changing what the cameras see next.
+
+Both steps run on CPU. If you’d like to start before installing anything, try [the recorded exercise](experiments.md).
 
 ## 1. Prepare an isolated environment
 
-Use Bash, [uv](https://docs.astral.sh/uv/), Python 3.12 on Linux x86-64, a Mesa software EGL device and its DRI drivers. Start from the checkout root. The first line creates a temporary folder. For lasting work replace it with an absolute path on your data volume. Keep the same shell and variable for the whole experiment. The setup and first fetch need access to package indexes, the official PyTorch wheel server and Hugging Face. No login, API key, Studio archive or GPU is required.
+Use Linux x86-64, Bash, [uv](https://docs.astral.sh/uv/) and Python 3.12. The renderer needs Mesa software EGL and the DRI drivers. Installation and the first download require access to package indexes, the PyTorch wheel server and Hugging Face. You don’t need a login, API key, Studio archive or GPU.
+
+Run the commands from the project root in the same shell. The first line creates a temporary directory. To keep your work, set the variable to an absolute path on your data drive instead.
 
 ```bash
 export EMBODIED_DATA="$(mktemp -d)"
