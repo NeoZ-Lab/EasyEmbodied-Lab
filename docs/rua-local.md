@@ -1,6 +1,6 @@
 # EasyEmbodied Lab · Ask a local Fast-RUA model
 
-**Author ZZH** · [简体中文](rua-local.zh-CN.md) · [Experiments](experiments.md) · [Model guide](../MODEL_GUIDE.en.md)
+**Author ZZH** · [简体中文](rua-local.zh-CN.md) · [Experiments](experiments.md) · [Model guide](model-guide.md)
 
 What if the model picks the first option just because it comes first? The local [worker](../easyembodied/rua_local.py) sends the same Panda wrist images and a short prompt twice. It puts **reuse** first on one pass and **inspect** first on the other.
 

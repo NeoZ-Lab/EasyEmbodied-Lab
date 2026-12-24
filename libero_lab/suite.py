@@ -8,15 +8,15 @@ from statistics import median
 import signal
 import sys
 
-from audit import read_episode
-from budget import CallBudget
-from capture import Preview
-from control import Disturbance
-from experiment import get_predictor, models_for
+from libero_lab.audit import read_episode
+from libero_lab.budget import CallBudget
+from libero_lab.capture import Preview
+from libero_lab.control import Disturbance
+from libero_lab.experiment import get_predictor, models_for
 from inference.client import allocate, verify
 from paths import DATA, EPISODES, prepare
-from pro_layout import task_name, provenance
-from worker import experiments, expand_jobs, localized, parse_args
+from libero_lab.pro_layout import task_name, provenance
+from libero_lab.worker import experiments, expand_jobs, localized, parse_args
 
 
 def grasp_onset(predictor):
@@ -63,7 +63,7 @@ def check_match(job, info, predictor):
                     fast_preview=job.preview,
                     fault=asdict(Disturbance(job.fault, job.fault_at, job.fault_steps, job.magnitude)))
     if job.fault == "decoy":
-        from sim import TASKS
+        from libero_lab.sim import TASKS
         expected["decoy"] = TASKS[job.decoy_task].replace("_", " ")
     diff = [k for k,v in expected.items() if info.get(k) != v]
     if job.monitor == "adaptive" and info.get("confirm_order", False) != job.confirm_order:

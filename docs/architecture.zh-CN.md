@@ -1,42 +1,59 @@
 # EasyEmbodied Lab · 架构设计
 
-**作者 ZZH** · [English](ARCHITECTURE.en.md) · [项目入门](README.zh-CN.md) · [模型与实测](MODEL_GUIDE.md) · [Studio 指南](docs/studio.zh-CN.md)
+**作者 ZZH** · [English](architecture.md) · [项目入门](../README.zh-CN.md) · [模型与实测](model-guide.zh-CN.md) · [Studio 指南](studio.zh-CN.md)
 
 如果你想加一条抓杯规则，最先要弄清的是机器人做决定时能看到什么，以及它选完以后由谁来移动机械臂。下面先介绍现有代码，方便你找到要改的地方。
 
 第一、二节介绍可以运行的代码和依赖。第三、四节是早期的接口设计草案。第五节列出已经有记录的实验和仍需验证的假设。后面几节讨论怎样复现结果、接入新任务，以及仿真能回答哪些问题。
 
+## 目录说明
+
+在仓库根目录用 [`./lab`](../lab) 和 [`./studio`](../studio) 启动实验。在其他目录也可以用这两个脚本的绝对路径。运行 `python -m easyembodied` 等 Python 命令时，请先进入仓库根目录。
+
+| 想改什么 | 去哪里找 |
+| --- | --- |
+| 离线抓杯演示或视频播放页 | [demo/](../demo) 和[视频播放页](../demo/videos.html)。六段视频仍放在 [docs/media/videos/](media/videos)。 |
+| 学习路线、研究图表、示例配置 | [learning/](../learning)、[studies/](../studies) 和 [examples/](../examples) |
+| 入门规则、Panda 抓取或接管分析 | [first_lab/](../first_lab)、[panda_lab/](../panda_lab) 和 [vla_lab/](../vla_lab) |
+| 训练、评测或策略对照工作台 | [easyembodied/](../easyembodied)，LeRobot 接口也在这里。 |
+| 原版 LIBERO 仿真实验 | [libero_lab/](../libero_lab) 放仿真器、控制器、实验、报告、[安装脚本](../libero_lab/setup_sim.sh)和[运行测试](../libero_lab/test_runtime.py)。用 `./lab run` 跑实验，`./lab report` 生成报告，`./lab check` 做检查。 |
+| 模型安装和推理 | [inference/](../inference) 和[模型安装脚本](../inference/setup_models.sh)，仍用 `./lab models`。 |
+| 交互仿真和数据路径 | Studio 的代码在 [playground/](../playground)。[paths/](../paths) 读取 `EMBODIED_DATA`，未指定时仍使用仓库根目录下的 `data/`。 |
+| 文档、网页生成脚本和发布检查 | [docs/](../docs)、[tools/](../tools) 和 [tools/tests/](../tools/tests) |
+
+Studio 和 OpenPI 的旧实验记录了当时的源码校验值。[兼容检查](../paths/legacy.py)只识别[清单中逐项核对过的迁移前后校验值](../paths/relocations.json)。新实验记录当前版本的源码。分享实验结果时，请一并保留配套的源码包。
+
 ## 从哪里开始读代码
 
 做离线练习，从 First Lab 开始。想改机械臂或钢琴的动作，看原来的 Panda 和 G1 控制器。需要加载数据、训练模型或做标准评测时，先看 LeRobot 和 LIBERO 已经提供了什么。AMMA 是一项可以单独运行的研究，其他任务都可以不用它。
 
-如果下文的早期设计和现有代码有出入，请以[当前使用的开源组件](docs/ecosystem.zh-CN.md)为准。
+如果下文的早期设计和现有代码有出入，请以[当前使用的开源组件](ecosystem.zh-CN.md)为准。
 
 ### 一条命令怎样跑完实验
 
-运行 `python -m easyembodied` 时，[命令行程序](easyembodied/__main__.py)先读 JSON 配置，再调用对应任务已有的运行程序。选择策略、保存记录、生成报告和跑第一课只用 Python 标准库，不需要先接入规划器或模型服务。具体命令见[运行指南](docs/experiments.zh-CN.md)，已经测过的范围见[实验结果](docs/results.zh-CN.md)。
+运行 `python -m easyembodied` 时，[命令行程序](../easyembodied/__main__.py)先读 JSON 配置，再调用对应任务已有的运行程序。选择策略、保存记录、生成报告和跑第一课只用 Python 标准库，不需要先接入规划器或模型服务。具体命令见[运行指南](experiments.zh-CN.md)，已经测过的范围见[实验结果](results.zh-CN.md)。
 
 | 任务绑定 | 控制或模型 | 决策接口 | 范围 |
 |---|---|---|---|
-| [lesson](easyembodied/lesson.py) | 第一课的基线、已存投票、用户 `choose` | 实录抓取中每次决定一次，`grasp.choice` | 不启动新物理或模型推理，旧比值有截断 |
-| [panda](easyembodied/panda.py) | 原生控制、深度规则、状态 JEPA、匹配的投票或[干预价值模型](docs/intervention.zh-CN.md) | 任务事件触发 `cup.check`，关闭、监控、参与控制有相同物理选项 | 下降前选一次技能。现场 RUA 在独立咨询实验中调用 |
-| [piano](easyembodied/piano.py) | 专家、读谱规则、[MLP、GRU、ACT 或 DAgger 策略](docs/pianobc.zh-CN.md) | `key.intent5`，25 Hz，在执行器阻塞前决策 | 右手固定五键，PD 驱动关节，按物理起音评分 |
-| [AMMA 实验](easyembodied/amma) | 可选调用门控和本地 Fast-RUA 子进程 | 第 60 帧提前咨询，第 72 帧确定动作 | [工作台](docs/phase4.zh-CN.md)在 CPU 运行策略，单独展示已存咨询记录 |
-| [独立研究](docs/phase4.zh-CN.md) | Fast-RUA、V-JEPA、SmolVLA、OpenPI 或 PPO 的原生运行入口 | 按实验记录配对观测、动作、物理分支或训练决策 | 独立运行，之后导出只读双语结果，AMMA 可选。 |
-| [libero](easyembodied/smolvla.py) | [预训练 SmolVLA](docs/lerobot-libero.zh-CN.md)、上游处理器和 `eval_policy` | Gymnasium 包装原生环境，20 Hz，从队列取七维相对动作 | 独立 CPU 环境，基准实验没有引入本地技能菜单或接管 |
-| [外部 CartPole](examples/cartpole.py) | 两条基线和外部反馈策略 | `cart.push`，50 Hz，Gymnasium 原生 reset 和 step | 验证用显式传入的可信文件扩展任务 |
+| [lesson](../easyembodied/lesson.py) | 第一课的基线、已存投票、用户 `choose` | 实录抓取中每次决定一次，`grasp.choice` | 不启动新物理或模型推理，旧比值有截断 |
+| [panda](../easyembodied/panda.py) | 原生控制、深度规则、状态 JEPA、匹配的投票或[干预价值模型](intervention.zh-CN.md) | 任务事件触发 `cup.check`，关闭、监控、参与控制有相同物理选项 | 下降前选一次技能。现场 RUA 在独立咨询实验中调用 |
+| [piano](../easyembodied/piano.py) | 专家、读谱规则、[MLP、GRU、ACT 或 DAgger 策略](pianobc.zh-CN.md) | `key.intent5`，25 Hz，在执行器阻塞前决策 | 右手固定五键，PD 驱动关节，按物理起音评分 |
+| [AMMA 实验](../easyembodied/amma) | 可选调用门控和本地 Fast-RUA 子进程 | 第 60 帧提前咨询，第 72 帧确定动作 | [工作台](phase4.zh-CN.md)在 CPU 运行策略，单独展示已存咨询记录 |
+| [独立研究](phase4.zh-CN.md) | Fast-RUA、V-JEPA、SmolVLA、OpenPI 或 PPO 的原生运行入口 | 按实验记录配对观测、动作、物理分支或训练决策 | 独立运行，之后导出只读双语结果，AMMA 可选。 |
+| [libero](../easyembodied/smolvla.py) | [预训练 SmolVLA](lerobot-libero.zh-CN.md)、上游处理器和 `eval_policy` | Gymnasium 包装原生环境，20 Hz，从队列取七维相对动作 | 独立 CPU 环境，基准实验没有引入本地技能菜单或接管 |
+| [外部 CartPole](../examples/cartpole.py) | 两条基线和外部反馈策略 | `cart.push`，50 Hz，Gymnasium 原生 reset 和 step | 验证用显式传入的可信文件扩展任务 |
 
-配置中的 [Task 和 Run](easyembodied/config.py) 决定要在哪个环境里用哪台机器人、跑什么任务、采用哪种方法，以及设备和实验参数。运行前，程序要核对三件事。环境能不能提供策略需要的观测？机器人能不能执行它输出的动作？策略做决定的频率和控制器对得上吗？
+配置中的 [Task 和 Run](../easyembodied/config.py) 决定要在哪个环境里用哪台机器人、跑什么任务、采用哪种方法，以及设备和实验参数。运行前，程序要核对三件事。环境能不能提供策略需要的观测？机器人能不能执行它输出的动作？策略做决定的频率和控制器对得上吗？
 
 适配器列出可用的观测字段，本地策略声明需要哪些输入、输出什么动作、多久更新一次。每次开始新回合，`begin_episode()` 会清空策略保留的记忆。LeRobot 策略沿用原生接口。
 
 要试新任务，用 `--adapter` 明确指定提供 `TASK` 的文件。JSON 不能指定要执行的文件。主程序不需要根据机器人型号逐个判断，也不用读取模型权重。
 
-[实验记录](easyembodied/records.py)里能查到机器人看见了什么、谁做的决定、选了什么动作，以及最后是否成功。记录还会保留来源文件的校验值，也可以附上逐帧数据。两次运行的成功率一样，并不能说明机器人每一步走得一样。要验证复现结果，得对着同一批案例逐条查。
+[实验记录](../easyembodied/records.py)里能查到机器人看见了什么、谁做的决定、选了什么动作，以及最后是否成功。记录还会保留来源文件的校验值，也可以附上逐帧数据。两次运行的成功率一样，并不能说明机器人每一步走得一样。要验证复现结果，得对着同一批案例逐条查。
 
-看已完成的实验，用[报告页](easyembodied/report.html)。需要现场操作机器人，用 [Studio](docs/studio.zh-CN.md)。报告多了，可以用[索引工具](tools/gallery.py)在本地建一个目录页。
+看已完成的实验，用[报告页](../easyembodied/report.html)。需要现场操作机器人，用 [Studio](studio.zh-CN.md)。报告多了，可以用[索引工具](../tools/gallery.py)在本地建一个目录页。
 
-采集到的示范用 [LeRobot 自带的工具](easyembodied/data.py)写入数据集。哪些曲目来自同一首原曲、哪些案例要配对比较，另存一份清单。将来接入别的仿真器，也能沿用这些记录和展示工具。
+采集到的示范用 [LeRobot 自带的工具](../easyembodied/data.py)写入数据集。哪些曲目来自同一首原曲、哪些案例要配对比较，另存一份清单。将来接入别的仿真器，也能沿用这些记录和展示工具。
 
 ## 一、用三个入口追踪同一个决定
 
@@ -44,39 +61,39 @@
 
 | 想回答的问题 | 如何检查 | 能得出什么结论 |
 |---|---|---|
-| 哪个动作失败了 | 在本地打开 [demo/index.html](demo/index.html)，点快捷入口 04，对比仅用 JEPA 和联动策略。 | 几何回放从相同仿真起点重绘位姿。沿用旧目标失败，重新测量成功。共有 8 个例子可查看。 |
-| 换一条规则在整组中有帮助吗 | 运行 `python -m first_lab --case shift-447`，修改 [choose](first_lab/my_policy.py)，再运行 `python -m first_lab --json`。 | 108 个决策点都保留了各合法动作的结果。使用 Python 3.10+ 标准库即可评估新的动作选择规则。 |
-| 能重新运行两条分支吗 | 在 Python 3.12 下按 [Panda 安装说明](panda_lab/README.md)准备环境。提供本地兼容的 Panda 资产或明确选择从外部下载，再运行 `python -m panda_lab --case shift-447`。 | 新的 CPU MuJoCo 仿真生成观测，应用规则并执行两条分支。Panda 子集包含 48 个决策点。 |
+| 哪个动作失败了 | 在本地打开 [demo/index.html](../demo/index.html)，点快捷入口 04，对比仅用 JEPA 和联动策略。 | 几何回放从相同仿真起点重绘位姿。沿用旧目标失败，重新测量成功。共有 8 个例子可查看。 |
+| 换一条规则在整组中有帮助吗 | 运行 `python -m first_lab --case shift-447`，修改 [choose](../first_lab/my_policy.py)，再运行 `python -m first_lab --json`。 | 108 个决策点都保留了各合法动作的结果。使用 Python 3.10+ 标准库即可评估新的动作选择规则。 |
+| 能重新运行两条分支吗 | 在 Python 3.12 下按 [Panda 安装说明](../panda_lab/README.md)准备环境。提供本地兼容的 Panda 资产或明确选择从外部下载，再运行 `python -m panda_lab --case shift-447`。 | 新的 CPU MuJoCo 仿真生成观测，应用规则并执行两条分支。Panda 子集包含 48 个决策点。 |
 
-[模型指南](MODEL_GUIDE.md)还讲解了 `shift-1` 中两序分歧触发的有效回退，以及 `g1-3` 中几何检查怎样否决一致建议。这些对照能分离特定快照上选择动作的影响。策略在未见任务上的表现仍需另行验证。
+[模型指南](model-guide.zh-CN.md)还讲解了 `shift-1` 中两序分歧触发的有效回退，以及 `g1-3` 中几何检查怎样否决一致建议。这些对照能分离特定快照上选择动作的影响。策略在未见任务上的表现仍需另行验证。
 
 ## 二、已有实现
 
 ### 从测量到评分
 
-1. **保存决策状态。** [Panda Lab](panda_lab/experiment.py) 用冻结的 `protect_progress` 预案设置任务。仿真推进到第 72 帧下爪前的决策点。控制器先得出建议，再运行两条分支。快照保存积分状态与下一控制步使用的偏置。
-2. **计算信号。** [状态预测器](playground/predict.py)和[手指预测器](playground/finger_watch.py)预测三个时刻后的表征。25 Hz 下需要等待 120 ms 才能评分。只有目标观测已经到达的预测误差才能影响选择。误差高可以触发检查，最终动作还取决于后续判断。
-3. **确定动作。** [Panda](playground/cup_policy.py) 用实际输入匹配已存投票。未命中或两序分歧时退回阈值判断。[G1](playground/finger_policy.py) 检查是否预警，以及建议是否满足独立的几何限制。投票提出候选动作，本地控制器执行通过检查的技能。
+1. **保存决策状态。** [Panda Lab](../panda_lab/experiment.py) 用冻结的 `protect_progress` 预案设置任务。仿真推进到第 72 帧下爪前的决策点。控制器先得出建议，再运行两条分支。快照保存积分状态与下一控制步使用的偏置。
+2. **计算信号。** [状态预测器](../playground/predict.py)和[手指预测器](../playground/finger_watch.py)预测三个时刻后的表征。25 Hz 下需要等待 120 ms 才能评分。只有目标观测已经到达的预测误差才能影响选择。误差高可以触发检查，最终动作还取决于后续判断。
+3. **确定动作。** [Panda](../playground/cup_policy.py) 用实际输入匹配已存投票。未命中或两序分歧时退回阈值判断。[G1](../playground/finger_policy.py) 检查是否预警，以及建议是否满足独立的几何限制。投票提出候选动作，本地控制器执行通过检查的技能。
 4. **给后续轨迹评分。** Panda 每个起点分别执行 `reuse` 和 `inspect`。G1 记录包括 `lift`、`hold` 和 `align`。整组共有 `48 × 2 + 60 × 3 = 276` 条后续轨迹。每项策略在每个决策点选择一条。将分支当成不同试验会夸大样本量。
 
 ### 源码与数据边界
 
 | 组件 | 可阅读的源码 | 运行条件与限制 |
 |---|---|---|
-| 浏览器模型对照 | [启动](demo/src/start.js)、[几何绘制](demo/src/drawing.js)、[对照](playground/static/modelroom.js)、[JEPA 核验](playground/static/predictor.js) | 独立 HTML 内含 8 个例子、两套小型预测器和分组统计。浏览器重算预测，读取已记录的 Flash 预案、Fast-RUA 分数和位姿。 |
-| 策略练习 | [First Lab](first_lab/README.zh-CN.md)、[观测与参考策略](first_lab/policy.py)、[评估](first_lab/evaluation.py) | `Observation` 包含 `robot`、`ratio`、`gap_mm`、`offset_mm` 与两组双序投票。命令行按机器人菜单检查所选动作。完成全部选择后才读取[结局](first_lab/data/outcomes.json)。 |
-| Panda 实验 | [资产核验](panda_lab/assets.py)、[仿真实验](panda_lab/experiment.py)、[手臂控制器](playground/arm.py)、[快照](playground/timeline.py) | 在本机重新运行 Panda 物理仿真与预测器，复用匹配的历史分数。小型练习中的 G1 回合只提供实录。 |
-| 推力实验 | [实测轨迹](panda_lab/explore.py)、[离线报告](panda_lab/report.py) | 在同一个种子上运行 1 到 9 档推力。控制器先判断、后跑两条分支。标注缓存未匹配，分开呈现仿真时的选择和事后调整的阈值规则。 |
-| LIBERO 研究入口 | [命令](docs/libero.zh-CN.md)、[回合执行](experiment.py)、[审计](audit.py)、[报告](report.py) | 独立录制 CPU 基线与受控分支。可另行安装 VLA、视觉教师和 RUA 权重，用 GPU 运行新的干预实验。 |
-| 交互式 Studio | [启动器](studio)、[服务端](playground/server.py)、[目录](playground/catalog.py)、[练习](playground/practice.py)、[双路对照](playground/paired.py) | FastAPI 和 WebSocket 连接浏览器控制与 CPU 仿真。完整服务需要匹配的研究资源包 `studio-cpu-assets.tar.gz`，约 978 MiB。该包不在 Git 中，尚无公开下载地址。详见 [Studio 指南](docs/studio.zh-CN.md)。 |
-| 研究工具 | [分支生成](playground/model_demo.py)、[实验核验](playground/proof/check.py)、[监测](monitor.py)、[LIBERO 控制](policy.py) | 提供重新生成记录和核对实验的源码。完整实验还需要版本匹配的报告、场景、初态和独立运行环境。 |
-| 可选推理 | [Fast-RUA](playground/advisor.py)、[VLA](playground/vla.py) | 默认关闭现场请求。运行上游模型还需单独的本地权重与推理环境。回放和三个入门入口均无需上游模型权重。 |
+| 浏览器模型对照 | [启动](../demo/src/start.js)、[几何绘制](../demo/src/drawing.js)、[对照](../playground/static/modelroom.js)、[JEPA 核验](../playground/static/predictor.js) | 独立 HTML 内含 8 个例子、两套小型预测器和分组统计。浏览器重算预测，读取已记录的 Flash 预案、Fast-RUA 分数和位姿。 |
+| 策略练习 | [First Lab](../first_lab/README.zh-CN.md)、[观测与参考策略](../first_lab/policy.py)、[评估](../first_lab/evaluation.py) | `Observation` 包含 `robot`、`ratio`、`gap_mm`、`offset_mm` 与两组双序投票。命令行按机器人菜单检查所选动作。完成全部选择后才读取[结局](../first_lab/data/outcomes.json)。 |
+| Panda 实验 | [资产核验](../panda_lab/assets.py)、[仿真实验](../panda_lab/experiment.py)、[手臂控制器](../playground/arm.py)、[快照](../playground/timeline.py) | 在本机重新运行 Panda 物理仿真与预测器，复用匹配的历史分数。小型练习中的 G1 回合只提供实录。 |
+| 推力实验 | [实测轨迹](../panda_lab/explore.py)、[离线报告](../panda_lab/report.py) | 在同一个种子上运行 1 到 9 档推力。控制器先判断、后跑两条分支。标注缓存未匹配，分开呈现仿真时的选择和事后调整的阈值规则。 |
+| LIBERO 研究入口 | [命令](libero.zh-CN.md)、[回合执行](../libero_lab/experiment.py)、[审计](../libero_lab/audit.py)、[报告](../libero_lab/report.py) | 独立录制 CPU 基线与受控分支。可另行安装 VLA、视觉教师和 RUA 权重，用 GPU 运行新的干预实验。 |
+| 交互式 Studio | [启动器](../studio)、[服务端](../playground/server.py)、[目录](../playground/catalog.py)、[练习](../playground/practice.py)、[双路对照](../playground/paired.py) | FastAPI 和 WebSocket 连接浏览器控制与 CPU 仿真。完整服务需要匹配的研究资源包 `studio-cpu-assets.tar.gz`，约 978 MiB。该包不在 Git 中，尚无公开下载地址。详见 [Studio 指南](studio.zh-CN.md)。 |
+| 研究工具 | [分支生成](../playground/model_demo.py)、[实验核验](../playground/proof/check.py)、[监测](../libero_lab/monitor.py)、[LIBERO 控制](../libero_lab/policy.py) | 提供重新生成记录和核对实验的源码。完整实验还需要版本匹配的报告、场景、初态和独立运行环境。 |
+| 可选推理 | [Fast-RUA](../playground/advisor.py)、[VLA](../playground/vla.py) | 默认关闭现场请求。运行上游模型还需单独的本地权重与推理环境。回放和三个入门入口均无需上游模型权重。 |
 
-**练习接口用于教学。** [输入记录](first_lab/data/inputs.json)中传给 `choose(obs)` 的对象不包含未来帧、结局标签或案例编号。同机运行的代码仍可自行读取文件。独立评测需要隔离的评估器和留出数据。下文设计将这种输入与评估的分离延伸到在线策略。
+**练习接口用于教学。** [输入记录](../first_lab/data/inputs.json)中传给 `choose(obs)` 的对象不包含未来帧、结局标签或案例编号。同机运行的代码仍可自行读取文件。独立评测需要隔离的评估器和留出数据。下文设计将这种输入与评估的分离延伸到在线策略。
 
 ## 三、拟议架构
 
-下图画的是 AMMA 的研究设想。目前[已经实现的调度](docs/amma.zh-CN.md)只管抓杯前的一次选择，可以按需做预测，也可以在机械臂移动时提前询问模型。在线重规划、让不同任务共用执行器和真机部署仍需验证。后面的目录示例保留了早期设计。
+下图画的是 AMMA 的研究设想。目前[已经实现的调度](amma.zh-CN.md)只管抓杯前的一次选择，可以按需做预测，也可以在机械臂移动时提前询问模型。在线重规划、让不同任务共用执行器和真机部署仍需验证。后面的目录示例保留了早期设计。
 
 ```mermaid
 flowchart TD
@@ -122,7 +139,7 @@ flowchart TD
 
 ## 四、拟议研究接口
 
-可直接修改的入口是 [First Lab](first_lab/my_policy.py) 中的 `choose(obs)`。下面的 Python 草图把这一思路扩展到带时间戳的观测、预算与执行。这里的类型是**设计示例**，不能从仓库中直接导入。
+可直接修改的入口是 [First Lab](../first_lab/my_policy.py) 中的 `choose(obs)`。下面的 Python 草图把这一思路扩展到带时间戳的观测、预算与执行。这里的类型是**设计示例**，不能从仓库中直接导入。
 
 ```python
 @dataclass(frozen=True)
@@ -172,7 +189,7 @@ class Executor(Protocol):
 | G1 夹杯 60 局 | 12 个物理起点各 5 种条件。联动、纯几何、仅 JEPA 均 60/60。联动和纯几何的动作逐例相同，比仅用 JEPA 平均少用约 1.25 秒仿真时间。 | 遮挡、传感器噪声或杯型变化时，几何检查何时不再可靠？图像或预测能提供额外信息吗？ |
 | LIBERO 抓取开发集 72 局 | 不限额时，继续策略 49/72，固定菜单的 P3 38/72，救回 6 局、误伤 17 局。已用开发样本不能再当独立验证集 | 如何用更少的误伤换取有效的恢复，什么时候继续最合适 |
 
-[模型指南](MODEL_GUIDE.md)给出策略定义和比较方向。仿真用时不含模型加载、打分与网络等待。[VLA 分析](vla_lab/README.md)单独覆盖 72 个 LIBERO 开发回合和 143 组策略与预算组合（13 种策略 × 11 种预算）。该开发集已参与策略选择。G1 只有 12 个物理起点。这两组数据均无法证明在未见机器人上通过了独立验证。
+[模型指南](model-guide.zh-CN.md)给出策略定义和比较方向。仿真用时不含模型加载、打分与网络等待。[VLA 分析](../vla_lab/README.md)单独覆盖 72 个 LIBERO 开发回合和 143 组策略与预算组合（13 种策略 × 11 种预算）。该开发集已参与策略选择。G1 只有 12 个物理起点。这两组数据均无法证明在未见机器人上通过了独立验证。
 
 ### 实验设计建议
 
@@ -193,9 +210,9 @@ class Executor(Protocol):
 |---|---|---|
 | 决策记录 | `python -m first_lab --case shift-447` | 双序投票、所选动作与各合法分支的结果。 |
 | 配对结局 | `python -m first_lab --json` | 按组统计选择、胜负和共同成功时的省时。每行都以 `mixed` 为参照。 |
-| VLA 干预预算 | 在本机打开 [vla_lab/analysis.html](vla_lab/analysis.html) 或运行 `python vla_lab/check.py`。 | 复核已有评估表，无需启动 Studio 或运行上游模型。 |
-| Panda 物理分支 | 按[说明安装](panda_lab/README.md)后运行 `python -m panda_lab --all --workers 4`。 | 从 48 个 Panda 决策点重新生成 96 条分支，按参考结局和时间核对成功与失败。 |
-| 完整 Studio | 准备匹配的资源包，按 [Studio 指南](docs/studio.zh-CN.md)安装，再运行 `./studio doctor --live` 和 `./studio test`。 | 先检查本地资源与运行中的服务，再执行仿真测试。命令依赖外部资源包。 |
+| VLA 干预预算 | 在本机打开 [vla_lab/analysis.html](../vla_lab/analysis.html) 或运行 `python vla_lab/check.py`。 | 复核已有评估表，无需启动 Studio 或运行上游模型。 |
+| Panda 物理分支 | 按[说明安装](../panda_lab/README.md)后运行 `python -m panda_lab --all --workers 4`。 | 从 48 个 Panda 决策点重新生成 96 条分支，按参考结局和时间核对成功与失败。 |
+| 完整 Studio | 准备匹配的资源包，按 [Studio 指南](studio.zh-CN.md)安装，再运行 `./studio doctor --live` 和 `./studio test`。 | 先检查本地资源与运行中的服务，再执行仿真测试。命令依赖外部资源包。 |
 
 **按初态配对。** Panda 的两个条件共用 24 个起点。G1 的 12 个起点各包含 5 种条件。划分数据时，同一个起点的所有条件和分支应放在一起。可用 `shift-447` 检查比较方向。在 First Lab 中，`jepa` 相对 `mixed` 赢一次。网页中，B 相对仅用 JEPA 的 A 在滑动组输一次。两者指同一对结果。
 
@@ -205,7 +222,7 @@ class Executor(Protocol):
 - 记录环境、传感器、阈值、模型权重、输入构造和允许动作的版本。只要输入证据或含义变化，就应使缓存失效。
 - 将 CPU 回放核验与可选推理核验分开。记录耗时、峰值显存和实际模型调用次数。缓存查找不计为模型调用。
 - 用同一案例显示中英文，切换前后核对编号、数值、单位和决定。若翻译模型提示，应同时保留原文。
-- 为每项可选资产注明来源、版本、体积、摘要、运行条件和复用条款。本地环境、缓存、模型权重与个人轨迹和源码分开存放。参见[署名说明](AUTHORS.md)。
+- 为每项可选资产注明来源、版本、体积、摘要、运行条件和复用条款。本地环境、缓存、模型权重与个人轨迹和源码分开存放。参见[署名说明](../AUTHORS.md)。
 
 ## 七、扩展与边界
 

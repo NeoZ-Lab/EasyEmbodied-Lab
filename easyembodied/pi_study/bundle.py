@@ -13,8 +13,10 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from paths import CODE
 from .run import MODELS, SOURCES, check, file_sha
 
-SOURCE = (*SOURCES, "LICENSE", "paths.py", "audit.py", "monitor.py", "budget.py", "pro_layout.py",
-          "requirements-sim.txt", "inference/requirements.txt", "inference/__init__.py", "inference/wire.py",
+SOURCE = (*SOURCES, "LICENSE", "paths/__init__.py", "paths/legacy.py", "paths/relocations.json",
+          "libero_lab/__init__.py", "libero_lab/audit.py", "libero_lab/monitor.py",
+          "libero_lab/budget.py", "libero_lab/pro_layout.py",
+          "libero_lab/requirements-sim.txt", "inference/requirements.txt", "inference/__init__.py", "inference/wire.py",
           "inference/prepare.py", "docs/pi-study.md", "docs/pi-study.zh-CN.md", "easyembodied/__init__.py",
           "easyembodied/pi_study/__init__.py", "easyembodied/pi_study/report.py", "easyembodied/pi_study/bundle.py",
           "easyembodied/tests/test_pi_study.py")

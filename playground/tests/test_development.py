@@ -12,6 +12,7 @@ from playground import dev_report as report
 from playground import dev_vote as model
 from playground.server import app
 from paths import CODE
+from paths.legacy import matches_source
 
 
 def sample(value=0,shift=0,residual=.1):
@@ -77,8 +78,8 @@ def records():
 
 def test_released_observations_and_identity(records):
     assert not records["preview"]
-    assert records["report"]==model.digest(report.__file__)
-    assert records["source"]==model.digest(CODE/"playground/development.py")
+    assert matches_source(report.__file__,records["report"])
+    assert matches_source(CODE/"playground/development.py",records["source"])
     cases=records["cases"]
     assert records["counts"]["n"] in (12,72)
     assert records["counts"]==report.aggregate(cases)

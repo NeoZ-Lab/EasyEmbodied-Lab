@@ -28,7 +28,7 @@ Every command verifies **143 ledgers**, 13 policies under 11 budget settings, be
 
 Tasks 3, 5 and 8 each have eight starting states, each tested without a disturbance and with an 8-step or 15-step gripper release. The first decision window follows the experiment schedule. A monitor recommendation and an eligible recovery action are different requirements.
 
-- The [monitor](../monitor.py) records `R` for recovery in 39 of 72 cases. The [first action rule](../playground/development.py) permits a regrasp in 48. The **Alerts only** policy requires both conditions, leaving 38 interventions without a budget cap. The remaining episodes continue with C.
+- The [monitor](../libero_lab/monitor.py) records `R` for recovery in 39 of 72 cases. The [first action rule](../playground/development.py) permits a regrasp in 48. The **Alerts only** policy requires both conditions, leaving 38 interventions without a budget cap. The remaining episodes continue with C.
 - The [later check](../playground/late_policy.py) uses a separate rule on the original baseline. After detecting a widening gap despite a close command, it waits 30 steps. It triggers if the last ten commands all requested opening and the measured gap exceeds 67 mm. The 20 triggers reuse the same episodes.
 - P0 uses the old observation. P1 updates robot state, P2 adds fresh images and P3 adds prediction error. The `guard` policy keeps the five-step closing probe on disagreement. Learned gates use frozen predictions from other tasks. The workbook uses saved monitor flags and model scores. It does not reconstruct the sensor stream or rerun inference.
 

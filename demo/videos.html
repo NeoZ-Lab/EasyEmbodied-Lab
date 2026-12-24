@@ -74,7 +74,7 @@ footer a { font-weight:600 }
 <div class="wrap">
 <main>
   <section aria-labelledby="title">
-    <video controls playsinline preload="auto" aria-labelledby="title" aria-describedby="note" src="docs/media/videos/g1-refraction.mp4"></video>
+    <video controls playsinline preload="auto" aria-labelledby="title" aria-describedby="note" src="../docs/media/videos/g1-refraction.mp4"></video>
     <p id="status" role="alert"></p>
     <p id="meta"></p>
     <div class="row"><h1 id="title" aria-live="polite">Refraction</h1><button id="toggle">Play</button></div>
@@ -88,10 +88,10 @@ footer a { font-weight:600 }
       <label><input type="checkbox" id="next" checked><span id="automatic">Play next</span></label>
     </div>
     <ol></ol>
-    <a id="direct" href="docs/media/videos/g1-refraction.mp4">Open MP4</a>
+    <a id="direct" href="../docs/media/videos/g1-refraction.mp4">Open MP4</a>
   </aside>
 </main>
-<footer><span id="by">EasyEmbodied Lab · Author ZZH</span><a id="lab" href="demo/index.html">Try a grasp experiment →</a></footer>
+<footer><span id="by">EasyEmbodied Lab · Author ZZH</span><a id="lab" href="index.html">Try a grasp experiment →</a></footer>
 </div>
 <script>
 // Cue times are seconds in the published cuts, including the freeze at the grip decision.
@@ -141,7 +141,7 @@ const films = [
 ]
 const $ = s => document.querySelector(s)
 const movie = $('video')
-const path = film => 'docs/media/videos/' + film.file
+const path = film => '../docs/media/videos/' + film.file
 const time = t => '0:' + String(Math.floor(t)).padStart(2, '0')
 let zh = new URLSearchParams(location.search).get('lang') === 'zh'
 let current = 0

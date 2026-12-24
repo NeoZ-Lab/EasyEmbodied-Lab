@@ -19,10 +19,10 @@ os.environ.update(EMBODIED_RENDERER="cpu",EMBODIED_FAST_PREVIEW="0",LP_NUM_THREA
 import numpy as np
 from PIL import Image
 
-from sim import Simulation
-from snapshot import Snapshot, fingerprint
-from experiment import signature
-from control import Disturbance
+from libero_lab.sim import Simulation
+from libero_lab.snapshot import Snapshot, fingerprint
+from libero_lab.experiment import signature
+from libero_lab.control import Disturbance
 from . import dev_assets
 from paths import DATA
 

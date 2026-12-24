@@ -17,10 +17,11 @@ import time
 os.environ.update(EMBODIED_RENDERER="cpu",EMBODIED_FAST_PREVIEW="0")
 import numpy as np
 from .branch import Simulation, Snapshot, Controller, Models, get_predictor, CFG, dump, stamp, gap, movie
-from control import Disturbance, execute_tool, tool_options, rounded
-from experiment import BranchPoint
-from monitor import Predictor, robot
+from libero_lab.control import Disturbance, execute_tool, tool_options, rounded
+from libero_lab.experiment import BranchPoint
+from libero_lab.monitor import Predictor, robot
 from paths import DATA, CODE
+from paths.legacy import matches_source, source_path
 
 STORE=DATA/"playground"/"study"/"dev12"
 FROZEN=DATA/"experiments/ds1214/20261222-pilot/dev-plan.json"
@@ -43,7 +44,7 @@ def check_plan():
     plan=json.loads(FROZEN.read_text())
     assert len(plan["cases"])==12 and plan["horizon"]==220 and plan["noise"]==42
     assert digest(DATA/"plans"/"v06-split-draft.csv")==plan["split_sha256"]
-    for file,sha in plan["source"].items():assert digest(CODE/file)==sha,file
+    for file,sha in plan["source"].items():assert matches_source(source_path(file),sha),file
     for row in plan["cases"]:
         assert row["task"] in (3,5,8) and 42<=row["init"]<=49
         arr=np.load(DATA/"datasets"/("libero_spatial_t%d.npy"%row["task"]),allow_pickle=False)

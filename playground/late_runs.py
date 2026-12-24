@@ -15,7 +15,7 @@ import numpy as np
 from . import development as dev
 from . import late_policy as policy
 from .late_policy import measure
-from control import tool_options
+from libero_lab.control import tool_options
 from paths import DATA,CODE
 
 ROOT=DATA/"playground/study"
@@ -34,7 +34,7 @@ def setup():
     assert all(x["task"] in (3,5,8) and 42<=x["init"]<=49 for x in cases)
     specs=dict(cases=cases,protocol=policy.PROTOCOL,
                sources={p.name:dev.digest(p) for p in map(Path,(__file__,dev.__file__,policy.__file__,
-                        CODE/"playground/late_vote.py",CODE/"control.py",CODE/"inference/rua.py"))},
+                        CODE/"playground/late_vote.py",CODE/"libero_lab/control.py",CODE/"inference/rua.py"))},
                scope="Exploratory development analysis after inspection of pilot and some development traces. "
                      "No independent validation claim. Retain abstentions and all visible failures.")
     STORE.mkdir(parents=True,exist_ok=True)

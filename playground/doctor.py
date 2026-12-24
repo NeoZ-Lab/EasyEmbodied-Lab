@@ -9,6 +9,8 @@ import sys
 from pathlib import Path
 from urllib.request import build_opener, ProxyHandler
 
+from paths.legacy import matches_source
+
 from .common import ASSETS, DEPS, POLICIES, ROOT, HERE
 from .evaluate import audit_files, compare, digest
 
@@ -135,23 +137,24 @@ def navigation(*, zh=False):
 
 def branches(*, zh=False):
     from . import decisions,dev_report,grasp_policy,grasp_assess,late_report
-    import budget
+    from libero_lab import budget
     root=ASSETS/"development"
     raw=read(root/"index.json")
     stats=raw["counts"]
     require(not raw["preview"] and stats==dev_report.aggregate(raw["cases"]),"development table out of date")
-    require(raw["report"]==digest(Path(dev_report.__file__)) and raw["clips"]==digest(Path(decisions.__file__)),
+    require(matches_source(dev_report.__file__,raw["report"]) and raw["clips"]==digest(Path(decisions.__file__)),
             "grasp scripts or drill format changed")
+    require(matches_source(HERE/"development.py",raw["source"]),"grasp experiment source changed")
     policies=read(root/"policies.json")
     require(policies["evidence"]==digest(root/"index.json"),"ledger mismatch")
     for m in (grasp_policy,grasp_assess,budget):
         p=Path(m.__file__)
-        require(policies["source"][p.name]==digest(p),"stale ledger "+p.name)
+        require(matches_source(p,policies["source"][p.name]),"stale ledger "+p.name)
     deferred=[]
     if (root/"late.json").is_file():
         late=read(root/"late.json")
         require(not late["preview"] and late["base"]==policies["evidence"] and
-                late["report"]==digest(Path(late_report.__file__)),"stale late decisions")
+                matches_source(late_report.__file__,late["report"]),"stale late decisions")
         require(late["counts"]==late_report.summarize(late["ledger"]),"late table mismatch")
         deferred=late["cases"]
     for row in raw["cases"]+deferred:

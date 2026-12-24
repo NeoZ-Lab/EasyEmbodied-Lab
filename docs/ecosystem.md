@@ -1,6 +1,6 @@
 # EasyEmbodied Lab · Ecosystem and reuse
 
-**Author ZZH** · [简体中文](ecosystem.zh-CN.md) · [Architecture](../ARCHITECTURE.en.md) · [Home](../README.md)
+**Author ZZH** · [简体中文](ecosystem.zh-CN.md) · [Architecture](architecture.md) · [Home](../README.md)
 
 ## Decision for the first research environment
 
@@ -64,7 +64,7 @@ The upstream cards for [lerobot/libero](https://huggingface.co/datasets/lerobot/
 |---|---|---|
 | Classroom | CPython 3.10+, standard library. Browser report is self-contained | No simulator, GPU, credentials, network or upstream weights |
 | Panda and Studio | [Panda pins](../panda_lab/requirements.txt), [Studio pins](../playground/requirements.txt), matching meshes. Baseline CPython 3.12, MuJoCo 3.3.7, NumPy 2.2.6 | Preserve frame numbering, sensor calibration, state restoration and actuator behavior |
-| Existing `./lab` | Python 3.10, [MuJoCo 3.2.3 and robosuite 1.4.1](../requirements-sim.txt), original LIBERO and Gym | Keep recorded starts, branch audit and server bindings intact |
+| Existing `./lab` | Python 3.10, [MuJoCo 3.2.3 and robosuite 1.4.1](../libero_lab/requirements-sim.txt), original LIBERO and Gym | Keep recorded starts, branch audit and server bindings intact |
 | LeRobot and HF LIBERO | Separate Linux Python 3.12 environment. [LeRobot 0.7.1](https://pypi.org/project/lerobot/0.7.1/) with `smolvla,libero,evaluation` and [hf-libero 0.1.6](https://pypi.org/project/hf-libero/0.1.6/), robosuite 1.4.0, Gymnasium 1.4.0, MuJoCo 3.3.7, Torch 2.12.1+cpu. [Exact lock](../easyembodied/requirements-libero-cpu.txt) and [tested commands](lerobot-libero.md) | Both distributions can expose LIBERO modules. LeRobot uses Gymnasium, Hugging Face processors and checkpoint-specific camera names. Do not copy the old Gym space, swap camera axes or apply gripper scaling twice |
 | Future integrations | RoboCasa requires its [specified robosuite checkout](https://robocasa.ai/docs/introduction/installation.html). Use separate environments for dm_control / RoboPianist, OpenPI and Isaac Sim | These are design options. No success, performance or installation claim until an actual integration test passes |
 

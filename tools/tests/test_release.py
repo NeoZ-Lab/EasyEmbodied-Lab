@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 
 from panda_lab import report
-from report_text import render
+from libero_lab.report_text import render
 from tools import build_learning, build_demo, build_monitor
 
 ROOT = Path(__file__).resolve().parents[2]

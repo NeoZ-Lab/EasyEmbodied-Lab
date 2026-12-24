@@ -3,7 +3,7 @@
 set -euo pipefail
 umask 077
 code=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-D=${EMBODIED_DATA:-$code/data}
+D=${EMBODIED_DATA:-$code/../data}
 mkdir -p "$D"
 D=$(cd "$D" && pwd -P)
 export EMBODIED_DATA="$D" UV_CACHE_DIR="$D/cache/uv" UV_PYTHON_INSTALL_DIR="$D/python"

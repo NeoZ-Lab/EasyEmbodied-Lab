@@ -45,17 +45,17 @@ if [[ "$action" == setup || "$action" == models ]]; then
   for program in uv curl sha256sum tar flock; do
     command -v "$program" >/dev/null || { echo "Missing $program" >&2; exit 1; }
   done
-  if [[ "$action" == models ]]; then exec bash setup_models.sh "$@"; fi
+  if [[ "$action" == models ]]; then exec bash inference/setup_models.sh "$@"; fi
   command -v ffmpeg >/dev/null || { echo "Install FFmpeg with libx264 support first." >&2; exit 1; }
-  exec bash setup_sim.sh
+  exec bash libero_lab/setup_sim.sh
 fi
 if [[ ! -x "$py" ]]; then echo 'Run ./lab setup first. See docs/libero.md.' >&2; exit 1; fi
 case "$action" in
-  setup-swap) exec "$py" -B pro_layout.py "$@" ;;
-  check) exec "$py" -B tests/test_runtime.py "$@" ;;
+  setup-swap) exec "$py" -B -m libero_lab.pro_layout "$@" ;;
+  check) exec "$py" -B -m libero_lab.test_runtime "$@" ;;
   run)
-    if [[ "${1:-}" == -h || "${1:-}" == --help ]]; then exec "$py" -B -c 'import worker;worker.parse_args(["--help"])'; fi
-    "$py" -B -c 'import sys,worker;worker.preflight(sys.argv[1:])' "$@"
-    exec "$py" -B worker.py "$@" ;;
-  suite|calibrate|audit|probe|report|ablate) exec "$py" -B "$action.py" "$@" ;;
+    if [[ "${1:-}" == -h || "${1:-}" == --help ]]; then exec "$py" -B -c 'from libero_lab import worker;worker.parse_args(["--help"])'; fi
+    "$py" -B -c 'import sys;from libero_lab import worker;worker.preflight(sys.argv[1:])' "$@"
+    exec "$py" -B -m libero_lab.worker "$@" ;;
+  suite|calibrate|audit|probe|report|ablate) exec "$py" -B -m "libero_lab.$action" "$@" ;;
 esac

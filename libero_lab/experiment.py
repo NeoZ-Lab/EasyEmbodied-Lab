@@ -10,13 +10,13 @@ import time
 import numpy as np
 from PIL import Image
 
-from capture import Recording, encode, jpeg
-from budget import worst_case
-from control import Disturbance, sampling_key
-from monitor import Predictor
+from libero_lab.capture import Recording, encode, jpeg
+from libero_lab.budget import worst_case
+from libero_lab.control import Disturbance, sampling_key
+from libero_lab.monitor import Predictor
 from paths import DATA
-from policy import Controller
-from snapshot import Snapshot, fingerprint
+from libero_lab.policy import Controller
+from libero_lab.snapshot import Snapshot, fingerprint
 
 
 def uid():
@@ -117,7 +117,7 @@ class Trial:
         self.saved_pairs = 0
         self.decoy = None
         if args.fault == "decoy":
-            from sim import TASKS
+            from libero_lab.sim import TASKS
             self.decoy = TASKS[args.decoy_task].replace("_", " ")
         self.results = []
 

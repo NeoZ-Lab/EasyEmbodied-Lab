@@ -15,8 +15,9 @@ SEEDS = (42, 43, 44)
 CONDITIONS = ("none", "occlude")
 NOISE = 2441
 START, LENGTH = 20, 20
-SOURCES = ("worker.py", "experiment.py", "policy.py", "sim.py", "control.py", "snapshot.py",
-           "capture.py", "inference/client.py", "inference/pi05.py", "inference/service.py",
+SOURCES = ("libero_lab/worker.py", "libero_lab/experiment.py", "libero_lab/policy.py",
+           "libero_lab/sim.py", "libero_lab/control.py", "libero_lab/snapshot.py", "libero_lab/capture.py",
+           "inference/client.py", "inference/pi05.py", "inference/service.py",
            "inference/weights.json", "easyembodied/pi_study/run.py", "tools/pi_study.sh")
 
 
@@ -53,7 +54,7 @@ def design():
 
 
 def jobs(policy, index):
-    from worker import expand_jobs, parse_args
+    from libero_lab.worker import expand_jobs, parse_args
 
     jobs = []
     for task in TASKS:
@@ -88,7 +89,7 @@ class Witness:
 def main():
     from inference.client import PROFILE, allocate, inventory, verify
     from paths import prepare
-    from worker import experiments
+    from libero_lab.worker import experiments
 
     check(DATA.name == "raw" and os.environ["EMBODIED_RENDERER"] == "cpu"
           and PROFILE == "a800-batch1" and not os.environ.get("CUDA_VISIBLE_DEVICES"),

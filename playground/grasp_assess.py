@@ -12,7 +12,7 @@ import random
 
 import numpy as np
 
-import budget
+from libero_lab import budget
 from . import grasp_policy as rules
 from .dev_report import read,write,digest,OUTPUT,PREVIEW,coverage
 

@@ -6,7 +6,7 @@ import numpy as np
 
 from paths import DATA,CODE
 from inference.client import Models
-from control import reversed_options,rounded,select_tool,tool_options
+from libero_lab.control import reversed_options,rounded,select_tool,tool_options
 from .dev_vote import digest,write,fingerprint
 
 STORE=DATA/"playground/study/delayed"

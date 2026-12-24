@@ -7,11 +7,11 @@ import re
 
 import numpy as np
 
-from control import Disturbance, array_hash, execute_tool, sampling_key, reversed_options
-from budget import CallBudget
-from monitor import Monitor, Predictor, robot
+from libero_lab.control import Disturbance, array_hash, execute_tool, sampling_key, reversed_options
+from libero_lab.budget import CallBudget
+from libero_lab.monitor import Monitor, Predictor, robot
 from paths import DATA, EPISODES
-from pro_layout import recorded_layout
+from libero_lab.pro_layout import recorded_layout
 
 
 ID = re.compile(r"20[0-9]{6}T[0-9]{6}Z-[0-9a-f]{10}")
@@ -231,9 +231,9 @@ def check_episode(meta, trace):
 def replay(group, meta, trace):
     os.environ["EMBODIED_FAST_PREVIEW"] = "1" if meta["fast_preview"] else "0"
     os.environ["EMBODIED_RENDERER"] = meta["renderer"]
-    from sim import Simulation
-    from experiment import signature
-    from snapshot import replay_state, fingerprint
+    from libero_lab.sim import Simulation
+    from libero_lab.experiment import signature
+    from libero_lab.snapshot import replay_state, fingerprint
 
     disturbance = Disturbance(**meta["fault"])
     sim = Simulation(seed=meta["seed"], task_id=int(meta["task"].rsplit("t",1)[1]), size=meta["camera_size"],

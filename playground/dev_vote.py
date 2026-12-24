@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 
 from paths import DATA, CODE
-from control import rounded, select_tool, tool_options
+from libero_lab.control import rounded, select_tool, tool_options
 from inference.client import Models
 
 STORE=DATA/"playground"/"study"/"dev12"

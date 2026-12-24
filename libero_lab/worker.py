@@ -11,7 +11,7 @@ import secrets
 import signal
 import time
 
-from capture import Preview, Recording, encode
+from libero_lab.capture import Preview, Recording, encode
 from paths import RUN, VIEWERS, EPISODES, prepare
 
 
@@ -94,7 +94,7 @@ def worker(args, feed, stopping):
                     continue
             if sim is None:
                 feed.publish(dict(type="status", status="waiting", message=localized("Loading the LIBERO two-camera simulation", "正在加载 LIBERO 双相机仿真")))
-                from sim import Simulation
+                from libero_lab.sim import Simulation
                 sim = Simulation(seed=seed, task_id=args.task, size=256)
             run_episode(sim, feed, seed, args.demo, not args.demo or seed not in seen)
             seen.add(seed)
@@ -127,9 +127,9 @@ def expand_jobs(args):
 
 def experiments(jobs, feed, stopping):
     """A batch reserves one data producer and reuses its models across related runs."""
-    from experiment import Trial, get_predictor, models_for
+    from libero_lab.experiment import Trial, get_predictor, models_for
     from inference.client import Models
-    from sim import Simulation
+    from libero_lab.sim import Simulation
     requested = list(dict.fromkeys(n for j in jobs for n in models_for(j)))
     # Reject an unavailable calibration before launching any GPU services.
     predictors = {}
@@ -261,7 +261,7 @@ def parse_args(argv=None, allow_demo=False):
     args.advanced = bool(args.policy != "script" or args.branches or args.conditions or args.fault != "none"
                          or args.tag or args.layout != "standard")
     if args.layout=="swap":
-        from pro_layout import inputs
+        from libero_lab.pro_layout import inputs
         try:
             inputs(args.task)
         except (OSError,ValueError) as exc:
@@ -282,7 +282,7 @@ def preflight(argv):
     args = parse_args(argv)
     if args.policy == "script":
         return
-    from experiment import models_for, get_predictor
+    from libero_lab.experiment import models_for, get_predictor
     from inference.client import verify, allocate
     try:
         names = models_for(args)

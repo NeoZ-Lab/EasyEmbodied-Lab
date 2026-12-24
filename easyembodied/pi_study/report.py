@@ -8,8 +8,13 @@ import json
 from pathlib import Path
 from statistics import median
 
+from paths.legacy import matches_source, matches_sources
+
 from .run import (CONDITIONS, LENGTH, MODELS, NOISE, ROOT, SEEDS, START, TASKS,
-                  check, design, file_sha, write)
+                  SOURCES, check, design, file_sha, write)
+
+AUDIT_FILES = ("libero_lab/audit.py", "libero_lab/pro_layout.py", "libero_lab/monitor.py",
+               "libero_lab/budget.py")
 
 
 def read(path):
@@ -32,7 +37,7 @@ def _inputs(witness, row):
 
 def _episode(result, policy, task, seed, condition):
     import numpy as np
-    import audit
+    from libero_lab import audit
     from paths import DATA, EPISODES
 
     uid = result["group"]
@@ -164,13 +169,13 @@ def replay():
 
     An immutable evidence receipt lets a second invocation resume a partial sweep.
     """
-    import audit
-    from control import Disturbance
-    from experiment import signature
+    from libero_lab import audit
+    from libero_lab.control import Disturbance
+    from libero_lab.experiment import signature
     import numpy as np
     from paths import DATA
-    from sim import Simulation
-    from snapshot import fingerprint
+    from libero_lab.sim import Simulation
+    from libero_lab.snapshot import fingerprint
 
     folder = ROOT / "replays"
     folder.mkdir(exist_ok=True)
@@ -298,15 +303,31 @@ def _compare(results):
                 median_xyz_rms=median(r["xyz_rms"] for r in starts)), front_mask=interventions)
 
 
+def check_design(plan, offline=False):
+    """Check the recorded source layout without modifying the plan or the inputs."""
+    check(matches_sources(plan["sources"], SOURCES), "Changed launcher or native code")
+    if not offline:
+        current = design()
+        check(dict(plan, sources=current["sources"]) == current, "Design, code or inputs changed")
+
+
+def check_report(stored, calculated):
+    """Reconcile provenance separately. All measured fields must still agree exactly."""
+    if stored == calculated:
+        return
+    check("worker.py" in stored["design"]["sources"], "Report mismatch in summary.json")
+    check(matches_source(__file__, stored["analysis_sha256"]), "Changed analysis source")
+    check(matches_sources(stored["audit_sha256"], AUDIT_FILES), "Changed audit source")
+    fields = ("analysis_sha256", "audit_sha256")
+    measured = {k: v for k, v in stored.items() if k not in fields}
+    check(measured == {k: v for k, v in calculated.items() if k not in fields}, "Report mismatch in summary.json")
+
+
 def summary(offline=False):
     from paths import CODE, DATA
 
     plan = read(ROOT / "design.json")
-    if offline:
-        from .run import SOURCES
-        check(plan["sources"] == {k: file_sha(CODE / k) for k in SOURCES}, "Changed launcher or native code")
-    else:
-        check(plan == design(), "Design, code or inputs changed")
+    check_design(plan, offline)
     check(len(set(plan["normalization"].values())) == 1, "Normalization mismatch")
     results = _study()
     runtime = {p: _runtime([v for k, v in results.items() if k[0] == p]) for p in MODELS}
@@ -335,7 +356,7 @@ def summary(offline=False):
                 runtime=runtime, episodes=[v["item"] for v in results.values()],
                 replayed_frames=sum(r["frames"] for r in runtime.values()),
                 analysis_sha256=file_sha(Path(__file__)),
-                audit_sha256={k: file_sha(CODE / k) for k in ("audit.py", "pro_layout.py", "monitor.py", "budget.py")},
+                audit_sha256={k: file_sha(CODE / k) for k in AUDIT_FILES},
                 limitations=["Six public task and seed pairs, each repeated with and without a mask.",
                              "Release differences include training choices and cannot isolate a JEPA effect.",
                              "Replay reuses applied commands and runs no inference.",
@@ -423,7 +444,7 @@ def main():
     parser.add_argument("mode", choices=("replay", "report", "verify", "offline"))
     args = parser.parse_args()
     if args.mode == "replay":
-        check(design() == read(ROOT / "design.json"), "Recorded design does not match local code and inputs")
+        check_design(read(ROOT / "design.json"))
         replay()
         return
     data = summary(offline=args.mode == "offline")
@@ -431,7 +452,10 @@ def main():
         target = ROOT / name
         if args.mode == "report" and not target.exists():
             write(target, payload)
-        check(read(target) == payload, f"Report mismatch in {name}")
+        if name == "summary.json":
+            check_report(read(target), payload)
+        else:
+            check(read(target) == payload, f"Report mismatch in {name}")
     print(json.dumps(dict(mode=args.mode, episodes=len(data["episodes"]), frames=data["replayed_frames"],
                           scores=data["success"]["all-all"], sha256=file_sha(ROOT / "summary.json"))))
 

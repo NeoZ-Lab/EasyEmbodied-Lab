@@ -6,7 +6,7 @@ Pick a task you can run locally. If one vote surprised you, explaining why the r
 
 | Change | Start with | Show in your review |
 | --- | --- | --- |
-| Make a lesson easier | [First Lab](first_lab/README.md) or [model guide](MODEL_GUIDE.en.md) | The confusing step, a clearer instruction in English and Chinese, and the expected output |
+| Make a lesson easier | [First Lab](first_lab/README.md) or [model guide](docs/model-guide.md) | The confusing step, a clearer instruction in English and Chinese, and the expected output |
 | Try a new observation rule | [Policy input](first_lab/policy.py) and [starter policy](first_lab/my_policy.py) | A comparison with the relevant constant rule, JEPA and the existing combination, including failures |
 | Improve a physical experiment | [Panda Lab](panda_lab/README.md) | Seed, force, action, simulation version, measured outcomes and an unchanged control |
 | Repair a learning entry | [List sources](learning/README.md) | Canonical repository name, numeric ID, prerequisites and one small bilingual exercise |

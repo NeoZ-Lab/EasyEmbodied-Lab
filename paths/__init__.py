@@ -2,7 +2,7 @@
 import os
 from pathlib import Path
 
-CODE = Path(__file__).resolve().parent
+CODE = Path(__file__).resolve().parents[1]
 DATA = Path(os.environ.get("EMBODIED_DATA", CODE / "data")).resolve()
 RUN = DATA / "run"
 EPISODES = DATA / "episodes"

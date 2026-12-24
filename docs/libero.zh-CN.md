@@ -10,7 +10,7 @@
 
 ## 1. 用 CPU 录制一局
 
-准备 Linux x86-64、Bash、uv、curl、GNU tar、coreutils、flock、支持 libx264 的 FFmpeg、Mesa 软件 EGL 与 DRI 驱动。测试使用 Python 3.10.22 和独立的[模拟器依赖](../requirements-sim.txt)。给 `EMBODIED_DATA` 选择一个可写的短路径，Unix 套接字完整路径要在 107 字节内。后续命令都沿用同一个数据目录。
+准备 Linux x86-64、Bash、uv、curl、GNU tar、coreutils、flock、支持 libx264 的 FFmpeg、Mesa 软件 EGL 与 DRI 驱动。测试使用 Python 3.10.22 和独立的[模拟器依赖](../libero_lab/requirements-sim.txt)。给 `EMBODIED_DATA` 选择一个可写的短路径，Unix 套接字完整路径要在 107 字节内。后续命令都沿用同一个数据目录。
 
 ```bash
 export EMBODIED_DATA="$PWD/data"
@@ -19,7 +19,7 @@ export EMBODIED_DATA="$PWD/data"
 ./lab run --task 5 --seed 0
 ```
 
-[安装脚本](../setup_sim.sh)用 SHA-256 核对固定版本的 [LIBERO 源码包](https://github.com/Lifelong-Robot-Learning/LIBERO/tree/8f1084e3132a39270c3a13ebe37270a43ece2a01)，把 10 个空间任务各 50 个初态转换为数值数组。首次会下载依赖和约 232 MiB 的源码包。若已有另一版本，换一个空的数据目录。在无头服务器上找不到 Mesa 软件设备时，Debian 系统可检查 `libegl-mesa0` 和 `libgl1-mesa-dri`。
+[安装脚本](../libero_lab/setup_sim.sh)用 SHA-256 核对固定版本的 [LIBERO 源码包](https://github.com/Lifelong-Robot-Learning/LIBERO/tree/8f1084e3132a39270c3a13ebe37270a43ece2a01)，把 10 个空间任务各 50 个初态转换为数值数组。首次会下载依赖和约 232 MiB 的源码包。若已有另一版本，换一个空的数据目录。在无头服务器上找不到 Mesa 软件设备时，Debian 系统可检查 `libegl-mesa0` 和 `libgl1-mesa-dri`。
 
 打开 `$EMBODIED_DATA/episodes/` 下最新的完整回合目录，核对 `video.mp4`、`trace.jsonl` 和 `meta.json`。左右画面分别是外部和腕部视角。脚本策略能够读取模拟器状态，适合检查相机、初态重置和录制流程，不能代表学习型策略的性能。
 
@@ -47,7 +47,7 @@ export EMBODIED_DATA="$PWD/data"
 ./lab models pi05-jepa teacher rua
 ```
 
-[安装器](../setup_models.sh)采用 Python 3.12、PyTorch CUDA 12.8、JAX 和固定版本的依赖。`./lab models --env-only` 仍会下载依赖源码、分词器和 Python 环境，跳过表中列出的模型权重。[权重清单](../inference/weights.json) · [教师模型提取](../inference/teacher_weights.py) · [OpenPI 特征读出](../inference/prepare.py)。特征读出工具在指定版本的本地采样器上增加可选输出，保留原文件备份。请使用独立的数据目录。
+[安装器](../inference/setup_models.sh)采用 Python 3.12、PyTorch CUDA 12.8、JAX 和固定版本的依赖。`./lab models --env-only` 仍会下载依赖源码、分词器和 Python 环境，跳过表中列出的模型权重。[权重清单](../inference/weights.json) · [教师模型提取](../inference/teacher_weights.py) · [OpenPI 特征读出](../inference/prepare.py)。特征读出工具在指定版本的本地采样器上增加可选输出，保留原文件备份。请使用独立的数据目录。
 
 ## 3. 给学习型策略设置一次分叉
 
@@ -94,9 +94,9 @@ export EMBODIED_DATA="$PWD/data"
 
 在解压目录打开[监控实录](../vla_lab/monitor.html)。「意见分歧」中，π₀.₅-JEPA 在第 25 步预测特征，第 56 步观测到目标，第 60 步才进行这次检查。色块按 576 个视觉块展示误差，实际决策使用未取整的信号。选择「短暂越线」，从第 70 步往后走到第 75 步，观察只越线一次的情况。
 
-可以[逐行查看 9 组配对记录](libero-task5.csv)，也可以先读下方 3 次决策。任务 5 的 16 个无扰动初态有 14 个成功。我们用 0、1、2、4、5、6、8、9 拟合短期预测器，用 10–15 校准阈值，留下 20–22 做对比。每个测试初态都跑三种条件，分别为无扰动、横向指令偏移（`shift`）和强制张爪（`slip`）。[扰动](../control.py)从第 40 步开始，持续 8 步。第 41 帧能看到第一次受影响的状态转移。
+可以[逐行查看 9 组配对记录](libero-task5.csv)，也可以先读下方 3 次决策。任务 5 的 16 个无扰动初态有 14 个成功。我们用 0、1、2、4、5、6、8、9 拟合短期预测器，用 10–15 校准阈值，留下 20–22 做对比。每个测试初态都跑三种条件，分别为无扰动、横向指令偏移（`shift`）和强制张爪（`slip`）。[扰动](../libero_lab/control.py)从第 40 步开始，持续 8 步。第 41 帧能看到第一次受影响的状态转移。
 
-两组均成功 **8/9**。[混合监控器](../monitor.py)共 3 次请求 Fast-RUA 接管。每次都是视觉块预测误差的第 90 百分位（`p90`）连续两次超过校准阈值。两次检查相隔 5 步。表中的比值为该百分位除以阈值。正反序投票按还原后的工具名称比较。
+两组均成功 **8/9**。[混合监控器](../libero_lab/monitor.py)共 3 次请求 Fast-RUA 接管。每次都是视觉块预测误差的第 90 百分位（`p90`）连续两次超过校准阈值。两次检查相隔 5 步。表中的比值为该百分位除以阈值。正反序投票按还原后的工具名称比较。
 
 | 初态与扰动 | 决策步 | 上次比值 → 本次比值 | 正序 / 反序 | 与继续执行 VLA 的对比 |
 | --- | ---: | --- | --- | --- |

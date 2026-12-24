@@ -39,12 +39,12 @@ EasyEmbodied Lab 是一个开源的具身智能仿真实验平台。你可以让
 | G5 晚了 80 毫秒，G1 还来得及补弹。下一次琴键卡得更久，它跳过 F♯4，赶上了下一拍。 | Go2 一松开踏板，闸门就落了下来。它退回去踩住踏板，等 G1 穿过闸门按下开关。 |
 | [**G1 夹爪卡住了** · 16 秒](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-grip-check.mp4) | [**G1 扶起倒下的杯子** · 25 秒](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-cup-recovery.mp4) |
 | [![受阻的夹爪继续闭合，夹住杯子后才抬离层板](docs/media/videos/g1-grip-check.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-grip-check.mp4) | [![G1 从侧面夹住横倒的杯身，转腕扶正](docs/media/videos/g1-cup-recovery.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-cup-recovery.mp4) |
-| 到 **0:06**，JEPA 发现夹爪状态和预测不符。Fast-RUA 建议多夹 0.72 秒，控制器检查夹爪和杯子的相对位置后采纳了建议。[看两次投票](MODEL_GUIDE.md#八个例子逐个看) | 门把手挡住了手腕。G1 先把滑门移开，再从侧面夹住杯身，转动手腕把杯子扶正。 |
+| 到 **0:06**，JEPA 发现夹爪状态和预测不符。Fast-RUA 建议多夹 0.72 秒，控制器检查夹爪和杯子的相对位置后采纳了建议。[看两次投票](docs/model-guide.zh-CN.md#八个例子逐个看) | 门把手挡住了手腕。G1 先把滑门移开，再从侧面夹住杯身，转动手腕把杯子扶正。 |
 | [**G1 自动弹奏《四个八度》** · 16 秒 ♫](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-four-octaves.mp4) | [**Panda 补关柜门** · 29 秒](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/panda-kitchen.mp4) |
 | [![两手从键盘两端向中间移动，换位弹奏黑白键](docs/media/videos/g1-four-octaves.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-four-octaves.mp4) | [![Panda 把杯子放稳，柜门弹开后只重新关门](docs/media/videos/panda-kitchen.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/panda-kitchen.mp4) |
 | 注意右下角的小键盘。G1 的双手沿键盘换位，从 E2 到 E6，49 个音高都弹到了。 | 托盘滑动后，JEPA 提醒机械臂重新测量。后来柜门弹开，Panda 只把门关好，没有再碰已经放稳的杯子。 |
 
-六段视频都录自仿真。抓杯片段在机器人做决定时定格两秒，扶杯片段剪短了。解压后打开 [`videos.html`](videos.html) 可以连续播放、切换中英文讲解，或直接跳到关键时刻。
+六段视频都录自仿真。抓杯片段在机器人做决定时定格两秒，扶杯片段剪短了。解压后打开 [`demo/videos.html`](demo/videos.html) 可以连续播放、切换中英文讲解，或直接跳到关键时刻。
 
 ## 打开演示
 
@@ -74,7 +74,7 @@ EasyEmbodied Lab 是一个开源的具身智能仿真实验平台。你可以让
 
 AMMA（Adaptive Multi-Model Agent）是项目里的[一项调度实验](docs/amma.zh-CN.md)。它研究机器人什么时候值得多问一个模型。624 局里，它调用了 95 次 State-JEPA，成功 623 局。只用本地策略也成功 623 局。另一次只给位移信息的实验里，Qwen 提前生成的计划少做了 63 次复测，一张简单的统计表也做出了相同的选择。其他实验都可以独立于 AMMA 运行。
 
-有些起点会在不同条件下重复使用。演示挑的是方便解释的案例，换任务或换成真机还需要另测。[复核 VLA 数据](vla_lab/README.md#中文) · [查看评测方案](ARCHITECTURE.md)
+有些起点会在不同条件下重复使用。演示挑的是方便解释的案例，换任务或换成真机还需要另测。[复核 VLA 数据](vla_lab/README.md#中文) · [查看评测方案](docs/architecture.zh-CN.md)
 
 ## 模型怎样参与决策
 
@@ -88,7 +88,7 @@ AMMA（Adaptive Multi-Model Agent）是项目里的[一项调度实验](docs/amm
 | SmolVLA | 根据两路相机画面、机器人状态和文字指令生成一批动作。 | [LeRobot 实验](docs/lerobot-libero.zh-CN.md)会在 CPU 上运行预训练模型。之后打开报告，看到的是那次运行留下的记录。 |
 | VLA（视觉语言动作模型） | 如果中途让别的策略接手，任务还做得完吗？ | 在 π₀.₅-JEPA 实验里，可以按不同预算重算哪些时候要接管。运行 `python vla_lab/check.py` 可核对 143 种策略与预算组合。 |
 
-为什么要把同一组选项换个顺序再问一遍？看 `shift-1`，Fast-RUA 起初两次都选了旧位置。把预测误差也给它看，只有倒过来问的那次改了答案。两票不同，控制器于是按 JEPA 阈值重新测量。可在 `shift-447` 里，模型两次都选错了。[看输入和分数](MODEL_GUIDE.md) · [看控制器怎么接手](ARCHITECTURE.md)
+为什么要把同一组选项换个顺序再问一遍？看 `shift-1`，Fast-RUA 起初两次都选了旧位置。把预测误差也给它看，只有倒过来问的那次改了答案。两票不同，控制器于是按 JEPA 阈值重新测量。可在 `shift-447` 里，模型两次都选错了。[看输入和分数](docs/model-guide.zh-CN.md) · [看控制器怎么接手](docs/architecture.zh-CN.md)
 
 ### JEPA 触发了报警，Fast-RUA 却给了两个答案
 
@@ -106,7 +106,7 @@ AMMA（Adaptive Multi-Model Agent）是项目里的[一项调度实验](docs/amm
 
 真机实验还在规划中。我们会先回放传感器记录，再让模型在有人监督的情况下只给建议，测量仿真与真机的差异、响应时间和停止行为。通过独立安全评审后再考虑小范围试验。
 
-[技术架构与实验计划](ARCHITECTURE.md) · [贡献指南](CONTRIBUTING.md#中文) · [作者与上游来源](AUTHORS.md#中文) · [引用信息](CITATION.cff)
+[目录说明](docs/architecture.zh-CN.md#目录说明) · [技术架构与实验计划](docs/architecture.zh-CN.md) · [贡献指南](CONTRIBUTING.md#中文) · [作者与上游来源](AUTHORS.md#中文) · [引用信息](CITATION.cff)
 
 原创代码采用 [MIT 许可](LICENSE)。原创教材与图例采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。详见[适用范围与第三方条款](AUTHORS.md#中文)。
 
@@ -117,7 +117,7 @@ AMMA（Adaptive Multi-Model Agent）是项目里的[一项调度实验](docs/amm
 
 1. 在电脑上双击解压后的 [`demo/index.html`](demo/index.html)。直接在 GitHub 上点 HTML 文件会看到源码。只需较新的浏览器，无需注册、显卡或 API 密钥。
 2. 选「01 杯位滑动」，点「看分歧」，再点「跳到结局」。A 继续按原位置抓。到 4.16 秒时，杯子已经歪了 **43°**。B 在抓取前又测了一次位置。可以拖动画面换个角度看。
-3. 在 A 打开 **JEPA**、关闭 **Fast-RUA**，选「04 模型误判」。这次简单的规则赢了。[把两个选项调换顺序](docs/rua-study.zh-CN.md)，模型会改主意吗？[看它两次各选了什么](MODEL_GUIDE.md)。
+3. 在 A 打开 **JEPA**、关闭 **Fast-RUA**，选「04 模型误判」。这次简单的规则赢了。[把两个选项调换顺序](docs/rua-study.zh-CN.md)，模型会改主意吗？[看它两次各选了什么](docs/model-guide.zh-CN.md)。
 
 [8 个案例](demo/README.md#中文)都用同一套办法做对照。浏览器会根据每个案例的观测重新做 34 次预测。你改了策略，页面就切换到对应的仿真轨迹。抓取动作和 Fast-RUA 的回答已经录好，浏览器不会重新跑物理仿真。
 

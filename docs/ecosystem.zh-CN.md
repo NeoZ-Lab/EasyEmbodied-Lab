@@ -1,6 +1,6 @@
 # EasyEmbodied Lab · 开源生态与复用边界
 
-**作者 ZZH** · [English](ecosystem.md) · [架构](../ARCHITECTURE.md) · [首页](../README.zh-CN.md)
+**作者 ZZH** · [English](ecosystem.md) · [架构](architecture.zh-CN.md) · [首页](../README.zh-CN.md)
 
 ## 首批科研环境的技术选择
 
@@ -64,7 +64,7 @@ flowchart TD
 |---|---|---|
 | 教学 | Python 3.10+ 标准库，浏览器报告可独立打开 | 无需仿真、GPU、密钥、网络、上游权重 |
 | Panda 与 Studio | [Panda 依赖](../panda_lab/requirements.txt)、[Studio 依赖](../playground/requirements.txt)与配套网格。原基线 Python 3.12、MuJoCo 3.3.7、NumPy 2.2.6 | 保留帧号、传感器标定、状态恢复与执行器行为 |
-| 已有 `./lab` | Python 3.10、[MuJoCo 3.2.3、robosuite 1.4.1](../requirements-sim.txt)、原始 LIBERO 与 Gym | 保留历史初态、分支核对与服务接口 |
+| 已有 `./lab` | Python 3.10、[MuJoCo 3.2.3、robosuite 1.4.1](../libero_lab/requirements-sim.txt)、原始 LIBERO 与 Gym | 保留历史初态、分支核对与服务接口 |
 | LeRobot 与 HF LIBERO | 独立 Linux Python 3.12 环境。[LeRobot 0.7.1](https://pypi.org/project/lerobot/0.7.1/) 的 `smolvla,libero,evaluation` 与 [hf-libero 0.1.6](https://pypi.org/project/hf-libero/0.1.6/)、robosuite 1.4.0、Gymnasium 1.4.0、MuJoCo 3.3.7、Torch 2.12.1+cpu。[精确依赖](../easyembodied/requirements-libero-cpu.txt)与[运行命令](lerobot-libero.zh-CN.md) | 两个发行包可能导入同名 LIBERO 模块。LeRobot 使用 Gymnasium、输入输出处理器和权重指定的相机名。不要复制旧 Gym 空间、改错相机方向或重复缩放夹爪 |
 | 后续集成 | RoboCasa 按[安装说明](https://robocasa.ai/docs/introduction/installation.html)使用指定的 robosuite 分支。dm_control / RoboPianist、OpenPI、Isaac Sim 另设环境 | 这些是后续备选。完成实测前不声称已安装、能成功或性能优异 |
 

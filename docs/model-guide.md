@@ -1,10 +1,10 @@
 # EasyEmbodied Lab · Model comparison guide
 
-**Author ZZH** · [简体中文](MODEL_GUIDE.md) · [Start here](README.md) · [Studio](docs/studio.md) · [Architecture](ARCHITECTURE.en.md)
+**Author ZZH** · [简体中文](model-guide.zh-CN.md) · [Start here](../README.md) · [Studio](studio.md) · [Architecture](architecture.md)
 
 The wrist camera took a picture. Then the cup moved. How can the arm tell whether it needs a new measurement?
 
-Open [demo/index.html](demo/index.html) locally in a recent browser. You can rotate the scene to see the gripper and cup from above. We drew them from recorded MuJoCo poses and left out the robot’s body and some furniture to keep the grasp visible. The file works offline.
+Open [demo/index.html](../demo/index.html) locally in a recent browser. You can rotate the scene to see the gripper and cup from above. We drew them from recorded MuJoCo poses and left out the robot’s body and some furniture to keep the grasp visible. The file works offline.
 
 ## Your first comparison
 
@@ -23,10 +23,10 @@ The four numbered shortcuts open selected cases. The **Episode** menu lists all 
 
 | Entry point | Computed during use | Supplied as records |
 |---|---|---|
-| [Offline viewer](demo/index.html) | Runs one of two small JEPA predictors in the browser and checks 34 aligned samples per case. Draws the chosen branch from recorded poses. | Sensor inputs, predictor weights, Flash plan, Fast-RUA scores and simulated trajectories for eight cases. |
-| [First Lab](first_lab/README.md) | Calls your `choose(obs)` function, recomputes the reference policies, then scores the chosen actions. | Scalar measurements, ballot scores and terminal results for 108 decisions and 276 action branches. |
-| [Panda Lab](panda_lab/README.md) | Runs CPU MuJoCo, computes the Panda predictor and executes two branches from a shared decision state. | Task plan, calibrated predictor, scores indexed by the observation and results for verification. Requires separate Panda assets. |
-| [Studio](docs/studio.md) | Runs interactive physics, supports previews and rewinds, and displays the larger archive. | A matching external research archive is required. Live large-model inference is optional, disabled by default and needs additional software and weights. |
+| [Offline viewer](../demo/index.html) | Runs one of two small JEPA predictors in the browser and checks 34 aligned samples per case. Draws the chosen branch from recorded poses. | Sensor inputs, predictor weights, Flash plan, Fast-RUA scores and simulated trajectories for eight cases. |
+| [First Lab](../first_lab/README.md) | Calls your `choose(obs)` function, recomputes the reference policies, then scores the chosen actions. | Scalar measurements, ballot scores and terminal results for 108 decisions and 276 action branches. |
+| [Panda Lab](../panda_lab/README.md) | Runs CPU MuJoCo, computes the Panda predictor and executes two branches from a shared decision state. | Task plan, calibrated predictor, scores indexed by the observation and results for verification. Requires separate Panda assets. |
+| [Studio](studio.md) | Runs interactive physics, supports previews and rewinds, and displays the larger archive. | A matching external research archive is required. Live large-model inference is optional, disabled by default and needs additional software and weights. |
 
 From the repository root, try the following commands with Python 3.10 or later. They use only the standard library.
 
@@ -37,15 +37,15 @@ python -m first_lab --lang zh
 python -m first_lab --json
 ```
 
-In [first_lab/my_policy.py](first_lab/my_policy.py), change only Panda’s rule. Return `"inspect"` when `obs.ratio > 1` and `"reuse"` otherwise. Run it again. In the shifted group, `mine` should improve from 17/24 to 24/24.
+In [first_lab/my_policy.py](../first_lab/my_policy.py), change only Panda’s rule. Return `"inspect"` when `obs.ratio > 1` and `"reuse"` otherwise. Run it again. In the shifted group, `mine` should improve from 17/24 to 24/24.
 
-The [evaluator](first_lab/evaluation.py) collects every choice before it reads the outcomes. Browser exports include those outcomes, so keep the full file away from your policy.
+The [evaluator](../first_lab/evaluation.py) collects every choice before it reads the outcomes. Browser exports include those outcomes, so keep the full file away from your policy.
 
-To run new physical branches, follow the [Panda setup](panda_lab/README.md) with Python 3.12. You may supply compatible local assets or explicitly choose the external download. Then run `python -m panda_lab --case shift-447`. This recomputes the physics and the small predictor. It uses stored Fast-RUA scores only on a matching observation. None of these three entry points requires a GPU, an upstream model checkpoint or a cloud API.
+To run new physical branches, follow the [Panda setup](../panda_lab/README.md) with Python 3.12. You may supply compatible local assets or explicitly choose the external download. Then run `python -m panda_lab --case shift-447`. This recomputes the physics and the small predictor. It uses stored Fast-RUA scores only on a matching observation. None of these three entry points requires a GPU, an upstream model checkpoint or a cloud API.
 
 ### Try a new disturbance
 
-In the [nine-force report](panda_lab/example.html) the tray gets nine different pushes from the same start. Set the threshold to 1×, 12× and 20×. How many checks can you save before you lose a grasp? This page uses the full error peak. There were no matching Fast-RUA scores for these observations. Try [another seed](panda_lab/README.md#test-your-own-tray-disturbance) to see if the same rule holds up.
+In the [nine-force report](../panda_lab/example.html) the tray gets nine different pushes from the same start. Set the threshold to 1×, 12× and 20×. How many checks can you save before you lose a grasp? This page uses the full error peak. There were no matching Fast-RUA scores for these observations. Try [another seed](../panda_lab/README.md#test-your-own-tray-disturbance) to see if the same rule holds up.
 
 ## A field guide to the eight examples
 
@@ -68,20 +68,20 @@ Times run from reset to the end of the episode in simulated seconds. A failure c
 
 **JEPA predicts a few steps ahead.** At tick `t`, the model predicts what the robot will sense at `t+3`. The controller runs at 25 Hz, so we have to wait 120 ms to find out how close the prediction was.
 
-The [arm predictor](playground/predict.py) and [finger predictor](playground/finger_watch.py) encode the observations at `t−2`, `t−1` and `t` as vectors. They use the latest vector, the two changes between consecutive vectors and the normalized command already sent. The model predicts a change and adds it to the latest vector. When the observation at `t+3` arrives, the code compares its encoding to the prediction using root mean square error (RMSE).
+The [arm predictor](../playground/predict.py) and [finger predictor](../playground/finger_watch.py) encode the observations at `t−2`, `t−1` and `t` as vectors. They use the latest vector, the two changes between consecutive vectors and the normalized command already sent. The model predicts a change and adds it to the latest vector. When the observation at `t+3` arrives, the code compares its encoding to the prediction using root mean square error (RMSE).
 
 - **Panda** uses the state of the arm tip and gripper, plus landmarks from depth and segmentation. Each frame’s error is divided by the threshold for that phase. The resulting ratio is capped at 6 and rounded to three decimal places. The decision uses the largest ratio from the last 19 frames. That’s why the graph can show a higher peak than the prompt.
 - **G1** uses finger joint positions, velocities and the closing target. When the jaws close, the controller averages the last four RMSEs and divides by a threshold set at the 99th percentile of normal validation episodes. It records five decimal places. The grip check also uses jaw spacing and a signed offset from the fingers to the cup center. Distance to the center of the coaster is a separate measurement.
-- **To check the numbers**, [predictor.js](playground/static/predictor.js) aligns the times and compares the predicted and measured vectors, raw RMSE and smoothed scores with the archive. The maximum absolute difference must be below 0.00015. The final ratio must match within 0.00055 and produce the same alert. A ratio of 1× is right at the threshold. Anything above 1 triggers the rule. The ratio doesn’t estimate failure probability.
+- **To check the numbers**, [predictor.js](../playground/static/predictor.js) aligns the times and compares the predicted and measured vectors, raw RMSE and smoothed scores with the archive. The maximum absolute difference must be below 0.00015. The final ratio must match within 0.00055 and produce the same alert. A ratio of 1× is right at the threshold. Anything above 1 triggers the rule. The ratio doesn’t estimate failure probability.
 
 **Fast-RUA chooses from a list.** Each case has four votes. We show or hide the JEPA error, then try both orders of the actions for each setting. Images and other measurements stay fixed.
 
 Scores are normalized preferences for the candidate letters. A score of 0.9 doesn’t mean the action has a 90% chance of succeeding. If several actions tie for first, the earliest of them in that list wins. The 432 votes across 108 cases can include repeated use of a prediction for identical inputs.
 
-**The controller makes the final decision.** You can follow these rules in the [policy code](first_lab/policy.py).
+**The controller makes the final decision.** You can follow these rules in the [policy code](../first_lab/policy.py).
 
 - Panda follows `reuse` or `inspect` if both votes agree. When they differ, it compares the JEPA error with the threshold.
-- G1 keeps `lift` when the ratio is at most 1. Above 1, a split vote sends the decision to the [geometry rule](playground/finger_policy.py). It chooses `align` if it cannot measure the offset, its magnitude exceeds 42 mm or the finger gap is below 55 mm. Otherwise, it chooses `hold` for a gap over 83 mm and `lift` for a smaller gap or exactly 83 mm.
+- G1 keeps `lift` when the ratio is at most 1. Above 1, a split vote sends the decision to the [geometry rule](../playground/finger_policy.py). It chooses `align` if it cannot measure the offset, its magnitude exceeds 42 mm or the finger gap is below 55 mm. Otherwise, it chooses `hold` for a gap over 83 mm and `lift` for a smaller gap or exactly 83 mm.
 
 Even with matching votes, G1 checks the recommendation. It lifts only when the geometry rule also allows a lift. It rejects a hold if the rule calls for a new grasp. It always allows a recommendation to realign.
 
@@ -117,13 +117,13 @@ These 60 decisions came from 12 starts with 5 conditions each. Performance on ne
 
 ## Check VLA interventions
 
-The LIBERO study uses a separate vision-language-action policy, π₀.₅-JEPA, and visual teacher records. Its results are outside the 108 cup decisions. Open [vla_lab/analysis.html](vla_lab/analysis.html) locally or run `python vla_lab/check.py` to review 72 development episodes and 143 policy–budget combinations (13 policies × 11 budgets). The [VLA exercise](vla_lab/README.md) works without Studio or upstream weights.
+The LIBERO study uses a separate vision-language-action policy, π₀.₅-JEPA, and visual teacher records. Its results are outside the 108 cup decisions. Open [vla_lab/analysis.html](../vla_lab/analysis.html) locally or run `python vla_lab/check.py` to review 72 development episodes and 143 policy–budget combinations (13 policies × 11 budgets). The [VLA exercise](../vla_lab/README.md) works without Studio or upstream weights.
 
-For fresh runs, the [LIBERO research runner](docs/libero.md) has an independent CPU baseline and an optional three-model GPU experiment. Compare a scheduled fork with a calibrated monitor. A user-scheduled fork alone cannot establish that JEPA alerted at the right time.
+For fresh runs, the [LIBERO research runner](libero.md) has an independent CPU baseline and an optional three-model GPU experiment. Compare a scheduled fork with a calibrated monitor. A user-scheduled fork alone cannot establish that JEPA alerted at the right time.
 
 ### Optional Studio investigation
 
-The two routes below need the [separate Studio assets and a running service](docs/studio.md). Append each route to your local service address. The command-line tools need only the configured Studio environment and data.
+The two routes below need the [separate Studio assets and a running service](studio.md). Append each route to your local service address. The command-line tools need only the configured Studio environment and data.
 
 - At `#/fork?seed=37&frame=60`, visual and gripper-width errors trigger a recovery request. At `#/fork?seed=37&compare=signal&frame=85`, compare scores on a fixed menu with and without the visual error. The original episode used a dynamic menu. Keep the menu fixed when attributing a change to an input.
 - At `#/study?case=d01&a=P2&b=P3&frame=95`, compare the two policies. Set `a=P3&b=reverse` to inspect order sensitivity. Of 72 development episodes, 48 allowed a second decision. Adding the error alone to the fixed menu changed none of those choices. With an unrestricted budget, P3 rescued six baseline failures and turned 17 successes into failures. The development set has informed policy design.

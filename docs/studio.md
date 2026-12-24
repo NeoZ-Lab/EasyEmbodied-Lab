@@ -1,6 +1,6 @@
 # EasyEmbodied Lab · Studio guide
 
-**Author ZZH** · [简体中文](studio.zh-CN.md) · [Start here](../README.md) · [Model guide](../MODEL_GUIDE.en.md) · [Architecture](../ARCHITECTURE.en.md)
+**Author ZZH** · [简体中文](studio.zh-CN.md) · [Start here](../README.md) · [Model guide](model-guide.md) · [Architecture](architecture.md)
 
 The Linux host runs the simulation. Your browser shows what the robot is doing. Pause before a grasp, check the last measurement, choose a different action and see whether the robot finishes the task. All robots here are simulated.
 
@@ -82,7 +82,7 @@ Append a route from the table to the address after the slash, for example `http:
 | `#/piano?task=crossfade` | Listen after a missed note. Compare retrying with rejoining the beat. A click or key press enables browser audio. |
 | `#/fork?seed=37&frame=60` | Inspect the recorded LIBERO handover. Live LIBERO control needs a separate compatible runtime and starting states. |
 
-Use `#/tasks` to browse tasks, `#/practice` to answer questions and `#/pair` for side-by-side runs. The [model guide](../MODEL_GUIDE.en.md) explains the measurements and matched results.
+Use `#/tasks` to browse tasks, `#/practice` to answer questions and `#/pair` for side-by-side runs. The [model guide](model-guide.md) explains the measurements and matched results.
 
 ### Make the cup decision with and without JEPA
 
@@ -122,7 +122,7 @@ For this seed, the position estimate is 840 ms old and the newest displayed wris
 
 ## Verify and troubleshoot
 
-Run `./studio doctor` to check the local files, `./studio doctor --live` to also check the service and `./studio test` for the simulator tests. The [launcher](../studio) stores logs under `$EMBODIED_DATA/playground/logs/`. For controlled branch regeneration and its overwrite behavior, see the [model guide](../MODEL_GUIDE.en.md).
+Run `./studio doctor` to check the local files, `./studio doctor --live` to also check the service and `./studio test` for the simulator tests. The [launcher](../studio) stores logs under `$EMBODIED_DATA/playground/logs/`. For controlled branch regeneration and its overwrite behavior, see the [model guide](model-guide.md).
 
 | Symptom | Check |
 |---|---|

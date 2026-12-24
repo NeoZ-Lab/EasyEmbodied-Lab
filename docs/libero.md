@@ -10,7 +10,7 @@ Progress messages default to English. Set `export EMBODIED_LANG=zh` for Chinese 
 
 ## 1. Record a CPU episode
 
-Use a Linux x86-64 environment with Bash, uv, curl, GNU tar and coreutils, flock, FFmpeg with libx264, Mesa software EGL and its DRI drivers. The tested simulator uses Python 3.10.22 and its own [dependency lock](../requirements-sim.txt). Use a short writable path for `EMBODIED_DATA`. A Unix socket path must fit within 107 bytes. Keep the same value throughout the session.
+Use a Linux x86-64 environment with Bash, uv, curl, GNU tar and coreutils, flock, FFmpeg with libx264, Mesa software EGL and its DRI drivers. The tested simulator uses Python 3.10.22 and its own [dependency lock](../libero_lab/requirements-sim.txt). Use a short writable path for `EMBODIED_DATA`. A Unix socket path must fit within 107 bytes. Keep the same value throughout the session.
 
 ```bash
 export EMBODIED_DATA="$PWD/data"
@@ -19,7 +19,7 @@ export EMBODIED_DATA="$PWD/data"
 ./lab run --task 5 --seed 0
 ```
 
-[Setup](../setup_sim.sh) verifies the fixed [LIBERO source archive](https://github.com/Lifelong-Robot-Learning/LIBERO/tree/8f1084e3132a39270c3a13ebe37270a43ece2a01) against a SHA-256 digest and converts the 50 starts of each of ten spatial tasks to numeric arrays. Dependencies and the approximately 232 MiB archive are downloaded on first use. Use a fresh data directory if a previous installation has another revision. On a headless host, a missing Mesa software device stops this stage. On Debian-like hosts check `libegl-mesa0` and `libgl1-mesa-dri`.
+[Setup](../libero_lab/setup_sim.sh) verifies the fixed [LIBERO source archive](https://github.com/Lifelong-Robot-Learning/LIBERO/tree/8f1084e3132a39270c3a13ebe37270a43ece2a01) against a SHA-256 digest and converts the 50 starts of each of ten spatial tasks to numeric arrays. Dependencies and the approximately 232 MiB archive are downloaded on first use. Use a fresh data directory if a previous installation has another revision. On a headless host, a missing Mesa software device stops this stage. On Debian-like hosts check `libegl-mesa0` and `libgl1-mesa-dri`.
 
 Open the newest complete folder under `$EMBODIED_DATA/episodes/`. Look for `video.mp4`, `trace.jsonl` and `meta.json`. The left and right views show the scene and wrist. The scripted controller reads simulator state. It is useful for checking the cameras, reset and recording pipeline. It provides no evidence about a learned policy.
 
@@ -47,7 +47,7 @@ Use a separate environment with a compatible NVIDIA driver. The CPU exercise end
 ./lab models pi05-jepa teacher rua
 ```
 
-The [installer](../setup_models.sh) uses Python 3.12, PyTorch CUDA 12.8, JAX and pinned dependencies. `./lab models --env-only` still downloads dependency sources, the tokenizer and the Python environment. It skips the listed model weights. [Weight manifest](../inference/weights.json) · [Teacher extraction](../inference/teacher_weights.py) · [OpenPI probe](../inference/prepare.py). The probe adds optional feature readout to the local pinned sampler and keeps a backup of that file. Use a dedicated data directory.
+The [installer](../inference/setup_models.sh) uses Python 3.12, PyTorch CUDA 12.8, JAX and pinned dependencies. `./lab models --env-only` still downloads dependency sources, the tokenizer and the Python environment. It skips the listed model weights. [Weight manifest](../inference/weights.json) · [Teacher extraction](../inference/teacher_weights.py) · [OpenPI probe](../inference/prepare.py). The probe adds optional feature readout to the local pinned sampler and keeps a backup of that file. Use a dedicated data directory.
 
 ## 3. Fork one learned trajectory
 
@@ -94,9 +94,9 @@ Open `$EMBODIED_DATA/reports/held-out/summary.md` for English or `summary.zh-CN.
 
 Open [the visual monitor](../vla_lab/monitor.html) in your extracted copy. In **Votes split**, π₀.₅-JEPA predicted the features at step 25. The target arrived at 56. The controller checked the error at 60. The color grid shows distances at 576 visual patches. The full-precision signal drives the decision. To compare a single crossing, choose **One spike** and advance from 70 to 75.
 
-[Download the nine matched pairs](libero-task5.csv) or read the three decisions below. On task 5, 14 of 16 clean starts succeeded. We fitted the short predictor on starts 0, 1, 2, 4, 5, 6, 8 and 9, then calibrated thresholds on 10–15. We reserved starts 20–22 for this comparison. Each ran with no disturbance, a lateral command offset (`shift`) and an open-gripper command (`slip`). The [disturbances](../control.py) affect eight commands beginning at step 40. Frame 41 shows the first affected transition.
+[Download the nine matched pairs](libero-task5.csv) or read the three decisions below. On task 5, 14 of 16 clean starts succeeded. We fitted the short predictor on starts 0, 1, 2, 4, 5, 6, 8 and 9, then calibrated thresholds on 10–15. We reserved starts 20–22 for this comparison. Each ran with no disturbance, a lateral command offset (`shift`) and an open-gripper command (`slip`). The [disturbances](../libero_lab/control.py) affect eight commands beginning at step 40. Frame 41 shows the first affected transition.
 
-Both policies succeeded **8/9** times. The [hybrid monitor](../monitor.py) requested Fast-RUA on three occasions. Each time the 90th percentile of the visual patch prediction errors (`p90`) crossed its calibrated limit at two consecutive checks, five steps apart. The ratio in the table is the measured percentile divided by its limit. Both votes refer to tool names after undoing the menu permutation.
+Both policies succeeded **8/9** times. The [hybrid monitor](../libero_lab/monitor.py) requested Fast-RUA on three occasions. Each time the 90th percentile of the visual patch prediction errors (`p90`) crossed its calibrated limit at two consecutive checks, five steps apart. The ratio in the table is the measured percentile divided by its limit. Both votes refer to tool names after undoing the menu permutation.
 
 | Start and disturbance | Decision step | Previous → current ratio | First / reversed menu | Effect versus continuing the VLA |
 | --- | ---: | --- | --- | --- |

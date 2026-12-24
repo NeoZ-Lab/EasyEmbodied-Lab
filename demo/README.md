@@ -1,6 +1,6 @@
 # One grasp, two choices
 
-**Author ZZH** · [中文](#中文) · [Project](../README.md) · [Model guide](../MODEL_GUIDE.en.md)
+**Author ZZH** · [中文](#中文) · [Project](../README.md) · [Model guide](../docs/model-guide.md)
 
 Open [index.html](index.html) in a recent browser. The English and Chinese versions share one file. You can move it anywhere and use it offline, as long as your browser supports JavaScript and gzip decompression.
 
@@ -30,7 +30,7 @@ To verify the page, run `python tools/build_demo.py --check` from the project ro
 
 ## 中文
 
-**作者 ZZH** · [中文首页](../README.zh-CN.md) · [模型指南](../MODEL_GUIDE.md)
+**作者 ZZH** · [中文首页](../README.zh-CN.md) · [模型指南](../docs/model-guide.zh-CN.md)
 
 双击 [index.html](index.html)，在右上角切换到中文。只要浏览器支持 JavaScript 和 gzip 解压，单独复制这个文件就可以离线用。
 

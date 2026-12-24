@@ -8,7 +8,7 @@ import time
 
 import numpy as np
 
-from monitor import Predictor, feature, robot
+from libero_lab.monitor import Predictor, feature, robot
 from paths import DATA, EPISODES
 
 

@@ -1,6 +1,6 @@
 # EasyEmbodied Lab · 策略对照工作台
 
-**作者 ZZH** · [English](phase4.md) · [首页](../README.zh-CN.md) · [架构](../ARCHITECTURE.md)
+**作者 ZZH** · [English](phase4.md) · [首页](../README.zh-CN.md) · [架构](architecture.zh-CN.md)
 
 机器人明明按时发出了指令，为什么还是漏了一个音？把时间轴停在那一帧，看看手指想按哪个键、控制器实际执行了什么，以及琴键到底有没有动。
 

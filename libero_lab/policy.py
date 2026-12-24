@@ -6,9 +6,9 @@ import time
 
 import numpy as np
 
-from control import (array_hash, choose_block, execute_tool, overlap, phase, rounded, reversed_options,
+from libero_lab.control import (array_hash, choose_block, execute_tool, overlap, phase, rounded, reversed_options,
                      sampling_key, select_tool, tool_options)
-from monitor import Monitor, STRIDE
+from libero_lab.monitor import Monitor, STRIDE
 
 
 @dataclass

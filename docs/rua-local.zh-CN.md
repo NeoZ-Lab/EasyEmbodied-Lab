@@ -1,6 +1,6 @@
 # EasyEmbodied Lab · 现场询问本地 Fast-RUA
 
-**作者 ZZH** · [English](rua-local.md) · [实验操作](experiments.zh-CN.md) · [模型指南](../MODEL_GUIDE.md)
+**作者 ZZH** · [English](rua-local.md) · [实验操作](experiments.zh-CN.md) · [模型指南](model-guide.zh-CN.md)
 
 如果把「沿用旧位置」排在第一项，模型会不会因为它排在前面就选它？[本地推理程序](../easyembodied/rua_local.py)拿同一组 Panda 腕部相机画面和简短的提示词问两遍。一次把「沿用」排在前面，另一次把「复测」排在前面。
 

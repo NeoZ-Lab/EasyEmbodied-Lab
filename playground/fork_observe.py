@@ -14,8 +14,8 @@ import time
 
 from .branch import (DATA, EPISODES, DEST, CFG, dump, stamp, gap, rounded, Snapshot,
                      Simulation, Controller, Models, select_tool, execute_tool, get_predictor)
-from monitor import Predictor, robot
-from control import EMPTY_JAWS, tool_options
+from libero_lab.monitor import Predictor, robot
+from libero_lab.control import EMPTY_JAWS, tool_options
 import numpy as np
 
 SAMPLES=DATA/"playground/training/handback-observations"

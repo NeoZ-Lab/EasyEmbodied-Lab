@@ -1,6 +1,6 @@
 # 第一个实验 · 什么时候该让机器人再看一眼？
 
-**作者 ZZH** · [English](README.md) · [模型对照指南](../MODEL_GUIDE.md) · [EasyEmbodied Lab](../README.md)
+**作者 ZZH** · [English](README.md) · [模型对照指南](../docs/model-guide.zh-CN.md) · [EasyEmbodied Lab](../README.md)
 
 杯子刚刚滑了一下。机器人该按原来的位置抓，还是再测一次？这一课只改一行 Python，就能看到哪几局的结果变了。
 

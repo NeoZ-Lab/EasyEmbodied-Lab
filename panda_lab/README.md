@@ -1,6 +1,6 @@
 # EasyEmbodied Lab · Panda on CPU
 
-**From simulation basics to frontier research** · Author ZZH · [中文](#中文) · [Model comparison guide](../MODEL_GUIDE.en.md)
+**From simulation basics to frontier research** · Author ZZH · [中文](#中文) · [Model comparison guide](../docs/model-guide.md)
 
 After the wrist camera took a picture, the cup moved. Have the arm try both options from the same instant in MuJoCo. In one run it reaches for the old position. In the other it looks again. This works on CPU without a display, GPU, API key or server.
 
@@ -90,7 +90,7 @@ Run `python tools/check.py --physics` from the root in the Panda environment. Th
 
 ## 中文
 
-**从仿真入门到前沿实验** · 作者ZZH · [模型对照指南](../MODEL_GUIDE.md)
+**从仿真入门到前沿实验** · 作者ZZH · [模型对照指南](../docs/model-guide.zh-CN.md)
 
 腕部相机拍完照片，杯子才开始滑。用 CPU 跑一次 MuJoCo，把机械臂准备伸手那一刻的状态保存下来。一次让它直接抓，另一次让它先看一眼。整个过程不需要显卡、显示器、API 密钥或网页服务。
 

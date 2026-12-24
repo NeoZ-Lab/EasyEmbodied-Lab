@@ -1,6 +1,6 @@
 # First Lab · When should the robot check again?
 
-**Author ZZH** · [简体中文](README.zh-CN.md) · [Model guide](../MODEL_GUIDE.en.md) · [EasyEmbodied Lab](../README.md)
+**Author ZZH** · [简体中文](README.zh-CN.md) · [Model guide](../docs/model-guide.md) · [EasyEmbodied Lab](../README.md)
 
 The cup has moved. Should the robot reach for the old position or take another measurement? Change one line of Python and see which attempts turn out differently.
 

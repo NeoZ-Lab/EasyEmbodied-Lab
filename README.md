@@ -39,12 +39,12 @@ Click a preview to open or download the MP4. In the two clips marked ♫, G1 rea
 | G1 plays G5 80 ms late. When the next jam lasts longer, it skips F♯4 to catch the next beat. | When Go2 steps off the plate, the gate closes. Go2 steps back on so G1 can get through and press the switch. |
 | [**G1 checks its grip** · 16 s](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-grip-check.mp4) | [**G1 rights a fallen cup** · 25 s](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-cup-recovery.mp4) |
 | [![A blocked gripper closes around a cup before lifting it off the shelf](docs/media/videos/g1-grip-check.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-grip-check.mp4) | [![G1 grasps a fallen cup from the side and turns its wrist to stand it upright](docs/media/videos/g1-cup-recovery.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-cup-recovery.mp4) |
-| At **0:06** JEPA detects an unexpected grip. Fast-RUA suggests holding for another 0.72 s. The controller checks the position of the jaws and cup before accepting. [See both votes](MODEL_GUIDE.en.md#a-field-guide-to-the-eight-examples). | A door handle blocks G1’s wrist. G1 slides the door aside, grips the cup from the side and turns it upright. |
+| At **0:06** JEPA detects an unexpected grip. Fast-RUA suggests holding for another 0.72 s. The controller checks the position of the jaws and cup before accepting. [See both votes](docs/model-guide.md#a-field-guide-to-the-eight-examples). | A door handle blocks G1’s wrist. G1 slides the door aside, grips the cup from the side and turns it upright. |
 | [**G1 plays Four Octaves** · 16 s ♫](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-four-octaves.mp4) | [**Panda closes the door again** · 29 s](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/panda-kitchen.mp4) |
 | [![The two hands start far apart and meet in the middle of a piano keyboard](docs/media/videos/g1-four-octaves.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-four-octaves.mp4) | [![Panda puts a cup on the coaster and closes a sliding cabinet after it bounces open](docs/media/videos/panda-kitchen.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/panda-kitchen.mp4) |
 | Follow the lit keys as both hands cover all 49 pitches from E2 to E6. | JEPA triggers a rescan when the tray slips. After the door bounces open, Panda closes it without moving the cup. |
 
-All six clips show simulation. The grip check pauses for two seconds at the decision. We shortened the fallen-cup sequence. Open [`videos.html`](videos.html) in the extracted folder for continuous playback, chapter jumps and commentary in English and Chinese.
+All six clips show simulation. The grip check pauses for two seconds at the decision. We shortened the fallen-cup sequence. Open [`demo/videos.html`](demo/videos.html) in the extracted folder for continuous playback, chapter jumps and commentary in English and Chinese.
 
 ## Try it
 
@@ -74,7 +74,7 @@ These additional comparisons use the same starts for each policy within a row. T
 
 One optional [scheduling experiment](docs/amma.md), Adaptive Multi-Model Agent (AMMA), asks when it’s worth consulting another model. AMMA called State-JEPA on 95 of 624 trials and succeeded 623 times. Local control also succeeded 623 times. In a separate test with only displacement as input, a plan prepared by Qwen saved 63 rescans. A simple table made the same choices. You can use the rest of the lab without AMMA.
 
-Some conditions reuse the same starts. We haven’t established that these results carry over to new tasks or real robots. [Check the VLA records](vla_lab/README.md) · [Read the protocol](ARCHITECTURE.en.md)
+Some conditions reuse the same starts. We haven’t established that these results carry over to new tasks or real robots. [Check the VLA records](vla_lab/README.md) · [Read the protocol](docs/architecture.md)
 
 ## Behind the decision
 
@@ -88,7 +88,7 @@ Some conditions reuse the same starts. We haven’t established that these resul
 | SmolVLA | Generate a sequence of actions from two camera views, the robot state and an instruction. | The [LeRobot experiment](docs/lerobot-libero.md) runs the checkpoint on CPU. Opening the report later shows the completed run. |
 | Vision-language-action policy (VLA) | Test whether letting another policy take over improves the final result. | In the π₀.₅-JEPA study, replay the decisions with different budgets. Run `python vla_lab/check.py` to check all 143 combinations. |
 
-Why ask twice? In `shift-1`, Fast-RUA picked the old cup position in both orders. When it saw the prediction error, it changed only its second answer. The split vote left the decision to the JEPA rule, which called for another look. In `shift-447`, both votes were wrong. [See the scores](MODEL_GUIDE.en.md) or [follow the control logic](ARCHITECTURE.en.md).
+Why ask twice? In `shift-1`, Fast-RUA picked the old cup position in both orders. When it saw the prediction error, it changed only its second answer. The split vote left the decision to the JEPA rule, which called for another look. In `shift-447`, both votes were wrong. [See the scores](docs/model-guide.md) or [follow the control logic](docs/architecture.md).
 
 ### A real JEPA alarm, two different votes
 
@@ -106,7 +106,7 @@ We also plan to make Studio tasks installable separately and test whether an arm
 
 Work on physical robots is still in the planning stage. We’ll start with recorded sensors and supervised recommendations, measure delays and differences from simulation, and check stop behavior. Limited hardware trials would follow an independent safety review.
 
-[Architecture and experiment plan](ARCHITECTURE.en.md) · [Contributing](CONTRIBUTING.md) · [Credits and terms](AUTHORS.md) · [Citation](CITATION.cff)
+[Repository layout](docs/architecture.md#repository-layout) · [Architecture and experiment plan](docs/architecture.md) · [Contributing](CONTRIBUTING.md) · [Credits and terms](AUTHORS.md) · [Citation](CITATION.cff)
 
 Original software uses [MIT](LICENSE). Original teaching material and illustrations use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [scope and third-party terms](AUTHORS.md#terms).
 
@@ -117,7 +117,7 @@ Original software uses [MIT](LICENSE). Original teaching material and illustrati
 
 1. Double-click [`demo/index.html`](demo/index.html) in the extracted folder. On GitHub the same link shows the source. You need a recent browser. There’s no account, GPU or API key to set up.
 2. In **01 Cup moved**, click **See split**, then **Outcome**. A reaches for the old position. By 4.16 s the cup has tilted **43°**. B measures the position again before reaching. Drag either view to look around.
-3. On A, leave **JEPA** on and turn **Fast-RUA** off. Select **04 Wrong vote**. This time the simple rule wins. Does [reversing the order of the options](docs/rua-study.md) change the model’s answer? [Check its two votes](MODEL_GUIDE.en.md).
+3. On A, leave **JEPA** on and turn **Fast-RUA** off. Select **04 Wrong vote**. This time the simple rule wins. Does [reversing the order of the options](docs/rua-study.md) change the model’s answer? [Check its two votes](docs/model-guide.md).
 
 Use **中文** to switch languages. For each of the [eight examples](demo/README.md), the browser recalculates 34 predictions from recorded observations. Changing a decision selects a different motion recorded in MuJoCo. The Fast-RUA votes and the physics runs were saved in advance.
 

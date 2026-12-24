@@ -2,9 +2,7 @@
 from argparse import Namespace
 import contextlib
 import io
-from pathlib import Path
 import socket
-import sys
 import threading
 import time
 import unittest
@@ -12,19 +10,18 @@ from unittest.mock import patch, Mock
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from calibrate import fit
-from ablate import blocks, input_view, projection, swapped_donors
-from budget import CallBudget, actual_cost
-from experiment import models_for
-from control import Disturbance, choose_block, sampling_key, tool_options
+from libero_lab.calibrate import fit
+from libero_lab.ablate import blocks, input_view, projection, swapped_donors
+from libero_lab.budget import CallBudget, actual_cost
+from libero_lab.experiment import models_for
+from libero_lab.control import Disturbance, choose_block, sampling_key, tool_options
 from inference.client import Client, Models, allocate
 from inference.wire import send, receive
-from monitor import Monitor, Predictor, pair_score
-from policy import Controller
-from report import ranking, matched_effect, clustered_tasks, weights
-from suite import build_jobs, check_match, grasp_onset
-from worker import parse_args, expand_jobs
+from libero_lab.monitor import Monitor, Predictor, pair_score
+from libero_lab.policy import Controller
+from libero_lab.report import ranking, matched_effect, clustered_tasks, weights
+from libero_lab.suite import build_jobs, check_match, grasp_onset
+from libero_lab.worker import parse_args, expand_jobs
 
 
 def obs(t=0):
@@ -201,7 +198,7 @@ class Contracts(unittest.TestCase):
 
     def test_order_cli(self):
         cmd = "--policy pi05-jepa --monitor adaptive --tag safety --confirm-order --tasks 5 --episodes 30"
-        with patch("suite.get_predictor"), patch("suite.prior_runs",return_value={}), \
+        with patch("libero_lab.suite.get_predictor"), patch("libero_lab.suite.prior_runs",return_value={}), \
                 contextlib.redirect_stdout(io.StringIO()):
             jobs = build_jobs((cmd+" --pace-budget --budget-per-100 10 --keep-on-abstain").split())
             self.assertTrue(jobs[0].confirm_order and jobs[0].allowance.paced and jobs[0].keep_on_abstain)
@@ -261,8 +258,8 @@ class Contracts(unittest.TestCase):
     def test_multitask_sweep(self):
         cmd = "--tasks 0,2,5 --seed 30 --episodes 2 --tag test --policy pi05-jepa --monitor adaptive "
         cmd += "--with-control --conditions none,shift,slip --at-grasp"
-        with patch("suite.get_predictor"), patch("suite.prior_runs",return_value={}), \
-                patch("suite.grasp_onset",side_effect=[35, 50, 40]), contextlib.redirect_stdout(io.StringIO()):
+        with patch("libero_lab.suite.get_predictor"), patch("libero_lab.suite.prior_runs",return_value={}), \
+                patch("libero_lab.suite.grasp_onset",side_effect=[35, 50, 40]), contextlib.redirect_stdout(io.StringIO()):
             jobs = build_jobs(cmd.split())
         self.assertEqual(len(jobs), 36)
         self.assertEqual({(j.task,j.fault_at) for j in jobs}, {(0,35),(2,50),(5,40)})
@@ -277,7 +274,7 @@ class Contracts(unittest.TestCase):
         def clean(t):
             return (dict(success=True,task="t5",fault={"kind":"none"},intervention=None),
                     [{}]+[dict(command=[0]*6+[1 if i>=t else -1]) for i in range(80)])
-        with patch("suite.read_episode", side_effect=[clean(31),clean(34),clean(38)]):
+        with patch("libero_lab.suite.read_episode", side_effect=[clean(31),clean(34),clean(38)]):
             self.assertEqual(grasp_onset(model), 40)
 
     def test_pair_diff_resamples_whole_initial_states(self):

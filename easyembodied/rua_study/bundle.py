@@ -14,7 +14,7 @@ from .study import SOURCES, file_hash
 
 # No recursive directory copies. The only binary here is ZZH's small CPU state predictor.
 SOURCE = (
-    "LICENSE", "paths.py", "docs/rua-study.md", "docs/rua-study.zh-CN.md",
+    "LICENSE", "paths/__init__.py", "docs/rua-study.md", "docs/rua-study.zh-CN.md",
     "easyembodied/__init__.py", "easyembodied/config.py", "easyembodied/records.py",
     "easyembodied/intervention/__init__.py", "easyembodied/intervention/model.py",
     "easyembodied/tests/test_rua_study.py", "easyembodied/tests/test_rua_local.py",

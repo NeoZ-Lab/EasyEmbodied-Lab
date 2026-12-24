@@ -9,9 +9,9 @@ import tempfile
 
 import numpy as np
 
-from audit import audit, read_episode
-from budget import CallBudget
-from pro_layout import REV, recorded_layout
+from libero_lab.audit import audit, read_episode
+from libero_lab.budget import CallBudget
+from libero_lab.pro_layout import REV, recorded_layout
 from paths import DATA
 
 
@@ -373,7 +373,7 @@ def generate(tag, reference=None):
     publish(folder/"episodes.csv", episodes)
     summary["confirm_order"] = any(e["confirm_order"] for e in episodes)
     summary["keep_on_abstain"] = any(e["keep_on_abstain"] for e in episodes)
-    from report_text import render
+    from libero_lab.report_text import render
     publish(folder/"summary.md", render(summary))
     publish(folder/"summary.zh-CN.md", render(summary, zh=True))
     publish(folder/"summary.json", json.dumps(summary, indent=2, ensure_ascii=False, allow_nan=False))

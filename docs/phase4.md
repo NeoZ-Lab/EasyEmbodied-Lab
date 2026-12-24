@@ -1,6 +1,6 @@
 # EasyEmbodied Lab · Compare a policy with an alternative
 
-**Author ZZH** · [简体中文](phase4.zh-CN.md) · [Home](../README.md) · [Architecture](../ARCHITECTURE.en.md)
+**Author ZZH** · [简体中文](phase4.zh-CN.md) · [Home](../README.md) · [Architecture](architecture.md)
 
 The robot sent a press command on time. The key was still stuck. In the workbench you can stop at that frame and check what the policy asked for, what reached the motors and when the key finally moved.
 

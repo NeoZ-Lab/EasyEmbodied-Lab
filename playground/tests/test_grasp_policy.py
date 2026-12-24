@@ -4,7 +4,8 @@ from pathlib import Path
 
 import pytest
 
-import budget
+from libero_lab import budget
+from paths.legacy import matches_source
 from playground import dev_assets as files, decisions, grasp_assess as replay, grasp_policy as policy, late_policy, late_report
 from playground.dev_report import digest,read
 
@@ -50,7 +51,9 @@ def test_observation_masks(study):
 def test_all_call_budgets_are_replayable(study):
     cases,table,ids,folds=study
     asset=read(files.DEV/"policies.json")
-    assert asset["source"]=={p.name:digest(p) for p in map(Path,(replay.__file__,policy.__file__,budget.__file__))}
+    sources=list(map(Path,(replay.__file__,policy.__file__,budget.__file__)))
+    assert set(asset["source"])=={p.name for p in sources}
+    assert all(matches_source(p,asset["source"][p.name]) for p in sources)
     assert asset["evidence"]==digest(files.PUBLIC) and asset["folds"]==folds
     assert asset["aliases"]==replay.group_report(cases,table,ids,folds)
     total=len(cases)
@@ -124,7 +127,7 @@ def test_abstentions_included_and_reversed_menu_consensus():
 def test_published_delayed_triggers_media_and_same_prefix(study):
     if not files.LATE.is_file():pytest.skip("no delayed experiment installed")
     data=read(files.LATE)
-    assert data["base"]==digest(files.PUBLIC) and data["report"]==digest(late_report.__file__)
+    assert data["base"]==digest(files.PUBLIC) and matches_source(late_report.__file__,data["report"])
     assert data["plan"]==late_policy.PROTOCOL and data["counts"]==late_report.summarize(data["ledger"])
     assert not data["preview"] and data["counts"]["n"]==72
     assert len(data["cases"])==data["counts"]["compared"]==data["counts"]["votes"]//2

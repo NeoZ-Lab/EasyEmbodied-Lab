@@ -4,6 +4,7 @@ from pathlib import Path
 from shutil import copyfile
 
 from paths import CODE
+from paths.legacy import matches_source
 from .late_policy import measure, TOOLS, PROTOCOL
 from .dev_report import digest, read, write, ROOT, PREVIEW, OUTPUT
 
@@ -93,8 +94,9 @@ def publish(preview):
     protocol=read(STORE/"schedule.json")
     schedule=digest(STORE/"schedule.json")
     assert protocol["protocol"]==PROTOCOL and len(protocol["cases"])==72
-    assert all(digest(CODE/("inference" if k=="rua.py" else "" if k=="control.py" else "playground")/k)==v
-               for k,v in protocol["sources"].items())
+    folders = {"rua.py": "inference", "control.py": "libero_lab"}
+    for name, checksum in protocol["sources"].items():
+        assert matches_source(CODE / folders.get(name, "playground") / name, checksum), name
     master=read(output/"index.json")
     known={r["key"]:r for r in master["cases"]}
     assert preview or len(known)==72

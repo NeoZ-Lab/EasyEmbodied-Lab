@@ -4,6 +4,8 @@ Author ZZH · [English](README.md) · [简体中文](README.zh-CN.md)
 
 Work from the checkout root. This is a simulation and learning platform. AMMA is an experimental method with no assumed advantage. Preserve the independent teaching, research and legacy entries.
 
+Keep the checkout root for project metadata, the two READMEs and the `./lab` and `./studio` launchers. The original LIBERO runner lives in [libero_lab](libero_lab), GPU services in [inference](inference), and shared filesystem locations in [paths](paths). Add code to the package that owns it. Use package imports and keep the launchers independent of the caller’s working directory. See the [directory map](docs/architecture.md#repository-layout) or [目录说明](docs/architecture.zh-CN.md#目录说明).
+
 - For a lesson, a new policy or a reproduction, see the [project skill](.agents/skills/easyembodied-lab/SKILL.md). Start with the smallest experiment that answers the question. A user learning the concepts benefits from seeing a prediction before the result.
 - For a code change, locate the native implementation first. `first_lab` owns recorded choices, `panda_lab` owns cup forks, `playground` owns Studio physics. `easyembodied` selects runners and compares measured outcomes. Keep LeRobot policies, processors, datasets and LIBERO evaluation in their dedicated environment. [Reuse map](docs/ecosystem.md)
 - Use `python -B -S -m easyembodied lesson --methods base,mixed --policy examples/recheck.py` with Python 3.10+ for the no-install path. `--check` validates a configuration. It does not run a model. Only run trusted local Python with `--policy` or `--adapter`.

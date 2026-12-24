@@ -2,7 +2,7 @@
 # Install dependencies and public policy checkpoints without changing the global Python environment.
 set -euo pipefail
 umask 077
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 if [[ "$#" -eq 0 ]]; then
     echo 'Choose --env-only or one or more models explicitly. See docs/libero.md.' >&2
     exit 2

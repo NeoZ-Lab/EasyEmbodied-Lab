@@ -7,11 +7,11 @@ import re
 
 import numpy as np
 
-from audit import read_episode
-from calibrate import ridge
-from monitor import Predictor, normalized, robot, STRIDE
+from libero_lab.audit import read_episode
+from libero_lab.calibrate import ridge
+from libero_lab.monitor import Predictor, normalized, robot, STRIDE
 from paths import DATA, EPISODES
-from report import detection_scores, trials
+from libero_lab.report import detection_scores, trials
 
 
 def load_run(meta):

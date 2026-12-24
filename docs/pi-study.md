@@ -4,7 +4,7 @@ Author ZZH · [简体中文](pi-study.zh-CN.md)
 
 How soon does a change of policy show up in the arm’s motion? We ran π₀.₅ and π₀.₅-JEPA on two LIBERO Spatial tasks that involve picking up a bowl. We compared the first five commands and the final result. Then we repeated each start with the middle of the front camera image obscured for one simulated second.
 
-Both policies use the same [worker](../worker.py), [controller](../policy.py) and [simulator](../sim.py). We ran without AMMA and turned off monitoring, the teacher model, fallback actions and resampling.
+Both policies use the same [worker](../libero_lab/worker.py), [controller](../libero_lab/policy.py) and [simulator](../libero_lab/sim.py). We ran without AMMA and turned off monitoring, the teacher model, fallback actions and resampling.
 
 ## Read the recorded comparison
 
@@ -29,7 +29,7 @@ EMBODIED_DATA="$records/raw" python -B -m easyembodied.pi_study.report offline
 python -B -m unittest easyembodied.tests.test_pi_study
 ```
 
-The first command runs [native trial checks](../audit.py), verifies the recorded evidence hashes and replay receipts, reconstructs the paired metrics and checks the bilingual cards. It trusts the recorded installation metadata. It runs neither the model nor a new simulation. A worker-grid test also needs Pillow. The standard-library subset runs with `-S`.
+The first command runs [native trial checks](../libero_lab/audit.py), verifies the recorded evidence hashes and replay receipts, reconstructs the paired metrics and checks the bilingual cards. It trusts the recorded installation metadata. It runs neither the model nor a new simulation. A worker-grid test also needs Pillow. The standard-library subset runs with `-S`.
 
 Use `summary.json` to look up each episode ID. The numeric evidence archive excludes videos and posters. Inspect `raw/episodes/<id>/trace.jsonl` for every submitted command and applied action, and `features.npz` in the same folder for predicted blocks and hidden features. The raw camera pairs immediately before inference at steps 0 and 20 are in `witness/<id>-<step>.npz`. Load arrays with `allow_pickle=False`. The file `card.json` contains English and Chinese workbench tables.
 
@@ -37,7 +37,7 @@ Use `summary.json` to look up each episode ID. The numeric evidence archive excl
 
 Use a trusted, existing EasyEmbodied Lab installation. Keep the new output path short enough for a Unix socket under `raw/run` and outside the checkout. The launcher links the installed environments, assets and checkpoints into an isolated directory and uses local caches. It performs no download.
 
-- The simulator uses Linux, Mesa software EGL, FFmpeg, [simulation packages](../requirements-sim.txt), native LIBERO revision `8f1084e3132a39270c3a13ebe37270a43ece2a01` and the original task 4 and 5 initial states. This run used Python 3.10, MuJoCo 3.2.3, robosuite 1.4.1 and NumPy 1.26.4.
+- The simulator uses Linux, Mesa software EGL, FFmpeg, [simulation packages](../libero_lab/requirements-sim.txt), native LIBERO revision `8f1084e3132a39270c3a13ebe37270a43ece2a01` and the original task 4 and 5 initial states. This run used Python 3.10, MuJoCo 3.2.3, robosuite 1.4.1 and NumPy 1.26.4.
 - The GPU service needs the existing [inference environment](../inference/requirements.txt), the [pinned OpenPI readout](../inference/prepare.py) on revision `cdf8413f59af3e59fea8e899f90c3d6bc8f9125f`, the PaliGemma tokenizer and both [step-29999 checkpoint directories](../inference/weights.json). This run used Python 3.12, JAX 0.5.3 and Flax 0.10.2.
 - Choose one physical GPU by UUID. The native batch-one A800 profile allows 8,192 MiB of JAX pool space, plus framework overhead and headroom. The models run in sequence. Both cameras render on the CPU.
 
@@ -65,7 +65,7 @@ The six starts use public reset indices 42–44 for each of two tasks. T4 moves 
 
 Each reset settles with ten open-gripper steps, then allows up to 220 control steps at a simulated 20 Hz. The first successful native placement ends the trial. The [input adapter](../inference/pi05.py) receives two 256 × 256 RGB images, the task prompt and eight robot coordinates. It resizes to 224 × 224. The right wrist placeholder is masked. The adapter normalizes state, while this π₀.₅ configuration disables tokenized state and lacks the older continuous state token. Matching the state verifies the physical start.
 
-For each task and seed, all four runs share initial RGB bytes, state, physical fingerprint and prompt. [Sampling keys](../control.py) depend on task, seed, noise index 2441 and the planning step. Both models draw the same-shaped noise with matching keys at every shared planning boundary. The sampler uses ten denoising steps and predicts ten seven-component commands. Components are clipped to [−1, 1]. The controller applies up to the first five and replans. The audit checks the delivered prefix through the final action. A different command can change later observations, so cross-model action differences are measured at reset.
+For each task and seed, all four runs share initial RGB bytes, state, physical fingerprint and prompt. [Sampling keys](../libero_lab/control.py) depend on task, seed, noise index 2441 and the planning step. Both models draw the same-shaped noise with matching keys at every shared planning boundary. The sampler uses ten denoising steps and predicts ten seven-component commands. Components are clipped to [−1, 1]. The controller applies up to the first five and replans. The audit checks the delivered prefix through the final action. A different command can change later observations, so cross-model action differences are measured at reset.
 
 At steps 20–39 the masked condition replaces pixels in rows and columns `[51, 204)` of the front image with RGB (80, 80, 80). Compare **within one checkpoint** at step 20. The preceding physical history, incoming action, wrist view, state and key must agree. Subsequent outcomes measure the entire closed loop. XYZ RMS is the square root of the mean squared difference over 15 normalized translation components in the five queued commands. It has no distance unit. A change counts any unequal component in the five clipped commands, including rotation and grip.
 

@@ -15,13 +15,13 @@ from types import SimpleNamespace
 
 os.environ["EMBODIED_RENDERER"]="cpu"
 os.environ["EMBODIED_FAST_PREVIEW"]="0"
-from sim import Simulation
+from libero_lab.sim import Simulation
 import numpy as np
 from paths import DATA, EPISODES
-from snapshot import Snapshot, fingerprint
-from control import execute_tool, select_tool, tool_options, rounded
-from experiment import signature, get_predictor
-from policy import Controller
+from libero_lab.snapshot import Snapshot, fingerprint
+from libero_lab.control import execute_tool, select_tool, tool_options, rounded
+from libero_lab.experiment import signature, get_predictor
+from libero_lab.policy import Controller
 from inference.client import Models
 
 DEST = DATA/"playground"/"demos"/"fork"

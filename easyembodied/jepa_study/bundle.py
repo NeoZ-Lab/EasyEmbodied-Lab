@@ -9,7 +9,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from .design import HERE, NATIVE, SPLITS, check, encode, file_hash
 
 CODE = (
-    "LICENSE", "paths.py", "tools/jepa_study.sh", "docs/jepa-study.md", "docs/jepa-study.zh-CN.md",
+    "LICENSE", "paths/__init__.py", "tools/jepa_study.sh", "docs/jepa-study.md", "docs/jepa-study.zh-CN.md",
     "easyembodied/__init__.py", "easyembodied/config.py", "easyembodied/panda.py",
     "easyembodied/records.py", "easyembodied/tests/test_jepa_study.py",
     "panda_lab/__init__.py", "panda_lab/requirements.txt",

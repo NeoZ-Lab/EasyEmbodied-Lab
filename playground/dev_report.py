@@ -13,6 +13,7 @@ from pathlib import Path
 import shutil
 
 from paths import DATA, CODE
+from paths.legacy import matches_source
 from . import decisions
 from .dev_vote import STORE, PLAN, MASKS, digest, write
 
@@ -157,15 +158,15 @@ def load_group(store,plan_path,target,preview,expected):
     assert len(plan["cases"])==expected and plan["horizon"]==220 and plan["noise"]==42
     if expected==60:
         assert plan["pilot"]==digest(PLAN)
-        assert plan["wrapper"]==digest(CODE/"playground/development_more.py")
-        assert plan["policy"]==digest(CODE/"playground/dev_vote.py")
-    source=digest(CODE/"playground/development.py")
-    assert source==protocol["source"]
+        assert matches_source(CODE/"playground/development_more.py",plan["wrapper"])
+        assert matches_source(CODE/"playground/dev_vote.py",plan["policy"])
+    source=protocol["source"]
+    assert matches_source(CODE/"playground/development.py",source)
     records=[]
     loaded=None
     if (store/"choices.json").exists():
         loaded=read(store/"choices.json")
-        assert loaded["source"]["policy"]==digest(CODE/"playground/dev_vote.py")
+        assert matches_source(CODE/"playground/dev_vote.py",loaded["source"]["policy"])
         assert loaded["source"]["plan"]==digest(plan_path)
         assert loaded["source"]["head"]==digest(CODE/"inference/rua.py")
     for case in plan["cases"]:

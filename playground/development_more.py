@@ -18,7 +18,7 @@ import numpy as np
 
 from . import development as dev
 from paths import CODE,DATA
-from suite import grasp_onset
+from libero_lab.suite import grasp_onset
 
 EXTRA=DATA/"playground/study/dev60"
 PLAN=EXTRA/"dev-plan.json"

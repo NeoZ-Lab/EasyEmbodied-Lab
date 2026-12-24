@@ -1,6 +1,6 @@
 # EasyEmbodied Lab · Studio 使用指南
 
-**作者ZZH** · [English](studio.md) · [项目入门](../README.zh-CN.md) · [模型指南](../MODEL_GUIDE.md) · [架构设计](../ARCHITECTURE.md)
+**作者ZZH** · [English](studio.md) · [项目入门](../README.zh-CN.md) · [模型指南](model-guide.zh-CN.md) · [架构设计](architecture.zh-CN.md)
 
 Studio 在 Linux 主机上跑仿真，你用浏览器操作。比如在机械臂伸手前按下暂停，看看相机上次测到的杯子位置。换个动作，再让它把任务做完。这里控制的都是仿真机器人。
 
@@ -82,7 +82,7 @@ ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:7861:127.0.0.1:7861 user@server
 | `#/piano?task=crossfade` | 听漏音后的演奏，比较追弹和按节拍重新加入。首次点击或按键后浏览器才会发声。 |
 | `#/fork?seed=37&frame=60` | 检查 LIBERO 的接管实录。实时手控还需要独立的兼容运行环境与初态文件。 |
 
-`#/tasks` 是任务库，`#/practice` 用于决策练习，`#/pair` 用于双路对照。[模型指南](../MODEL_GUIDE.md)解释测量值和配对结果。
+`#/tasks` 是任务库，`#/practice` 用于决策练习，`#/pair` 用于双路对照。[模型指南](model-guide.zh-CN.md)解释测量值和配对结果。
 
 ### 在同一个抓杯决定点切换 JEPA
 
@@ -122,7 +122,7 @@ ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:7861:127.0.0.1:7861 user@server
 
 ## 验证与排错
 
-运行 `./studio doctor` 检查本地资源，`./studio doctor --live` 会额外检查运行中的服务，`./studio test` 用于仿真测试。[启动器](../studio)将日志保存在 `$EMBODIED_DATA/playground/logs/`。如何重新生成受控分支及哪些文件会被覆盖，见[模型指南](../MODEL_GUIDE.md)。
+运行 `./studio doctor` 检查本地资源，`./studio doctor --live` 会额外检查运行中的服务，`./studio test` 用于仿真测试。[启动器](../studio)将日志保存在 `$EMBODIED_DATA/playground/logs/`。如何重新生成受控分支及哪些文件会被覆盖，见[模型指南](model-guide.zh-CN.md)。
 
 | 现象 | 检查方法 |
 |---|---|

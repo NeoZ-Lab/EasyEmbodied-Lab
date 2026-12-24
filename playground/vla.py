@@ -60,7 +60,7 @@ def environment(card):
 
 
 def inputs(context, seed, step, first):
-    from control import sampling_key
+    from libero_lab.control import sampling_key
     if context.get("type")!="policy_input" or context.get("f")!=step or context.get("done"):
         raise ValueError("stale observation")
     arrays={}

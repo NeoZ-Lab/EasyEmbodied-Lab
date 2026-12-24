@@ -7,11 +7,11 @@ import time
 import numpy as np
 from PIL import Image
 
-from control import array_hash, select_tool, tool_options
+from libero_lab.control import array_hash, select_tool, tool_options
 from inference.client import Models
-from monitor import pair_score
+from libero_lab.monitor import pair_score
 from paths import DATA, EPISODES
-from audit import read_episode
+from libero_lab.audit import read_episode
 
 
 def get_views(uid=None):

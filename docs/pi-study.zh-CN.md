@@ -4,7 +4,7 @@
 
 同一只机械臂换一套权重，前五步会怎么走？最后能不能把碗放好？我们在 LIBERO Spatial 的两个取碗任务上分别跑了 π₀.₅ 和 π₀.₅-JEPA。每个起点还会再试一次，这次把前视相机画面中央挡住，持续一秒仿真时间。
 
-两套模型用同一个[任务执行器](../worker.py)、[控制器](../policy.py)和[仿真器](../sim.py)。实验不依赖 AMMA，监控器、教师模型、后备策略和重采样都关掉了。
+两套模型用同一个[任务执行器](../libero_lab/worker.py)、[控制器](../libero_lab/policy.py)和[仿真器](../libero_lab/sim.py)。实验不依赖 AMMA，监控器、教师模型、后备策略和重采样都关掉了。
 
 ## 阅读实测结果
 
@@ -29,7 +29,7 @@ EMBODIED_DATA="$records/raw" python -B -m easyembodied.pi_study.report offline
 python -B -m unittest easyembodied.tests.test_pi_study
 ```
 
-第一条 Python 命令执行[原生回合审计](../audit.py)，核对证据哈希与重放记录，重新计算配对指标并检查双语表格。它沿用记录中的安装环境元数据，不启动模型或仿真。任务网格测试还依赖 Pillow，标准库测试子集可加 `-S` 运行。
+第一条 Python 命令执行[原生回合审计](../libero_lab/audit.py)，核对证据哈希与重放记录，重新计算配对指标并检查双语表格。它沿用记录中的安装环境元数据，不启动模型或仿真。任务网格测试还依赖 Pillow，标准库测试子集可加 `-S` 运行。
 
 先在 `summary.json` 查找回合编号。数字证据包排除视频与封面。`raw/episodes/<id>/trace.jsonl` 记录逐步下发和实际执行的指令，同一目录的 `features.npz` 存放预测动作块与隐藏表征。第 0、20 步推理前的两路无损图像保存在 `witness/<id>-<step>.npz`。读取数组时使用 `allow_pickle=False`。`card.json` 提供中英文工作台表格。
 
@@ -37,7 +37,7 @@ python -B -m unittest easyembodied.tests.test_pi_study
 
 使用可信、已安装的 EasyEmbodied Lab 本地环境。选择仓库以外的短路径，确保 `raw/run` 下的 Unix 套接字路径长度符合系统限制。启动器把已有环境、仿真资产和检查点链接到隔离目录，并使用本地缓存，全程无需下载。
 
-- 仿真端使用 Linux、Mesa 软件 EGL、FFmpeg、[仿真依赖](../requirements-sim.txt)、原生 LIBERO 版本 `8f1084e3132a39270c3a13ebe37270a43ece2a01` 及任务 4、5 的原始初始状态。本次使用 Python 3.10、MuJoCo 3.2.3、robosuite 1.4.1 和 NumPy 1.26.4。
+- 仿真端使用 Linux、Mesa 软件 EGL、FFmpeg、[仿真依赖](../libero_lab/requirements-sim.txt)、原生 LIBERO 版本 `8f1084e3132a39270c3a13ebe37270a43ece2a01` 及任务 4、5 的原始初始状态。本次使用 Python 3.10、MuJoCo 3.2.3、robosuite 1.4.1 和 NumPy 1.26.4。
 - GPU 服务需要已就绪的[推理环境](../inference/requirements.txt)、在版本 `cdf8413f59af3e59fea8e899f90c3d6bc8f9125f` 上启用的 [OpenPI 只读探针](../inference/prepare.py)、PaliGemma 分词器和[两份第 29999 步检查点](../inference/weights.json)。本次使用 Python 3.12、JAX 0.5.3 和 Flax 0.10.2。
 - 用物理 UUID 选择一张 GPU。原生单样本 A800 配置给 JAX 内存池分配 8192 MiB，另计框架开销和余量。两个模型按顺序加载，两路相机都由 CPU 渲染。
 
@@ -65,7 +65,7 @@ python -B -m easyembodied.pi_study.bundle /absolute/path/to/pi-study-evidence.zi
 
 重置后先执行 10 步张开夹爪的稳定动作，再按仿真频率 20 Hz 控制至多 220 步，首次满足原生放置条件即终止。[输入适配器](../inference/pi05.py)接收两幅 256 × 256 RGB 图像、任务指令及 8 维机器人状态。图像缩放到 224 × 224，右腕占位图被屏蔽。适配器会归一化状态。本次 π₀.₅ 配置关闭状态分词，并且没有旧版的连续状态词元。匹配状态用于确认物理起点相同。
 
-每个任务和起点的四次运行共享起始图像字节、状态、物理指纹与指令。[采样键](../control.py)由任务、起点、噪声编号 2441 和规划时刻确定。两模型在共同规划时刻使用相同键生成同形状噪声。采样器经过十步去噪，输出十条七维指令。分量截断到 [−1, 1] 后，控制器最多执行前五步再重规划。审计会把整个实际执行序列与每段计划前缀逐一对照。不同指令可能改变后续观测，因此跨模型动作差异只在起点测量。
+每个任务和起点的四次运行共享起始图像字节、状态、物理指纹与指令。[采样键](../libero_lab/control.py)由任务、起点、噪声编号 2441 和规划时刻确定。两模型在共同规划时刻使用相同键生成同形状噪声。采样器经过十步去噪，输出十条七维指令。分量截断到 [−1, 1] 后，控制器最多执行前五步再重规划。审计会把整个实际执行序列与每段计划前缀逐一对照。不同指令可能改变后续观测，因此跨模型动作差异只在起点测量。
 
 遮挡条件在第 20–39 步把前视图像行列索引均落在 `[51, 204)` 的区域替换成 RGB (80, 80, 80)。在第 20 步进行**同一检查点内部**比较，此前物理历史、刚执行的动作、腕图、状态与采样键必须一致。最终成败则衡量整个闭环。XYZ 均方根差使用队列前五步共 15 个归一化平移分量计算，不表示物理位移。只要五条截断后的指令中任意分量不同就记为变化，旋转和夹爪也计入。
 

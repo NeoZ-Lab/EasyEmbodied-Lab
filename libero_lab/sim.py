@@ -30,7 +30,7 @@ def _software_device():
 
 def _configure():
     if not (DATA / "config/libero/config.yaml").is_file():
-        raise RuntimeError("Missing LIBERO configuration. Run ./setup_sim.sh")
+        raise RuntimeError("Missing LIBERO configuration. Run ./lab setup")
     sys.path.insert(0, str(SOURCE))
     os.environ.update(
         LIBERO_CONFIG_PATH=str(DATA / "config/libero"),
@@ -100,7 +100,7 @@ class Simulation:
     def __init__(self, seed=0, task_id=5, size=256, *, layout="standard"):
         if not 0 <= task_id < len(TASKS) or not 0 <= seed < 50 or not 64 <= size <= 512:
             raise ValueError("Expected task_id 0..9, seed 0..49 and size 64..512.")
-        from pro_layout import inputs, provenance, task_name
+        from libero_lab.pro_layout import inputs, provenance, task_name
         self.seed, self.task, self.size = seed, task_name(task_id,layout), size
         self.layout = layout
         self.base_task = task_name(task_id)
