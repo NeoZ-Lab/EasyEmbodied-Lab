@@ -1,0 +1,1213 @@
+<!doctype html>
+<html lang="__LANG__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="ZZH">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>EasyEmbodied Lab · Experiment report</title>
+<style>
+:root {
+  --ink:#162f31; --muted:#526966; --line:#dbe4e0; --light:#eef3f1; --bg:#f5f7f4;
+  --green:#006b54; --mint:#ddf4e8; --blue:#395dab; --ice:#edf2fd;
+  --rust:#a34922; --peach:#fff0e4; --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  color-scheme:light; font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  color:var(--ink); background:var(--bg); font-variant-numeric:tabular-nums;
+}
+* {box-sizing:border-box; min-width:0}
+body,figure,h1,h2,h3,p,pre {margin:0}
+button,select,input {font:inherit; color:inherit; cursor:pointer; accent-color:var(--green)}
+button,select {min-height:36px; padding:6px 12px; line-height:1.37; background:white; border:1px solid #cad8d2; border-radius:9px; font-size:14px; font-weight:600}
+select {max-width:100%; padding-right:6px}
+button {display:inline-flex; gap:6px; align-items:center; justify-content:center}
+button:hover:not(:disabled),select:hover {color:var(--green); border-color:#84b9a6}
+button:disabled {cursor:default; opacity:.44}
+:focus-visible {outline:3px solid #3674cc; outline-offset:2px}
+[hidden] {display:none !important}
+svg.icon {width:18px; height:18px; flex:none; display:block}
+h1 {font-size:clamp(25px,2.35vw,34px); letter-spacing:-.036em; line-height:1.2}
+h2 {font-size:19px; line-height:1.3; letter-spacing:-.025em}
+h3 {font-size:15px; line-height:1.4}
+:lang(zh) :is(h1,h2,h3) {letter-spacing:0}
+small,.small,figcaption {font-size:13px; line-height:1.5; color:var(--muted)}
+code,pre,.mono {font:13px/1.5 var(--mono); overflow-wrap:anywhere}
+pre {white-space:pre-wrap; color:#274541; font-size:12px; background:#f4f7f5; border-radius:10px; padding:12px; max-height:395px; overflow:auto}
+strong,b {font-weight:700}
+.wrap {width:min(1190px,calc(100% - 72px)); margin:auto}
+.line,.row,.tabs,.actions,.pill {display:flex; align-items:center; gap:9px}
+.row {justify-content:space-between}
+.flow {flex-wrap:wrap}
+.stack {display:grid; gap:12px; align-content:start}
+.switch {background:#ecf1ee; padding:3px; gap:2px; border-radius:10px}
+.switch button {border:0; background:transparent; min-height:30px; padding:5px 12px; color:var(--muted); font-size:13px}
+.switch button[aria-pressed=true] {background:white; color:var(--green); box-shadow:0 1px 3px #153c321f; border-radius:8px}
+.pill {display:inline-flex; width:max-content; max-width:100%; gap:4px; padding:3px 9px; border-radius:7px; background:var(--light); font-size:12px; font-weight:650; color:var(--muted)}
+.pill svg.icon {width:14px; height:14px}
+.good {background:var(--mint); color:var(--green)}
+.bad {background:var(--peach); color:var(--rust)}
+.info {background:var(--ice); color:var(--blue)}
+.top {background:white; border-bottom:1px solid var(--line)}
+.top .wrap {min-height:66px; padding:11px 0}
+.brand {font-size:19px; letter-spacing:-.045em; font-weight:750; gap:10px; white-space:nowrap}
+.brand a {color:inherit; text-decoration:none}
+.brand a:hover {text-decoration:underline}
+.brand svg {width:33px; height:33px}
+.credit {border-left:1px solid var(--line); padding-left:13px; margin-left:4px; letter-spacing:0; font-weight:500}
+.title {margin:28px 0 18px; align-items:flex-end}
+.eyebrow {color:var(--green); font-weight:700; font-size:13px; letter-spacing:.06em; text-transform:uppercase; margin-bottom:7px}
+.title p {font-size:14px; color:var(--muted); margin-top:6px; max-width:85ch}
+aside {text-align:right; padding-bottom:1px; flex:none}
+aside small {display:block; margin-top:4px}
+.bar,.panel {border:1px solid var(--line); border-radius:16px; background:white; box-shadow:0 1px 2px #20383104}
+.bar {padding:10px 14px; margin-bottom:14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; border-radius:13px}
+.bar .mono {white-space:nowrap; flex:none}
+.tabs {gap:4px; flex-wrap:wrap}
+.tabs button {border:1px solid transparent; font-size:14px; padding:6px 11px; color:var(--muted)}
+.tabs button[aria-pressed=true] {background:#e4f5ec; color:var(--green)}
+.tabs button span {font-size:12px; color:inherit; opacity:.9}
+.ico {padding:7px; width:36px; flex:none}
+#cases {font-family:var(--mono); font-size:13px; padding-left:10px; min-width:min(140px,60vw)}
+#focus {display:grid; grid-template-columns:minmax(0,1.28fr) minmax(350px,1fr); align-items:start; gap:14px}
+.panel {padding:21px; overflow-wrap:anywhere}
+.panel .head {align-items:baseline; gap:7px; flex-wrap:wrap}
+.head h2 {display:flex; align-items:center; gap:8px}
+.head svg {color:var(--green)}
+#evidence {gap:16px}
+.sub {border-top:1px solid var(--line); padding-top:14px}
+.choices {gap:12px}
+.choices .under {grid-column:1/-1}
+.under {display:grid; gap:13px; padding:16px 18px}
+.presets {gap:6px}
+.presets button {font-size:13px; min-height:33px; padding:5px 9px}
+.presets button[aria-pressed=true] {color:var(--green); background:#eef8f3; border-color:#99c3b2}
+.lane {--accent:var(--green); --shade:var(--mint); position:relative; padding:16px 18px; gap:11px}
+.lane.b {--accent:var(--blue); --shade:var(--ice)}
+.lane .pick {display:grid; grid-template-columns:34px 1fr; gap:9px; align-items:center}
+.lane select {width:100%; font-size:15px; font-weight:650; border-color:var(--line)}
+.letter {display:inline-grid; place-items:center; height:34px; min-width:34px; background:var(--shade); color:var(--accent); font-size:16px; font-weight:750; border-radius:9px}
+.outcome strong {font-size:22px; letter-spacing:-.02em; line-height:1.25}
+.outcome .pill {font-size:13px}
+.reason {font-size:14px; color:#36504f; line-height:1.5}
+.reason b {color:var(--accent)}
+.footrow {border-top:1px solid var(--line); padding-top:10px; font-size:13px; color:var(--muted)}
+.footrow strong {font-size:14px; color:var(--ink)}
+.callout {font-size:14px; border-radius:11px; background:#edf4ef; color:#355752; padding:12px 14px}
+.callout b {color:var(--ink)}
+.inset {padding:14px 16px; background:#f4f7f5; border-radius:12px}
+.kpi {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(107px,100%),1fr)); gap:8px}
+.kpi>div {display:grid; gap:3px; align-content:start}
+.kpi b {font-size:19px; letter-spacing:-.03em; line-height:1.2}
+.kpi .compact {font-size:15px}
+.gauge {position:relative; background:#dfe8e3; height:9px; margin-top:10px; border-radius:5px}
+.gauge span,.track>i {display:block; height:100%; width:var(--value); background:var(--tone,var(--green)); border-radius:inherit}
+.gauge i {position:absolute; height:17px; width:2px; top:-4px; left:var(--gate); background:var(--ink)}
+.votes {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+.vote {display:grid; gap:8px; border:1px solid var(--line); padding:13px; border-radius:11px}
+.vote .row {gap:5px; font-size:13px; color:var(--muted)}
+.vote h3 {font-size:14px}
+.vote .winner {color:var(--green); font-weight:700}
+.track {height:7px; margin-top:3px; overflow:hidden; background:#eef2f0; border-radius:5px}
+.track i {background:#afc0b9}
+.winner .track i {background:#128164}
+.frameGrid {display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:14px; align-items:center}
+.images {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+.images img,.images canvas {width:100%; aspect-ratio:1; display:block; border-radius:9px; background:#eef2ef; object-fit:contain}
+.images canvas {image-rendering:pixelated}
+.images figcaption {text-align:center; font-size:12px; margin-top:5px}
+.plot {display:block; width:100%; height:auto; touch-action:pan-y; cursor:crosshair; overflow:visible}
+.plot text {font-family:var(--mono); font-size:12px; fill:var(--muted)}
+.legend {font-size:12px; color:var(--muted); gap:7px 14px}
+.legend span {display:inline-flex; align-items:center; gap:5px}
+.timing {display:flex; width:100%; border-radius:4px; overflow:hidden; align-items:end; height:23px; background:#f2f6f5; position:relative; cursor:crosshair}
+.timing i {display:block; flex:1; background:var(--blue); height:100%}
+.timing i.queued {background:#9ac8b8; height:40%}
+.timing i.last {background:#afbbb8; height:10%}
+.timing b {position:absolute; top:0; bottom:0; width:3px; background:#172d2e; border:1px solid white; box-sizing:content-box}
+.swatch {display:inline-block; width:11px; height:11px; border-radius:3px; background:var(--tone)}
+.scrub {gap:7px}
+.scrub input {margin:0; flex:1; width:100%; height:25px}
+.scrub output {font:600 13px/1.5 var(--mono); white-space:nowrap}
+.branch button {flex:1; padding:7px; font-size:13px}
+.branch button[aria-pressed=true] {border-color:var(--green); color:var(--green); background:#f1faf6}
+details summary {cursor:pointer; font-weight:650; font-size:14px; color:var(--green); width:fit-content}
+details[open]>summary {margin-bottom:10px}
+.details {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr)); gap:10px}
+.details>section {padding:12px; border-radius:10px; background:var(--bg); font-size:14px}
+.metrics {margin-top:14px; gap:14px}
+.costBar {display:grid; grid-template-columns:auto minmax(95px,1fr) 58px;gap:14px;align-items:center}
+.costBar input {width:100%}
+.costBar output {font-weight:700;text-align:right}
+.motion {font-size:14px; font-weight:650; color:var(--green); text-underline-offset:3px}
+#costRows .inset {padding:14px}
+#limitNotice {border-left:3px solid #b66e1b; background:#fff7e7; color:#68420e; border-radius:6px; padding:10px 12px}
+#limitNotice p {margin-top:4px; color:#6c4f25}
+#costRows h3 {margin-bottom:9px}
+#costRows .kpi {grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.totals {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr)); gap:14px}
+.count {display:flex; flex-direction:column; gap:4px}
+.count b {font-size:24px; line-height:1.2; letter-spacing:-.035em}
+.atlas {display:flex; gap:4px; flex-wrap:wrap}
+.atlas button {background:var(--tone); padding:0; min-width:17px; flex:1; max-width:46px; border-radius:5px; min-height:24px; border:1px solid #16323213}
+.atlas button[aria-current=true],.atlas button:hover {outline:2px solid var(--ink); outline-offset:1px}
+.atlas button[aria-current=true]::before {content:""; width:5px; height:5px; border:1px solid var(--ink); background:white; border-radius:50%}
+.scroller {max-width:100%; overflow:auto; border:1px solid var(--line); border-radius:10px}
+table {width:100%; border-collapse:collapse; font-size:14px; white-space:nowrap; text-align:right}
+th,td {padding:9px 13px; border-bottom:1px solid var(--line)}
+th {font-size:13px; font-weight:600; color:var(--muted); background:#f6f8f6}
+tr:last-child td {border:0}
+:is(td,th):first-child {text-align:left; position:sticky; left:0; background:white; white-space:normal; max-width:min(225px,38vw); min-width:105px}
+.tableHint {display:none}
+th:first-child {background:#f6f8f6}
+tr.selected td {background:#f0f8f4}
+td button {font-size:13px; min-height:30px; padding:4px 9px}
+.rows {display:grid; gap:7px}
+.rows>div {display:grid; grid-template-columns:minmax(110px,auto) 1fr; gap:8px; padding:6px 0; font-size:13px; border-bottom:1px solid #e5ebe8}
+.rows span {color:var(--muted)}
+.rows b {text-align:right}
+.bottom {margin-top:14px}
+footer {padding:23px 0 32px}
+@media(max-width:1040px) {
+  .wrap {width:calc(100% - 44px)}
+  .panel {padding:17px}
+  .frameGrid {gap:11px}
+  .title p {max-width:66ch}
+  .vote {padding:10px}
+}
+@media(max-width:840px) {
+  .wrap {width:calc(100% - 32px)}
+  .title {margin-top:22px; display:grid; gap:10px}
+  aside {display:flex; align-items:center; gap:8px; text-align:left; flex-wrap:wrap}
+  aside small {margin:0}
+  #focus {grid-template-columns:minmax(0,1fr)}
+  .choices.pair {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .choices .callout {grid-column:1/-1}
+  .credit {display:none}
+  .lane {padding:14px}
+  .lane select {font-size:14px}
+  .frameGrid {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .frameGrid .images {max-width:320px}
+  .outcome strong {font-size:20px}
+  .tableHint {display:block}
+  td code {display:block}
+}
+@media(max-width:635px) {
+  .wrap {width:calc(100% - 24px)}
+  .top .wrap {gap:9px; flex-wrap:wrap}
+  .brand {font-size:17px; gap:6px}
+  .brand svg {width:28px; height:28px}
+  .actions {flex:1; justify-content:flex-end}
+  .top .actions {display:contents}
+  .top .switch {order:2; width:100%; display:grid; grid-auto-flow:column; grid-auto-columns:1fr}
+  .top .brand {position:relative; padding-bottom:14px}
+  .credit {display:block; position:absolute; bottom:-2px; margin:0; padding:0; left:34px; font-size:11px; border:0}
+  .top #language {padding:6px 9px; gap:4px}
+  .title {margin:18px 0 14px}
+  .bar {padding:9px; gap:8px}
+  .bar .line,.tabs {width:100%}
+  .tabs button {font-size:13px; padding:5px 7px; flex:1; gap:5px}
+  .tabs button span {display:none}
+  #cases {width:100%; min-width:0}
+  .choices.pair {grid-template-columns:1fr}
+  .panel {padding:15px}
+  .head h2 {font-size:17px}
+  .votes,.images {gap:8px}
+  .vote {padding:9px}
+  .vote .row {flex-wrap:wrap; gap:0 5px}
+  .plot text {font-size:17px}
+  .kpi b {font-size:17px}
+  .totals {grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+  .frameGrid {grid-template-columns:1fr}
+  .frameGrid .images {max-width:100%}
+  .frameGrid .images figure {display:grid; justify-items:center}
+  .images canvas {max-width:135px}
+  .branch button {min-width:80px}
+  .eyebrow {font-size:12px}
+  .small,small,figcaption {font-size:12px}
+  .scrub {gap:5px}
+  #play {padding:6px}
+  #counter {font-size:12px}
+  #now .kpi {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #now .kpi b {font-size:14px}
+  .under {padding:15px}
+  th,td {padding:8px 9px}
+}
+@media (prefers-reduced-motion:reduce) {*{scroll-behavior:auto}}
+@media print {
+  .wrap {width:100%}
+  .actions,.download,.atlas .icon {display:none}
+  .panel {break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap row">
+    <div class="brand line">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#006b54"/>
+        <path d="M6 26h14M12 26v-5l-4-6 8-7 8 6v4M21 21v-3h6v3" stroke="white" fill="none" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="9" cy="15" r="3" stroke="white" fill="#006b54" stroke-width="1.8"/>
+        <circle cx="16" cy="8" r="2.3" fill="#ffca84"/>
+      </svg><span id="brand">EasyEmbodied Lab</span> <span class="credit small" id="credit"></span>
+    </div>
+    <div class="actions" id="controls"></div>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+<footer class="wrap row flow small" id="footer"></footer>
+<noscript>Open this report in a browser with JavaScript enabled. 请在启用 JavaScript 的浏览器中打开报告。</noscript>
+<script type="application/json" id="data">__EVIDENCE__</script>
+<script>
+"use strict";
+// Render from the sealed record. Escape every value, including local policy names.
+class Fragment {
+  constructor(value) { this.value = value }
+  toString() { return this.value }
+}
+function escape(value) {
+  if (value instanceof Fragment) return value.value
+  if (Array.isArray(value)) return value.map(escape).join("")
+  return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c])
+}
+const h = (strings,...parts) => new Fragment(strings.reduce((x,s,i) => x + s + escape(parts[i]), ""))
+const $ = id => document.getElementById(id)
+const {manifest, evidence, trials} = JSON.parse($("data").textContent)
+const cfg = manifest.config, methods = manifest.methods, task = cfg.task
+const lesson = task === "lesson", panda = task === "panda", piano = task === "piano", libero = task === "libero"
+const paired = methods.length > 1, hz = evidence.hz || manifest.hz
+const groups = Array.from(new Set(trials.map(r => r.group)))
+const q = new URLSearchParams(location.hash.slice(1))
+const validMethod = key => methods.includes(q.get(key)) ? q.get(key) : null
+const lessonExample = (panda || lesson) && methods.includes("jepa") && methods.includes("mixed") &&
+  trials.find(r => r.id === "shift-447")
+let practice=lesson && q.get("view")==="practice", attempt=null
+const trialIndex = practice && q.has("item") ? Number(q.get("item")) : -1
+let current = (Number.isInteger(trialIndex) && trials[trialIndex]) ||
+  trials.find(r => r.id === q.get("case")) || lessonExample || trials[0]
+let left = validMethod("a") || (lessonExample ? "jepa" : methods[0])
+let right = validMethod("b") || (lessonExample ? "mixed" : methods[1])
+if (paired && left === right && validMethod("b") && !validMethod("a")) left = methods.find(m => m !== right)
+if (paired && left === right) right = methods.find(m => m !== left)
+let zh = ["en", "zh"].includes(q.get("lang")) ? q.get("lang") === "zh" : document.documentElement.lang === "zh"
+let research = q.get("view") === "research", rawVotes = false, choice = null
+let step = null, timer = null, player = null, audioLane = ""
+let scanCost = Math.max(0,Math.min(100,Math.round(Number(q.get("cost"))||0)))
+const pick = (en,cn) => zh ? cn : en
+const label = (names,k) => Object.prototype.hasOwnProperty.call(names,k) ? pick(...names[k]) : k
+const title = () => pick("Author ZZH","作者 ZZH")
+const fmt = (v,d=2) => Number.isFinite(v) ? v.toFixed(d) : "—"
+const signed = (v,d=2) => (v>0?"+":"") + fmt(v,d)
+const vector = (values,d=2) => values?.map(v=>fmt(v,d)).join(", ") || "—"
+const json = v => h`<pre>${JSON.stringify(v,null,2)}</pre>`
+const path = (r,m) => r.outcomes[r.decisions[m].action]
+const letters = () => paired ? [[left,"A"],[right,"B"]] : [[left,"A"]]
+const inGroup = g => trials.filter(r => r.group === g)
+const groupRows = () => inGroup(current.group)
+const configName = () => label({
+  lesson:["Recorded choices","实录决策练习"],panda:["Panda cup grasp","Panda 抓杯"],
+  piano:["G1 piano","G1 钢琴演奏"],libero:["LeRobot × LIBERO","LeRobot × LIBERO"]
+},task)
+const groupName = g => label({
+  normal:["Still cup","杯子静止"],shift:["Moved cup","杯子移动"],g1:["G1 grasp","G1 抓取"],
+  clean:["No delay","无延迟"],delay2:["2-frame delay","延迟 2 帧"],delay6:["6-frame delay","延迟 6 帧"]
+},g)
+const nameOf = m => label({
+  base:["Continue","直接继续"],always:["Always check","始终复查"],jepa:["JEPA threshold","JEPA 阈值"],
+  mixed:["JEPA + Fast-RUA","JEPA + Fast-RUA"],raw:["Fast-RUA · forward","Fast-RUA 正序"],
+  reverse:["Fast-RUA · reversed","Fast-RUA 反序"],blind:["Fast-RUA · no score","Fast-RUA 隐藏比值"],
+  no_jepa:["No JEPA","关闭 JEPA"],mask:["Hide ratio from RUA","向 RUA 隐藏比值"],
+  geometry:["Geometry","几何规则"],mine:["Lesson policy","入门课策略"],custom:["Custom policy","自定义策略"],
+  reuse:["Use old position","沿用测量"],inspect:["Always rescan","始终复测"],visual:["Depth motion","深度位移"],
+  raw_peak:["Unclipped JEPA","未截断 JEPA"],auto:["Timed retry","限时补弹"],direct:["Skip miss","跳过漏音"],
+  retry:["Extended retry","延长补弹"],smolvla:["SmolVLA","SmolVLA"]
+},m)
+const actionName = a => label({
+  reuse:["Reuse position","沿用杯位"],inspect:["Rescan","复测杯位"],hold:["Wait 0.72 s","等待 0.72 秒"],
+  lift:["Lift","抬手"],align:["Realign","重新对齐"]
+},a)
+const state = (ok,short=false) => h`<span class="pill ${ok?"good":"bad"}">${icon(ok?"yes":"no")}${short?pick("Short test · no success","短测未成功"):ok?pick("Pass","通过"):pick("Fail","未通过")}</span>`
+function icon(key) {
+  const paths = {
+    left:"m15 6-6 6 6 6",right:"m9 6 6 6-6 6",yes:"m5 12 4 4L19 6",no:"M6 6l12 12M6 18 18 6",
+    eye:"M2 12c5-10 15-10 20 0-5 10-15 10-20 0zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
+    trace:"M2 12h4l3-8 5 16 3-8h5",chart:"M4 20V9m5 11V5m5 15v-7m5 7V3",
+    save:"M5 15v5h14v-5M12 3v12m-5-5 5 5 5-5",file:"M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h4",
+    lang:"M2 5h12M8 3v2M4 9c1 3 4 6 7 7m1-11c-1 5-4 10-10 13m10 3 5-13 5 13m-8-5h6",
+    play:"m7 4 12 8-12 8z",pause:"M8 5v14M16 5v14",swap:"M3 8h18l-4-4M21 16H3l4 4"
+  }
+  return h`<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"><path d="${paths[key]}"/></svg>`
+}
+const button = (id,content,active) => h`<button id="${id}" ${active===undefined?"":h`aria-pressed="${active}"`}>${content}</button>`
+const arrow = (id,symbol,text,disabled=false) => h`<button class="ico" id="${id}" aria-label="${text}" title="${text}" ${disabled?"disabled":""}>${icon(symbol)}</button>`
+const option = (v,caption,selected) => h`<option value="${v}" ${v===selected?"selected":""}>${caption}</option>`
+const heading = (iconKey,caption,note="") => h`<div class="row head"><h2>${icon(iconKey)}${caption}</h2>${note}</div>`
+const legend = pairs => h`<div class="line flow legend">${pairs.map(([tone,text])=>h`<span><i class="swatch" style="--tone:${tone}"></i>${text}</span>`)}</div>`
+const rows = pairs => h`<div class="rows">${pairs.map(([key,val])=>h`<div><span>${key}</span><b>${val}</b></div>`)}</div>`
+const kpis = items => h`<div class="kpi">${items.map(([key,value])=>h`<div><small>${key}</small><b>${value}</b></div>`)}</div>`
+const tag = text => h`<span class="pill">${text}</span>`
+function intro() {
+  const heading = lesson || panda ? (current.observation.robot==="g1" ?
+      pick("Lift, wait or realign the grasp?","抬手、等待，还是重新对齐？") :
+      pick("Should the arm check the cup again?","机械臂该再看一眼杯子吗？")) :
+    piano ? pick("Can the pianist stay on beat?","琴键延迟后，还能跟上节拍吗？") :
+    libero ? pick("From two cameras to a robot action","两路相机怎样驱动机械臂？") : configName()
+  const source = lesson ?
+    pick("Policies chose from saved observations before outcomes were loaded. No model or simulator ran in this lesson.",
+         "本课先根据保存的观测选择动作，再读取结局。没有启动模型或仿真器。") :
+    panda ? pick("MuJoCo ran both actions from one snapshot. Compare what each method knew before the grasp.",
+                 "MuJoCo 从同一快照执行了两种动作。对比各方法在抓取前能看到什么。") :
+    piano ? pick("Trace five right-hand fingers from the score to physical key presses in MuJoCo.",
+                 "跟随右手五指，从乐谱读到 MuJoCo 中实际触发的琴键。") :
+    libero ? pick("Inspect the policy’s saved inputs, queued commands and measured LIBERO outcome.",
+                  "查看已保存的模型输入、队列动作和 LIBERO 实测结果。") :
+    pick("Explore the outcomes recorded by this task.","查看此任务保存的实验结果。")
+  return h`<div class="title row"><div>
+    <div class="eyebrow">${configName()} · ${manifest.backend}</div>
+    <h1>${heading}</h1><p>${source}</p></div>
+    <aside>${tag(h`${icon("file")} ${pick("Offline report","离线报告")}`)}
+    <small>${trials.length} ${pick(trials.length===1?"case":"cases","例")} · ${cfg.device.toUpperCase()}${hz?` · ${hz} Hz`:""}</small></aside></div>`
+}
+function exercise() {
+  const actions = current.observation.robot === "panda" ? ["reuse","inspect"] : ["lift","hold","align"]
+  const key = trials.indexOf(current)
+  if (attempt===null) return h`<section class="panel stack" id="exercise">
+    ${heading("trace",pick("Your turn","轮到你了"))}
+    <p>${pick("Choose one action before seeing what happened. Compare the error signal with the two votes. Would you trust them?", "先选一个动作，再看结果。对照误差信号和两次投票，你会相信哪一条依据？")}</p>
+    <div class="line branch flow">${actions.map(a=>h`<button data-try="${a}">${actionName(a)}</button>`)}</div>
+    <small>${pick("Each choice opens a measured branch. More than one may succeed. No score is saved.","每个选项都对应实测分支，可能有多个动作成功。练习不保存得分。")}</small>
+  </section>`
+  const out=current.outcomes[attempt]
+  const successful=actions.filter(a=>current.outcomes[a].ok)
+  const feedback=out.ok ? (successful.length>1 ?
+    pick("Several actions worked. Compare completion times.","多个动作都成功了，可以继续比较完成时间。") :
+    pick("This was the only successful action here.","这一例只有这个动作成功。")) :
+    successful.length ? pick("Try a successful branch","试试成功分支")+" · "+successful.map(actionName).join(" / ") :
+    pick("All recorded branches failed.","本例的实录分支均未成功。")
+  return h`<div id="answer" class="bar" role="status" tabindex="-1">
+    <div class="line flow"><b>${pick("Your choice","你的选择")} · ${actionName(attempt)}</b> ${state(out.ok)} ${fmt(out.seconds)} s
+      <span class="small">${feedback}</span></div>
+    ${trials.length>1 ? h`<button data-case="${(key+1)%trials.length}">${pick("Try another","再试一例")} ${icon("right")}</button>` : ""}
+  </div>`
+}
+function navigation() {
+  const idx = trials.indexOf(current)
+  return h`<div class="bar"><div class="tabs">${groups.map((g,i)=>h`
+    <button data-group="${i}" aria-pressed="${g===current.group}">${groupName(g)} <span>${inGroup(g).length}</span></button>`)}</div>
+    <div class="line"><small class="mono">${idx+1}/${trials.length}</small>
+    ${arrow("previous","left",pick("Previous case","上一例"),idx===0)}
+    <select id="cases" aria-label="${pick("Case","样例")}">${trials.map((r,i)=>option(i,r.id,idx))}</select>
+    ${arrow("next","right",pick("Next case","下一例"),idx===trials.length-1)}</div></div>`
+}
+
+// A policy explanation uses its actual decision. Switching evidence views never changes the stored choice.
+function explanation(method,d) {
+  const g1 = current.observation?.robot === "g1"
+  if (method==="visual") {
+    return d.reason==="missing" ? pick("A depth measurement was missing. The policy requested a fresh scan.","深度读数缺失，策略请求复测。") :
+      pick(`The surface moved ${fmt(current.observation.displacement_mm)} mm against a ${cfg.parameters.threshold_mm} mm threshold.`,
+           `可见杯面位移 ${fmt(current.observation.displacement_mm)} mm，阈值为 ${cfg.parameters.threshold_mm} mm。`)
+  }
+  if (method==="jepa" || method==="raw_peak") {
+    const source = panda && method==="jepa" ? pick("Legacy peak","旧版峰值") :
+      panda ? pick("Raw peak","原始峰值") : pick("Error ratio","误差比")
+    const score = panda && method==="jepa" ? current.observation.prompt_peak : current.observation.ratio
+    return `${source} ${fmt(score,3)}× ${d.reason==="above"?">":"≤"} 1×.`
+  }
+  const reason = label({
+    agreed: [g1?"Both menu orders agree. The geometry check permits this action.":"Both menu orders favor the same action.",
+             g1?"两种顺序建议一致，几何检查允许该动作。":"两种候选顺序都偏好这个动作。"],
+    fallback:["The votes differ. The policy falls back to the JEPA threshold.","建议不一致，回退到 JEPA 阈值。"],
+    unmatched:["No cached vote matched. The policy falls back to the JEPA threshold.","缓存未命中，回退到 JEPA 阈值。"],
+    abstain:["The votes differ. Reuse the old position without JEPA.","建议不一致，关闭 JEPA 后沿用旧杯位。"],
+    quiet:["The ratio is at most 1×. The controller lifts without using the votes.","比值不超过 1 倍，控制器直接抬手，未使用投票。"],
+    disagree:["The votes differ. Finger spacing and cup offset decide.","建议不一致，按指距和杯位偏移选择。"],
+    veto:["The geometry check overruled the votes.","几何检查否决了两次投票的建议。"],
+    geometry:["Use finger spacing and cup offset.","按指距和杯位偏移选择。"],
+    base:[g1?"Lift without waiting or realigning.":"Trust the old wrist measurement.",g1?"直接抬手，不等待或重新对齐。":"信任先前的腕部测量。"],
+    always:[g1?"Repeat the grasp after realigning.":"Measure the cup again before descending.",g1?"重新对齐后再次抓取。":"下降前再测一次杯位。"],
+    raw:["Use the first vote with the JEPA ratio.","采用带 JEPA 比值的正序建议。"],
+    reverse:["Use the reversed vote with the JEPA ratio.","采用带 JEPA 比值的反序建议。"],
+    blind:["Use the forward vote without the JEPA ratio.","采用隐藏 JEPA 比值的正序建议。"],
+    mine:["Chosen by first_lab.my_policy.","由 first_lab.my_policy 选择。"],
+    custom:[piano?"Local Python generated five requests per tick.":"Local Python chose the action from the allowed inputs.",
+            piano?"本地 Python 每步输出五个按键请求。":"本地 Python 根据允许的输入选择动作。"],
+    auto:["Retry a missed note within the two-frame window.","在两帧窗口内尝试补弹。"],
+    direct:["Move on when the first attempt misses.","第一次未触发就跳过该音。"],
+    retry:["Keep trying for up to ten frames, even beyond the scoring window.","最多补弹十帧，可能超出计分窗口。"],
+    rollout:["The policy read the instruction, two images and an eight-value robot state.","策略读取指令、两幅图像和八维机器人状态。"]
+  },d.reason)
+  const prefix = method==="mask" || method==="no_jepa" ? pick("Ratio hidden from RUA. ","向 RUA 隐藏比值。") : ""
+  return prefix + reason
+}
+function sourceOf(d) {
+  if (d.reason==="quiet" || (lesson && d.reason==="fallback")) return pick("Recorded JEPA gate","实录 JEPA 门控")
+  if (d.reason==="veto" || d.reason==="disagree") return pick("Geometry rule","几何规则")
+  if (d.reason==="abstain") return pick("Default rule","默认规则")
+  return label({rule:["Rule","规则"],local:["Local policy","本地策略"],depth:["Depth rule","深度规则"],
+    recorded_score:["Recorded JEPA","实录 JEPA"],state_jepa:["State-JEPA","状态 JEPA"],
+    recorded_votes:["Cached Fast-RUA","Fast-RUA 缓存"],smolvla:["Pretrained VLA","预训练 VLA"]},d.source)
+}
+function lane(m,id) {
+  const d = current.decisions[m], o = path(current,m)
+  const value = piano ? `F1 ${fmt(o.f1,4)}` : libero ? `${o.end} ${pick("steps","步")}` : actionName(d.action)
+  const stat = piano ? `${o.tp}/${o.total} ${pick("hits","命中")} · ${o.fn} ${pick("missed","漏音")} · ${o.fp} ${pick("extra","多弹")}` :
+    libero ? `${o.model_calls} ${pick("model calls","次推理")}` : `${pick("End frame","结束帧")} ${o.end}`
+  return h`<section class="panel stack lane ${id.toLowerCase()}">
+    <div class="pick"><span class="letter">${id}</span>
+      ${paired ? h`<select id="method${id}" aria-label="${pick("Method ","方法 ")+id}">${methods.map(k=>option(k,research ? `${nameOf(k)} / ${k}` : nameOf(k),m))}</select>` : h`<b>${nameOf(m)}</b>`}
+    </div>
+    <div class="row flow outcome"><strong>${value}</strong>${state(o.ok,o.failure==="short_test")}</div>
+    <p class="reason"><b>${sourceOf(d)}</b> · ${explanation(m,d)}</p>
+    ${piano?h`<div id="keys${id}"></div>`:""}
+    ${libero?liberoOutcome(o):""}
+    <div class="row flow footrow"><span>${stat}</span><strong>${libero?pick("Simulated time ","仿真时间 "):""}${fmt(o.seconds)} s</strong></div>
+    ${research && o.target_mm ? rows([[pick("Target XYZ · mm","目标 XYZ · mm"),vector(o.target_mm,1)]]) : ""}
+    ${research && piano ? rows([[pick("Mean timing error","平均起音误差"),`${fmt(o.timing)} ms`],[pick("Recovered","补弹命中"),o.recovered],[pick("Re-entry","重入耗时"),o.reentry==null?"—":`${o.reentry} ms`]]) : ""}
+  </section>`
+}
+
+// The old Panda cache stores action scores by name. The lesson preserves the order explicitly.
+function votes() {
+  const obs = current.observation
+  let pair = rawVotes ? obs.without_jepa : obs.with_jepa
+  if (panda && current.advice?.matched) {
+    const orders = [["reuse","inspect"],["inspect","reuse"]]
+    pair = current.advice.scores[rawVotes?"without":"with"].map((scores,i) => ({
+      order:orders[i], scores:orders[i].map(k => scores[k])
+    }))
+  }
+  if (!pair) return current.advice ? h`<div class="callout">${pick("No cached Fast-RUA choice matched this observation. The combined method used the JEPA threshold.",
+    "这次观测未命中 Fast-RUA 缓存。组合策略改用 JEPA 阈值。")}</div>` : ""
+  return h`<div class="stack sub">
+    <div class="row flow"><h3>${pick("Fast-RUA preferences","Fast-RUA 候选偏好")}</h3>
+      <div class="line switch">${button("votesOn",pick("Ratio shown","显示比值"),!rawVotes)}${button("votesOff",pick("Hidden","隐藏比值"),rawVotes)}</div>
+    </div>
+    <div class="votes">${pair.map((vote,i)=>{
+      const winner = vote.scores.indexOf(Math.max(...vote.scores))
+      return h`<div class="vote"><h3>${i?pick("Reversed order","反向顺序"):pick("Forward order","原始顺序")}</h3>
+        ${vote.order.map((a,j)=>h`<div class="${j===winner?"winner":""}">
+          <div class="row"><span>${actionName(a)}</span><b>${fmt(vote.scores[j]*100,1)}%</b></div>
+          <div class="track"><i style="--value:${vote.scores[j]*100}%"></i></div></div>`)}
+      </div>`
+    })}</div>
+    <p class="small">${pick("These cached scores rank menu items. Hiding the ratio switches the saved prompt only. The recorded actions stay fixed.",
+      "缓存分数代表候选偏好。隐藏比值会切换到另一份已保存的提示结果，已执行的动作保持不变。")}</p>
+  </div>`
+}
+function branchChoices() {
+  const keys = Object.keys(current.outcomes)
+  const order = ["reuse","inspect","lift","hold","align"].filter(k=>keys.includes(k))
+  const acted = choice && keys.includes(choice) ? choice : current.decisions[left].action
+  const p = current.outcomes[acted]
+  return h`<div class="stack">
+    <h3>${pick("What happened on each branch?","每条分支的结局如何？")}</h3>
+    ${lesson && q.get("from")==="gallery" && q.get("motion")?.split(",").includes(String(trials.indexOf(current))) ?
+       h`<a class="motion" target="_blank" rel="noopener" href="../classroom/choice.html?case=${encodeURIComponent(current.id)}&amp;a=jepa&amp;lang=${zh?"zh":"en"}">
+       ${pick("See this case in motion and toggle JEPA or Fast-RUA","看同一案例的运动轨迹，开关 JEPA 或 Fast-RUA")} ↗</a>
+       ${current.observation.robot==="panda"?h`<small>${pick("The earlier demo uses the original prompt clock. Its wrist image ages include one extra 40 ms tick. The new Panda experiment records the capture time.",
+         "旧演示保留提示中的计时方式，腕图帧龄多计一帧（40 毫秒）。新的 Panda 实验按实际采集时刻记录。")}</small>`:""}`:""}
+    <div class="line flow branch">${order.map(k => h`<button data-action="${k}" aria-pressed="${acted===k}">${actionName(k)}</button>`)}</div>
+    <div class="row flow small"><div class="line">${state(p.ok)} ${pick("End frame","结束帧")} ${p.end}</div><b>${fmt(p.seconds)} s</b></div>
+    ${p.target_mm?h`<p class="small">${pick("Descent target","下降目标")} · XYZ ${vector(p.target_mm,1)} mm</p>`:""}
+  </div>`
+}
+function lessonEvidence() {
+  const o = current.observation, g = o.robot === "g1"
+  const max = Math.max(g?4:6,o.ratio), clipped = !g && o.ratio>=6
+  return h`${heading("eye",pick("Before the choice","作出选择前"),tag(`${o.robot==="g1"?"G1":"Panda"} · ${pick("frame","帧")} ${current.tick}`))}
+    <div class="inset stack">
+      ${kpis([[pick("JEPA error ratio","JEPA 误差比"),`${fmt(o.ratio,3)}×`],...(g ?
+        [[pick("Finger gap","指距"),`${fmt(o.gap_mm)} mm`],[pick("Cup offset","杯位偏移"),o.offset_mm==null?pick("Missing","缺失"):`${signed(o.offset_mm)} mm`]] :
+        [[pick("Stored limit","存储上限"),"6×"]])])}
+      <div><div class="gauge" style="--value:${o.ratio/max*100}%;--gate:${100/max}%;--tone:${o.ratio>1?"#ca703c":"#128164"}"><span></span><i></i></div>
+        <div class="row small" style="margin-top:7px"><span>${pick("Threshold mark at 1×","阈值标记为 1 倍")}</span>
+          <b>${o.ratio>1?pick("Above threshold","超过阈值"):pick("Within threshold","阈值以内")}</b></div></div>
+      <p class="small">${g?pick("G1 averages four recent errors. The geometry rule checks the finger gap and the signed offset.",
+        "G1 对近四次误差取均值。几何规则同时检查指距和带方向的偏移。"):
+        clipped?pick("The 19-frame peak reached the old 6× ceiling. This record cannot recover its uncapped value.",
+          "19 帧峰值达到了旧版 6 倍上限。无法从这条记录还原原始峰值。"):
+          pick("This stored value is the peak of the last 19 ratios, rounded to three decimals.",
+            "这是最近 19 帧误差比的峰值，已保留三位小数。")}</p>
+    </div>
+    ${votes()}`
+}
+function graspGuide() {
+  const g1=current.observation.robot==="g1"
+  const routes=[
+    ["jepa","mixed",pick("Add RUA","加入 RUA")],
+    ["mixed","no_jepa",pick("Remove JEPA","移除 JEPA")],
+    ["jepa","visual",pick("Compare depth rule","对比深度规则")],
+    [methods[0],"custom",pick("Try local policy","对比自定义策略")]
+  ].filter(([a,b])=>a!==b && methods.includes(a) && methods.includes(b))
+  const hint=g1?
+    pick("A missing offset, an offset over 42 mm in either direction or a gap under 55 mm calls for realignment. Otherwise the geometry rule waits for a gap above 83 mm and lifts for smaller gaps.",
+       "偏移缺失、任一方向偏移超过 42 mm 或指距小于 55 mm 时，几何规则建议重新对齐。其余情况，指距超过 83 mm 则等待，否则抬手。"):
+    cfg.parameters.prediction==="off" ? pick("The depth rule compares the first and last visible cup positions. Missing measurements trigger a rescan.",
+       "深度规则比较窗口首尾的可见杯面位置。读数缺失时重新测量。"):
+    pick("State-JEPA measures how much the observation differs from a forecast. A large error can trigger a new scan. It alone cannot tell us whether the scan helped.",
+       "状态 JEPA 衡量预测和观测的偏差。较大的误差可触发复测，复测是否有用则需要看两条分支的结果。")
+  return h`<section class="panel under">
+    ${branchChoices()}
+    ${routes.length ? h`<div class="stack sub">
+      <h3>${pick("Compare saved methods","对照已运行的方法")}</h3>
+      <div class="line flow presets">${routes.map(([a,b,title])=>h`
+        <button data-left="${a}" data-right="${b}" aria-pressed="${a===left&&b===right}">${title}</button>`)}</div>
+    </div>`:""}
+    <p class="small">${hint}</p>
+  </section>`
+}
+function paintWrist() {
+  const o = current.observation
+  o.wrist_rgb332.forEach((frame,i)=>{
+    const c = $("wrist"+i).getContext("2d"), bytes = atob(frame)
+    const image = c.createImageData(o.size,o.size)
+    for(let k=0;k<bytes.length;k++){
+      const v = bytes.charCodeAt(k)
+      image.data.set([(v>>5)*255/7,((v>>2)&7)*255/7,(v&3)*85,255],k*4)
+    }
+    c.putImageData(image,0,0)
+  })
+}
+function scrub(min,max,play=false) {
+  return h`<div class="line scrub">
+    ${play?button("play",h`${icon("play")} ${pick("Play","播放")}`):""}
+    ${arrow("less","left",pick("Previous frame","上一帧"))}
+    <input type="range" id="scrub" aria-label="${pick("Recorded frame","查看记录帧")}" min="${min}" max="${max}" value="${step}" step="1">
+    ${arrow("more","right",pick("Next frame","下一帧"))}<output for="scrub" id="counter"></output></div>`
+}
+function pandaPlot() {
+  const samples = current.observation.history, signals = current.signals
+  const min = samples[0].tick, max = samples.at(-1).tick
+  const predicted = signals.length > 0
+  const ref = samples[0].cup_surface_m
+  const motion = samples.map(s => !s.cup_surface_m || !ref ? null:
+    1000*Math.hypot(s.cup_surface_m[0]-ref[0],s.cup_surface_m[1]-ref[1]))
+  const values = predicted?signals.map(r=>r.ratio):motion
+  const unit = predicted?"×":" mm", gate=predicted?1:cfg.parameters.threshold_mm
+  const peak = Math.max(gate,...values), top=Math.ceil(peak*1.1)
+  const y = v=>130-116*v/top, x=i=>47+497*i/(max-min)
+  const draw = (vs,stroke,dash="") => {
+    let segments = ""
+    vs.forEach((v,i)=>{
+      if(v!=null) segments += (i===0 || vs[i-1]==null ? "M" : "L") + x(i)+" "+y(v)+" "
+    })
+    return h`<path d="${segments}" fill="none" stroke="${stroke}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${dash}"/>`
+  }
+  const caption = predicted?pick("Prediction error over time","预测误差变化"):pick("Cup surface motion","可见杯面位移")
+  const colors=[["#08765c",predicted ? pick("Unclipped","未截断") : pick("Displacement","位移")],
+                ...(predicted?[["#526dc7",pick("Legacy prompt","旧版提示值")]]:[]),
+                ["#cf7944",`${pick("Threshold","阈值")} ${gate}${unit}`]]
+  return h`<div class="stack sub">
+    <div class="row flow"><h3>${caption}</h3>${legend(colors)}</div>
+    <svg id="curve" class="plot" viewBox="0 0 562 155" role="img" aria-label="${caption}">
+      ${[0,top/2,top].map(v=>h`<line x1="47" x2="544" y1="${y(v)}" y2="${y(v)}" stroke="#dce7e1"/>
+        <text x="38" y="${y(v)+4}" text-anchor="end">${v}${predicted?"×":""}</text>`)}
+      <line x1="47" x2="544" y1="${y(gate)}" y2="${y(gate)}" stroke="#cf7944" stroke-width="1.7" stroke-dasharray="4 4"/>
+      ${draw(values,"#08765c")}${predicted?draw(signals.map(s=>s.legacy),"#526dc7","5 6"):""}
+      ${samples.map((s,i)=>(i%3===0?h`<text x="${x(i)}" text-anchor="middle" y="150">${s.tick}</text>`:""))}
+      <line id="cursor" y1="4" y2="132" stroke="#162f31" stroke-opacity=".6" stroke-width="1.4"/>
+      ${values.map((v,i)=>v==null?"":h`<circle cx="${x(i)}" cy="${y(v)}" id="sample${i+min}" r="2.6" fill="white" stroke="#08765c" stroke-width="2"/>`)}
+    </svg>
+    ${scrub(min,max)}<div id="sample" class="inset"></div>
+    ${predicted?h`<p class="small">${pick("Each point compares a prediction with the observed state. The old prompt rounded each ratio and capped it at 6×.",
+      "每个点都将预测和实际观测对照。旧版提示将比值四舍五入，上限为 6 倍。")}</p>`:""}
+  </div>`
+}
+function pandaEvidence() {
+  const o = current.observation, mode = cfg.parameters.prediction, s = current.signals
+  const status = label({off:["JEPA off","JEPA 关闭"],monitor:["JEPA monitor only","JEPA 仅监控"],control:["JEPA available","可使用 JEPA"]},mode)
+  const items = [[pick("Surface shift","杯面位移"),o.displacement_mm==null?pick("Missing","缺失"):`${fmt(o.displacement_mm)} mm`],
+                 [pick("Decision frame","决策帧"),current.tick]]
+  if (Number.isFinite(o.estimate_age)) items.push([pick("Age of position estimate","杯位估计距今"),fmt(o.estimate_age/hz)+" s"])
+  if (s.length) items.push([pick("Raw peak","真实峰值"),`${fmt(Math.max(...s.map(v=>v.ratio)))}×`],
+                          [pick("Legacy peak","旧提示峰值"),`${fmt(Math.max(...s.map(v=>v.legacy)),3)}×`])
+  return h`${heading("eye",pick("Before descending","下降前的观测"),tag(status))}
+    <div class="frameGrid">
+      <div class="images">${o.wrist_age.map((age,i)=>h`<figure>
+        <canvas id="wrist${i}" width="${o.size}" height="${o.size}" aria-label="${pick("Wrist segmentation","腕部分割图")} ${current.tick-age}"></canvas>
+        <figcaption>${pick("Frame","帧")} ${current.tick-age} · −${fmt(age/hz)} s</figcaption></figure>`)}
+      </div>${kpis(items)}
+    </div>
+    <p class="small">${pick("Both wrist images precede the decision. The drift estimate uses visible cup pixels from a separate depth camera.",
+      "两张腕部图都早于决策时刻。位移由另一个深度相机拍到的杯面像素估计。")}
+      ${mode==="monitor"?pick(" JEPA ran for logging only. Methods could not read its predictions."," JEPA 仅记录信号，方法无法读取预测比值。"):
+        mode==="off"?pick(" JEPA did not run. Both actions remained available."," JEPA 本局未运行，两种动作仍可选。"):""}</p>
+    ${pandaPlot()}
+    ${votes()}`
+}
+function updatePanda() {
+  const hst=current.observation.history, i=step-hst[0].tick, sample=hst[i], signal=current.signals[i]
+  const x=47+497*i/(hst.length-1)
+  $("cursor").setAttribute("x1",x)
+  $("cursor").setAttribute("x2",x)
+  for(const s of hst) $("sample"+s.tick)?.setAttribute("r",s.tick===step?5:2.6)
+  const items = signal ? [[pick("Raw ratio","原始比值"),`${fmt(signal.ratio,3)}×`],
+    [pick("Old prompt","旧提示"),`${fmt(signal.legacy,3)}×`],
+    [pick("Forecast → read","预测 → 核对"),`${signal.origin} → ${step}`]] :
+    [[pick("Cup pixels","可见杯面像素"),sample.pixels],[pick("Width","夹爪宽度"),`${fmt(sample.width_m*1000)} mm`]]
+  const details = [[pick("Cup XYZ · m","杯面 XYZ · m"),vector(sample.cup_surface_m,4)],
+    [pick("Tip XYZ · m","夹爪 XYZ · m"),vector(sample.tip_m,4)],
+    [pick("Cup pixels","可见杯面像素"),sample.pixels],
+    [pick("Command","指令"),vector(sample.command,4)]]
+  if (signal) details.unshift([pick("Error / limit","误差 / 阈值"),`${fmt(signal.error,6)} / ${fmt(signal.threshold,6)}`])
+  $("sample").innerHTML=h`${kpis(items)}${research?rows(details):""}`
+}
+
+// Piano streams store observation t and the command for t+1 in the same row.
+const keys=["C5","D5","E5","F5","G5"]
+const keyOf = midi => keys[evidence.midi.indexOf(midi)] || String(midi)
+const tone = id => id==="A"?"#00785c":"#4665b1"
+const endFrame = () => Math.max(...letters().map(([m])=>path(current,m).end))
+function pianoChart() {
+  const end = endFrame()
+  const x = t=>42+502*t/end
+  const y = (k,i)=>25+(4-k)*27+i*8
+  const disturbance=current.disturbance[0]
+  const area = pick("Score and detected note onsets","谱面音符与实际起音")
+  return h`<div class="stack">
+    <h3>${area}</h3>
+    ${legend([["#9eafab",pick("Score","目标")],...letters().map(([m,id])=>[tone(id),`${id} · ${nameOf(m)}`]),
+      ...(disturbance?[["#facd98",pick("Blocked","阻塞")]]:[])])}
+    <svg class="plot" id="roll" viewBox="0 0 562 162" role="img" aria-label="${area}">
+      ${keys.map((k,i)=>h`<text x="3" y="${y(i,0)+4}">${k}</text><path d="M42 ${y(i,0)}h502" stroke="#e2ebe5"/>`)}
+      ${current.disturbance.map(([at,n])=>h`<rect x="${x(at-.5)}" width="${x(n)-x(0)}" y="8" height="138" fill="#ffd9ad" rx="4" opacity=".83"/>`)}
+      ${current.score.map(([t,k],i)=>h`<line x1="${x(t)}" y1="12" x2="${x(t)}" y2="145" stroke="#e1e8e3" stroke-dasharray="3 3"/>
+        <rect x="${x(t)-4}" y="${y(k,0)-4}" width="8" height="8" rx="2" fill="#94a8a2"/>
+        ${i%2===0?h`<text y="159" x="${x(t)}" text-anchor="middle">${t}</text>`:""}`)}
+      ${letters().map(([m,id],i)=>path(current,m).onsets.map(([t,n])=>h`
+        <circle r="4" fill="${tone(id)}" cx="${x(t)}" cy="${y(evidence.midi.indexOf(n),i?1:-1)}"/>`))}
+      <path id="playhead" stroke="#183732" stroke-width="1.5" d="M0 5v141"/>
+    </svg>
+    ${scrub(1,end,true)}
+    <div class="row flow"><label class="line small">${pick("Synthesized tones","合成音")}
+      <select id="audio">${option("",pick("Muted","静音"),audioLane)}${letters().map(([m,id])=>option(id,`${id} · ${nameOf(m)}`,audioLane))}</select>
+    </label>${disturbance ? button("toFault",pick("Jump to delay","定位延迟")) : button("toFault",pick("First note","首个音符"))}</div>
+    <div id="now" class="inset stack"></div>
+    <p class="small">${pick("Each dot is a measured key onset. Optional tones use these timestamps and MIDI pitches. An onset counts within ±2 frames of its target.",
+    "圆点表示模拟琴键的实际起音。合成音使用这些时间戳和 MIDI 音高。目标前后两帧内的起音才算命中。")}</p>
+  </div>`
+}
+function pianoEvidence() {
+  return h`${heading("trace",pick("Five-key performance","五键演奏"),tag(`${pick("Right hand","右手")} · ${current.observation.step} ${pick("frames per note","帧 / 音")}`))}
+    ${pianoChart()}
+    <div class="callout">${pick("The policy requests five binary presses. A G1 PD controller handles posture and finger torques. A physical key crossing triggers the note.",
+       "策略输出五个二值按键请求，G1 的 PD 控制器负责姿态和指关节扭矩。模拟琴键越过阈值才算起音。")}</div>
+    ${research?h`<div class="stack sub" id="keyState"></div>`:""}`
+}
+function keyRow(labelText,values,emphasize) {
+  return h`<div style="display:grid;grid-template-columns:1.75fr repeat(5,1fr);gap:4px;align-items:center">
+    <small>${labelText}</small>
+    ${keys.map((key,i)=>h`<b style="text-align:center;font-size:12px;padding:5px 0;border-radius:6px;background:${values[i]?
+      (emphasize?"var(--accent)":"var(--shade)"):"#f3f5f4"};color:${values[i]?(emphasize?"white":"var(--accent)"):"#7b8985"}">${values[i]?key:"·"}</b>`)}
+    </div>`
+}
+function updatePiano() {
+  $("playhead").setAttribute("transform",`translate(${42+502*step/endFrame()},0)`)
+  const [t,delay] = current.disturbance[0]||[]
+  const extra = [], item = current.score.find(([f])=>f===step)
+  for (const [m,id] of letters()) {
+    const stream=current.streams[m], frame=stream[step-1]
+    const panel=$("keys"+id)
+    if (!frame?.intent) {panel.textContent=pick("Episode ended.","本回合已结束。");continue}
+    panel.innerHTML=h`<div class="stack" style="gap:4px">
+      ${keyRow(pick("Request","请求"),frame.intent,false)}
+      ${keyRow(pick("Delivered","送达"),frame.applied,false)}
+      ${keyRow(pick("Onset","起音"),evidence.midi.map(k=>frame.onsets.includes(k)),true)}
+    </div>`
+    if(research) extra.push(h`<h3>${id} · ${m} · ${pick("Input at","输入帧")} ${frame.observation.tick}</h3>${rows([
+      [pick("Key angles · rad","琴键角度 · rad"),vector(frame.observation.angle_rad,4)],
+      [pick("Speed · rad/s","速度 · rad/s"),vector(frame.observation.speed_rad_s,4)],
+      [pick("Fingers · rad","指关节 · rad"),vector(frame.observation.finger_rad,4)],
+      [pick("Previous request","上次请求"),frame.observation.previous.join(" ")],
+      [pick("Onsets at","起音帧")+" "+step,frame.onsets.map(keyOf).join(" ")||"—"]
+    ])}`)
+    if(audioLane===id && timer) frame.onsets.forEach(playNote)
+  }
+  const currentNote = current.score.filter(([f])=>f<=step).at(-1), next = current.score.find(([f])=>f>step)
+  const active = currentNote && step < currentNote[0]+current.observation.step
+  $("now").innerHTML=h`${kpis([[pick("Onset due","本帧应起音"),item?keys[item[1]]:"—"],
+      [pick("Current note","当前谱面音"),active?keys[currentNote[1]]:"—"],
+      [pick("Next onset","下一起音"),next?`${keys[next[1]]} · ${next[0]}`:"—"]])}
+    ${delay?h`<p class="small">${pick(`The scheduled key was blocked for frames ${t}–${t+delay-1}. The schedule was hidden from the policy.`,
+      `目标键在第 ${t}–${t+delay-1} 帧被阻塞。策略看不到阻塞计划。`)}</p>`:""}`
+  if (research) $("keyState").innerHTML=h`${extra}`
+}
+// Optional local sonification. Only observed onsets trigger sound.
+function enableAudio() {
+  if(!audioLane || !window.AudioContext) return
+  if(!player) player=new AudioContext()
+  if(player.state==="suspended") player.resume().catch(()=>{ audioLane="" })
+}
+function playNote(midi) {
+  if (!player || player.state!=="running") return
+  const osc=player.createOscillator(), env=player.createGain(), t=player.currentTime
+  osc.frequency.value=440*Math.pow(2,(midi-69)/12)
+  env.gain.setValueAtTime(0,t)
+  env.gain.linearRampToValueAtTime(.06,t+.005)
+  env.gain.exponentialRampToValueAtTime(.0001,t+.28)
+  osc.connect(env).connect(player.destination)
+  osc.start(t)
+  osc.stop(t+.30)
+}
+
+// LeRobot observations are aligned before each command. The last state has no action.
+const liberoStream = () => current.streams[left]
+const outside = frame => frame.action?.some(x=>Math.abs(x)>1)
+const outsideArm = frame => frame.action?.some((x,i)=>i<6 && Math.abs(x)>1)
+const nextOutside = () => liberoStream().findIndex((frame,i)=>i>step && outsideArm(frame))
+function cameraPair(images=[],tick=0) {
+  const titles = [pick("Scene camera","场景相机"),pick("Wrist camera","腕部相机")]
+  const x=50-45*Math.cos(tick*.075),y=7+4*Math.sin(tick*.1)
+  return h`<div class="images">${titles.map((caption,i)=>{
+    const src=images[i]
+    const present = typeof src==="string" && /^data:image\/(jpeg|png|webp);base64,[a-zA-Z0-9+/=]+$/.test(src)
+    return h`<figure><div style="position:relative">${present?h`<img alt="${caption}" src="${src}">
+      <small aria-hidden="true" style="position:absolute;padding:2px 5px;background:#1226229c;color:white;border-radius:4px;white-space:nowrap;left:${x}%;top:${y}%;transform:translateX(-${x}%);font-size:11px">${title()}</small>`:
+      h`<p class="small">${pick("No saved frame","未保存画面")}</p>`}</div><figcaption>${caption}</figcaption></figure>`
+  })}</div>`
+}
+function liberoOutcome(o) {
+  const calls = liberoStream().filter(s=>s.source==="inference"), queued = liberoStream().filter(s=>s.source==="queue")
+  const latency = list => list.length ? fmt(list.reduce((total,s)=>total+s.latency_ms,0)/list.length,2) + " ms" : "—"
+  const limited=cfg.parameters.max_steps!=null && cfg.parameters.max_steps<evidence.native_horizon
+  const reason = o.failure==="horizon" ? pick("The native step limit was reached before success.","达到环境步数上限，任务未成功。") :
+    o.failure==="short_test" ? pick("This run stopped at a shortened step limit. It is a smoke test.","本次在缩短的步数上限停止，只用于流程检查。") :
+    o.ok ? (limited ? pick("The environment reported success in a shortened test.","缩短测试中环境报告成功。") :
+      pick("The environment reported success.","环境报告成功。")) : o.failure || pick("The environment did not report success.","环境未报告成功。")
+  return h`<p class="small">${reason}</p>${rows([
+    [pick("Model call · mean","模型调用均值"),latency(calls)],
+    [pick("Queued action · mean","队列取动作均值"),latency(queued)],
+    [pick("Steps from queue","队列动作步数"),queued.length],[pick("Reward","奖励"),fmt(o.reward,3)],
+    ...(research ? [
+      [pick("Environment seed","环境种子"),current.seed],
+      [pick("Reset index","固定初态编号"),current.reset_index ?? "—"],
+      [pick("Commands outside [−1, 1]","超出 [−1, 1] 的指令"),liberoStream().filter(outside).length+" / "+o.end],
+      [pick("Native horizon","原生步数上限"),evidence.native_horizon],
+      [pick("Chunk / used steps","动作块 / 采用步数"),`${evidence.chunk_size} / ${evidence.n_action_steps}`],
+      [pick("Load time","加载耗时"),fmt(evidence.load_s,2)+" s"]
+    ] : [])
+  ])}<p class="small">${pick("Latency covers policy.select_action. The simulation clock excludes inference time.",
+          "延时统计 policy.select_action。仿真计时不含推理等待。")}</p>`
+}
+function liberoEvidence() {
+  const s=liberoStream(), text=current.observation.task
+  return h`${heading("eye",pick("LIBERO rollout","LIBERO 仿真轨迹"),tag(`${hz} Hz`))}
+    <h3>${text}</h3><div id="cameras"></div>
+    <div class="stack">
+      ${legend([["#395dab",pick("New action chunk","新动作块")],["#9ac8b8",pick("From queue","来自队列")],["#afbbb8",pick("Final state","终态")]])}
+      <div class="timing" id="timing" aria-hidden="true">${s.map(v=>h`<i class="${v.source==="queue"?"queued":v.source==="inference"?"":"last"}"></i>`)}<b id="marker"></b></div>
+    </div>
+    ${scrub(0,s.length-1,true)}
+    <div class="row flow">${button("toCall",pick("Next inference","下一次推理"))}
+      ${research && s.some(outsideArm)?button("toLimit",pick("Next arm limit violation","下次机械臂指令超范围")):""}
+      ${button("toEnd",pick("Final state","终态"))}<span id="callSource"></span></div>
+    <div id="arm" class="stack"></div>
+    <p class="small">${pick("Playback follows the simulation clock. State contains tool position, axis–angle rotation and both gripper coordinates. The seven commands sent to LIBERO are relative motion and gripper inputs. Robosuite handles low-level control.",
+      "预览按仿真时钟播放。状态依次为末端位置、轴角旋转和两个夹爪关节位置。发送给 LIBERO 的七维指令包含相对运动与夹爪输入，底层控制由 robosuite 处理。")}</p>`
+}
+function datasetPanel() {
+  const sample = evidence.dataset
+  if (!sample || !sample.state) return ""
+  return h`<section class="panel stack">${heading("file",pick("Dataset check","数据集检查"))}
+    <p class="mono">${sample.repo_id} · ${sample.fps} Hz · ${pick("episode","回合")} ${sample.episode} · ${pick("frame","帧")} ${sample.frame}</p>
+    <p class="reason">${sample.task}</p>
+    ${cameraPair(sample.images)}
+    ${rows([
+      [pick("Recorded state","记录状态"),vector(sample.state,3)],
+      [pick("Recorded action","记录动作"),vector(sample.action,3)],
+      [pick("Prediction","模型预测"),vector(sample.prediction,3)],
+      [pick("Model latency","推理延迟"),`${fmt(sample.latency_ms)} ms`]
+    ])}
+    <p class="small">${pick("The model also predicted an action on one saved dataset frame. Only the LIBERO rollout above determines the episode result.",
+      "模型还在一帧数据集样本上预测了动作。回合结果只由 LIBERO 仿真轨迹决定。")}</p></section>`
+}
+function updateLibero() {
+  const s = liberoStream(), frame = s[step], terminal = !frame.action, infer = frame.source === "inference"
+  $("cameras").innerHTML=cameraPair(frame.images,step)
+  $("marker").style.left=`clamp(0px, calc(${100*(step+.5)/s.length}% - 2.5px), calc(100% - 5px))`
+  $("toCall").disabled=!s.slice(step+1).some(v=>v.source==="inference")
+  $("toEnd").disabled=step===s.length-1
+  if($("toLimit")) $("toLimit").disabled=nextOutside()===-1
+  $("callSource").innerHTML=h`<span class="pill ${terminal?"":infer?"good":"info"}">${
+    terminal?pick("Final observation","终态观测"):infer?pick("Model inference","模型推理"):pick("Action from queue","队列动作")
+  }</span>`
+  const data=[[pick("State · 8","状态 · 8 维"),vector(frame.state,3)]]
+  if (!terminal) {
+    let origin=step
+    while(origin>0 && s[origin].source!=="inference") origin--
+    if(research) data.push([pick("Normalized state","归一化状态"),vector(frame.normalized_state,3)])
+    data.push([pick("Chunk generated at","生成动作块的步"),origin],
+              [pick("Model output · 7","模型输出 · 7 维"),vector(frame.model_action,3)],
+              [pick("Sent to LIBERO","送入 LIBERO"),vector(frame.action,3)],
+              [pick("Policy time","策略耗时"),`${fmt(frame.latency_ms,3)} ms`],
+              [pick("Step reward","本步奖励"),fmt(frame.reward,3)])
+  }
+  const axes=["x","y","z","rx","ry","rz",pick("gripper","夹爪")]
+  const excess=frame.action?.flatMap((value,i)=>Math.abs(value)>1?[axes[i]+" = "+value.toPrecision(8)]:[]) || []
+  $("arm").innerHTML=h`${rows(data)}
+    ${research && excess.length?h`<div id="limitNotice" class="notice">
+      <strong>${pick("Outside [−1, 1]","超出 [−1, 1]")} · ${excess.join(", ")}</strong>
+      <p class="small">${pick("The record preserves the exact command. The motion controller limits and scales its input. The gripper follows the sign. Check the next observation for movement.",
+        "记录保留送入环境的原始指令。运动控制器会限幅和缩放，夹爪按正负方向驱动。实际位移要看下一帧观测。")}</p></div>`:""}
+    ${!terminal && !infer?h`<p class="small">${pick("The action came from the last model call. The current images did not generate a new action chunk.",
+      "本步使用上次推理的动作。当前图像未触发新动作块生成。")}</p>`:""}
+    ${research && !terminal?h`<p class="small">${pick("Model output precedes postprocessing. The simulator receives the transformed control.",
+      "模型输出为后处理前的数据。仿真器接收经处理的控制指令。")}</p>`:""}`
+}
+
+// A/B summaries are recalculated for the selected condition and reference.
+// The full JSON keeps the CLI summary against manifest.methods[0].
+function contrast(cases,a,b) {
+  let wins=0,losses=0,changed=0,success=0,both=0,saved=0,f1=0,count=0
+  for(const r of cases) {
+    const x=path(r,a), y=path(r,b)
+    if((x.action_sha256??r.decisions[a].action)!==(y.action_sha256??r.decisions[b].action)) changed++
+    if(y.ok) success++
+    if(x.ok && y.ok){ both++; saved+=x.seconds-y.seconds }
+    else if(y.ok) wins++
+    else if(x.ok) losses++
+    if(y.f1!=null){ f1+=y.f1; count++ }
+  }
+  return {success,wins,losses,changed,both,mean:both?saved/both:null,f1:count?f1/count:null}
+}
+function compareNote() {
+  if(!paired) return ""
+  const a=path(current,left),b=path(current,right), delta=a.seconds-b.seconds
+  let text
+  if (piano) {
+    const changed = a.action_sha256!==b.action_sha256
+    text = pick(`B minus A in note F1 is ${signed(b.f1-a.f1,4)}. `,`B 的音符 F1 减去 A 为 ${signed(b.f1-a.f1,4)}。`) +
+      (changed?pick("The actuator received different presses.","实际送达的按键序列不同。"):pick("The actuator received identical presses.","实际送达的按键序列相同。"))
+  } else if (a.ok!==b.ok) {
+    const mark=b.ok?"B":"A"
+    text=pick(`Only ${mark} succeeded. A failure can end earlier, so this case contributes no time saving.`,
+      `仅 ${mark} 成功。失败可能提前终止，本例不参与节省时间计算。`)
+  } else if (a.ok && delta!==0) {
+    text=pick(`Both succeeded. ${delta>0?"B":"A"} finished ${fmt(Math.abs(delta))} s earlier.`,
+      `两者都成功，${delta>0?"B":"A"} 早 ${fmt(Math.abs(delta))} 秒完成。`)
+  } else if (current.decisions[left].action===current.decisions[right].action) {
+    text=pick("Both methods chose the same action. They share the same measured branch.","两种方法选了相同动作，共用同一条实测分支。")
+  } else {
+    text=a.ok?pick("Both succeeded in the same time using different actions.","两者用不同动作在相同时间内成功。"):pick("Neither branch succeeded.","两个分支都未成功。")
+  }
+  return h`<div class="callout" aria-live="polite">${text}</div>`
+}
+function outcomesLegend() {
+  return paired ? [
+    ["#c8e7d8",pick("Both pass","都通过")],["#93a6a2",pick("Both fail","都未通过")],
+    ["#108064",pick("Only B passes","仅 B 通过")],["#e37c3d",pick("Only A passes","仅 A 通过")]
+  ] : [["#c8e7d8",pick("Pass","通过")],["#e37c3d",pick("Fail","未通过")]]
+}
+function caseMap(cases) {
+  const items=outcomesLegend()
+  if(cases.length<2) return ""
+  return h`<div class="stack">
+    <div class="atlas" role="group" aria-label="${pick("Open a case","打开样例")}">${cases.map(r=>{
+      const a=path(r,left).ok,b=paired?path(r,right).ok:false
+      const k=paired?(a&&b?0:!a&&!b?1:b?2:3):(a?0:1)
+      const hint=`${r.id} · ${items[k][1]}`
+      return h`<button data-case="${trials.indexOf(r)}" style="--tone:${items[k][0]}" title="${hint}"
+        aria-label="${hint}" aria-current="${r===current}"></button>`
+    })}</div>
+    <div class="row flow">${legend(items)}<small>${pick("Select a mark to inspect its case.","点选色块查看样例。")}</small></div>
+  </div>`
+}
+function table(cases) {
+  return h`<div class="scroller" tabindex="0" role="region" aria-label="${pick("Method comparison","方法对照")}">
+    <table><thead><tr><th>${pick("Method","方法")}</th><th>${pick("Pass","通过")}</th>
+      ${piano?h`<th>${pick("Mean F1","平均 F1")}</th>`:""}
+      <th>${pick("Changed","动作改变")}</th><th>${pick("Rescued","挽回")}</th><th>${pick("Lost","损失")}</th>
+      <th>${pick("Both pass","共同通过")}</th><th>${pick("Time saved","平均省时")}</th>
+    </tr></thead>
+    <tbody>${methods.map(m=>{
+      const z=contrast(cases,left,m)
+      return h`<tr class="${[left,right].includes(m)?"selected":""}">
+        <td>${nameOf(m)} ${m===left?tag("A"):m===right?tag("B"):""}${research?h` <code>${m}</code>`:""}</td>
+        <td>${z.success}/${cases.length}</td>${piano?h`<td>${fmt(z.f1,4)}</td>`:""}
+        <td>${z.changed}</td><td>${z.wins}</td><td>${z.losses}</td>
+        <td>${z.both}</td><td>${z.mean==null?"—":signed(z.mean,3)+" s"}</td>
+      </tr>`
+    })}</tbody></table></div>`
+}
+// Retrospective cost sensitivity. Never expose these labels to a selector.
+function costRows() {
+  return h`${letters().map(([method,side])=>{
+    let checks=0, wins=0, losses=0, successes=0
+    for(const row of trials) {
+      const action=row.decisions[method].action, got=path(row,method), base=row.outcomes.reuse
+      checks+=Number(action==="inspect")
+      successes+=Number(got.ok)
+      wins+=Number(got.ok && !base.ok)
+      losses+=Number(!got.ok && base.ok)
+    }
+    const points=(100*successes - scanCost*checks)/trials.length
+    return h`<div class="inset">
+      <h3>${side} · ${nameOf(method)}</h3>${kpis([
+        [pick("Pass","通过"),successes+"/"+trials.length],[pick("Rescans","复测"),checks],
+        [pick("Rescued / lost","挽回 / 误伤"),wins+" / "+losses],
+        [pick("Points per case","例均分"),fmt(points)]])}</div>`
+  })}`
+}
+function costPanel() {
+  if(!panda || !research) return ""
+  const families=new Set(trials.map(r=>r.family)).size
+  const agreements=trials.filter(r=>r.decisions.mixed?.source==="recorded_votes").length
+  return h`<section class="panel metrics stack" id="costPanel">
+    ${heading("chart",pick("Is a rescan worth its cost?","复测值不值得？"),tag(pick("What-if","假设分析")))}
+    <p>${pick("Across all conditions, give a success 100 points and a failure zero. Deduct the chosen cost for each rescan. Rescues and losses here compare each method with always reusing the measurement.",
+      "合并全部条件，成功记 100 分，失败记 0 分。每复测一次扣去设定的成本。这里的挽回与误伤都以始终沿用旧测量为基准。")}</p>
+    <label class="costBar" for="scanCost">
+       <b>${pick("Cost per scan","单次扣分")}</b>
+       <input id="scanCost" type="range" min="0" max="100" value="${scanCost}" step="1">
+       <output for="scanCost" id="scanPrice">${scanCost}</output>
+    </label>
+    <div class="stack" id="costRows" aria-live="polite">${costRows()}</div>
+    <small>${families} ${pick("initial states shared across conditions. This only recalculates points on saved outcomes. The cost is hypothetical. It does not measure latency, sensor or model overhead.",
+      "个初态在不同条件下复用。这里仅在已保存的结局上重新计分。扣分是假设值，不能当成实测延迟、传感器或模型开销。")}
+      ${methods.includes("mixed")?pick("The combined method used a recorded two-vote consensus in ","联动策略采用缓存双票共识的次数为 ")+agreements+"/"+trials.length+
+          pick(". Other cases used the JEPA fallback.","，其余均回退到 JEPA。"):""}</small>
+  </section>`
+}
+function metrics() {
+  const cases=groupRows(), a=contrast(cases,left,left), b=paired?contrast(cases,left,right):null
+  const limited=libero && cfg.parameters.max_steps!=null && cfg.parameters.max_steps<evidence.native_horizon
+  const items=[[limited?pick("Short tests · passed","短测通过"):pick("A · passed","A · 通过"),`${a.success}/${cases.length}`]]
+  if(paired)items.push([pick("B · passed","B · 通过"),`${b.success}/${cases.length}`],
+    [pick("Changed actions","实际动作有变化"),b.changed],[pick("Rescued by B","B 挽回"),b.wins],[pick("Lost by B","B 损失"),b.losses])
+  if(paired && piano)items.push([pick("Mean F1 · B − A","平均 F1 · B − A"),signed(b.f1-a.f1,4)])
+  const grouping =lesson && current.group==="g1" ?
+    pick("G1 has five conditions per physical start. Counting each as independent overstates the evidence.",
+      "G1 每个物理起点有五个条件。把每个条件当作独立样本会高估证据。") :
+    panda && cfg.parameters.panel?.forces ?
+      pick("The same starts recur across force levels. The applied force is hidden from the policy.",
+        "每档推力都复用相同初态。策略无法看到施加的推力。") :
+    (panda||lesson) && groups.includes("shift") && groups.includes("normal") ?
+      pick("Still and moved conditions reuse the same initial seeds. Counts are shown separately.",
+          "静止与移动条件复用相同的初始种子，因此分组统计。") :
+    piano?pick("Related tempos and delays share a melody. Group them together for dataset splitting.",
+      "多个速度和延迟条件共享同一首乐曲。划分训练集和测试集时应归入同一组。") :
+    libero?pick("A small rollout checks the integration. More tasks and starts are needed to estimate generalization.",
+      "少量轨迹用于验证流程，评估泛化还需更多任务与初态。"):""
+  return h`<section class="panel metrics stack">
+    ${heading("chart",pick("Results by condition","按条件查看结果"),tag(groupName(current.group)))}
+    <div class="totals">${items.map(([k,v])=>h`<div class="count"><small>${k}</small><b>${v}</b></div>`)}</div>
+    ${caseMap(cases)}
+    ${paired?h`<p class="small">${pick("Compare every row with A. Rescued means A failed and this method passed. Lost means the reverse. Time saved is A minus the row time on joint successes, measured from reset.",
+        "表中各行都与 A 比较。挽回指 A 失败而该方法通过，损失则相反。只对共同成功的样例计算 A 用时减去该行用时，从重置开始计时。")}
+      ${piano?pick(" Changes count delivered press sequences. The pass threshold is F1 ≥ 0.90."," 动作变化按实际送达的按键序列统计。通过阈值为 F1 ≥ 0.90。"):""}</p>
+      <small class="tableHint">${pick("Scroll the table sideways for paired metrics.","横向滚动表格可查看配对指标。")}</small>${table(cases)}`:""}
+    ${grouping?h`<p class="small">${grouping}</p>`:""}
+  </section>`
+}
+function audit() {
+  if (!research) return ""
+  const {observation,streams,signals,...caseInfo}=current
+  const {dataset,...sources}=evidence
+  const check=(piano || panda) ? Object.values(current.outcomes).every(v=>v.start===current.start) : null
+  return h`<section class="panel stack bottom">
+    ${heading("file",pick("Reproduction details","复现信息"),tag(pick("Raw record","原始记录")))}
+    ${rows([[pick("Task / robot","任务 / 本体"),`${task} / ${cfg.embodiment}`],
+       [pick("Control port","控制接口"),manifest.port],[pick("Seed setting","种子设置"),cfg.seed],
+       [pick("Run wall time","实际运行时间"),fmt(manifest.wall_s,3)+" s"],
+       ...(current.start?[[libero?pick("Initial view hash","初始观测摘要"):pick("Start SHA-256","起点 SHA-256"),current.start]]:[]),
+       ...(check==null?[]:[[pick("Shared start","同一起点"),check?pick("Hashes match","摘要一致"):pick("Mismatch","不一致")]]),
+       [pick("Paired SHA-256","逐例 SHA-256"),manifest.paired_sha256]])}
+    <p class="small">${pick("The paired hash covers decisions and selected endpoints. The saved CLI summary uses its first method as reference. Changing A above affects this page only.",
+      "逐例摘要覆盖决策和部分终局字段。保存的命令行汇总使用第一种方法作为参照，切换 A 只影响本页。")}</p>
+    <div class="details">
+      <section><details><summary>${pick("Manifest and versions","配置和版本")}</summary>${json(manifest)}</details></section>
+      <section><details><summary>${pick("Evidence and assets","证据与资产")}</summary>${json(sources)}</details></section>
+      <section><details><summary>${pick("Decisions and endpoints","决策与终局")}</summary>${json(caseInfo)}</details></section>
+    </div>
+    <div class="line flow"><button class="download" id="runFile">${icon("save")} run.json</button><button class="download" id="configFile">${icon("save")} config.json</button>
+      ${manifest.policy_sha256?h`<small>${pick("The local policy file is also required to reproduce this run.","复现还需要原本地策略文件。")}</small>`:""}</div>
+  </section>`
+}
+
+function showStep(value) {
+  const slider=$("scrub")
+  if(!slider) return
+  step=Math.min(+slider.max,Math.max(+slider.min,Math.round(value)))
+  slider.value=step
+  $("less").disabled=step<= +slider.min
+  $("more").disabled=step>= +slider.max
+  $("counter").textContent=`${step}/${slider.max}`
+  if (panda) updatePanda()
+  if (piano) updatePiano()
+  if (libero) updateLibero()
+}
+function stop() {
+  if (timer===null) return
+  clearInterval(timer)
+  timer=null
+  if ($("play")) $("play").innerHTML=h`${icon("play")} ${pick("Play","播放")}`
+  saveSelection()
+}
+function togglePlay() {
+  if (timer!==null) return stop()
+  if (piano) enableAudio()
+  const end=+$("scrub").max
+  const start=step>=end ? +$("scrub").min : step
+  $("play").innerHTML=h`${icon("pause")} ${pick("Pause","暂停")}`
+  timer=setInterval(()=>{
+    showStep(step+1)
+    if(step===end) stop()
+  },1000/hz)
+  showStep(start)
+}
+function saveSelection() {
+  const params=new URLSearchParams({case:current.id,a:left,lang:zh?"zh":"en",view:research?"research":"learn"})
+  if(practice) {
+    params.set("view","practice")
+    params.delete("case")
+    params.set("item",trials.indexOf(current))
+  }
+  if(q.get("from")==="gallery") params.set("from","gallery")
+  if(lesson && q.get("motion")) params.set("motion",q.get("motion"))
+  if(paired) params.set("b",right)
+  if(panda && scanCost) params.set("cost",scanCost)
+  if(step!==null) params.set("step",step)
+  try { history.replaceState(null,"","#"+params.toString()) } catch {} // Restricted file viewers.
+}
+function defaults() {
+  attempt=null
+  choice=null
+  rawVotes=false
+  step=panda ? current.tick : piano ? current.disturbance[0]?.[0] || current.score[0][0] : libero ? 0 : null
+}
+function selectCase(r,scroll=false) {
+  if(!r) return
+  stop()
+  current=r
+  defaults()
+  render()
+  if (scroll) document.querySelector(".bar, #focus")?.scrollIntoView({block:"start"})
+}
+function render() {
+  stop()
+  const previousFocus=document.activeElement?.id
+  document.documentElement.lang=zh?"zh-CN":"en"
+  const pending=practice && attempt===null
+  document.title=`${configName()} · ${pending?pick("Your turn","轮到你了"):current.id} · EasyEmbodied Lab`
+  $("credit").textContent=title()
+  if(q.get("from")==="gallery") $("brand").innerHTML=h`<a href="../index.html#lang=${zh?"zh":"en"}" title="${pick("All experiments","所有实验")}">EasyEmbodied Lab</a>`
+  $("controls").innerHTML=h`<div class="line switch">
+    ${lesson ? button("practice",pick("Try first","先试试"),practice) : ""}
+    ${button("learn",pick("Learn","入门"),!research&&!practice)}${button("research",pick("Research","研究"),research)}
+    </div><button id="language" lang="${zh?"en":"zh-CN"}">${icon("lang")}${pick("中文","English")}</button>`
+  const evidencePanel = lesson?lessonEvidence():panda?pandaEvidence():piano?pianoEvidence():libero?liberoEvidence():
+    h`${heading("eye",pick("Observation","观测"))}${json(current.observation)}`
+  $("app").innerHTML=pending ? h`${intro()}
+    <div id="focus"><section class="panel stack" id="evidence">${evidencePanel}</section>
+    ${exercise()}</div>` : h`${intro()}${navigation()}${practice?exercise():""}
+    <div id="focus">
+      <section class="panel stack" id="evidence">${evidencePanel}</section>
+      <div class="choices stack ${paired?"pair":""}">
+        ${letters().map(([m,id])=>lane(m,id))}
+        ${compareNote()}
+        ${panda||lesson?graspGuide():""}
+        ${libero?datasetPanel():""}
+      </div>
+    </div>
+    ${metrics()}${costPanel()}${audit()}`
+  $("footer").innerHTML=h`<span>EasyEmbodied Lab · ${title()}</span>
+    ${q.get("from")==="gallery"?h`<a href="../index.html#lang=${zh?"zh":"en"}">← ${pick("All experiments","所有实验")}</a>`:""}
+    <span>${pick("Saved evidence only. The viewer runs no model.","仅查看已保存的记录。页面不运行模型。")}</span>`
+  if (panda) paintWrist()
+  if ($("scrub")) showStep(step)
+  if (previousFocus) $(previousFocus)?.focus({preventScroll:true})
+}
+function download(name,text) {
+  const url=URL.createObjectURL(new Blob([text+"\n"],{type:"application/json"}))
+  const link=document.createElement("a")
+  link.href=url
+  link.download=name
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+document.addEventListener("change",event=>{
+  const {id,value}=event.target
+  if(id==="cases") selectCase(trials[+value])
+  else if(id==="methodA" || id==="methodB") {
+    if(value===(id==="methodA"?right:left)) [left,right]=[right,left]
+    else if(id==="methodA") left=value
+    else right=value
+    choice=null
+    render()
+  } else if (id==="audio") {
+    audioLane=value
+    enableAudio()
+  } else if (id!=="scrub") return
+  saveSelection()
+})
+document.addEventListener("input",e=>{
+  if(e.target.id==="scanCost") {
+    scanCost=Number(e.target.value)
+    $("scanPrice").textContent=scanCost
+    $("costRows").innerHTML=costRows()
+    saveSelection()
+    return
+  }
+  if(e.target.id!=="scrub") return
+  stop()
+  showStep(+e.target.value)
+})
+document.addEventListener("click",e=>{
+  const btn=e.target.closest("button")
+  if(!btn) {
+    const strip=e.target.closest(".timing")
+    if (strip) {
+      stop()
+      const box=strip.getBoundingClientRect()
+      showStep(Math.floor((e.clientX-box.left)*liberoStream().length/box.width))
+      saveSelection()
+      return
+    }
+    const graph=e.target.closest(".plot")
+    if (!graph) return
+    stop()
+    const rect=graph.getBoundingClientRect()
+    const px=(e.clientX-rect.left)*562/rect.width
+    const slider=$("scrub"), min=+slider.min,max=+slider.max
+    showStep(piano?max*(px-42)/502:min+(max-min)*(px-47)/497)
+    saveSelection()
+    return
+  }
+  const {id,dataset}=btn
+  if(id==="play") return togglePlay()
+  stop()
+  if(dataset.group!==undefined) selectCase(inGroup(groups[+dataset.group])[0])
+  else if(dataset.case!==undefined) selectCase(trials[+dataset.case],true)
+  else if(dataset.try!==undefined && practice && attempt===null) {
+    choice=attempt=dataset.try
+    render()
+    $("answer").focus()
+  }
+  else if(dataset.action!==undefined) { choice=dataset.action;render() }
+  else if(dataset.left!==undefined) {
+    left=dataset.left; right=dataset.right; choice=null; render()
+    document.querySelector(".choices").scrollIntoView({block:"nearest"})
+  }
+  else if(id==="language") { zh=!zh;render() }
+  else if(id==="learn" || id==="research" || id==="practice") {
+    practice=id==="practice";research=id==="research"
+    if(practice) defaults()
+    render()
+  }
+  else if(id==="previous" || id==="next") selectCase(trials[trials.indexOf(current)+(id==="next"?1:-1)])
+  else if(id==="votesOn" || id==="votesOff") { rawVotes=id==="votesOff";render() }
+  else if(id==="less" || id==="more") showStep(step+(id==="more"?1:-1))
+  else if(id==="toFault") showStep(current.disturbance[0]?.[0]||current.score[0][0])
+  else if(id==="toCall") showStep(liberoStream().findIndex((s,i)=>i>step && s.source==="inference"))
+  else if(id==="toLimit") showStep(nextOutside())
+  else if(id==="toEnd") showStep(liberoStream().length-1)
+  else if(id==="runFile") return download("run.json",$("data").textContent)
+  else if(id==="configFile") return download("config.json",JSON.stringify(cfg,null,2))
+  saveSelection()
+})
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()})
+defaults()
+if(step!==null && q.has("step") && Number.isSafeInteger(+q.get("step"))) step=+q.get("step")
+render()
+</script>
+</body>
+</html>

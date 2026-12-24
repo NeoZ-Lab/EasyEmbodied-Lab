@@ -1,10 +1,14 @@
 # EasyEmbodied Lab
 
-**从仿真入门到前沿实验** · **作者ZZH** · [English](README.md)
+**从仿真入门到前沿实验** · **作者 ZZH** · [English](README.md)
 
-[演示视频](#演示视频) · [打开演示](#打开演示) · [第一个实验](#第一个实验) · [模型怎样参与决策](#模型怎样参与决策) · [实验结果](#实验结果) · [项目规划](#项目规划) · [100 个学习仓库](#100-个学习仓库)
+[演示视频](#演示视频) · [打开演示](#打开演示) · [和 AI 一起学](#和-ai-一起学) · [第一个实验](#第一个实验) · [模型怎样参与决策](#模型怎样参与决策) · [实验结果](#实验结果) · [项目规划](#项目规划) · [100 个学习仓库](#100-个学习仓库)
 
 EasyEmbodied Lab 想让每个人更容易入门具身智能，也能亲手检验前沿想法。先看懂一次抓取，再改一行策略，最后自己跑一次物理实验。当前只做仿真。
+
+**[下载项目 ZIP](https://github.com/NeoZ-Lab/EasyEmbodied-Lab/archive/refs/heads/main.zip)** 并解压。打开 [`demo/index.html`](demo/index.html) 改变一次抓杯决策，或打开 [`studies/index.html`](studies/index.html) 浏览 **13 组实验**。两者都能离线使用。可以先在 SmolVLA 图表中对比遮挡前视和腕部相机的结果，点击任意条形切换基准。
+
+**选一个研究问题。** [调换选项会改变 Fast-RUA 的投票吗？](docs/rua-study.zh-CN.md) · [V-JEPA 能预测滑动的杯子吗？](docs/jepa-forecast.zh-CN.md) · [遮住腕部相机后，VLA 的动作会怎么变？](docs/vla-inputs.zh-CN.md) · [查看八项独立 GPU 实验](docs/phase4.zh-CN.md#分开阅读各条实验路线)
 
 **机械臂刚拍完照，杯子就滑开了。该照着旧位置抓，还是再看一眼？**
 
@@ -16,22 +20,22 @@ EasyEmbodied Lab 想让每个人更容易入门具身智能，也能亲手检验
 
 **两首钢琴曲都由 G1 自动演奏。** 控制器按乐谱移动双手，用琴键行程确认触键。点击预览可打开或下载 MP4。标有 ♫ 的两段按实际触键合成琴声。
 
-| [**G1 自动弹奏《折光》** · 22 秒 ♫](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-refraction.mp4) | [**Go2 和 G1 配合过闸** · 17 秒](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/go2-g1-gate.mp4) |
+| [**G1 自动弹奏《折光》** · 22 秒 ♫](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-refraction.mp4) | [**Go2 和 G1 配合过闸** · 17 秒](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/go2-g1-gate.mp4) |
 | :--- | :--- |
-| [![G1 双手沿键盘换位，从白键移到黑键](docs/media/videos/g1-refraction.webp)](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-refraction.mp4) | [![Go2 重新踩住踏板，G1 穿过闸门走向开关](docs/media/videos/go2-g1-gate.webp)](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/go2-g1-gate.mp4) |
+| [![G1 双手沿键盘换位，从白键移到黑键](docs/media/videos/g1-refraction.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-refraction.mp4) | [![Go2 重新踩住踏板，G1 穿过闸门走向开关](docs/media/videos/go2-g1-gate.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/go2-g1-gate.mp4) |
 | G5 晚了 80 毫秒，仍能补弹。再次卡键时，G1 跳过 F♯4，在下一拍跟上。 | Go2 离开踏板，闸门落下。它重新踩住踏板，G1 趁机穿过闸门，按下常开开关。 |
-| [**G1 夹爪卡住了** · 16 秒](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-grip-check.mp4) | [**G1 扶起倒下的杯子** · 25 秒](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-cup-recovery.mp4) |
-| [![受阻的夹爪继续闭合，夹住杯子后才抬离层板](docs/media/videos/g1-grip-check.webp)](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-grip-check.mp4) | [![G1 从侧面夹住横倒的杯身，转腕扶正](docs/media/videos/g1-cup-recovery.webp)](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-cup-recovery.mp4) |
+| [**G1 夹爪卡住了** · 16 秒](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-grip-check.mp4) | [**G1 扶起倒下的杯子** · 25 秒](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-cup-recovery.mp4) |
+| [![受阻的夹爪继续闭合，夹住杯子后才抬离层板](docs/media/videos/g1-grip-check.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-grip-check.mp4) | [![G1 从侧面夹住横倒的杯身，转腕扶正](docs/media/videos/g1-cup-recovery.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-cup-recovery.mp4) |
 | **0:06**，JEPA 报警。Fast-RUA 建议再夹 0.72 秒，几何检查放行。[查看投票](MODEL_GUIDE.md#八个例子逐个看)。 | 门把手挡住了手腕。G1 先移开滑门，再从侧面夹住杯身，转腕扶正。 |
-| [**G1 自动弹奏《四个八度》** · 16 秒 ♫](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-four-octaves.mp4) | [**Panda 补关柜门** · 29 秒](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/panda-kitchen.mp4) |
-| [![两手从键盘两端向中间移动，换位弹奏黑白键](docs/media/videos/g1-four-octaves.webp)](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-four-octaves.mp4) | [![Panda 把杯子放稳，柜门弹开后只重新关门](docs/media/videos/panda-kitchen.webp)](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/panda-kitchen.mp4) |
+| [**G1 自动弹奏《四个八度》** · 16 秒 ♫](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-four-octaves.mp4) | [**Panda 补关柜门** · 29 秒](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/panda-kitchen.mp4) |
+| [![两手从键盘两端向中间移动，换位弹奏黑白键](docs/media/videos/g1-four-octaves.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-four-octaves.mp4) | [![Panda 把杯子放稳，柜门弹开后只重新关门](docs/media/videos/panda-kitchen.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/panda-kitchen.mp4) |
 | 看右下角随触键亮起的小键盘。双手换位，弹遍 E2 到 E6 的 49 个音高。 | 托盘滑动后，JEPA 触发复测。柜门回弹时，机械臂只补关门，保留已经摆好的杯子。 |
 
-六段都是仿真实录。抓杯演示在决策点定格两秒，扶杯片段经过剪辑。[下载项目 ZIP](https://github.com/Zhang-zu-hao/EasyEmbodied-Lab/archive/refs/heads/main.zip) 并解压，打开 [`videos.html`](videos.html) 即可离线连播、切换中英文讲解和跳到关键时刻。
+六段都是仿真实录。抓杯演示在决策点定格两秒，扶杯片段经过剪辑。[下载项目 ZIP](https://github.com/NeoZ-Lab/EasyEmbodied-Lab/archive/refs/heads/main.zip) 并解压，打开 [`videos.html`](videos.html) 即可离线连播、切换中英文讲解和跳到关键时刻。
 
 ## 打开演示
 
-1. [下载项目 ZIP](https://github.com/Zhang-zu-hao/EasyEmbodied-Lab/archive/refs/heads/main.zip)，解压后在**本地**双击 [`demo/index.html`](demo/index.html)，右上角切换到「中文」。直接在 GitHub 上点 HTML 文件会看到源码。只需较新的浏览器，无需安装环境、注册账号、显卡或 API 密钥。
+1. [下载项目 ZIP](https://github.com/NeoZ-Lab/EasyEmbodied-Lab/archive/refs/heads/main.zip)，解压后在**本地**双击 [`demo/index.html`](demo/index.html)，右上角切换到「中文」。直接在 GitHub 上点 HTML 文件会看到源码。只需较新的浏览器，无需安装环境、注册账号、显卡或 API 密钥。
 2. 选择「01 杯位滑动」，点「看分歧」再点「跳到结局」。注意第 4.16 秒 A 路杯子倾斜了 **43°**，B 路先复测杯位。拖动画面可旋转视角。
 3. 在 A 路打开 **JEPA**，关闭 **Fast-RUA**，再选「04 模型误判」。这次为什么简单规则反而赢了？对照正序与倒序两次投票，[跟着模型指南读一遍](MODEL_GUIDE.md)。
 
@@ -40,13 +44,32 @@ EasyEmbodied Lab 想让每个人更容易入门具身智能，也能亲手检验
 | 我想做什么 | 从哪里开始 | 实际运行的内容 |
 | --- | --- | --- |
 | **从零入门** | [第一课](first_lab/README.zh-CN.md) · `python -m first_lab --lang zh` | Python 3.10+ 标准库。在 108 个决策点、276 条实录分支上检验自己的选择。 |
+| **对比自己的策略** | [运行指南](docs/experiments.zh-CN.md) · `python -B -S -m easyembodied lesson --policy examples/recheck.py --lang zh` | 在同样的 108 个决策点上测试新策略，保留基线，逐例查看得失。 |
+| **让 G1 弹五个键** | [钢琴安装](docs/piano-setup.zh-CN.md) · [自定义策略](examples/keys.py) | CPU 运行新仿真。听一听发出了按键指令、琴键却没按时落下会怎样。 |
+| **训练和比较策略** | [策略工作台](docs/phase4.zh-CN.md) · [G1 模仿学习](docs/pianobc.zh-CN.md) · [Panda 干预价值](docs/intervention.zh-CN.md) | 用本地训练的权重，从相同初态运行两路策略，追踪按键请求、物理起音和决定是否调用 JEPA 的过程。 |
+| **改一次模型输入** | [SmolVLA 现场推理](docs/vla-live.zh-CN.md) · [LIBERO 重规划](docs/vla-study.zh-CN.md) · [OpenPI 权重对比](docs/pi-study.zh-CN.md) | 固定噪声，换指令或遮挡相机。区分候选动作和另行测量的闭环结果，需准备本地文件。 |
+| **检查一次恢复** | [Fast-RUA 校准](docs/rua-calibration.zh-CN.md) · [V-JEPA 风险预测](docs/jepa-study.zh-CN.md) · [钢琴 PPO](docs/piano-rl.zh-CN.md) | 统计多花了多少次复测，和简单规则比较，核实实际结局。可独立于 AMMA 运行。 |
+| **跑预训练 VLA** | [LeRobot + LIBERO](docs/lerobot-libero.zh-CN.md) · 安装后运行 `tools/research.sh libero --lang zh` | 加载真实数据集与 SmolVLA，用双相机在仿真里跑新回合，区分新推理与队列取动作。 |
 | **重新跑物理仿真** | [Panda 实验](panda_lab/README.md#中文) · 配置后运行 `python -m panda_lab` | CPU 上运行 MuJoCo 和小型 JEPA。安装两个库，下载或从本地导入一次 Panda 资产。 |
+| **查看实测结果** | [交互图表](studies/index.html) · [汇总数据](studies/summary.json) · [实验指南](docs/phase4.zh-CN.md) | 切换指标，在同一任务内比较方法。38 张表来自已完成的实验，直接打开即可。 |
 | **研究 VLA 接管** | [`vla_lab/analysis.html`](vla_lab/analysis.html) · [复核指南](vla_lab/README.md#中文) | 复核 72 局 LIBERO 记录中的 13 种策略和 11 种预算，逐局查看救回与误伤。无需下载大模型。 |
 | **规划学习路线** | [`learning/index.html`](learning/index.html) · [分方向建议](learning/README.md#中文) | 搜索 100 个仓库，选择路线，在本地浏览器记录进度。 |
 | **本地运行 LIBERO** | [研究入口](docs/libero.zh-CN.md) · Linux 上执行 `./lab setup` | 用 CPU 脚本策略录制双相机仿真。另有可选的 GPU 环境，可重新运行 VLA、V-JEPA 和 Fast-RUA 推理。 |
 | **体验完整版 Studio** | [安装与 SSH 指南](docs/studio.zh-CN.md) | 含四足导航、人形操作、家务和钢琴等互动任务。需要约 978 MiB 的独立研究资产包，尚无公开下载。 |
 
-除最后一项外，其他入口都不依赖 Studio。HTML 文件都从本地解压目录打开。
+只有最后一项需要完整的 Studio 资产包。请在本地打开 HTML。[实测结果](docs/results.zh-CN.md) · [生态与复用](docs/ecosystem.zh-CN.md) · [数据与训练](docs/training.zh-CN.md)
+
+## 和 AI 一起学
+
+用编程助手打开本仓库。[AGENTS.md](AGENTS.md) 说明项目约定，[EasyEmbodied Lab Skill](.agents/skills/easyembodied-lab/SKILL.md) 提供三个工作流程。支持仓库级 Skill 的助手可直接使用 `$easyembodied-lab`，其他助手可以先读这两个文件。离线课程无需全局安装或 API 密钥。
+
+| 目标 | 可以直接这样问 |
+| --- | --- |
+| 跟我学 | 用 `$easyembodied-lab` 给我出一道匿名抓杯题，只给当时能看到的观测和可选动作。等我选完，再揭晓案例编号，逐步解释 JEPA 规则、实录投票和实际结果。 |
+| 改策略 | 复制 `examples/recheck.py`，只改一个阈值。用原版和新版分别跑同样的 108 个决策点，逐例列出动作变化和损失，保留原基线。 |
+| 复现实验 | 核查我的 LIBERO `run.json`，区分数据集样例、新推理和从队列取出的动作。给出实际初态编号、随机种子、步数上限和结局，再说明这份记录不能证明什么。 |
+| 研究已训练的策略 | 读取我的[工作台](docs/phase4.zh-CN.md)轨迹，找出第一次请求分歧和第一次物理结果分歧。最终动作由哪个模型或规则决定？标明具体权重和超时情况。 |
+| 离线复核 GPU 实验 | 在[实验索引](docs/phase4.zh-CN.md)里选一组，复算保存的记录，讲解一个反例，再列出重新推理所需的条件。 |
 
 ## 第一个实验
 
@@ -93,8 +116,10 @@ python -m panda_lab.explore --seed 19 --forces 0 0.5 1.06 --out trial.html
 | --- | --- | --- |
 | **V4.1 Flash** | 纠错时，哪些已完成的步骤要保住？ | 读取两种顺序的预案选择实录，两次都选了 `protect_progress`，与本地默认方案相同。 |
 | **联合嵌入预测架构 JEPA** | 根据近期观测和控制指令预测，120 毫秒后的状态出乎意料吗？ | 浏览器运行本项目的小型状态或夹爪预测器。Panda 实验用 Python 重新运行状态预测器。页面无需加载大型视频模型。 |
-| **机器人使用智能体 RUA** | 告诉模型预测误差会改变技能建议吗？颠倒选项顺序呢？ | 查看 [Fast-RUA](https://github.com/roboterax/Fast-RUA) 4B 的候选打分实录。Panda 只在观测匹配时使用对应的缓存投票。 |
-| **控制器与几何检查** | 谁可以推翻模型建议？ | Panda 的两票有分歧时，由 JEPA 阈值决定。G1 会根据指距与杯位偏移否决等待建议。 |
+| **机器人使用智能体 RUA** | 机械臂下降前，正反选项顺序能否及时给出一致建议？ | 入门课读取 [Fast-RUA](https://github.com/roboterax/Fast-RUA) 已存打分，单独的[计时实验](docs/amma.zh-CN.md)可在本地 GPU 上重新跑双序推理。 |
+| **控制器与几何检查** | 谁可以推翻模型建议？ | 最初的 Panda 演示在分票时使用 JEPA 阈值，计时实验保留本地价值决策。G1 会根据指距与杯位偏移否决等待建议。 |
+| **从执行中学习** | 漏音或杯子移位后，什么发生了变化？ | [并排比较策略](docs/phase4.zh-CN.md)。MLP、GRU 或 ACT 输出五指按键请求。抓杯价值模型预测复测的作用。两者都保留原运动控制器。 |
+| **SmolVLA** | 这条动作指令来自哪两个视角和哪条语言指令？ | [LeRobot 原生实验](docs/lerobot-libero.zh-CN.md)在 CPU 上重新推理。打开报告时查看的是已完成的实录。 |
 | **视觉语言动作策略 VLA** | 接管后，整个回合更容易成功吗？ | 单独的 π₀.₅-JEPA 实验回放决策，重新计算预算。运行 `python vla_lab/check.py` 可核对 143 组策略与预算组合。 |
 
 在 `shift-1` 里，模型本来两次都选旧杯位。加入预测误差后，只有倒序那一票改变了。由于两票不一致，控制器按阈值决定复测。换到 `shift-447`，两票仍然一致选错。[逐项查看输入、分数与回退规则](MODEL_GUIDE.md)或[阅读架构设计](ARCHITECTURE.md)。
@@ -114,8 +139,14 @@ python -m panda_lab.explore --seed 19 --forces 0 0.5 1.06 --out trial.html
 | Panda，24 局移杯 | 沿用旧位 **17/24**，联动 **23/24**，仅 JEPA **24/24**，始终复测 **24/24** | 联动没能超过简单复测，什么情况下值得增加一次模型判断？ |
 | Panda，同样 24 个初态，杯位稳定 | 四种方法均 **24/24** | 只看成功率，能判断多花的检查时间是否值得吗？ |
 | G1，12 个初态 × 5 种条件 | 几何规则与带检查的联动策略逐局同选，均 **60/60** | 当前数据无法证明比几何规则更好。增加哪些扰动才能区分二者？ |
+| [G1 钢琴，第 4 音受阻](docs/piano-setup.zh-CN.md) | 阻塞 6 帧时，限时补按的音符 F1 为 **0.9677**，持续追弹为 **0.9375**。 | 两种策略都通过了回合阈值，能听出多按的迟到音吗？ |
+| [SmolVLA，4 个 LIBERO 任务](docs/results.zh-CN.md) | Spatial、Object、Goal、LIBERO-10 各测第 0 个任务，依次成功 **5/5、4/5、5/5、2/5**。 | 小样本用于检验接入流程，无法代表完整套件的表现。 |
 | LIBERO Spatial，72 局开发集 | 继续 VLA 成功 **49/72**。不限预算的 P3 成功 **38/72**，救回 6 局、误伤 17 局。 | 看起来有帮助的接管，为什么降低了总成功数？ |
 | [LIBERO Spatial，任务 5 另留 3 个初态](docs/libero.zh-CN.md#监控器在什么时候交给了-rua) | 开关自适应恢复均成功 **8/9**。3 次报警引发 6 次 Fast-RUA 调用，实际复查 2 次。 | 逐票查看，为什么多做了检查却没有改变结局？ |
+| [Fast-RUA，120 个新初态](docs/rua-calibration.zh-CN.md) | 输入位移并标定阈值后复测 **92** 次。标定 JEPA 阈值只需 **58** 次。两者均成功 120 次。 | 成功率会掩盖反复测量的成本。 |
+| [V-JEPA 2.1 位移预测](docs/jepa-forecast.zh-CN.md) | 预测 480 毫秒后杯面中心位移，平均误差 **3.22 毫米**，像素基线 **2.60 毫米**。 | 比较时保留成本低的对照。 |
+| [LIBERO 中的 SmolVLA](docs/vla-study.zh-CN.md) | 每执行 5、10 或 25 步重新规划，三组均成功 **8/12**。 | 相同成功率下，单例可能一胜一负。 |
+| [G1 补按控制](docs/piano-rl.zh-CN.md) | 压力测试中 PPO 通过 **380/384**，冻结的 GRU-17 通过 **279/384**。 | 三个训练种子下，结合触键与时钟的规则都能复现 PPO 的动作。 |
 
 实验采用配对初态，部分条件共享同一个起点。演示案例按教学需要挑选，表中为受控仿真的描述性结果。是否能推广到新任务和真机仍需验证。[复核 VLA 数据](vla_lab/README.md#中文) · [查看评测方案](ARCHITECTURE.md)。
 
@@ -123,10 +154,14 @@ python -m panda_lab.explore --seed 19 --forces 0 0.5 1.06 --out trial.html
 
 | 阶段 | 计划做什么 | 用什么验证 |
 | --- | --- | --- |
-| **当前 · 人人能动手** | 复现一次抓取失败，替换策略，从头运行 Panda 物理分支并复核 VLA 接管。 | 有可回放的反例、同初态对照和 CPU 校验命令。 |
+| **当前 · 人人能动手** | 体验离线课程，对比 Panda 抓取和 G1 钢琴策略，或通过 LeRobot 评测 SmolVLA。 | [逐例校验与限制](docs/results.zh-CN.md)、原生数据集读写和实际漏音。 |
+| **当前 · 从执行中学习** | 训练[钢琴策略](docs/pianobc.zh-CN.md)和[抓杯干预价值预测器](docs/intervention.zh-CN.md)，与原控制器对照。 | 在[配对实验](docs/phase4.zh-CN.md)里查看实际起音、挽回、误伤和额外代价。 |
+| **当前 · 研究单个模型** | [八项独立实验](docs/phase4.zh-CN.md#分开阅读各条实验路线)，分别考察 Fast-RUA、V-JEPA、SmolVLA、OpenPI 与 PPO。 | 各自采用配对对照，单独标明新仿真、已存推理与回放。 |
 | **下一步 · 恢复策略** | 留出新任务与新布局，改变选项顺序、观测成本和延迟。 | 按初态报告救回与误伤、决策耗时、跨任务不确定性。 |
 | **再往后 · 跨本体与多任务** | 把 Studio 任务拆成可单独安装的实验。将同一恢复规则从机械臂迁到 Go2、G1，再验证家务与钢琴。 | 除成功率外，记录碰撞、跌倒、被破坏的子目标和节拍误差。 |
 | **长期 · 迁移到真机** | 从传感器记录回放和受监督的旁路观察开始，经过独立安全评审后再规划受限试验。 | 量化仿真与真机差异、干预时延和停止行为。当前不支持真机控制。 |
+
+**Adaptive Multi-Model Agent（AMMA）** 是可选的原创[多模型调度实验](docs/amma.zh-CN.md)。主实验 624 例中按需调用 95 次 State-JEPA，与本地策略一样成功 623 次。受限观测下，Qwen 预先生成的计划减少了 63 次复测，简单统计表也做出了相同选择。其他路线均可独立使用。
 
 [技术架构与实验计划](ARCHITECTURE.md) · [贡献指南](CONTRIBUTING.md#中文) · [作者与上游来源](AUTHORS.md#中文) · [引用信息](CITATION.cff)
 

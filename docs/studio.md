@@ -84,6 +84,18 @@ Append a route from the table to the address after the slash, for example `http:
 
 Use `#/tasks` to browse tasks, `#/practice` to answer questions and `#/pair` for side-by-side runs. The [model guide](../MODEL_GUIDE.en.md) explains the measurements and matched results.
 
+### Make the cup decision with and without JEPA
+
+Open `http://127.0.0.1:7861/?lang=en#/home?task=shift&seed=447&mode=coach&at=choice&view=lite&prediction=monitor`. The live Panda stops at frame 72. Under **Settings → State-JEPA**, switching modes restarts the same seed and runs back to the decision. Export a trajectory first if you want to keep it.
+
+| Setting | What reaches you before you choose |
+|---|---|
+| `off` | No predictor is attached. Compare the same two wrist images and choose reuse or rescan. |
+| `monitor` | JEPA runs locally. The server withholds scores and suggestions until you commit. After choosing, inspect the trace, then retry. |
+| `control` (default) | See the error, optionally apply the threshold, or inspect Fast-RUA advice on a cache hit. The CPU exercise makes no new RUA call. |
+
+For this seed, the position estimate is 840 ms old and the newest displayed wrist image is 1,080 ms old. The 19-frame peak is 17.52 times the threshold. The archived prompt was capped at 6. These ratios measure error, not a probability. A saved decision keeps its actual images. Previewing options uses the full simulation state and discloses outcomes. Use the [paired experiments](experiments.md) for scoring and keep practice separate.
+
 ## Controls and replay
 
 | Context | Controls |

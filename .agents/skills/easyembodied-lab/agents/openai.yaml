@@ -1,0 +1,4 @@
+interface:
+  display_name: "EasyEmbodied Lab"
+  short_description: "Learn, change a robot policy and compare matched trials"
+  default_prompt: "Use $easyembodied-lab to run a CPU lesson and explain why two grasp policies choose different actions."

@@ -1,0 +1,15 @@
+{
+  "baseline": "deepseek-v4.1-flash",
+  "candidates": ["qwen3.8-27b", "qwen3.8-flash-next", "qwen3-32b", "qwen3-8b", "qwen2.5-14B"],
+  "support": [5000, 5048],
+  "selection": [5048, 5072],
+  "transfer": [6000, 6064],
+  "test_forces_n": [0, 0.125, 0.25, 0.48, 0.56, 0.63, 0.7, 0.74, 0.78, 0.885, 1.035, 1.22, 1.4],
+  "live": [6100, 6104],
+  "live_forces_n": [0, 0.85],
+  "shuffle_seed": 2381,
+  "api_call_price": 0.005,
+  "timeout_s": 30,
+  "max_tokens": 128,
+  "bootstrap": 4000
+}

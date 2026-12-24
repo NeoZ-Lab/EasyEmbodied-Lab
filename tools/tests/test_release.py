@@ -48,10 +48,56 @@ class StudyGuide(unittest.TestCase):
 
     def test_pages_require_no_external_scripts(self):
         for name in ("demo/index.html", "learning/index.html", "panda_lab/example.html", "vla_lab/analysis.html",
-                     "vla_lab/monitor.html"):
+                     "vla_lab/monitor.html", "studies/index.html"):
             page = (ROOT / name).read_text(encoding="utf-8")
             self.assertNotRegex(page, r"(?i)<script\b[^>]*\bsrc\s*=")
             self.assertNotRegex(page, r"""(?i)<(?:link|img)\b[^>]+(?:href|src)=["']https?:""")
+
+
+class PublicResults(unittest.TestCase):
+    def test_aggregate_view_rebuilds_without_models(self):
+        from easyembodied.workbench.__main__ import Lab, export
+
+        lab = Lab(study=ROOT / "studies/summary.json")
+        self.assertEqual(lab.methods, {})
+        self.assertEqual(lab.pages, {})
+        self.assertEqual(set(lab.study), {"author", "charts", "groups", "sources"})
+        self.assertEqual(lab.study["author"], "ZZH")
+        self.assertFalse(lab.study["sources"])
+        self.assertEqual(len(lab.study["groups"]), 13)
+        self.assertEqual(sum(len(g["cards"]) for g in lab.study["groups"].values()), 38)
+        for group in lab.study["groups"].values():
+            self.assertEqual(set(group), {"title", "cards"})
+            for card in group["cards"]:
+                self.assertEqual(set(card), {"title", "columns", "rows", "note", "caption"})
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "study.html"
+            export(lab, path)
+            self.assertEqual(path.read_text(encoding="utf-8"), (ROOT / "studies/index.html").read_text(encoding="utf-8"),
+                             "Re-export the public charts from studies/summary.json")
+
+    def test_chart_rejects_mixed_units_and_ambiguous_counts(self):
+        from easyembodied.workbench.lessons import check_charts
+
+        spec = {"study": dict(table=0, columns=[1], reference=0)}
+        for x, y in (("120 / 58", "1/10"), ("1/0", "2/3"), ("10/4", "1/2"), ("8/12", 7), ("—", 8),
+                     ("101%", "1%"), ("1.0", "10%")):
+            card = dict(columns=["Method", "Measure"], rows=[["A", x], ["B", y]])
+            with self.subTest(x=x, y=y), self.assertRaises(ValueError):
+                check_charts({"study": dict(cards=[card])}, spec)
+
+    def test_project_links_use_the_canonical_repository(self):
+        owner = "NeoZ-Lab/EasyEmbodied-Lab"
+        self.assertIn("https://github.com/" + owner, (ROOT / "CITATION.cff").read_text(encoding="utf-8"))
+        for name in ("README.md", "README.zh-CN.md"):
+            body = (ROOT / name).read_text(encoding="utf-8")
+            self.assertIn("https://github.com/" + owner + "/archive/refs/heads/main.zip", body)
+            links = set(re.findall(r"https://raw\.githubusercontent\.com/([^\s)]+\.mp4)", body))
+            self.assertEqual(len(links), 6)
+            for link in links:
+                prefix = owner + "/main/"
+                self.assertTrue(link.startswith(prefix))
+                self.assertTrue((ROOT / link[len(prefix):]).is_file())
 
 
 class ReportIntegrity(unittest.TestCase):

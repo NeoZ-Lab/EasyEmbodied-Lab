@@ -1,0 +1,10 @@
+{
+  "train": [7800, 7804],
+  "validation": [7804, 7806],
+  "test": [7806, 7808],
+  "forces": [0, 0.7, 1.06],
+  "novel": [0.92],
+  "fit_seeds": [17],
+  "epochs": 10,
+  "bootstrap": 100
+}

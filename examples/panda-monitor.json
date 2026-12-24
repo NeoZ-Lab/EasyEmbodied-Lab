@@ -1,0 +1,17 @@
+{
+  "task": "panda",
+  "embodiment": "franka-panda",
+  "methods": [
+    "reuse",
+    "inspect",
+    "visual"
+  ],
+  "seed": 447,
+  "device": "cpu",
+  "parameters": {
+    "scene": "both",
+    "panel": "single",
+    "prediction": "monitor",
+    "threshold_mm": 8
+  }
+}

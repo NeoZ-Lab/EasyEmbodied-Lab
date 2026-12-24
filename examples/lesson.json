@@ -1,0 +1,8 @@
+{
+  "task": "lesson",
+  "embodiment": "panda+g1",
+  "methods": ["base", "always", "jepa", "mixed", "raw", "reverse", "blind", "mask", "no_jepa", "mine"],
+  "seed": 0,
+  "device": "cpu",
+  "parameters": {"case": "all"}
+}

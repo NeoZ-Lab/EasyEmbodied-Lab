@@ -355,7 +355,19 @@ def new_trial(params):
     mode=config["mode"] if policy in ("flash","rua","coach") else policy
     challenge=params.get("challenge","normal")
     house=scene=="g1" and challenge in (*kitchen.TASKS,finger_task.TASK,restore.TASK,righting.TASK)
-    if house and challenge==righting.TASK:
+    cup_coach=scene=="home" and policy=="coach"
+    prediction=params.get("prediction","control")
+    if "prediction" in params and (not cup_coach or prediction not in ("off","monitor","control")):
+        raise ValueError("prediction mode requires the cup exercise")
+    if cup_coach:
+        from .observed import ObservedPanda
+        seed=params.get("seed",0)
+        _,modes,challenges=SCENES[scene]
+        if type(seed) is not int or not 0<=seed<=9999 or mode not in modes or challenge not in challenges:
+            raise ValueError("invalid scenario")
+        w=ObservedPanda(scene,seed,mode,challenge)
+        if prediction!="off":attach(w)
+    elif house and challenge==righting.TASK:
         config=frozen("home")
         init=params.get("seed",0)
         load=5.3 if type(init) is int and 9700<=init<9740 else None
@@ -385,7 +397,8 @@ def new_trial(params):
     else:
         w=attach(create(scene,params.get("seed",0),mode,challenge,phrase=params.get("phrase")))
     if policy in ("flash","rua","coach"):
-        w.use_prediction=bool(w.monitor and scene in ("home","piano") and not isinstance(w,recital.Recital))
+        w.use_prediction=bool(w.monitor and scene in ("home","piano") and not isinstance(w,recital.Recital)
+                              and (not cup_coach or prediction=="control"))
         w.log("Flash 离线方案" if config["source"]=="flash" else "本地预案",config["probe"],"system")
     if policy=="rua":
         w.cup_selector="rua"
@@ -394,6 +407,8 @@ def new_trial(params):
         w.answers=[]
         w.log("决策练习","在关键帧暂停，自选下一项技能。练习数据不计入评测。","system")
     details=w.details()
+    if cup_coach:
+        details["prediction"]=prediction if w.monitor is not None else "off"
     if house:details.update(bookmarks=kitchen_marks(w))
     details.update(policy=policy,proposal=None if details.get("geometry") and not house else config,bodies=[w.m.body(i).name for i in range(w.m.nbody)])
     return Timeline(w),details
@@ -453,6 +468,10 @@ class Connection:
             await self.ws.send_text(wire(dict(type="warning",text="这个决定已经过期，请使用当前画面")))
             return
         tl=self.timeline
+        if (q["id"]=="cup" and not q.get("advice") and
+                (op=="inquire" or op=="answer" and req.get("value") in ("rule","model","cache"))):
+            await self.ws.send_text(wire(dict(type="warning",text="本轮无预测建议。请选择沿用或复测。")))
+            return
         if op in ("preview","inquire"):
             if op=="inquire" and q["id"] not in ("cup","fingers"):raise ValueError("no live model for this question")
             if op in self.reviewed and self.reviewed[op].get("status")=="ok":
@@ -476,7 +495,7 @@ class Connection:
         elif value in ("model","cache"):
             if q["id"]!="cup":raise ValueError("expected cup")
             record=self.reviewed.get("inquire") if value=="model" else q.get("advice")
-            if (not record or record.get("digest")!=q["advice"]["digest"] or
+            if (not record or not q.get("advice") or record.get("digest")!=q["advice"]["digest"] or
                     value=="model" and record.get("status")!="ok" or value=="cache" and not record["matched"]):
                 raise ValueError("no valid advice")
             tool=record["tool"]
@@ -496,14 +515,19 @@ class Connection:
 
     async def publish(self,kind="frame",**extra):
         tl=self.timeline
+        if kind=="ready":self.info=extra["info"]
         state=tl.world.packet(log_since=self.sent)
         if hasattr(tl.world,"answers"):
             state["question"]=question(tl.world)
             state["answers"]=tl.world.answers
+            # An observer can inspect the trace after the human commits. No score or
+            # alarm is sent before the decision, including after resume and rewind.
+            if (self.info or {}).get("prediction")=="monitor" and not any(
+                    a["id"]=="cup" for a in tl.world.answers):
+                state.pop("forecast",None)
             if state["question"]:self.paused=True
         self.sent=tl.world.serial
         self.serial+=1
-        if kind=="ready":self.info=extra["info"]
         msg=dict(type=kind,id=self.serial,state=state,paused=self.paused,speed=self.speed,
                  rev=tl.revisions,oldest=tl.earliest,**extra)
         await self.ws.send_text(wire(msg))

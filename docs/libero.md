@@ -2,6 +2,8 @@
 
 **Author ZZH** · [简体中文](libero.zh-CN.md) · [Project](../README.md) · [Offline budget analysis](../vla_lab/README.md) · [Sources](../AUTHORS.md)
 
+Use the [LeRobot and SmolVLA guide](lerobot-libero.md) for the native LeRobot dataset and evaluator. This page covers the original controlled forks.
+
 Use [`./lab`](../lab) on a Linux research machine to run new simulations. This runner is independent of Studio. It works in the foreground and saves records on disk. To explore the numbers without installing anything, open [analysis.html](../vla_lab/analysis.html) in your local copy instead.
 
 Progress messages default to English. Set `export EMBODIED_LANG=zh` for Chinese progress messages. Reports are written in both languages.

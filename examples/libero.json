@@ -1,0 +1,16 @@
+{
+  "task": "libero",
+  "embodiment": "franka-panda",
+  "methods": ["smolvla"],
+  "seed": 42,
+  "device": "cpu",
+  "parameters": {
+    "model": "lerobot/smolvla_libero",
+    "suite": "libero_spatial",
+    "task_id": 0,
+    "episodes": 1,
+    "dataset_frame": 0,
+    "threads": 8,
+    "max_steps": null
+  }
+}

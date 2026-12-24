@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>G1 · Retry or stop? · EasyEmbodied Lab</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162d32;--muted:#53696c;--line:#d8e0d8;--green:#007058;--mint:#dff3e9;--blue:#4655a6;--pale:#eef0fc;--fire:#904212;--sand:#ffe9d7}
+body{margin:0;font:15px/1.5 Inter,"Segoe UI","Noto Sans SC",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:#f6f6f1}
+main{max-width:1100px;margin:auto;padding:0 24px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,3.5vw,43px);letter-spacing:-.035em;line-height:1.14;margin:20px 0 9px;text-wrap:balance}
+h2{font-size:19px;letter-spacing:-.015em;line-height:1.28}
+p,small,label,.muted{color:var(--muted)}
+button,select{font:inherit;min-width:0;color:var(--ink);font-size:14px;font-weight:580;background:white;border:1px solid var(--line);border-radius:9px;line-height:1.35;padding:8px 12px;cursor:pointer}
+button:hover,select:enabled:hover{border-color:#85a99d}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b15218;outline-offset:2px}
+button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+[hidden]{display:none!important}
+.small,small,label{font-size:13px;line-height:1.45}
+header,footer,.brand,.flex,.tabs,.shortcuts,.actions{display:flex;align-items:center;gap:9px}
+.flex,header,footer{justify-content:space-between;flex-wrap:wrap}
+header,footer{padding:15px 0;font-size:14px}
+header{border-bottom:1px solid var(--line)}
+footer{margin:20px 0;border-top:1px solid var(--line);color:var(--muted)}
+.brand{font-weight:730;letter-spacing:-.03em;font-size:17px}
+.brand b{background:var(--green);color:white;border-radius:7px;padding:1px 6px}
+.badge{font-size:12px;font-weight:650;background:var(--mint);border-radius:20px;color:#145f4d;padding:5px 10px}
+.panel,details{background:white;border:1px solid var(--line);border-radius:16px;padding:19px;min-width:0;margin-top:14px}
+.tabs,.shortcuts,.actions{flex-wrap:wrap;gap:7px}
+.shortcuts button{padding:6px 10px;color:var(--blue);background:#f6f7ff;border-color:#d8def8;font-size:13px}
+.shortcuts button:hover{border-color:var(--blue)}
+.selectors{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:10px;margin-top:13px}
+select{display:block;width:100%;margin-top:4px}
+select:disabled{color:#53696c;background:#f5f7f5;opacity:1;cursor:default}
+#context{margin-top:10px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pair section{display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.fact{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fact div{border-radius:10px;background:#f1f5f2;padding:10px 13px}
+.fact b,.fact small{display:block}
+.fact b{font-size:22px;letter-spacing:-.02em;margin-top:2px}
+.pick{background:var(--mint);border-color:#c4e4d4}
+.pick h2,.pick strong{color:#00604c}
+.pick p{color:#244b44}
+.pick strong{font-size:24px;line-height:1.2;letter-spacing:-.025em}
+#why{padding-top:10px;border-top:1px solid #b7dccc}
+#guess{background:var(--pale);color:#344887;padding:8px 10px;border-radius:9px;font-size:13px}
+.actions button{flex:1;font-size:13px;padding:7px 9px;color:var(--blue);border-color:#ccd4f4}
+.actions button[aria-pressed=true]{background:var(--blue);color:white}
+#compare p,#overview p,details p{margin-top:9px}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;margin-top:10px}
+th,td{border-bottom:1px solid #e4eae5;padding:10px 9px}
+th:first-child{text-align:left}
+thead th{font-weight:550;color:var(--muted);font-size:12px;vertical-align:bottom}
+tr:last-child td,tbody tr:last-child th{border-bottom:0}
+tr.ppo{background:var(--mint);color:#00604c}
+tr.rule{background:var(--pale);color:#38478b}
+.warn{color:var(--fire);background:var(--sand);font-weight:620}
+.mark{font-size:11px;letter-spacing:.06em;margin-right:6px}
+#finding{font-weight:600}
+#overview{background:#eff3ef}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.stats div{background:white;border:1px solid var(--line);border-radius:11px;padding:10px 13px}
+.stats b,.stats small{display:block}
+.stats b{font-size:21px;letter-spacing:-.02em}
+summary{font-weight:650;cursor:pointer}
+@media(max-width:900px){
+ .selectors{grid-template-columns:repeat(4,1fr)}
+ .selectors label:first-child{grid-column:1/-1}
+ .pair{grid-template-columns:1fr;gap:0}
+}
+@media(max-width:760px){
+ main{padding:0 13px}
+ .panel,details{padding:14px;border-radius:13px}
+ header .badge{display:none}
+ .brand{font-size:15px;gap:6px}
+ .selectors{grid-template-columns:repeat(2,1fr)}
+ .tabs,.shortcuts{width:100%}
+ .tabs button,.shortcuts button{flex:1}
+ .tabs button{font-size:13px;padding:8px 5px}
+ .shortcuts button{font-size:12px;padding:7px 5px}
+ h2{font-size:17px}
+ .stats{grid-template-columns:1fr}
+ .stats div{display:flex;justify-content:space-between;align-items:center;gap:10px}
+ .stats b{white-space:nowrap;font-size:17px}
+ table,tbody,tr{display:block}
+ thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ tbody tr{display:grid;grid-template-columns:repeat(3,1fr);gap:7px 5px;padding:10px;border-radius:10px;background:#f6f8f7;margin-top:7px}
+ tbody th{grid-column:1/-1}
+ td,th{display:block;text-align:left;padding:0;border:0}
+ td:before{display:block;content:attr(data-title);font-size:11px;line-height:1.4;color:var(--muted)}
+ td{overflow-wrap:anywhere}
+ .warn{border-radius:4px}
+ .mark{display:none}
+}
+@media(max-width:430px){
+ .brand{font-size:13px;gap:4px;white-space:nowrap}
+ .brand b{display:none}
+ #lang{white-space:nowrap;padding:6px 8px;font-size:12px}
+ .panel,details{padding:11px}
+ .fact div{padding:8px 9px}
+ .fact b{font-size:19px}
+ footer{font-size:12px}
+ th,td{font-size:13px}
+ .tabs button{font-size:12px}
+}
+</style>
+<main>
+<header>
+ <div class="brand"><b aria-hidden="true">E</b> EasyEmbodied Lab <span class="muted">/ G1 · PPO</span></div>
+ <div class="flex"><span class="badge" data-zh="静音 · 记录回放">Silent · Recorded replay</span><button id="lang" lang="zh-CN">简体中文</button></div>
+</header>
+<h1 data-zh="再按一次，还是停手？">Retry the press or stop?</h1>
+<p data-zh="机器人刚请求按键，传感器显示键已松开，底层 GRU 又想按一次。此前是否已经触键，会改变你的决定吗？这里静默回放已完成的仿真，没有现场推理。">The robot requested a press. The sensor now reads released, and the underlying GRU proposes pressing again. Would an earlier contact change your decision? Explore recorded simulations offline, with no live inference or sound.</p>
+<section class="panel">
+ <div class="flex">
+  <div class="tabs">
+   <button id="timing" data-zh="固定决策时刻 · 48">Same decision time · 48</button>
+   <button id="stress" data-zh="压力测试 · 384">Stress test · 384</button>
+  </div>
+  <div class="shortcuts">
+   <button id="jam" data-zh="A · 阻塞">A · Blocked</button>
+   <button id="drop" data-zh="B · 丢指令">B · Dropped</button>
+   <button id="failure" data-zh="长阻塞失败">Long-block failure</button>
+  </div>
+ </div>
+ <div class="selectors">
+  <label><span data-zh="测试条件">Test condition</span><select id="condition"></select></label>
+  <label><span data-zh="家族编号">Family</span><select id="family"></select></label>
+  <label><span data-zh="每格帧数">Ticks per slot</span><select id="period"></select></label>
+  <label><span data-zh="观察第几格">Focus slot</span><select id="slot"></select></label>
+  <label><span data-zh="PPO 训练种子">PPO seed</span><select id="seed"></select></label>
+ </div>
+ <p id="context" class="small"></p>
+</section>
+<div class="pair">
+ <section class="panel">
+  <div class="flex"><h2 data-zh="决策前 · PPO 观测">Before the choice · PPO</h2><button id="practice" data-zh="先猜一次">Predict first</button></div>
+  <div class="fact">
+   <div><small data-zh="距本格开始">Age in this slot</small><b id="age"></b></div>
+   <div><small data-zh="本格触过键？">Prior contact in slot?</small><b id="seen"></b></div>
+  </div>
+  <p id="eligibility" class="small"></p>
+  <div class="actions" hidden id="choices">
+   <button id="keep" data-zh="保留请求">Keep request</button>
+   <button id="stop" data-zh="取消后续请求">Cancel retries</button>
+  </div>
+ </section>
+ <section class="panel pick" aria-live="polite">
+  <h2 id="choiceTitle"></h2>
+  <strong id="action"></strong>
+  <p id="why"></p>
+  <p id="guess" hidden></p>
+ </section>
+</div>
+<section class="panel" id="compare">
+ <div class="flex">
+  <h2 data-zh="同一起点的实测对照">Paired results from the same start</h2>
+  <span class="badge" id="case"></span>
+ </div>
+ <p class="small" data-zh="前四项描述当前格。触键数统计这一格内目标键的实测触发次数，超过一次记为重复。命中允许前后两帧的偏差，所以上一格末尾触键也可能命中，过晚触键则可能漏掉。末两项评估完整的 16 格回合。">The first four measures describe the selected slot. Two or more measured contacts on its target key count as a repeat. A hit allows two ticks either way. An early contact in the previous slot can count, while a late one can miss. The last two measures cover the full 16-slot episode.</p>
+ <table>
+  <thead><tr><th data-zh="控制器">Controller</th><th data-zh="已触键？">Prior contact?</th><th data-zh="选择">Choice</th><th data-zh="触键数">Contacts</th><th data-zh="命中？">Hit?</th><th data-zh="多余 / 漏掉">Extra / missed</th><th data-zh="回合 F1">Episode F1</th></tr></thead>
+  <tbody id="methods"></tbody>
+ </table>
+ <p id="finding"></p>
+ <p id="limits" class="small"></p>
+ <p id="conditionStats" class="small"></p>
+</section>
+<section class="panel" id="overview">
+ <h2 data-zh="放回完整压力测试中看">Across the main stress test</h2>
+ <div class="stats">
+  <div><small data-zh="PPO 相对 GRU 的平均 ΔF1">Mean ΔF1, PPO versus GRU</small><b id="delta"></b></div>
+  <div><small data-zh="PPO 挽回的 GRU 失败回合">GRU failures rescued by PPO</small><b id="rescued"></b></div>
+  <div><small data-zh="PPO 与触键规则执行相同">PPO matches contact rule</small><b id="same"></b></div>
+ </div>
+ <p id="overall"></p>
+</section>
+<details>
+ <summary data-zh="决策规则、证据和局限">Decision rules, evidence and limits</summary>
+ <p data-zh="每格最多有一次决定机会。上一帧请求按下、当前已松开且 GRU 再次请求按下时才会询问。保留允许 GRU 继续控制，取消会拦截这一格内该键接下来的请求。">Each slot offers at most one choice. The previous request must have been active, the key must now be released and the GRU must propose pressing again. Keeping leaves the GRU in control. Cancelling blocks its requests for this key through the end of the slot.</p>
+ <p data-zh="纯时钟规则在偏移达到 2 帧时取消。触键或超时规则在已观测到触键，或偏移超过 2 帧时取消。PPO 同时使用触键记忆、偏移、周期、键位和速度、下一格是否重复以及 GRU 置信度。界面仅列其中两个输入。">The clock rule cancels at age 2 or later. The contact-or-timeout rule cancels after a detected contact or when age exceeds 2. PPO uses contact memory, age, period, position, speed, whether the next target repeats and GRU confidence. The display highlights two of those inputs.</p>
+ <p data-zh="面板名称、家族、种子和结果只用于查找或分析记录，策略看不到隐藏故障或未来结果。屏蔽实验只把 PPO 的触键记忆输入置零，零是训练时未见的中间值。没有重新训练模型。">Panel, family, seed and outcomes are lookup or analysis fields. The policy has no access to hidden faults or future results. Masking substitutes zero only for PPO's contact memory, an unseen midpoint during training. No actor was retrained for this diagnostic.</p>
+ <p data-zh="F1 为两倍命中数除以目标数与实际触键数之和。回合通过要求 F1 至少 0.90 且未跌倒。过晚的触键可能同时导致多余触发和漏掉目标。两个面板复用同一批 24 个已研究的留出家族，不能据此推断新家族上的表现。">F1 is twice the matched count divided by targets plus observed contacts. A pass requires F1 of at least 0.90 and no fall. Late contacts can produce both an extra contact and a missed target. Both panels reuse 24 previously studied held-out families. Performance on new families remains untested here.</p>
+ <p data-zh="导出时核对了记录摘要、配对起点、触键记忆与决策时刻、物理触键匹配和 F1。页面只保存选定格的统计和回合指标，无原始传感器流、键位序列或音频。">Export checks file hashes, matched starts, gate timing, observed contact memory, contact matching and F1. This page contains selected slot summaries and episode metrics only. It omits raw sensor streams, key sequences and audio.</p>
+</details>
+<footer><span>EasyEmbodied Lab · <span data-zh="作者 ZZH">Author ZZH</span></span><span data-zh="G1 · 触键仿真记录">G1 · Recorded contact simulation</span></footer>
+</main>
+<script type="application/json" id="records"><!--RECORDS--></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const {rows,seeds} = JSON.parse($("records").textContent);
+const labels = {
+ delayed_lock:["A · Initial two-tick block","A · 开始两帧阻塞"],
+ delayed_drop:["B · Drop after contact","B · 触键后丢指令"],
+ clean:["Unchanged","无扰动"],jam:["Initial blocks","起始阻塞"],
+ drop:["Dropped requests","指令丢失"],mixed:["Mixed stress","混合压力"]
+};
+const main = rows.filter(r=>!r.panel.startsWith("delayed"));
+const words = document.querySelectorAll("[data-zh]");
+for(const node of words) node.dataset.en=node.textContent;
+let zh = new URLSearchParams(location.search).get("lang")==="zh";
+let panel="delayed_lock",family=0,period=8,slot=6,seed=17,practice=false,guess=null;
+const t=(en,cn)=>zh?cn:en;
+const yes=b=>b?t("Yes","是"):t("No","否");
+const act=b=>b?t("Cancel","取消"):t("Keep","保留");
+const delayed=()=>panel.startsWith("delayed");
+const fmt=n=>(n>0?"+":"")+n.toFixed(5);
+const avg=(group,name)=>group.reduce((s,r)=>s+r.tracks[name].f1,0)/group.length;
+const num=n=>String(n).padStart(2,"0");
+function options(id,values,value,label=String){
+ const el=$(id);
+ el.replaceChildren();
+ for(const v of values) el.add(new Option(label(v),String(v)));
+ el.value=String(value);
+ el.disabled=values.length===1;
+}
+function results(r,i,key){
+ const group=[["gru",t("Frozen GRU","冻结 GRU")],["clock",t("Clock only","纯时钟")],
+   ["rule",t("Contact or timeout","触键或超时")],[key,"PPO · "+seed]];
+ if(delayed())group.push(["masked-"+seed,t("PPO · contact masked","PPO · 屏蔽触键")]);
+ const table=$("methods"),headings=document.querySelectorAll("thead th");
+ table.replaceChildren();
+ for(const [k,label] of group){
+  const track=r.tracks[k],d=track.slots[i];
+  const tr=table.insertRow();
+  tr.className=k===key?"ppo":k==="rule"?"rule":"";
+  const title=document.createElement("th");
+  title.scope="row";
+  title.textContent=label;
+  tr.append(title);
+  const values=[d.age?(k.startsWith("masked")?t("Masked","屏蔽"):yes(d.seen)):"—",
+   d.age?act(d.stop)+" +"+d.age:"—",
+   String(d.count)+(d.count>1?t(" · repeat"," · 重复"):""),yes(d.hit),
+   track.fp+" / "+track.fn,track.f1.toFixed(4)];
+  values.forEach((text,j)=>{
+   const cell=tr.insertCell();
+   cell.dataset.title=headings[j+1].textContent;
+   cell.textContent=text;
+   if(j===2){
+    const marker=document.createElement("span");
+    marker.className="mark";
+    marker.setAttribute("aria-hidden","true");
+    marker.textContent="●".repeat(d.count);
+    cell.prepend(marker);
+   }
+   if((j===2&&d.count>1)||(j===3&&!d.hit)||(j===5&&!track.passed))cell.className="warn";
+  });
+ }
+ const p=r.tracks[key],base=r.tracks.gru;
+ $("finding").textContent=t("PPO and the contact-or-timeout rule made the same requests. ",
+   "PPO 和触键或超时规则提交的请求相同。")+t("Episode ΔF1 versus GRU ","本回合相对 GRU 的 ΔF1 为 ")+fmt(p.f1-base.f1)
+   +t(", versus clock only ","，相对纯时钟为 ")+fmt(p.f1-r.tracks.clock.f1)+t(".","。");
+ $("limits").textContent=t("A dash means no choice was offered. +n is the age at decision. The whole episode had ",
+   "横线代表没有决策机会。+n 为决策时的帧偏移。本回合 PPO 共获得 ")+p.decisions+
+   t(p.decisions===1?" PPO opportunity and ":" PPO opportunities and "," 次机会，取消 ")+p.stops+t(p.stops===1?" cancellation. ":" cancellations. "," 次。")+
+   (p.passed?t("PPO passed this episode.","PPO 通过了这一回合。"):t("PPO failed this episode.","PPO 未通过这一回合。"));
+}
+function overview(key){
+ const failed=main.filter(r=>!r.tracks.gru.passed);
+ const rescued=failed.filter(r=>r.tracks[key].passed).length;
+ const matches=main.reduce((n,r)=>n+seeds.filter(s=>
+    JSON.stringify(r.tracks["ppo-"+s])===JSON.stringify(r.tracks.rule)).length,0);
+ $("delta").textContent=fmt(avg(main,key)-avg(main,"gru"));
+ $("rescued").textContent=rescued+" / "+failed.length;
+ $("same").textContent=matches+" / "+(main.length*seeds.length);
+ const n=main.filter(r=>r.tracks[key].passed).length;
+ $("overall").textContent=t("Seed "+seed+" passed "+n+" of 384 stress cases. Across three seeds, PPO and the contact rule matched on requests, delivered commands and physical endpoints. These comparisons reuse the same families.",
+  "种子 "+seed+" 在 384 个压力案例中通过 "+n+" 个。三个种子的 PPO 与触键规则在请求、实际执行命令和物理终态上都一致。这些比较重复使用了同一批家族。");
+ const subset=rows.filter(r=>r.panel===panel&&r.period===period);
+ $("conditionStats").textContent=t("Selected condition and period · Mean episode F1 over 24 families",
+  "当前条件和周期 · 24 个家族的平均回合 F1")+" · GRU "+avg(subset,"gru").toFixed(5)
+  +t(" · Clock "," · 时钟 ")+avg(subset,"clock").toFixed(5)+t(" · Contact "," · 触键 ")+avg(subset,"rule").toFixed(5)
+  +" · PPO "+avg(subset,key).toFixed(5);
+}
+function refresh(){
+ const isDelay=delayed();
+ if(isDelay){period=8;slot=6;}
+ const r=rows.find(v=>v.panel===panel&&v.family===family&&v.period===period);
+ const i=r.slots.indexOf(slot),key="ppo-"+seed,d=r.tracks[key].slots[i];
+ const hidden=practice&&guess===null&&!!d.age;
+ options("condition",Object.keys(labels).filter(x=>x.startsWith("delayed")===isDelay),panel,v=>t(...labels[v]));
+ options("family",Array.from({length:24},(_,i)=>i),family,num);
+ options("period",isDelay?[8]:[6,8,10,12],period);
+ options("slot",r.slots,slot);
+ options("seed",seeds,seed);
+ $("timing").setAttribute("aria-pressed",String(isDelay));
+ $("stress").setAttribute("aria-pressed",String(!isDelay));
+ $("context").textContent=isDelay?
+  t("Switch between A and B for the same family. Both first offer a choice at age 2 in slot 6. The test condition is hidden from the controller.",
+    "保持家族不变切换 A、B。两种情况都在第 6 格偏移 2 帧首次决策。控制器看不到测试条件。"):
+  t("Compare four prespecified slots across conditions. The test label and the eventual result are hidden from the controller.",
+    "切换四个预先指定的格子，比较不同压力条件。控制器看不到条件标签或未来结果。");
+ $("age").textContent=d.age?"+"+d.age+t(" ticks"," 帧"):"—";
+ $("seen").textContent=d.age?yes(d.seen):"—";
+ $("eligibility").textContent=d.age?
+  t("The previous request was active, the key has returned, and the GRU requests another press.",
+    "上一帧请求按下，当前键已回弹，GRU 再次请求按下。"):
+  t("This slot did not meet the conditions for a PPO decision. The GRU remained in control.",
+    "当前格没有满足 PPO 的介入条件，GRU 继续控制。");
+ $("practice").disabled=!d.age&&!practice;
+ $("practice").textContent=practice?t("Exit practice","退出练习"):t("Predict first","先猜一次");
+ $("choices").hidden=!practice||!d.age;
+ for(const btn of ["keep","stop"])$(btn).setAttribute("aria-pressed",String(guess===btn));
+ $("compare").hidden=hidden;
+ $("overview").hidden=hidden;
+ $("guess").hidden=!practice||guess===null||!d.age;
+ $("choiceTitle").textContent=hidden?t("Make a prediction","先做预测"):t("Recorded PPO choice","PPO 实测选择")+" · "+seed;
+ $("action").textContent=hidden?t("Keep or cancel?","保留还是取消？"):!d.age?t("No decision","没有介入机会"):
+  d.stop?t("Cancel further requests","取消本格后续请求"):t("Keep the GRU request","保留 GRU 请求");
+ $("why").textContent=hidden?
+  t("Choose an action to reveal the recorded comparison. Your prediction cannot change the simulation.",
+    "选择一个动作后查看已测对照。你的预测不会改变仿真记录。"):
+  !d.age?t("No keep or cancel decision was logged. A missing decision is distinct from an explicit choice to keep.",
+    "这一格没有决策记录，不能把它算作主动选择保留。"):
+  d.seen?t("A previous contact was sensed. Another press risks a duplicate. The contact rule also cancels here.",
+    "此前已经观测到触键，再按可能重复。触键规则也会在这里取消。"):
+  d.age>2?t("The two-tick matching window has closed. The contact rule also cancels here.",
+    "两帧匹配窗口已过。触键规则也会在这里取消。"):
+  !d.hit?t("The gate allowed a retry while time remained. It had no second decision when the contact missed its window.",
+    "决策时还有时间，策略允许补按。实际触键未能匹配目标，策略在本格没有第二次干预机会。"):
+  t("No contact had been detected and the window was still open. The contact rule also permits another attempt.",
+    "此前没有观测到触键，仍在匹配窗口内。触键规则也允许再次尝试。");
+ $("guess").textContent=(guess==="stop")===d.stop?t("Your prediction matches PPO.","你的预测和 PPO 一致。"):
+  t("PPO chose the other action. Compare the measured contacts below.","PPO 做出了另一种选择。请比较下方实测触键。");
+ $("case").textContent=t("Family ","家族 ")+num(family)+t(" · Slot "," · 第 ")+slot+t(""," 格");
+ if(!hidden){results(r,i,key);overview(key);}
+}
+function setCase(name){
+ panel=name;guess=null;
+ if(delayed()){period=8;slot=6;}
+ refresh();
+}
+function language(){
+ document.documentElement.lang=zh?"zh-CN":"en";
+ document.title=t("G1 · Retry or stop?","G1 · 补按还是停手？")+" · EasyEmbodied Lab";
+ for(const node of words)node.textContent=t(node.dataset.en,node.dataset.zh);
+ $("lang").textContent=t("简体中文","English");
+ $("lang").lang=zh?"en":"zh-CN";
+ refresh();
+}
+$("timing").onclick=()=>setCase("delayed_lock");
+$("stress").onclick=()=>{slot=3;setCase("mixed");};
+$("jam").onclick=()=>setCase("delayed_lock");
+$("drop").onclick=()=>setCase("delayed_drop");
+$("failure").onclick=()=>{
+ const r=main.find(x=>x.period===12&&x.panel==="jam"&&!x.tracks["ppo-"+seed].passed&&x.tracks["ppo-"+seed].slots.some(v=>!v.hit));
+ family=r.family;period=r.period;slot=r.slots[r.tracks["ppo-"+seed].slots.findIndex(x=>!x.hit)];
+ setCase(r.panel);
+};
+$("condition").onchange=e=>setCase(e.target.value);
+$("family").onchange=e=>{family=Number(e.target.value);setCase(panel);};
+$("period").onchange=e=>{period=Number(e.target.value);setCase(panel);};
+$("slot").onchange=e=>{slot=Number(e.target.value);setCase(panel);};
+$("seed").onchange=e=>{seed=Number(e.target.value);setCase(panel);};
+$("practice").onclick=()=>{practice=!practice;guess=null;refresh();};
+for(const k of ["keep","stop"])$(k).onclick=()=>{guess=k;refresh();};
+$("lang").onclick=()=>{
+ zh=!zh;
+ language();
+ const url=new URL(location.href);
+ url.searchParams.set("lang",zh?"zh":"en");
+ try{history.replaceState(null,"",url);}catch{ /* Local file viewers may block changing the URL. */ }
+};
+language();
+</script>
+</html>

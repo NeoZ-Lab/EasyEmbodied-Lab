@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="__LANG__">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ZZH">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>EasyEmbodied Lab · Fast-RUA</title>
+<style>
+:root{font:16px/1.5 system-ui,"Noto Sans CJK SC",sans-serif;color:#193831;background:#f1f5ef;
+      --green:#086553;--line:#ceded6;--sub:#4c685f;--mint:#e5f5ec;--blue:#3f60ac;--red:#a34326}
+*{box-sizing:border-box;min-width:0}
+body,p,h1,h2,h3,figure{margin:0}
+body{max-width:1040px;margin:auto;padding:26px 26px 20px;font-variant-numeric:tabular-nums}
+nav,header,footer,.bar,.choices,.images{display:flex;align-items:center;gap:12px}
+nav,header,footer,.bar{justify-content:space-between;flex-wrap:wrap}
+nav{border-bottom:1px solid var(--line);padding-bottom:13px}
+nav strong{letter-spacing:-.02em;font-size:18px}
+nav span{color:var(--green);font-weight:650}
+header{margin:26px 0 20px}
+h1{font-size:clamp(25px,3vw,34px);letter-spacing:-.035em;line-height:1.2;margin:4px 0}
+:lang(zh) h1{letter-spacing:0}
+h2{font-size:19px}
+small,p,figcaption,footer{color:var(--sub);font-size:14px}
+section{background:white;border:1px solid var(--line);border-radius:17px;padding:22px}
+main{display:grid;gap:15px;grid-template-columns:.94fr 1.06fr;align-items:start}
+.stack{display:grid;gap:15px}
+button{cursor:pointer;color:inherit;background:white;font:inherit;font-size:14px;font-weight:600;border-radius:9px;
+       border:1px solid #b8ccc2;min-height:40px;padding:7px 13px;line-height:1.3}
+button:hover,button[aria-pressed=true]{background:var(--mint);color:var(--green);border-color:var(--green)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:disabled{cursor:default}
+nav button{min-height:34px}
+.choices button{flex:1;min-height:50px;font-size:16px;color:#fff;background:var(--green);border-color:var(--green)}
+.choices button:hover{background:#10483f}
+.choices button:disabled:not([aria-pressed=true]){color:var(--sub);background:white;border-color:var(--line)}
+.choices button[aria-pressed=true]{outline:2px solid #74bba3;outline-offset:2px}
+#tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#signal{border-left:3px solid var(--green);background:var(--mint);padding:12px 14px;border-radius:0 9px 9px 0}
+#signal strong{font-size:18px}
+figure{flex:1;text-align:center}
+canvas{display:block;width:100%;max-width:188px;aspect-ratio:1;image-rendering:pixelated;border-radius:10px;margin:auto auto 6px}
+code{font:13px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.ballot,.path{display:grid;gap:5px;border-top:1px solid var(--line);padding-top:12px}
+.track{height:8px;border-radius:4px;background:#edf0f5;overflow:hidden}
+.track span{display:block;height:100%;background:var(--blue)}
+#verdict{background:#f1f4fc;color:#243e75;padding:12px 15px;border-radius:10px}
+#outcomes{display:grid;gap:13px}
+.ok{color:var(--green)}.miss{color:var(--red)}
+[hidden]{display:none!important}
+footer{margin-top:20px;font-size:13px}
+footer small{font-size:13px}
+@media(max-width:780px){main{grid-template-columns:1fr}body{padding:17px}section{padding:17px}
+ header{margin:18px 0}nav,header,footer,.bar{gap:8px}nav strong{font-size:14px}.choices{gap:9px}}
+</style>
+<nav><strong>EasyEmbodied Lab <span> / Fast-RUA</span></strong><button id="lang"></button></nav>
+<header>
+  <div><small id="tag"></small><h1 id="title"></h1></div>
+  <div class="bar"><button id="prev"></button><strong id="progress"></strong><button id="next"></button></div>
+</header>
+<main>
+  <section class="stack">
+    <div class="bar"><h2 id="images"></h2><small id="tick"></small></div>
+    <div class="images">
+      <figure><canvas width="47" height="47"></canvas><figcaption></figcaption></figure>
+      <figure><canvas width="47" height="47"></canvas><figcaption></figcaption></figure>
+    </div>
+    <div><p id="target"></p><code id="xyz"></code></div>
+    <h2 id="input"></h2><div id="tabs"></div>
+    <div id="signal" aria-live="polite"><strong id="reading"></strong><p id="hint"></p></div>
+  </section>
+  <div class="stack">
+    <section class="stack">
+      <h2 id="choose"></h2><p id="task"></p>
+      <div class="choices"><button id="reuse"></button><button id="inspect"></button></div>
+      <p id="try"></p>
+    </section>
+    <section id="reveal" class="stack" aria-live="polite" hidden>
+      <div class="bar"><h2 id="voteTitle"></h2><small id="source"></small></div>
+      <p id="meaning"></p>
+      <div id="normal" class="ballot"></div>
+      <div id="reverse" class="ballot"></div>
+      <strong id="verdict"></strong>
+      <div class="bar"><h2 id="pair"></h2><small id="reset"></small></div>
+      <div id="outcomes"></div><p id="timing"></p>
+    </section>
+  </div>
+</main>
+<footer><span id="foot"></span><small id="credit">Author ZZH</small></footer>
+<script type="application/json" id="data">__LESSON__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("data").textContent);
+const requested = new URLSearchParams(location.search).get("lang");
+let zh = (["en","zh"].includes(requested) ? requested : document.documentElement.lang) === "zh";
+let index = 0, arm = "blind", pick = "";
+const t = (en,cn) => zh ? cn : en;
+const set = (id, value) => $(id).textContent = value;
+const action = k => k === "inspect" ? t("Rescan","复测") : t("Reuse","沿用");
+const label = k => ({blind:t("No forecast","隐藏预测"), capped:t("Capped peak","截断峰值"),
+                     uncapped:t("Full peak","完整峰值"), surface:t("Surface drift","表面位移")})[k];
+const pct = x => (100*x).toFixed(1)+"%";
+function raster(node, encoded) {
+  const ctx = node.getContext("2d"), out = ctx.createImageData(47,47), raw = atob(encoded);
+  for(let i=0;i<raw.length;i++){
+    const v=raw.charCodeAt(i);
+    out.data.set([Math.floor((v>>5)*255/7), Math.floor(((v>>2)&7)*255/7), (v&3)*85, 255], 4*i);
+  }
+  ctx.putImageData(out,0,0);
+}
+function outcomeCard(r,k,v) {
+  const card=document.createElement("div"), o=r.outcomes[k], tags=[];
+  if(k===pick) tags.push(t("your choice","你的选择"));
+  if(k===v.action) tags.push(v.reason==="agreed"?"Fast-RUA":t("fallback","回退"));
+  card.className="path";
+  const row=document.createElement("div"), state=document.createElement("strong");
+  row.className="bar";
+  row.textContent=action(k)+(tags.length?" · "+tags.join(" / "):"");
+  state.textContent=o.ok?t("Success","成功"):t("Miss","失败");
+  state.className=o.ok?"ok":"miss"; row.append(state);
+  const details=document.createElement("small");
+  details.textContent=t("End tick ","结束帧 ")+o.end+" · "+o.seconds.toFixed(2)+" s · U "+o.utility.toFixed(3)
+                     +" · "+t("Total checks ","复测总数 ")+o.fine_checks;
+  card.append(row,details); return card;
+}
+function ballot(order,v,i){
+  const s=v.inspect_scores[i], row=document.createElement("div"), score=document.createElement("strong");
+  row.className="bar";
+  row.textContent=i?t("Rescan listed first","复测在前"):t("Reuse listed first","沿用在前");
+  score.textContent=action(v[order])+(s===.5?t(" · tie"," · 平票"):"");
+  row.append(score);
+  const value=document.createElement("small");
+  value.textContent=t("Rescan score ","复测分数 ")+pct(s);
+  const track=document.createElement("div"), bar=document.createElement("span");
+  track.className="track"; bar.style.width=pct(s); track.append(bar);
+  $(order).replaceChildren(row,track,value);
+}
+function render(){
+  document.documentElement.lang=zh?"zh":"en";
+  const r=data.cases[index], s=r.signals[arm], v=r.votes[arm];
+  set("lang",t("简体中文","English"));
+  set("credit",t("Author ZZH","作者 ZZH"));
+  set("tag",t("PANDA  /  OFFLINE REPLAY","PANDA  /  离线回放"));
+  set("title",t("Would you check the cup again?","抓杯前，你会再看一眼吗？"));
+  set("prev",t("← Back","← 上一题"));set("next",t("Next →","下一题 →"));
+  set("progress",(index+1)+" / "+data.cases.length);
+  set("images",t("Two earlier wrist views","两张早期腕图"));set("tick",t("Decision at tick 72","第 72 帧决策"));
+  document.querySelectorAll("canvas").forEach((c,i)=>{
+    raster(c,r.views[i]);
+    const text=t(r.ages[i]+" ticks ago",r.ages[i]+" 帧前")+" · "+r.ages[i]*40+" ms";
+    c.setAttribute("aria-label",t("Wrist view ","腕图 ")+text);c.nextElementSibling.textContent=text;
+  });
+  set("target",t("Previous cup estimate · x, y, z","历史杯位估计 · x, y, z"));
+  set("xyz",r.target.map(x=>x.toFixed(1)).join(", ")+" mm");
+  set("input",t("What can the model see?","模型还能看到什么？"));
+  data.arms.forEach(k=>{set(k,label(k));$(k).setAttribute("aria-pressed",k===arm)});
+  set("reading",s===null?t("Earlier views and estimate only","仅早期腕图与估计"):
+      arm==="surface"?s.toFixed(1)+" mm":"JEPA  "+s.toFixed(3)+"×");
+  set("hint",arm==="blind"?t("No recent motion signal is shown.","本组未提供近期运动信号。"):
+      arm==="surface"?t("Horizontal change in the visible cup centroid between ticks 54 and 72. Occlusion can affect it.",
+        "固定深度相机看到的杯体表面中心从第 54 到 72 帧的水平位移，可能受遮挡影响。"):
+      t("Largest error relative to its calibration limit over 19 predictions.","最近 19 次预测误差与标定阈值之比的峰值。")+
+      (arm==="capped"?t(" Values above six display as six.","超过 6 的数值显示为 6。"):""));
+  set("choose",t("Choose before descent","下降抓取前，请选择"));
+  set("task",t("The arm must carry the cup and close the door. Reusing the target saves a check. A fresh scan can correct the aim if the cup moved.",
+      "机械臂要把杯子移到杯垫上并关门。沿用旧杯位可以省一次测量。若杯子已移动，复测能帮助重新对准。"));
+  for(const k of ["reuse","inspect"]){
+    set(k,action(k));$(k).disabled=Boolean(pick);$(k).setAttribute("aria-pressed",k===pick);
+  }
+  set("try",pick?t("Switch the input to compare saved votes on this same snapshot.","切换输入，对比同一快照上保存的投票。"):
+      t("Your choice reveals both recorded branches and the model votes.","做出选择后，揭晓两条已记录的模拟分支和模型投票。"));
+  set("foot",t("Saved local inference · MuJoCo simulation · No live model","已保存的本地推理 · MuJoCo 模拟 · 无现场模型调用"));
+  $("reveal").hidden=!pick;
+  if(!pick){
+    for(const k of ["reset","source","verdict","normal","reverse","outcomes","timing"])set(k,"");
+    return;
+  }
+  set("voteTitle",t("Fast-RUA votes","Fast-RUA 投票"));set("source",label(arm));
+  set("meaning",t("The score compares the two options. It does not predict grasp success. A tie gives the first item the raw vote.",
+      "分数只反映两个选项间的相对偏好，不能当成抓取成功率。单轮打平时原始票取首项。"));
+  ballot("normal",v,0);ballot("reverse",v,1);
+  set("verdict",(v.reason==="tie"?t("Tie veto","平票否决"):v.reason==="split"?t("Split vote","意见不一"):
+         t("Both agree","两票一致"))+" → "+action(v.action));
+  set("pair",t("Paired outcomes","同快照分支结局"));
+  set("reset",t("Layout ","布局 ")+r.layout+" · "+r.force+" N");
+  $("outcomes").replaceChildren(...["reuse","inspect"].map(k=>outcomeCard(r,k,v)));
+  set("timing",t("Reuse skips this check. Recovery can still request one later. U includes simulation time, success and action costs. GPU waiting is excluded. Median across ",
+                 "沿用只跳过此刻的测量，后续恢复仍可复测。效用 U 计入模拟用时、成败及动作开销，不含 GPU 等待。全组 ")+
+         data.resources.n+t(" distinct two-vote requests was"," 次不同的双序请求耗时中位数为 ")+
+         " "+data.resources.median_ms.toFixed(0)+" ms.");
+}
+for(const k of data.arms){
+  const b=document.createElement("button");b.id=k;
+  b.onclick=()=>{arm=k;render()};$("tabs").append(b);
+}
+for(const k of ["reuse","inspect"])$(k).onclick=()=>{pick=k;render();$("reveal").scrollIntoView({block:"nearest"})};
+function move(d){
+  index=(index+d+data.cases.length)%data.cases.length;pick="";render();window.scrollTo(0,0);
+}
+$("prev").onclick=()=>move(-1);$("next").onclick=()=>move(1);$("lang").onclick=()=>{zh=!zh;render()};
+render();
+</script>
+</html>

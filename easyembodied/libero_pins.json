@@ -1,0 +1,49 @@
+{
+  "model": {
+    "repo_id": "lerobot/smolvla_libero",
+    "revision": "1611e7bf8e0769ca05e39c7604fdee32a96dd82d",
+    "files": {
+      "config.json": "44ad85cc2dd848a2bfa57fbc827bf28947dd0b9fe77f2676ff69c688bc259084",
+      "model.safetensors": "9a9f6413e42c0f332fccbce9a0dc796af2790f82cf002f791cdbf7e01e1afca8",
+      "policy_postprocessor.json": "3b51f092c70c710ce0213ee1b63bf51b4878ec67828dd2d67daf9ef51081a41a",
+      "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9",
+      "policy_preprocessor.json": "7beef33479fc22c9a45670154b3c7b909fb6d51dac3cd6db6f23376638b4ac11",
+      "policy_preprocessor_step_5_normalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9"
+    }
+  },
+  "processor": {
+    "repo_id": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+    "revision": "4cde9d208e19519c36917aa170fffc7e381aa0ad",
+    "files": {
+      "added_tokens.json": "74135b8664b56088c0006f1c8e848d79a8eba003411f72ebf1dc2ee96227be3a",
+      "chat_template.json": "9bc4f36b8d064f824368648472a4a09268c4bbf9bf930f04fae47f1f596dae92",
+      "config.json": "ea6bc1237e96247f6258de3e202e2e62b93d6f386dc47e7b36b5588bf3a15e17",
+      "merges.txt": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510",
+      "preprocessor_config.json": "149e315d9410368e5491455bb06e0f763426e9e56cca731c13b24404a29b6374",
+      "processor_config.json": "f3ad45028447b3562b4752be0d5916d6806c1ef589091a469608dcf0faa1737c",
+      "special_tokens_map.json": "2dfea2a426162316ff1567c82bc6d36d9690cd9f90455f075c77daca78b45c60",
+      "tokenizer.json": "5ece781dc8d2b2f3e2f289ca0ae50b17cfc27dd27bfe7971bb8241e0b964331a",
+      "tokenizer_config.json": "8b262ec2acb7773caac7b1e59edf921671cdb4c7c815a9c714242540d3fcb531",
+      "vocab.json": "82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79"
+    }
+  },
+  "dataset": {
+    "repo_id": "lerobot/libero",
+    "revision": "a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4",
+    "files": {
+      "data/chunk-000/file-000.parquet": "71e4088ce5877ba3234d0cde284c403f449ed560a656a2626e72fc2c3399502d",
+      "meta/episodes/chunk-000/file-000.parquet": "324db6d3f8efbfb340177507c11bfa2e78b1753c46802b3700fa8c8b4be461db",
+      "meta/info.json": "630630a1a4f07fc9fc1f1b2b7987ed3bd034bd8cffaaf8a0e6939ae9c468445d",
+      "meta/stats.json": "d4e03a22ef5d89a910e32c233a509465ad0d265381a06745917d69fd8924a635",
+      "meta/tasks.parquet": "80bbbcdf623b7447c0f187af8ea70aa3a5c0018aaf56adba1731aeddcf18f5ff",
+      "videos/observation.images.image/chunk-000/file-000.mp4": "77d59b50e309e2099e562e70806603a1bdb66b893efcaecc2534b2c9fa3e02ae",
+      "videos/observation.images.image2/chunk-000/file-000.mp4": "ba95edeb5190528b45364d7c8e518b7f12afa8ded72108e19a8349aa3f0a7d58"
+    }
+  },
+  "assets": {
+    "repo_id": "lerobot/libero-assets",
+    "revision": "0b3ea86be5fe169d0fd036ae63d1070ec09e90f6",
+    "count": 585,
+    "sha256": "c09459e867d30e454a049988d2863aa5d4b6b2f829fa396240f9b8c2bec4cb14"
+  }
+}

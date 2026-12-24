@@ -140,17 +140,18 @@ export class Practice {
     this.render();
   }
   wristViews(q){
-    // Use only the exact camera ticks sent in the question. A resumed
-    // session might not contain both images in the browser history.
-    const frames=q.age.map(age=>this.parent.history.find(s=>s.f<=q.frame&&
+    // The snapshot includes both captured rasters when resuming mid-episode.
+    // Older servers only supply ticks, so match those exactly in local history.
+    const frames=q.wrist??q.age.map(age=>this.parent.history.find(s=>s.f<=q.frame&&
       s.optic?.kind==="cup"&&s.optic.tick===q.frame-age)?.optic);
     this.wrist=frames;
     return '<div class="fingerViews roleWrist">'+frames.map((v,i)=>
       '<figure>'+(v?'<canvas width="47" height="47" aria-label="腕部历史分割图"></canvas>':'<span>无历史图</span>')+
-      '<figcaption>'+(i?"最后":"首次")+' · '+q.age[i]*40+' ms 前</figcaption></figure>').join("")+
+      '<figcaption>'+(i?"最后":"首次")+' · '+(q.capture_age||q.age)[i]*40+' ms 前</figcaption></figure>').join("")+
       '</div><p class="fingerLegend">绿色为杯口，两张图都拍于下降前。</p>';
   }
   advice(q,model,answer=null){
+    if(q.id==="cup"&&!q.advice)return "";
     const finger=q.id==="fingers";
     const live=model?.status==="ok";
     const votes=live?model:finger?q.advice?.with:q.advice;
@@ -181,7 +182,7 @@ export class Practice {
   question(q){
     const lab=this.reports.preview,model=this.reports.inquire;
     const gpu=this.waiting.has("inquire"),cpu=this.waiting.has("preview");
-    const isCup=q.id==="cup",finger=q.id==="fingers",inquire=isCup||finger;
+    const isCup=q.id==="cup",finger=q.id==="fingers",inquire=(isCup&&!!q.advice)||finger;
     const photos=finger?'<div class="fingerViews">'+q.views.map((image,i)=>
       '<figure><img width="128" height="128" src="data:image/png;base64,'+safe(image)+'" alt="夹指和杯子俯视分割"><figcaption>'+(i?"闭爪后":"闭爪前")+'</figcaption></figure>'
     ).join("")+'</div><p class="fingerLegend"><i></i>杯子<i></i>两指　图上方为柜内深处</p>':"";

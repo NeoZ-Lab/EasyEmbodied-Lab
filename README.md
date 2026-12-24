@@ -2,9 +2,13 @@
 
 **From simulation basics to frontier research** · Author **ZZH** · [简体中文](README.zh-CN.md)
 
-[Videos](#demo-videos) · [Try it](#try-it) · [First experiment](#first-experiment) · [Behind the decision](#behind-the-decision) · [Results](#results) · [Roadmap](#roadmap) · [100 learning repositories](#100-learning-repositories)
+[Videos](#demo-videos) · [Try it](#try-it) · [AI guide](#learn-with-an-ai-assistant) · [First experiment](#first-experiment) · [Behind the decision](#behind-the-decision) · [Results](#results) · [Roadmap](#roadmap) · [100 learning repositories](#100-learning-repositories)
 
 EasyEmbodied Lab helps anyone learn embodied AI and test new research ideas in simulation. Watch a robot make a decision, change one line of Python, then run a fresh physics experiment.
+
+**[Download the project ZIP](https://github.com/NeoZ-Lab/EasyEmbodied-Lab/archive/refs/heads/main.zip)** and extract it. Open [`demo/index.html`](demo/index.html) to change a grasp decision, or [`studies/index.html`](studies/index.html) to explore **13 experiments**. Both work offline. Try comparing the front and wrist cameras in the SmolVLA chart, then change the reference by clicking a bar.
+
+**Choose a research question.** [Does swapping two choices change Fast-RUA's vote?](docs/rua-study.md) · [Can V-JEPA forecast a moving cup?](docs/jepa-forecast.md) · [What changes when a VLA loses its wrist camera?](docs/vla-inputs.md) · [Explore all eight independent GPU studies](docs/phase4.md#read-the-experiments-separately)
 
 **A cup slides after the robot looks away. Should it trust the old position or check again?**
 
@@ -16,22 +20,22 @@ EasyEmbodied Lab helps anyone learn embodied AI and test new research ideas in s
 
 **G1 plays both piano pieces automatically.** A controller reads the score, moves both hands and checks each keystroke. Click a looping preview to open or download the MP4. The two clips marked ♫ include audio synthesized from simulated keystrokes.
 
-| [**G1 plays Refraction** · 22 s ♫](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-refraction.mp4) | [**Go2 holds the gate for G1** · 17 s](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/go2-g1-gate.mp4) |
+| [**G1 plays Refraction** · 22 s ♫](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-refraction.mp4) | [**Go2 holds the gate for G1** · 17 s](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/go2-g1-gate.mp4) |
 | :--- | :--- |
-| [![G1 shifts both hands from white to black keys on a piano](docs/media/videos/g1-refraction.webp)](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-refraction.mp4) | [![Go2 returns to the pressure plate and G1 walks under the gate to the switch](docs/media/videos/go2-g1-gate.webp)](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/go2-g1-gate.mp4) |
+| [![G1 shifts both hands from white to black keys on a piano](docs/media/videos/g1-refraction.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-refraction.mp4) | [![Go2 returns to the pressure plate and G1 walks under the gate to the switch](docs/media/videos/go2-g1-gate.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/go2-g1-gate.mp4) |
 | G1 plays G5 80 ms late. After a longer jam it skips F♯4 and rejoins on the next beat. | Go2 steps off the plate. Watch it reopen the gate so G1 can get through and press the switch. |
-| [**G1 checks its grip** · 16 s](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-grip-check.mp4) | [**G1 rights a fallen cup** · 25 s](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-cup-recovery.mp4) |
-| [![A blocked gripper closes around a cup before lifting it off the shelf](docs/media/videos/g1-grip-check.webp)](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-grip-check.mp4) | [![G1 grasps a fallen cup from the side and turns its wrist to stand it upright](docs/media/videos/g1-cup-recovery.webp)](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-cup-recovery.mp4) |
+| [**G1 checks its grip** · 16 s](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-grip-check.mp4) | [**G1 rights a fallen cup** · 25 s](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-cup-recovery.mp4) |
+| [![A blocked gripper closes around a cup before lifting it off the shelf](docs/media/videos/g1-grip-check.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-grip-check.mp4) | [![G1 grasps a fallen cup from the side and turns its wrist to stand it upright](docs/media/videos/g1-cup-recovery.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-cup-recovery.mp4) |
 | At **0:06** JEPA flags an error. Fast-RUA’s 0.72 s hold passes the geometry check. [Inspect the votes](MODEL_GUIDE.en.md#a-field-guide-to-the-eight-examples). | G1 moves the door handle out of the way, grips the cup from the side and turns its wrist. |
-| [**G1 plays Four Octaves** · 16 s ♫](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-four-octaves.mp4) | [**Panda closes the door again** · 29 s](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/panda-kitchen.mp4) |
-| [![The two hands start far apart and meet in the middle of a piano keyboard](docs/media/videos/g1-four-octaves.webp)](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/g1-four-octaves.mp4) | [![Panda puts a cup on the coaster and closes a sliding cabinet after it bounces open](docs/media/videos/panda-kitchen.webp)](https://raw.githubusercontent.com/Zhang-zu-hao/EasyEmbodied-Lab/main/docs/media/videos/panda-kitchen.mp4) |
+| [**G1 plays Four Octaves** · 16 s ♫](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-four-octaves.mp4) | [**Panda closes the door again** · 29 s](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/panda-kitchen.mp4) |
+| [![The two hands start far apart and meet in the middle of a piano keyboard](docs/media/videos/g1-four-octaves.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-four-octaves.mp4) | [![Panda puts a cup on the coaster and closes a sliding cabinet after it bounces open](docs/media/videos/panda-kitchen.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/panda-kitchen.mp4) |
 | Follow the lit keys as both hands cover all 49 pitches from E2 to E6. | JEPA triggers a rescan when the tray slips. After the door bounces open, Panda closes it without moving the cup. |
 
-All six clips show simulation. The grip check pauses for two seconds at the decision. The fallen cup sequence is edited for length. For a continuous playlist with chapter markers in English and Chinese, open [`videos.html`](videos.html) in the extracted [project ZIP](https://github.com/Zhang-zu-hao/EasyEmbodied-Lab/archive/refs/heads/main.zip).
+All six clips show simulation. The grip check pauses for two seconds at the decision. The fallen cup sequence is edited for length. For a continuous playlist with chapter markers in English and Chinese, open [`videos.html`](videos.html) in the extracted [project ZIP](https://github.com/NeoZ-Lab/EasyEmbodied-Lab/archive/refs/heads/main.zip).
 
 ## Try it
 
-1. [Download the ZIP](https://github.com/Zhang-zu-hao/EasyEmbodied-Lab/archive/refs/heads/main.zip), extract it, then double-click [`demo/index.html`](demo/index.html) **on your computer**. GitHub shows the file’s source. A recent browser is enough. No installs, account, GPU or API key.
+1. [Download the ZIP](https://github.com/NeoZ-Lab/EasyEmbodied-Lab/archive/refs/heads/main.zip), extract it, then double-click [`demo/index.html`](demo/index.html) **on your computer**. GitHub shows the file’s source. A recent browser is enough. No installs, account, GPU or API key.
 2. In **01 Cup moved**, click **See split** and **Outcome**. Look for the **43°** tilt on A at 4.16 s. B rescans the cup. Drag either view to look around.
 3. Turn **JEPA** on and **Fast-RUA** off on A. Open **04 Wrong vote**. Why does the simpler rule win? Inspect the forward and reverse votes. [Walk through the answer](MODEL_GUIDE.en.md).
 
@@ -40,13 +44,32 @@ Choose **中文** to change languages. The [eight illustrated cases](demo/README
 | I want to… | Start here | What runs locally |
 | --- | --- | --- |
 | **Learn from scratch** | [First Lab](first_lab/README.md) · `python -m first_lab` | Python 3.10+ standard library. Test your rule on 108 decisions and 276 recorded outcomes. |
+| **Compare policies** | [Run a comparison](docs/experiments.md) · `python -B -S -m easyembodied lesson --policy examples/recheck.py` | Use the same 108 decisions. Inspect a loss or change the rule without editing a baseline. |
+| **Play five keys** | [G1 piano](docs/piano-setup.md) · [Write a policy](examples/keys.py) | Run new CPU physics. Hear the difference between asking for a key press and the key moving in time. |
+| **Read measured results** | [Interactive charts](studies/index.html) · [Summary data](studies/summary.json) · [Study guide](docs/phase4.md) | Choose a metric and compare methods on the same task. The 38 tables summarize recorded experiments. No installation is needed. |
+| **Train and compare** | [Policy workbench](docs/phase4.md) · [G1 imitation](docs/pianobc.md) · [Panda intervention value](docs/intervention.md) | Run two policies from the same initial state. Trace a neural request, a physical note or a decision to buy another JEPA prediction. Use locally trained checkpoints. |
+| **Test a model input** | [Live SmolVLA on CPU](docs/vla-live.md) · [LIBERO action horizon](docs/vla-study.md) · [OpenPI checkpoints](docs/pi-study.md) | Change a camera or instruction with fixed noise. Compare proposed commands with the separate closed-loop results. Local files required. |
+| **Investigate a recovery** | [Fast-RUA calibration](docs/rua-calibration.md) · [V-JEPA risk](docs/jepa-study.md) · [Piano PPO](docs/piano-rl.md) | Count extra checks, compare simple controls and inspect physical outcomes. These studies run independently of AMMA. |
+| **Use a pretrained VLA** | [LeRobot + LIBERO](docs/lerobot-libero.md) · `tools/research.sh libero` after setup | Load a real dataset, run SmolVLA and evaluate a new rollout. Inspect both cameras, generated chunks and queued commands. |
 | **Run new physics** | [Panda Lab](panda_lab/README.md) · `python -m panda_lab` after setup | MuJoCo and a small JEPA on CPU. Install two packages and fetch or supply the Panda files once. |
 | **Study VLA recovery** | [`vla_lab/analysis.html`](vla_lab/analysis.html) · [Guide](vla_lab/README.md) | Recompute outcomes for 72 recorded LIBERO episodes under 13 policies and 11 budgets. Inspect both rescues and harm without model downloads. |
 | **Plan a course** | [`learning/index.html`](learning/index.html) · [Study paths](learning/README.md) | Search 100 projects, select a route and save your progress in the browser. |
 | **Run LIBERO locally** | [Research runner](docs/libero.md) · `./lab setup` on Linux | Record a new two-camera episode with a scripted CPU controller. Optional GPU setup for fresh VLA, V-JEPA and Fast-RUA inference. |
 | **Explore the full Studio** | [Studio and SSH guide](docs/studio.md) | Interactive tasks, including quadruped navigation, humanoid manipulation, housework and piano. Requires a separate research archive of about 978 MiB with no public download. |
 
-Only the last entry needs Studio assets. Open the HTML files from your extracted copy.
+Only the last entry needs the full Studio archive. Open local HTML files from your extracted copy. [What we measured](docs/results.md) · [Reusable frameworks](docs/ecosystem.md) · [Data and training](docs/training.md)
+
+## Learn with an AI assistant
+
+Open this checkout in your coding assistant. [AGENTS.md](AGENTS.md) gives it the project rules. The [EasyEmbodied Lab skill](.agents/skills/easyembodied-lab/SKILL.md) includes three guided workflows. In a tool that supports repository skills, use `$easyembodied-lab`. Otherwise ask the assistant to read those two files. No global installation or API key is needed for the lesson.
+
+| Goal | Try asking |
+| --- | --- |
+| Learn | Use `$easyembodied-lab`. Give me an anonymous cup exercise with only the available observations and actions. After I choose, reveal the case and trace the JEPA rule, recorded votes and outcomes. |
+| Change a policy | Copy `examples/recheck.py`, change one threshold and run both files on the same 108 decisions. Which actions changed? Show me any losses and keep the baseline intact. |
+| Reproduce a result | Audit my LIBERO `run.json`. Separate the dataset example, fresh inference and queued commands. Report the actual reset, seed, step limit and outcome. Tell me what the record cannot prove. |
+| Investigate a trained policy | Read my [workbench](docs/phase4.md) trace. Find the first differing request and the first differing physical outcome. Which model or rule owned that action? Report missed deadlines and the exact checkpoint. |
+| Reproduce a GPU study offline | Pick one experiment from the [study index](docs/phase4.md). Verify the saved measurements, explain one counterexample and list what fresh inference would require. |
 
 ## First experiment
 
@@ -93,8 +116,10 @@ python -m panda_lab.explore --seed 19 --forces 0 0.5 1.06 --out trial.html
 | --- | --- | --- |
 | **V4.1 Flash** | Which household goal should recovery preserve? | Recorded choices between two plans. Both orders chose `protect_progress`, also the local default. |
 | **Joint-embedding predictive architecture (JEPA)** | Was the state 120 ms later surprising given the recent observations and command? | Our small state and gripper predictors run in the browser. Panda Lab runs the state predictor in Python. The viewer does not load a full video model. |
-| **Robot-use agent (RUA)** | Does showing prediction error change the proposed skill? What if the menu is reversed? | Recorded [Fast-RUA](https://github.com/roboterax/Fast-RUA) 4B scores for paired menus. Panda uses a cached vote only when the observation matches. |
-| **Controller and geometry** | Who can override a vote? | On Panda a split vote returns control to the JEPA threshold. On G1 the controller can reject a hold using jaw gap and cup offset. |
+| **Robot-use agent (RUA)** | Do both menu orders agree before the arm descends? | First Lab reads stored [Fast-RUA](https://github.com/roboterax/Fast-RUA) scores. A separate [timed experiment](docs/amma.md) can run both orders on a local GPU. |
+| **Controller and geometry** | Who can override a vote? | The original Panda demo uses a JEPA threshold on disagreement. The timed study keeps a local value estimate. G1 can veto a hold using jaw gap and cup offset. |
+| **Learning from execution** | What changes after a missed key or a displaced cup? | [Compare policies](docs/phase4.md). An MLP, GRU or ACT requests five keys. The Panda value predictor estimates the effect of a second look. Both keep native motion control. |
+| **SmolVLA** | Which camera views and language instruction produced this command? | The [native LeRobot experiment](docs/lerobot-libero.md) runs the pretrained checkpoint on CPU. Opening its report replays that run. |
 | **Vision-language-action policy (VLA)** | Does taking over from a policy help by the end of the episode? | A separate π₀.₅-JEPA study replays decisions and recomputes budgets. Run `python vla_lab/check.py` to verify all 143 policy and budget combinations. |
 
 In `shift-1` both orders originally chose the old cup position. Showing the error changed only the reversed vote. The disagreement triggered the rescan rule. In `shift-447` both votes stayed wrong. [Trace the scores, inputs and fallback rules](MODEL_GUIDE.en.md) or [read the architecture](ARCHITECTURE.en.md).
@@ -114,8 +139,14 @@ Open [the recorded monitor](vla_lab/monitor.html) locally. In **Votes split**, s
 | Panda, 24 moved cups | Reuse **17/24**, combined **23/24**, JEPA alone **24/24**, always rescan **24/24** | Include the cheapest baseline. The combined policy did not beat a simple check. |
 | Panda, the same 24 starts with a stable cup | All four succeeded **24/24** | Success alone cannot measure whether a check was worth its cost. |
 | G1, 12 starts × 5 conditions | Geometry and the guarded combination chose identical actions and each succeeded **60/60** | The experiment shows no added benefit over geometry here. |
+| [G1 piano, blocked fourth note](docs/piano-setup.md) | With six blocked ticks, a bounded retry scored **0.9677** note F1. A late retry scored **0.9375**. | Both pass the episode threshold. Listen for the extra late note. |
+| [SmolVLA, four LIBERO tasks](docs/results.md) | Successes on task 0 of Spatial, Object, Goal and LIBERO-10 were **5/5, 4/5, 5/5 and 2/5**. | A small integration check covers four tasks. It cannot estimate performance across whole suites. |
 | LIBERO Spatial, 72 development episodes | Continuing the VLA succeeded **49/72**. Uncapped P3 succeeded **38/72**, rescuing 6 and harming 17. | Count losses as well as rescues. A promising intervention can reduce overall success. |
 | [LIBERO Spatial, 3 separate starts on task 5](docs/libero.md#what-the-monitor-actually-did) | With and without adaptive recovery, **8/9** successes. Three alarms led to six Fast-RUA calls and two inspections. | Inspect the actual votes. The extra work changed no outcomes on these starts. |
+| [Fast-RUA on 120 new starts](docs/rua-calibration.md) | The calibrated drift prompt needed **92** checks. A calibrated JEPA threshold needed **58**. Both succeeded 120 times. | Accuracy can hide the price of repeated measurements. |
+| [V-JEPA 2.1 forecast](docs/jepa-forecast.md) | **3.22 mm** mean error in 480 ms surface displacement vs **2.60 mm** for the pixel baseline. | Keep the inexpensive control in the comparison. |
+| [SmolVLA in LIBERO](docs/vla-study.md) | Executing 5, 10 or 25 commands before replanning gave **8/12** successes each. | Equal rates can hide opposite outcomes on individual starts. |
+| [G1 retry gate](docs/piano-rl.md) | **380/384** passes with PPO vs **279/384** for frozen GRU-17 on a stress test. | The rule using contact and time matched every PPO action across three training seeds. |
 
 The starts are paired and some conditions share a starting state. These are descriptive simulation results. The teaching cases were selected to explain specific decisions. Generalization to unseen tasks and hardware remains open. [Inspect the VLA evidence](vla_lab/README.md) · [See the evaluation protocol](ARCHITECTURE.en.md).
 
@@ -123,10 +154,14 @@ The starts are paired and some conditions share a starting state. These are desc
 
 | Stage | Next experiment | Evidence to collect |
 | --- | --- | --- |
-| **Now · Accessible experiments** | Reproduce a failed grasp, swap a policy, verify new Panda runs and inspect VLA handoffs. | Replayable failures, paired outcomes and runnable checks on CPU. |
+| **Now · Accessible experiments** | Run a lesson, compare Panda and G1 piano policies, or evaluate SmolVLA with LeRobot. | [Per-case checks and limits](docs/results.md), native dataset round trips and missed notes. |
+| **Now · Learning from execution** | Train [piano policies](docs/pianobc.md) and a [grasp intervention predictor](docs/intervention.md). Compare to the original controller. | [Episode reports and paired tests](docs/phase4.md) for actual notes, rescues, harm and cost. |
+| **Now · Inspect individual models** | Run [eight independent studies](docs/phase4.md#read-the-experiments-separately). Compare Fast-RUA, V-JEPA, SmolVLA, OpenPI and PPO with matched controls within each study. | Fresh simulations, frozen model outputs and replay are labeled separately. |
 | **Next · Robust recovery** | Hold out tasks and layouts. Vary the menu order, sensing cost and observation delay. | Gains and losses per start, decision latency and uncertainty across tasks. |
 | **Then · More bodies and tasks** | Make Studio tasks individually installable. Transfer the same recovery rule from arms to Go2 and G1, then test housework and piano. | Collisions, falls, lost subgoals and timing errors, alongside success. |
 | **Longer term · Physical robots** | Start with recorded sensor replay and supervised observation. Plan limited hardware trials after independent safety review. | Sim-to-real discrepancies, intervention latency and verified stop behavior. No hardware support is claimed today. |
+
+**Adaptive Multi-Model Agent (AMMA)** is an optional [scheduling experiment](docs/amma.md). The primary gate requested State-JEPA on 95 of 624 starts and matched 623 local successes. A precomputed Qwen plan saved 63 rescans under limited sensing. A simple empirical table made the same choices. The full platform works without this method.
 
 [Architecture and experiment plan](ARCHITECTURE.en.md) · [Contributing](CONTRIBUTING.md) · [Credits and terms](AUTHORS.md) · [Citation](CITATION.cff)
 

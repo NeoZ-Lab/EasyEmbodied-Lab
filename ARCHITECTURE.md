@@ -1,8 +1,30 @@
 # EasyEmbodied Lab · 架构设计
 
-**作者ZZH** · [English](ARCHITECTURE.en.md) · [项目入门](README.zh-CN.md) · [模型与实测](MODEL_GUIDE.md) · [Studio 指南](docs/studio.zh-CN.md)
+**作者 ZZH** · [English](ARCHITECTURE.en.md) · [项目入门](README.zh-CN.md) · [模型与实测](MODEL_GUIDE.md) · [Studio 指南](docs/studio.zh-CN.md)
 
 EasyEmbodied Lab 在仿真中研究机器人决策。第一、二节说明能运行的代码和依赖，第三、四节提出共享接口设计，第五节区分已有记录与待做的验证实验。最后几节讨论可复现性、扩展任务和仿真的局限。
+
+## 当前实施决策
+
+[开源生态与模块复用](docs/ecosystem.zh-CN.md)优先于下文早期的目录和接口草案。科研入口优先接入 LeRobot 与 LIBERO，离线课程复用 First Lab，物理对照保留原抓杯与钢琴控制器。AMMA 可选。模型加载、标准数据和通用评测优先使用上游框架。
+
+### 目前实际运行的部分
+
+当前行为以[运行指南](docs/experiments.zh-CN.md)和[实测结果与限制](docs/results.zh-CN.md)为准。统一命令是 `python -m easyembodied`。[命令行](easyembodied/__main__.py)加载 JSON 配置，委托现有任务循环运行。选择、记录、报告和第一课都能在标准库环境使用，不要求接入规划器或模型服务。
+
+| 任务绑定 | 控制或模型 | 决策接口 | 范围 |
+|---|---|---|---|
+| [lesson](easyembodied/lesson.py) | 第一课的基线、已存投票、用户 `choose` | 实录抓取中每次决定一次，`grasp.choice` | 不启动新物理或模型推理，旧比值有截断 |
+| [panda](easyembodied/panda.py) | 原生控制、深度规则、状态 JEPA、匹配的投票或[干预价值模型](docs/intervention.zh-CN.md) | 任务事件触发 `cup.check`，关闭、监控、参与控制有相同物理选项 | 下降前选一次技能。现场 RUA 在独立咨询实验中调用 |
+| [piano](easyembodied/piano.py) | 专家、读谱规则、[MLP、GRU、ACT 或 DAgger 策略](docs/pianobc.zh-CN.md) | `key.intent5`，25 Hz，在执行器阻塞前决策 | 右手固定五键，PD 驱动关节，按物理起音评分 |
+| [AMMA 实验](easyembodied/amma) | 可选调用门控和本地 Fast-RUA 子进程 | 第 60 帧提前咨询，第 72 帧确定动作 | [工作台](docs/phase4.zh-CN.md)在 CPU 运行策略，单独展示已存咨询记录 |
+| [独立研究](docs/phase4.zh-CN.md) | Fast-RUA、V-JEPA、SmolVLA、OpenPI 或 PPO 的原生运行入口 | 按实验记录配对观测、动作、物理分支或训练决策 | 独立运行，之后导出只读双语结果，AMMA 可选。 |
+| [libero](easyembodied/smolvla.py) | [预训练 SmolVLA](docs/lerobot-libero.zh-CN.md)、上游处理器和 `eval_policy` | Gymnasium 包装原生环境，20 Hz，从队列取七维相对动作 | 独立 CPU 环境，基准实验没有引入本地技能菜单或接管 |
+| [外部 CartPole](examples/cartpole.py) | 两条基线和外部反馈策略 | `cart.push`，50 Hz，Gymnasium 原生 reset 和 step | 验证用显式传入的可信文件扩展任务 |
+
+[Task 与 Run](easyembodied/config.py)绑定任务名、本体、后端、动作约定、控制频率、兼容方法、设备和经过检查的参数。适配器列出本配置提供的输入字段，本地策略声明兼容动作、所需观测和频率。`begin_episode()` 负责清空策略可选记忆。JSON 不可指定执行文件。LeRobot 保留原生策略接口。新任务允许用 `--adapter` 显式传入自己的 `TASK`。核心分发不判断机器人型号或读取模型权重。
+
+[实验记录](easyembodied/records.py)保存观测、决策、来源、所选动作、结局、可选时序和来源指纹。对照时必须使用相同案例，聚合指标一致不能代替逐轨迹核验。[报告](easyembodied/report.html)查看已完成的实验，[Studio](docs/studio.zh-CN.md)负责实时交互，[索引工具](tools/gallery.py)将本地报告放到同一个入口。采集后使用 [LeRobot 原生写入器](easyembodied/data.py)，另存曲族划分和配对清单。接入其他仿真器可以不改这些实现。
 
 ## 一、用三个入口追踪同一个决定
 
@@ -42,7 +64,7 @@ EasyEmbodied Lab 在仿真中研究机器人决策。第一、二节说明能运
 
 ## 三、拟议架构
 
-下图描述现有工具可共享的一套接口。统一实验编排、只追加的事件日志和硬件适配均为设计提案。上面的代码路径可以独立工作。
+下图是更完整的多模型实验设想。[当前 AMMA 调度](docs/amma.zh-CN.md)覆盖抓杯时的一次决定、按需预测和提前咨询。在线重规划、跨任务执行器调度和真机适配有待验证。下文目录是早期草案。
 
 ```mermaid
 flowchart TD

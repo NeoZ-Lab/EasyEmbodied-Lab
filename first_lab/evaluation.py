@@ -16,6 +16,12 @@ GROUPS = {
 IDS = tuple(key for group in GROUPS.values() for key in group)
 
 
+def start_group(key):
+    """Keep related starts together for any later grouped analysis."""
+    family, index = key.split("-")
+    return f"g1-start-{int(index) // 5}" if family == "g1" else f"panda-start-{index}"
+
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)

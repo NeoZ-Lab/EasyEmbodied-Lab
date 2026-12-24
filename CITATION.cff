@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use EasyEmbodied Lab, please cite the software and the upstream projects relevant to your experiment."
 title: EasyEmbodied Lab
 type: software
-repository-code: "https://github.com/Zhang-zu-hao/EasyEmbodied-Lab"
+repository-code: "https://github.com/NeoZ-Lab/EasyEmbodied-Lab"
 license: MIT
 authors:
   - name: ZZH

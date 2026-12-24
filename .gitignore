@@ -46,6 +46,7 @@ secrets/
 /runs/
 /logs/
 /reports/
+/lab-platform/
 /trial*.html
 /matched.html
 *.mp4
@@ -66,5 +67,7 @@ secrets/
 *.npy
 *.npz
 *.pkl
+*.parquet
+*.jsonl
 # The lab's small numerical predictor is part of the CPU exercise.
 !/panda_lab/data/home.npz

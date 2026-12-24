@@ -210,6 +210,11 @@ function summarize(id,task,info,s,logs,practice){
       s.kitchen?"你控制右手":"动作由你的输入决定";
   }
   if(!p)r.jepa="未启用";
+  if(id==="home"&&policy==="coach"&&["off","monitor"].includes(info.prediction)){
+    r.jepa=info.prediction==="monitor"?"仅观察":"未启用";
+    r.rua="未使用";
+    if(!choice&&!s.question&&s.mode!=="manual")r.action="下降前用腕图判断是否复测";
+  }
   if(s.result&&!r.decision&&r.rua==="预警后查缓存")r.rua="未使用";
   return r;
 }
@@ -247,6 +252,7 @@ export class ModelRoles {
     if(r.decision!=null&&r.decision<s.f)r.action="第 "+r.decision+" 帧决定 · "+r.action;
     r.tip=p?(s.finger?"手指 JEPA":"State-JEPA")+" · "+p.horizon*40+" ms · 预测误差 ÷ 阈值"+(frozen?" · 闭爪后冻结":""):"未启用";
     const prev=this.prev;
+    if(info.prediction==="monitor"&&!p)r.tip="仅监控 · 选择后显示";
     if(prev.tip!==r.tip)this.cells[1].title=r.tip;
     r.tones=[r.flash.startsWith("离线")?"plan":"off",p?.alarm?"alert":r.jepa==="仅观察"?"watch":p?"on":"off",
       r.warn?"alert":["未使用","未触发"].includes(r.rua)?"off":"on"];

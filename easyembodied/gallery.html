@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="ZZH">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>EasyEmbodied Lab · Experiments</title>
+<style>
+:root{--green:#006b54;--ink:#162f31;--dim:#516661;--line:#d5e2dd;--paper:#f5f7f4;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box;min-width:0}
+body,h1,h2,h3,p{margin:0}
+header{border-bottom:1px solid var(--line);background:white}
+main,header>div,footer{width:min(1120px,92%);margin:auto}
+header>div,.links,.line{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+header>div{padding:15px 0}
+.brand{font-weight:750;font-size:20px;letter-spacing:-.04em}
+small,footer{color:var(--dim);font-size:13px}
+#credit{margin-right:auto}
+a,button{font-size:14px;font-weight:600;color:var(--green);text-decoration:none}
+button,a.launch{font:inherit;font-weight:650;font-size:14px;border:1px solid #b6cfc6;background:white;border-radius:9px;padding:8px 14px;cursor:pointer}
+button:hover,a.launch:hover{background:#e3f3ed}
+:focus-visible{outline:3px solid #337ed3;outline-offset:3px}
+main{padding-top:36px}
+h1{font-size:clamp(32px,4vw,46px);line-height:1.16;letter-spacing:-.04em;max-width:26ch}
+#intro{max-width:77ch;color:var(--dim);margin:12px 0 25px}
+h2{font-size:22px;margin:34px 0 14px}
+h3{font-size:20px;line-height:1.25;margin:14px 0 9px}
+:lang(zh) h1{letter-spacing:.01em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,292px),1fr));gap:14px}
+article{padding:20px;border-radius:16px;border:1px solid var(--line);background:white;display:flex;flex-direction:column;overflow-wrap:anywhere}
+article p{color:var(--dim);font-size:14px}
+.line{justify-content:space-between;gap:6px}
+.tag{display:inline-block;padding:4px 8px;color:var(--green);background:#e2f4eb;border-radius:7px;font-size:12px;font-weight:700}
+strong{font-size:21px;letter-spacing:-.025em}
+.links{margin-top:auto;padding-top:16px}
+.links a{font-size:14px;font-weight:650}
+.loss{color:#9b431d;padding:7px 0}
+.loss:hover{text-decoration:underline}
+.code{font:12px/1.6 ui-monospace,Consolas,monospace;margin-top:12px}
+.hero{background:#123f37;color:#fff;border:none}
+.hero small,.hero p{color:#c2dfd5}
+.hero .tag{background:#245d51;color:#e9fbf3}
+.hero a.launch{background:#d5f7a9;color:#163529;border-color:transparent}
+.hero a.launch:hover{background:white}
+.vla{grid-template-columns:repeat(4,minmax(0,1fr))}
+#lessons a{color:var(--ink);padding:18px 20px;border-radius:14px;background:#e6efeb;border:1px solid #d1e5dd}
+#lessons a:hover{background:#d8ebe3}
+#lessons b{display:block;font-size:17px;margin-bottom:6px}
+#lessons span{font-size:14px;font-weight:400;color:#425d57}
+@media(min-width:1000px){#teaching:has(article:nth-child(7):last-child) .hero{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center}
+.hero .line{justify-content:flex-start}.hero .links{grid-column:2;grid-row:1/5;align-self:center;padding:0;margin:0}.hero .code{margin:3px 0 0}.hero h3{margin:2px 0;font-size:25px}}
+.vla article{padding:16px}
+.vla h3{font-size:16px}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:3px;border-radius:10px;overflow:hidden;margin-top:14px}
+img{display:block;width:100%;aspect-ratio:1}
+#tip{margin:12px 0 16px;color:var(--dim);font-size:14px;max-width:83ch}
+[hidden]{display:none!important}
+footer{margin-top:30px;border-top:1px solid var(--line);padding:18px 0 36px}
+@media(max-width:900px){.vla{grid-template-columns:1fr 1fr}}
+@media(max-width:535px){.vla{grid-template-columns:1fr}.brand{font-size:17px}header>div{gap:7px}#credit{font-size:12px}main{padding-top:24px}button{padding:6px 10px}}
+</style>
+<header><div><svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#006b54"/><path d="M6 26h14M12 26v-5l-4-6 8-7 8 6v4M21 21v-3h6v3" stroke="white" fill="none" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="15" r="3" stroke="white" fill="#006b54" stroke-width="1.8"/><circle cx="16" cy="8" r="2.3" fill="#ffca84"/></svg>
+<span class="brand">EasyEmbodied Lab</span><small id="credit">Author ZZH</small><button id="lang" type="button">中文</button></div></header>
+<main><h1 id="headline"></h1><p id="intro"></p>
+<section class="cards" id="teaching" aria-labelledby="headline"></section>
+<section id="classroom" hidden><h2 id="models"></h2><div class="cards" id="lessons"></div></section>
+<section id="native"><h2 id="heading"></h2><p id="tip"></p><div class="cards vla" id="suite"></div></section>
+</main>
+<footer id="note"></footer>
+<noscript>Enable JavaScript to open the experiments. 请启用 JavaScript 查看实验。</noscript>
+<script id="catalog" type="application/json">__INDEX__</script>
+<script>
+"use strict"
+const el = id => document.getElementById(id)
+const cards = JSON.parse(el("catalog").textContent)
+let zh = new URLSearchParams(location.hash.slice(1)).get("lang")==="zh"
+const tr = (a,b) => zh?b:a
+function add(parent,tag,text="",cls=""){
+  const child = document.createElement(tag)
+  child.className=cls
+  child.textContent=text
+  parent.append(child)
+  return child
+}
+function description(c){
+  if(c.task==="lesson") return [tr("Recorded exercise","实录练习"),tr("Would you check the cup again?","要不要再看一眼杯子？"),
+    tr("Make your choice, then compare the two menu orders with the recorded JEPA score.","自己做一次选择，再对照两种菜单顺序的投票和保存的 JEPA 分数。")]
+  if(c.task==="panda"){
+    if(c.levels)return [tr("Panda · Tray forces","Panda · 推力实验"),tr("What would you pay to rescan?","你愿意为复测花多少成本？"),
+      c.starts+tr(" starts × "," 个初态 × ")+c.levels+tr(" forces. Compare two policies, then move the cost slider under Results."," 档推力。对照两种策略，在结果下方拖动复测成本滑杆。")]
+    if(c.detail==="off")return ["Panda · "+tr("JEPA off","关闭 JEPA"),tr("Choose without predictions","不做预测也能选择"),
+      tr("Inspect the last wrist image and the change in visible depth. Both physical choices remain available.","从腕部旧图和深度变化做判断。即便关闭预测，仍能选择沿用或复测。")]
+    if(c.detail==="monitor")return ["Panda · "+tr("Monitor only","仅监控"),tr("Observe a warning without acting","报警后先不干预"),
+      tr("Read the prediction history. The selector never receives these scores.","查看预测偏差的变化。这些分数只记入日志，策略不会收到。")]
+    return ["Panda · "+tr("JEPA enabled","启用 JEPA"),tr("Which signal changed the grasp?","哪条信号改变了抓取？"),
+      tr("Compare the uncensored residual with the historical prompt. Inspect which branch actually succeeded.","对比未截断的预测偏差和旧提示分数，再看同一物理快照下哪条分支成功。")]
+  }
+  if(c.task==="piano")return [tr("G1 · Five keys","G1 · 五键钢琴"),tr("Can you hear the late note?","能听出迟到的音符吗？"),
+    tr("Select audio A or B, then press Play. Sound follows measured key motion. Compare note F1 and timing.","选择 A 或 B 的声音后播放。听实际触键合成的声音，对比音符 F1 和节拍。")]
+  if(c.task==="cartpole")return ["Gymnasium · CartPole",tr("Swap the balancing rule","换一条平衡策略"),
+    tr("Compare policies on the same reset. Check whether the pole fell or the time limit was reached.","同一初态对比不同策略。检查是杆子倒了，还是坚持到时间上限。")]
+  return [c.origin,c.name,c.case]
+}
+function card(c,n){
+  const native=c.task==="libero", primary=!native && n===0
+  const box=add(el(native?"suite":"teaching"),"article","",primary?"hero":"")
+  const line=add(box,"div","","line")
+  if(native){
+    add(line,"span",c.short?tr("Capped test","截短测试"):c.detail,"tag")
+    add(line,"strong",c.ok+"/"+c.n)
+    const pair=add(box,"div","","views")
+    for(const [i,x] of c.preview.entries()){
+      const im=add(pair,"img")
+      im.alt=tr("Initial camera ","初始视角 ")+(i+1)
+      if(x.startsWith("data:image/jpeg;base64,")) im.src=x
+    }
+    add(box,"h3",c.instruction)
+    add(box,"p",c.calls+tr(" generated chunks"," 次新推理"))
+  }else{
+    const [tag,title,copy]=description(c)
+    add(line,"span",tag,"tag")
+    add(line,"small",c.n+tr(" cases"," 例")+" · "+c.methods+tr(" methods"," 种方法"))
+    add(box,"h3",title)
+    add(box,"p",copy)
+  }
+  add(box,"small",native?c.case:c.task==="lesson"?tr("Predict first","先猜测，再揭晓"):c.name+" / "+c.case,"code")
+  const links=add(box,"div","","links")
+  const suffix="&lang="+(zh?"zh":"en")
+  add(links,"a",native && c.loss?tr("See a pass","看成功"):tr("Open report →","打开报告 →"),"launch").href=c.href+suffix
+  if(c.loss) add(links,"a",tr("See a failure","看失败"),"loss").href=c.loss+suffix
+}
+function classroom(){
+  if(el("classroom").hidden)return
+  el("models").textContent=tr("Explore the earlier model experiments","动手拆解已有的模型实验")
+  el("lessons").replaceChildren()
+  for(const [page,title,copy] of [
+    ["choice",tr("Toggle JEPA and Fast-RUA","开关 JEPA 和 Fast-RUA"),
+      tr("Eight cases. The browser recomputes 34 predictions per case. Compare recorded votes and watch both measured motions.",
+         "八个案例，每例在浏览器复算 34 帧预测。比较实录投票，并排看看两条真实仿真轨迹。")],
+    ["tray",tr("Tune a threshold and watch the gripper","调阈值，观察夹爪"),
+      tr("Nine tray forces from one reset. Slide the threshold to select a recorded continuation. No RUA vote matched this start.",
+         "同一初态、九档推力。拖动阈值切换实测分支，这个初态没有匹配的 RUA 投票。")],
+    ["monitor",tr("Follow a handover in LIBERO","跟踪一次 LIBERO 接管"),
+      tr("Trace visual errors, votes and handback across nine recorded pairs. This is a separate task 5 experiment.",
+         "从视觉误差追踪到投票和交还控制。来自独立的 5 号任务实验，共九对实录。")]
+  ]) {
+    const link=add(el("lessons"),"a")
+    link.href="./classroom/"+page+".html?lang="+(zh?"zh":"en")
+    link.target="_blank"
+    link.rel="noopener"
+    add(link,"b",title+" ↗")
+    add(link,"span",copy)
+  }
+}
+function draw(){
+  document.documentElement.lang=zh?"zh-CN":"en"
+  document.title=tr("Experiments","实验室")+" · EasyEmbodied Lab"
+  el("credit").textContent=tr("Author ZZH","作者 ZZH")
+  el("lang").textContent=tr("中文","English")
+  el("headline").textContent=tr("Follow a robot’s decision","追踪机器人的一次选择")
+  el("intro").textContent=tr("Explore completed experiments. Choose an action or compare policies at the same starting point. Switch to Research to see the inputs and the exact command.","这些实验已经跑完。你可以自己选动作，或在同一起点比较策略。切到「研究」查看观测、模型输出和实际下发的指令。")
+  el("heading").textContent=tr("SmolVLA in LIBERO","SmolVLA 在 LIBERO 中的表现")
+  el("tip").textContent=tr("Images show the first reset. The fraction counts successful episodes in this run. A new chunk supplies several commands. Open a report to step through both cameras and check when the model ran.","图片为首个初态的两个视角，分数表示本次成功数 / 回合数。一次推理可提供多条动作。在报告中逐帧查看相机和模型运行时刻。")
+  el("note").textContent=tr("Simulation only. This index opens local files. It starts no simulation and calls no API.","仅限仿真。本页只打开本地文件，不启动仿真器、不调用 API。")
+  el("teaching").replaceChildren()
+  el("suite").replaceChildren()
+  cards.forEach(card)
+  classroom()
+  el("native").hidden=!el("suite").childElementCount
+}
+el("lang").onclick=()=>{
+  zh=!zh
+  try { history.replaceState(null,"","#lang="+(zh?"zh":"en")) } catch {}
+  draw()
+}
+draw()
+</script>
+</html>

@@ -1,0 +1,3908 @@
+{
+  "author": "ZZH",
+  "sources": {},
+  "groups": {
+    "vla_inputs": {
+      "title": [
+        "SmolVLA · one frame, different inputs",
+        "SmolVLA · 同一帧改变输入"
+      ],
+      "cards": [
+        {
+          "title": [
+            "How far do commands move?",
+            "动作指令改变了多少？"
+          ],
+          "note": [
+            "8 starts, 24 frames, four tasks. Mean absolute change across seven command components.",
+            "4 个任务的 8 个初态，共 24 帧。比较七维动作指令的平均绝对差。"
+          ],
+          "columns": [
+            [
+              "Input change",
+              "输入变化"
+            ],
+            [
+              "First",
+              "首步"
+            ],
+            [
+              "10th only",
+              "仅第 10 步"
+            ],
+            [
+              "First 10",
+              "前 10 步"
+            ],
+            [
+              "All 50",
+              "全 50 步"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "Exact replay",
+                "同输入重放"
+              ],
+              "0.0000",
+              "0.0000",
+              "0.0000",
+              "0.0000"
+            ],
+            [
+              [
+                "Empty text",
+                "清空指令"
+              ],
+              "0.0826",
+              "0.0858",
+              "0.0800",
+              "0.0945"
+            ],
+            [
+              [
+                "New prompt",
+                "轮换指令"
+              ],
+              "0.0777",
+              "0.0906",
+              "0.0872",
+              "0.1140"
+            ],
+            [
+              [
+                "Black front",
+                "前视置黑"
+              ],
+              "0.0496",
+              "0.0914",
+              "0.0716",
+              "0.0745"
+            ],
+            [
+              [
+                "Black wrist",
+                "腕视置黑"
+              ],
+              "0.2035",
+              "0.1883",
+              "0.2038",
+              "0.1980"
+            ],
+            [
+              [
+                "Both black",
+                "双视置黑"
+              ],
+              "0.1404",
+              "0.2099",
+              "0.1860",
+              "0.2310"
+            ],
+            [
+              [
+                "Resample only ×3",
+                "仅换噪声 ×3"
+              ],
+              "0.0199",
+              "0.0118",
+              "0.0143",
+              "0.0119"
+            ]
+          ],
+          "caption": [
+            "The policy proposes 50 actions. Its default queue keeps ten. Alternate commands stay offline.",
+            "策略预测 50 步，默认队列保留前 10 步。消融动作只离线比较，未送入仿真。"
+          ]
+        },
+        {
+          "title": [
+            "When does the gripper switch sides of zero?",
+            "夹爪指令何时跨过零点？"
+          ],
+          "note": [
+            "Share of commands that switch between positive and nonpositive gripper values.",
+            "第七维指令在正值与非正值之间切换的比例。"
+          ],
+          "columns": [
+            [
+              "Input change",
+              "输入变化"
+            ],
+            [
+              "First",
+              "首步"
+            ],
+            [
+              "10th only",
+              "仅第 10 步"
+            ],
+            [
+              "First 10",
+              "前 10 步"
+            ],
+            [
+              "All 50",
+              "全 50 步"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "Exact replay",
+                "同输入重放"
+              ],
+              "0.00%",
+              "0.00%",
+              "0.00%",
+              "0.00%"
+            ],
+            [
+              [
+                "Empty text",
+                "清空指令"
+              ],
+              "4.17%",
+              "8.33%",
+              "3.75%",
+              "4.33%"
+            ],
+            [
+              [
+                "New prompt",
+                "轮换指令"
+              ],
+              "4.17%",
+              "4.17%",
+              "5.00%",
+              "5.92%"
+            ],
+            [
+              [
+                "Black front",
+                "前视置黑"
+              ],
+              "0.00%",
+              "12.50%",
+              "7.08%",
+              "4.83%"
+            ],
+            [
+              [
+                "Black wrist",
+                "腕视置黑"
+              ],
+              "37.50%",
+              "33.33%",
+              "37.08%",
+              "26.00%"
+            ],
+            [
+              [
+                "Both black",
+                "双视置黑"
+              ],
+              "12.50%",
+              "33.33%",
+              "28.33%",
+              "29.83%"
+            ],
+            [
+              [
+                "Resample only ×3",
+                "仅换噪声 ×3"
+              ],
+              "0.00%",
+              "0.00%",
+              "0.00%",
+              "0.22%"
+            ]
+          ],
+          "caption": [
+            "Three resamples share each frame. Frames are averaged within a start. No success rate is inferred.",
+            "同一帧的三次噪声重采样先取平均，再按初态内各帧、各初态取平均。不能据此判断成功率。"
+          ]
+        }
+      ]
+    },
+    "vla": {
+      "title": [
+        "SmolVLA",
+        "SmolVLA"
+      ],
+      "cards": [
+        {
+          "title": [
+            "How often should the robot look again?",
+            "机器人隔几步再看一次？"
+          ],
+          "note": [
+            "SmolVLA ran on CUDA for 12 LIBERO starts. Each inference proposed 50 commands. The controller used the first k before replanning at the next observation.",
+            "SmolVLA 在 GPU 上完成了 12 个 LIBERO 初态的配对实验。每次推理给出 50 条命令，控制器执行前 k 条后根据新观测重新规划。"
+          ],
+          "columns": [
+            "k",
+            [
+              "Plan Hz",
+              "重规划 Hz"
+            ],
+            [
+              "Success",
+              "成功"
+            ],
+            [
+              "Inferences",
+              "推理"
+            ],
+            [
+              "Steps",
+              "控制步"
+            ],
+            [
+              "ms/plan",
+              "毫秒/次推理"
+            ],
+            [
+              "ms/step",
+              "毫秒/步"
+            ]
+          ],
+          "rows": [
+            [
+              5,
+              "4",
+              "8/12",
+              539,
+              2681,
+              434.56,
+              84.52
+            ],
+            [
+              10,
+              "2",
+              "8/12",
+              268,
+              2640,
+              423.18,
+              41.3
+            ],
+            [
+              25,
+              "0.8",
+              "8/12",
+              113,
+              2673,
+              348.77,
+              17.91
+            ]
+          ],
+          "caption": [
+            "At 20 Hz, nominal planning frequency is 20/k. Times show the median for fresh plans and the synchronized select_action mean across all commands, including queue reads. The simulator waits for the shared GPU.",
+            "仿真时钟为 20 Hz，名义重规划频率为 20/k。单次推理耗时取中位数。每步耗时按同步计时的 select_action 总耗时除以控制步数，含队列取值。仿真会等待共享 GPU。"
+          ]
+        },
+        {
+          "title": [
+            "Where did the robot succeed?",
+            "哪些任务做到了？"
+          ],
+          "note": [
+            "Task 0 from each suite, with fixed initial states 0, 1 and 2. Every condition used the full native deadline.",
+            "每个套件取第 0 个任务，使用固定初态 0、1、2。三种条件都使用原生步数上限。"
+          ],
+          "columns": [
+            [
+              "Suite",
+              "套件"
+            ],
+            [
+              "Limit",
+              "上限"
+            ],
+            "k = 5",
+            "k = 10",
+            "k = 25"
+          ],
+          "rows": [
+            [
+              "Spatial",
+              280,
+              "2/3",
+              "2/3",
+              "2/3"
+            ],
+            [
+              "Object",
+              280,
+              "2/3",
+              "2/3",
+              "3/3"
+            ],
+            [
+              "Goal",
+              300,
+              "3/3",
+              "3/3",
+              "2/3"
+            ],
+            [
+              "10",
+              520,
+              "1/3",
+              "1/3",
+              "1/3"
+            ]
+          ],
+          "caption": [
+            "The four tasks are a small fixed sample. The results do not estimate success across LIBERO.",
+            "这里只选了四个固定任务，无法据此估计整个 LIBERO 的成功率。"
+          ]
+        }
+      ]
+    },
+    "pi": {
+      "title": [
+        "OpenPI · LIBERO",
+        "OpenPI · LIBERO"
+      ],
+      "cards": [
+        {
+          "title": [
+            "Which checkpoint placed the bowl?",
+            "哪个检查点把碗放到了盘子上？"
+          ],
+          "note": [
+            "24 native LIBERO rollouts. Six public starts each run clear and masked with both policies. All matched starts share both camera images, state, prompt and action sampling keys.",
+            "在 LIBERO 中重新闭环运行 24 回合。6 个公开起点分别测试无遮挡和前视遮挡。两模型的起始双路图像、状态、指令与采样键一致。"
+          ],
+          "columns": [
+            [
+              "Group",
+              "分组"
+            ],
+            "π₀.₅",
+            "π₀.₅-JEPA",
+            [
+              "JEPA only",
+              "仅 JEPA 成功"
+            ],
+            [
+              "Base only",
+              "仅基线成功"
+            ],
+            [
+              "Both",
+              "均成功"
+            ],
+            [
+              "Neither",
+              "均失败"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "All",
+                "合计"
+              ],
+              "10/12",
+              "12/12",
+              2,
+              0,
+              10,
+              0
+            ],
+            [
+              [
+                "Clear",
+                "无遮挡"
+              ],
+              "5/6",
+              "6/6",
+              1,
+              0,
+              5,
+              0
+            ],
+            [
+              [
+                "Masked",
+                "前视遮挡"
+              ],
+              "5/6",
+              "6/6",
+              1,
+              0,
+              5,
+              0
+            ],
+            [
+              [
+                "Drawer",
+                "抽屉取碗"
+              ],
+              "5/6",
+              "6/6",
+              1,
+              0,
+              5,
+              0
+            ],
+            [
+              [
+                "Ramekin",
+                "小盅上取碗"
+              ],
+              "5/6",
+              "6/6",
+              1,
+              0,
+              5,
+              0
+            ]
+          ],
+          "caption": [
+            "Rows overlap. These two step-29999 releases have different training settings, including batch size. This small comparison cannot isolate the effect of JEPA.",
+            "各分组有重叠。两份第 29999 步检查点的训练设置还涉及批量大小等差异。样本很少，无法把差异单独归因于 JEPA。"
+          ]
+        },
+        {
+          "title": [
+            "How did the same policy respond to a blocked view?",
+            "同一模型怎样应对前视遮挡？"
+          ],
+          "note": [
+            "The front image is masked at steps 20–39. At step 20, replay confirms identical history, wrist image, state and sampling key. Compare the next five queued commands within each policy.",
+            "第 20–39 步遮住前视画面中央。重放确认第 20 步前历史相同，此时腕图、状态和采样键也相同。表中比较同一模型接下来排入队列的五步指令。"
+          ],
+          "columns": [
+            [
+              "Policy",
+              "模型"
+            ],
+            [
+              "Changed",
+              "指令变化"
+            ],
+            [
+              "XYZ RMS",
+              "XYZ 均方根差"
+            ],
+            [
+              "Visual Δ",
+              "视觉差"
+            ],
+            [
+              "Query Δ",
+              "查询差"
+            ],
+            [
+              "Gained",
+              "新增成功"
+            ],
+            [
+              "Lost",
+              "新增失败"
+            ]
+          ],
+          "rows": [
+            [
+              "π₀.₅",
+              "6/6",
+              "0.1141",
+              "0.02641",
+              "—",
+              1,
+              1
+            ],
+            [
+              "π₀.₅-JEPA",
+              "6/6",
+              "0.0666",
+              "0.02349",
+              "0.00009",
+              0,
+              0
+            ]
+          ],
+          "caption": [
+            "Medians over six starts. XYZ is in normalized command units. Visual and query columns show cosine distances for pooled features. Only the auxiliary release has query tokens. Gains and losses compare final outcomes with the clear view.",
+            "差值取 6 个起点的中位数。XYZ 使用归一化指令单位。视觉差与查询差为池化表征的余弦距离，仅辅助版有查询。新增成功和失败均与无遮挡结局配对。"
+          ]
+        },
+        {
+          "title": [
+            "How much inference ran?",
+            "实际调用了多少次模型？"
+          ],
+          "note": [
+            "One A800, one checkpoint at a time. The controller replans after five commands out of ten. Time includes probe return and transport. Each first call is excluded from p50 and p95.",
+            "单张 A800 依次加载两个检查点。每次生成十步指令，执行前五步后重规划。延迟包含探针返回与通信，分位数排除每个模型的首次调用。"
+          ],
+          "columns": [
+            [
+              "Policy",
+              "模型"
+            ],
+            [
+              "Calls",
+              "调用"
+            ],
+            [
+              "Steps",
+              "物理步"
+            ],
+            "p50 ms",
+            "p95 ms",
+            [
+              "Peak MiB",
+              "峰值 MiB"
+            ],
+            [
+              "Clipped",
+              "截断分量"
+            ]
+          ],
+          "rows": [
+            [
+              "π₀.₅",
+              311,
+              1532,
+              "198.6",
+              "203.4",
+              6591,
+              "2214/21770"
+            ],
+            [
+              "π₀.₅-JEPA",
+              267,
+              1317,
+              "221.9",
+              "312.3",
+              6605,
+              "1759/18690"
+            ]
+          ],
+          "caption": [
+            "Peak is JAX allocator use. Clipping counts all proposed components. CPU replay verified 2,873 frames from stored commands. Simulation imposed no real-time deadline.",
+            "峰值为 JAX 分配器用量。截断统计包括提议的全部动作分量。CPU 按已执行指令重放并核对 2,873 帧。仿真未规定实时截止时间。"
+          ]
+        }
+      ]
+    },
+    "jepa": {
+      "title": [
+        "V-JEPA",
+        "V-JEPA"
+      ],
+      "cards": [
+        {
+          "title": [
+            "Can four frames predict a missed task?",
+            "四帧画面能预判任务失败吗？"
+          ],
+          "note": [
+            "48 held-out Panda layouts, 384 paired trials. Predict failure if the robot keeps the old cup measurement. Rescan at scores of 0.5 or more.",
+            "Panda 仿真留出 48 个新布局，共 384 个配对场景。模型提前 480 毫秒预测沿用旧杯位是否会导致任务失败，分数达到 0.5 就复测。"
+          ],
+          "columns": [
+            [
+              "Method",
+              "方法"
+            ],
+            "Brier ↓",
+            [
+              "Task success",
+              "任务成功"
+            ],
+            [
+              "Rescans",
+              "复测"
+            ],
+            [
+              "Rescued",
+              "挽回"
+            ],
+            [
+              "Harmed",
+              "退步"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "V-JEPA · early",
+                "V-JEPA · 提前预测"
+              ],
+              "0.0712",
+              "362/384",
+              184,
+              169,
+              0
+            ],
+            [
+              [
+                "RGB pixels",
+                "RGB 像素"
+              ],
+              "0.0664",
+              "374/384",
+              196,
+              181,
+              0
+            ],
+            [
+              [
+                "RGB change",
+                "RGB 变化幅度"
+              ],
+              "0.0809",
+              "360/384",
+              177,
+              167,
+              0
+            ],
+            [
+              [
+                "Depth displacement",
+                "深度位移"
+              ],
+              "0.2388",
+              "287/384",
+              139,
+              94,
+              0
+            ],
+            [
+              [
+                "Training failure rate",
+                "训练集失败率"
+              ],
+              "0.2578",
+              "193/384",
+              0,
+              0,
+              0
+            ],
+            [
+              [
+                "Always reuse",
+                "始终沿用"
+              ],
+              "—",
+              "193/384",
+              0,
+              0,
+              0
+            ],
+            [
+              [
+                "Always rescan",
+                "始终复测"
+              ],
+              "—",
+              "384/384",
+              384,
+              191,
+              0
+            ]
+          ],
+          "caption": [
+            "Lower Brier means lower squared prediction error. V-JEPA minus pixels +0.0048 [-0.0042, +0.0147], with a 95% interval resampling layouts. Success uses the measured branch.",
+            "Brier 是预测均方误差，越低越好。V-JEPA 减像素为 +0.0048 [-0.0042, +0.0147]，括号内为按布局重采样的 95% 区间。成功数来自实测分支。"
+          ]
+        },
+        {
+          "title": [
+            "How much does timing matter?",
+            "输入时序影响多大？"
+          ],
+          "note": [
+            "The early window ends 480 ms before the decision. Reverse it with the same probe, or refit using the last frame alone or a later window.",
+            "提前预测只用第 51、54、57、60 帧。倒序输入沿用同一探针。末帧重复和看到第 72 帧的两组分别重训探针。"
+          ],
+          "columns": [
+            [
+              "View",
+              "画面"
+            ],
+            "Brier ↓",
+            [
+              "Correct forecasts",
+              "预测正确"
+            ],
+            [
+              "Actions changed vs early",
+              "相比提前预测改动动作"
+            ],
+            [
+              "Task success",
+              "任务成功"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "V-JEPA · early",
+                "V-JEPA · 提前预测"
+              ],
+              "0.0712",
+              "347/384",
+              0,
+              "362/384"
+            ],
+            [
+              [
+                "V-JEPA · last × 4",
+                "V-JEPA · 末帧重复四次"
+              ],
+              "0.1689",
+              "305/384",
+              54,
+              "327/384"
+            ],
+            [
+              [
+                "V-JEPA · reversed",
+                "V-JEPA · 倒序输入"
+              ],
+              "0.2334",
+              "259/384",
+              144,
+              "327/384"
+            ],
+            [
+              [
+                "V-JEPA · until fork",
+                "V-JEPA · 看到分叉时刻"
+              ],
+              "0.0458",
+              "370/384",
+              29,
+              "380/384"
+            ]
+          ],
+          "caption": [
+            "Frozen ViT-g/384 on NVIDIA A800 80GB PCIe. Warm single-clip p95 127.3 ms over 20 calls. Offline comparison without enforcing a robot deadline.",
+            "冻结 ViT-g/384，在 NVIDIA A800 80GB PCIe 上预热后单片段测 20 次，p95 为 127.3 毫秒。离线评估未执行实时截止限制。"
+          ]
+        },
+        {
+          "title": [
+            "Which tray forces were difficult?",
+            "哪些推力下更容易失败？"
+          ],
+          "note": [
+            "Each row reuses the same test layouts. Task success includes placing the cup and closing the door. Only 0 and 1.06 N appeared in training.",
+            "每行使用同一批留出布局。成功要求完成放杯、关门等整段任务。表内仅 0 和 1.06 牛在训练中出现。"
+          ],
+          "columns": [
+            [
+              "Force (N)",
+              "推力（牛）"
+            ],
+            [
+              "Cases",
+              "场景"
+            ],
+            [
+              "Reuse wins",
+              "沿用成功"
+            ],
+            [
+              "Rescan wins",
+              "复测成功"
+            ],
+            [
+              "Pixel wins",
+              "像素成功"
+            ],
+            [
+              "V-JEPA wins",
+              "V-JEPA 成功"
+            ],
+            [
+              "V-JEPA rescans",
+              "V-JEPA 复测"
+            ]
+          ],
+          "rows": [
+            [
+              "0.0",
+              48,
+              48,
+              48,
+              48,
+              48,
+              0
+            ],
+            [
+              "0.58",
+              48,
+              48,
+              48,
+              48,
+              48,
+              0
+            ],
+            [
+              "0.665",
+              48,
+              34,
+              48,
+              48,
+              45,
+              22
+            ],
+            [
+              "0.69",
+              48,
+              15,
+              48,
+              48,
+              48,
+              34
+            ],
+            [
+              "0.72",
+              48,
+              14,
+              48,
+              48,
+              48,
+              37
+            ],
+            [
+              "0.78",
+              48,
+              0,
+              48,
+              48,
+              36,
+              36
+            ],
+            [
+              "0.94",
+              48,
+              0,
+              48,
+              38,
+              41,
+              41
+            ],
+            [
+              "1.06",
+              48,
+              34,
+              48,
+              48,
+              48,
+              14
+            ]
+          ],
+          "caption": [
+            "Across 288 trials at six unseen forces, V-JEPA minus pixels in Brier was +0.0079 [-0.0030, +0.0198]. One simulated workcell.",
+            "六种新推力共 288 例，V-JEPA 减像素的 Brier 差为 +0.0079 [-0.0030, +0.0198]。仅覆盖一个仿真工位。"
+          ]
+        }
+      ]
+    },
+    "forecast": {
+      "title": [
+        "V-JEPA · Forecast",
+        "V-JEPA · 位移预测"
+      ],
+      "cards": [
+        {
+          "title": [
+            "Where will the visible cup surface move in 480 ms?",
+            "480 毫秒后，观测到的杯面会移动多少？"
+          ],
+          "note": [
+            "40 new Panda layouts × 8 tray forces. Predict the change in the measured XY centroid between ticks 60 and 72. Only ticks 51, 54, 57 and 60 are available at prediction. Lower error is better.",
+            "40 个全新 Panda 布局，每个测试 8 档托盘推力。只用第 51、54、57、60 帧预测第 60 到 72 帧的可见杯面中心 XY 变化。误差越小越好。"
+          ],
+          "columns": [
+            [
+              "Method",
+              "方法"
+            ],
+            [
+              "Mean mm",
+              "平均误差 mm"
+            ],
+            [
+              "95% CI",
+              "95% 区间"
+            ],
+            [
+              "Median",
+              "中位数"
+            ],
+            "p95"
+          ],
+          "rows": [
+            [
+              [
+                "V-JEPA · four frames",
+                "V-JEPA · 四帧"
+              ],
+              "3.22",
+              "[3.02, 3.43]",
+              "3.12",
+              "6.34"
+            ],
+            [
+              [
+                "RGB pixels",
+                "RGB 像素"
+              ],
+              "2.60",
+              "[2.43, 2.80]",
+              "2.52",
+              "4.99"
+            ],
+            [
+              [
+                "V-JEPA · last ×4",
+                "V-JEPA · 末帧 ×4"
+              ],
+              "3.10",
+              "[2.90, 3.32]",
+              "2.89",
+              "6.49"
+            ],
+            [
+              [
+                "V-JEPA · reverse",
+                "V-JEPA · 倒序"
+              ],
+              "8.09",
+              "[7.63, 8.56]",
+              "7.39",
+              "17.85"
+            ],
+            [
+              [
+                "RGB tracker · learned",
+                "颜色跟踪 · 学习"
+              ],
+              "3.19",
+              "[2.99, 3.42]",
+              "3.09",
+              "6.78"
+            ],
+            [
+              [
+                "RGB tracker · constant speed",
+                "颜色跟踪 · 恒速"
+              ],
+              "6.91",
+              "[6.52, 7.48]",
+              "6.72",
+              "16.68"
+            ],
+            [
+              [
+                "No motion",
+                "零位移"
+              ],
+              "5.97",
+              "[5.70, 6.25]",
+              "4.43",
+              "14.19"
+            ],
+            [
+              [
+                "Training mean",
+                "训练均值"
+              ],
+              "6.19",
+              "[5.79, 6.59]",
+              "5.40",
+              "14.63"
+            ],
+            [
+              [
+                "Depth · learned",
+                "深度 · 学习"
+              ],
+              "3.74",
+              "[3.41, 4.11]",
+              "3.06",
+              "9.72"
+            ],
+            [
+              [
+                "Depth · constant speed",
+                "深度 · 恒速"
+              ],
+              "8.34",
+              "[7.69, 9.03]",
+              "7.67",
+              "18.34"
+            ]
+          ],
+          "caption": [
+            "V-JEPA minus pixels was +0.62 mm, paired 95% interval [0.45, 0.79]. Resample layouts. The last two methods use an additional segmented depth view. No grasp or policy benefit was tested.",
+            "V-JEPA 减去像素基线的平均误差为 +0.62 毫米，按布局配对重采样的 95% 区间为 [0.45, 0.79]。末两行使用额外的分割深度视角。实验未评估抓取或策略收益。"
+          ]
+        },
+        {
+          "title": [
+            "At which forces did forecasts miss?",
+            "哪些推力下预测偏差大？"
+          ],
+          "note": [
+            "Each row averages 40 layouts. Only 0 and 1.06 N were included in the training grid. The zero forecast's error equals the measured displacement length.",
+            "每行对 40 个布局取平均。表内仅 0 和 1.06 牛在训练中出现。零位移预测的误差等于实际测得的位移长度。"
+          ],
+          "columns": [
+            [
+              "Force N",
+              "推力 N"
+            ],
+            [
+              "Motion mm",
+              "位移 mm"
+            ],
+            "V-JEPA",
+            [
+              "Pixels",
+              "像素"
+            ],
+            [
+              "RGB speed",
+              "颜色恒速"
+            ],
+            [
+              "Depth speed",
+              "深度恒速"
+            ]
+          ],
+          "rows": [
+            [
+              "0.0",
+              "0.06",
+              "0.88",
+              "1.65",
+              "0.08",
+              "0.14"
+            ],
+            [
+              "0.58",
+              "3.27",
+              "2.47",
+              "2.96",
+              "4.29",
+              "5.66"
+            ],
+            [
+              "0.665",
+              "4.89",
+              "3.61",
+              "2.22",
+              "5.94",
+              "8.09"
+            ],
+            [
+              "0.69",
+              "4.88",
+              "3.50",
+              "2.53",
+              "6.45",
+              "8.86"
+            ],
+            [
+              "0.72",
+              "6.10",
+              "3.51",
+              "2.85",
+              "6.59",
+              "9.36"
+            ],
+            [
+              "0.78",
+              "7.48",
+              "3.65",
+              "3.04",
+              "7.12",
+              "10.07"
+            ],
+            [
+              "0.94",
+              "10.60",
+              "4.51",
+              "3.21",
+              "10.03",
+              "10.34"
+            ],
+            [
+              "1.06",
+              "10.51",
+              "3.61",
+              "2.36",
+              "14.80",
+              "14.24"
+            ]
+          ],
+          "caption": [
+            "All values are mean Euclidean errors in mm. The RGB tracker uses the known cup liner colour. Constant-speed extrapolation extends the motion from tick 51 to 60.",
+            "误差为二维欧氏距离的平均值，单位为毫米。RGB 跟踪器利用杯底的已知颜色。恒速法外推第 51 到 60 帧的运动。"
+          ]
+        }
+      ]
+    },
+    "rua_lab": {
+      "title": [
+        "Fast-RUA · Inputs",
+        "Fast-RUA 输入消融"
+      ],
+      "cards": [
+        {
+          "title": [
+            "Does the order of the choices matter?",
+            "调换选项顺序，模型还选同一个动作吗？"
+          ],
+          "note": [
+            "12 new layouts × 3 forces. All prompts use the same two old wrist views and target per snapshot. The surface prompt omits JEPA.",
+            "12 个新布局，各 3 档推力。同一快照的四组提示共用两张旧腕图和旧目标。表面位移组隐藏 JEPA。"
+          ],
+          "columns": [
+            [
+              "Input",
+              "模型输入"
+            ],
+            [
+              "Distinct inputs",
+              "不同输入"
+            ],
+            [
+              "Rescan · second",
+              "复测在后时选它"
+            ],
+            [
+              "Rescan · first",
+              "复测在前时选它"
+            ],
+            [
+              "Agree",
+              "同票"
+            ],
+            [
+              "Any tie",
+              "含平票"
+            ],
+            [
+              "Fallback",
+              "回退"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "No forecast",
+                "隐藏预测"
+              ],
+              12,
+              0,
+              0,
+              "36/36",
+              0,
+              0
+            ],
+            [
+              [
+                "Peak capped at 6",
+                "峰值截到 6"
+              ],
+              24,
+              0,
+              27,
+              "9/36",
+              5,
+              27
+            ],
+            [
+              [
+                "Full peak",
+                "完整峰值"
+              ],
+              36,
+              0,
+              24,
+              "12/36",
+              6,
+              24
+            ],
+            [
+              [
+                "Surface drift",
+                "近期表面位移"
+              ],
+              36,
+              0,
+              22,
+              "14/36",
+              2,
+              22
+            ]
+          ],
+          "caption": [
+            "Counts use all 36 snapshots. A tied ballot takes the first option in the raw count. Any tie or split triggers fallback to reuse.",
+            "票数按全部 36 个快照统计。原始计数中，单轮打平先取首项。任意一轮打平或两轮分歧都回退到沿用。"
+          ]
+        },
+        {
+          "title": [
+            "Did asking for a rescan change the outcome?",
+            "复测改变了结局吗？"
+          ],
+          "note": [
+            "Fresh GPU votes scored offline on 72 MuJoCo continuations from 36 paired starts. Rescues and losses are relative to reusing the old estimate at tick 72.",
+            "新跑的 GPU 投票离线匹配 36 个快照的 72 条 MuJoCo 分支。挽回与误伤均以第 72 帧沿用旧杯位为参照。"
+          ],
+          "columns": [
+            [
+              "Method",
+              "方法"
+            ],
+            [
+              "Success",
+              "成功"
+            ],
+            [
+              "Rescan now",
+              "立即复测"
+            ],
+            [
+              "Later checks",
+              "后续复测"
+            ],
+            [
+              "Rescued",
+              "挽回"
+            ],
+            [
+              "Lost",
+              "误伤"
+            ],
+            [
+              "Rescans on successes",
+              "本可成功仍复测"
+            ],
+            "U"
+          ],
+          "rows": [
+            [
+              [
+                "No forecast",
+                "隐藏预测"
+              ],
+              "24/36",
+              0,
+              7,
+              0,
+              0,
+              0,
+              "0.5299"
+            ],
+            [
+              [
+                "Peak capped at 6",
+                "峰值截到 6"
+              ],
+              "24/36",
+              0,
+              7,
+              0,
+              0,
+              0,
+              "0.5299"
+            ],
+            [
+              [
+                "Full peak",
+                "完整峰值"
+              ],
+              "24/36",
+              0,
+              7,
+              0,
+              0,
+              0,
+              "0.5299"
+            ],
+            [
+              [
+                "Surface drift",
+                "近期表面位移"
+              ],
+              "24/36",
+              0,
+              7,
+              0,
+              0,
+              0,
+              "0.5299"
+            ],
+            [
+              [
+                "Reuse now",
+                "此刻沿用"
+              ],
+              "24/36",
+              0,
+              7,
+              0,
+              0,
+              0,
+              "0.5299"
+            ],
+            [
+              [
+                "Rescan now",
+                "此刻复测"
+              ],
+              "36/36",
+              36,
+              0,
+              12,
+              0,
+              24,
+              "0.9019"
+            ],
+            [
+              [
+                "Drift > 8 mm",
+                "位移 > 8 mm"
+              ],
+              "36/36",
+              24,
+              0,
+              12,
+              0,
+              12,
+              "0.9102"
+            ],
+            [
+              "JEPA > 1×",
+              "36/36",
+              24,
+              0,
+              12,
+              0,
+              12,
+              "0.9102"
+            ]
+          ],
+          "caption": [
+            "Full peak minus no forecast, paired success difference +0.0 pp. Layout bootstrap 95% interval [0.0, 0.0] pp. U excludes GPU wait.",
+            "完整峰值与隐藏预测的配对成功率差为 +0.0 个百分点。按布局重采样的 95% 区间为 [0.0, 0.0] 个百分点。效用 U 未扣除 GPU 等待。"
+          ]
+        },
+        {
+          "title": [
+            "How long did the votes take?",
+            "双序投票花了多久？"
+          ],
+          "note": [
+            "144 uses, 96 distinct requests, 48 reuses. Timed once per distinct request, serial BF16 on NVIDIA A800 80GB PCIe.",
+            "144 次使用中有 96 个不同请求，复用 48 次。每个不同请求计时一次，在 NVIDIA A800 80GB PCIe 上串行运行 BF16。"
+          ],
+          "columns": [
+            [
+              "Forwards",
+              "前向次数"
+            ],
+            [
+              "Median ms",
+              "中位毫秒"
+            ],
+            [
+              "p95 ms",
+              "p95 毫秒"
+            ],
+            [
+              "> 40 ms",
+              "超过 40 毫秒"
+            ],
+            [
+              "Peak MiB",
+              "峰值 MiB"
+            ],
+            [
+              "Reserved MiB",
+              "保留 MiB"
+            ]
+          ],
+          "rows": [
+            [
+              192,
+              5065.1,
+              7222.4,
+              "96/96",
+              10488.75,
+              10534.0
+            ]
+          ],
+          "caption": [
+            "Pair times include prompt preparation and synchronized inference. Loading, two warmups and transport are excluded. One control tick is 40 ms.",
+            "双序耗时包含提示处理与推理同步，不含加载、两次预热及传输。一个控制周期为 40 毫秒。"
+          ]
+        }
+      ]
+    },
+    "rua_cal": {
+      "title": [
+        "Fast-RUA · Calibration",
+        "Fast-RUA 阈值校准"
+      ],
+      "cards": [
+        {
+          "title": [
+            "Did the fitted rule learn when to rescan?",
+            "校准后学会了何时复测吗？"
+          ],
+          "note": [
+            "Fit once on 36 earlier cases. Test on 24 new layouts × 5 forces. Average two rescan preference scores, then compare with a fixed or fitted cutoff.",
+            "只用先前 36 例拟合。在 24 个新布局、每个布局 5 档推力上测试。把两轮复测偏好分数取平均，再与固定或拟合阈值比较。"
+          ],
+          "columns": [
+            [
+              "Input",
+              "输入"
+            ],
+            [
+              "Cutoff",
+              "阈值"
+            ],
+            [
+              "Dev checks",
+              "开发集复测"
+            ],
+            [
+              "Fixed 0.5 passes",
+              "固定 0.5 成功"
+            ],
+            [
+              "Fitted checks",
+              "拟合后复测"
+            ],
+            [
+              "Fitted passes",
+              "拟合后成功"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "Full JEPA peak",
+                "完整 JEPA 峰值"
+              ],
+              [
+                "Always rescan",
+                "每次复测"
+              ],
+              "36/36",
+              "96/120",
+              120,
+              "120/120"
+            ],
+            [
+              [
+                "Visible drift",
+                "可见表面位移"
+              ],
+              "0.2596",
+              "24/36",
+              "100/120",
+              92,
+              "120/120"
+            ],
+            [
+              [
+                "Earlier views only",
+                "仅早期腕图与估计"
+              ],
+              [
+                "Always rescan",
+                "每次复测"
+              ],
+              "36/36",
+              "96/120",
+              120,
+              "120/120"
+            ]
+          ],
+          "caption": [
+            "Full peak, fitted minus 0.5. ΔU +0.21220, paired 95% interval [0.21114, 0.21325] by layout. An always-rescan result needs no model at deployment.",
+            "完整峰值组，拟合阈值减去 0.5 的 ΔU 为 +0.21220，按布局配对的 95% 区间为 [0.21114, 0.21325]。每次复测的策略无需部署模型。"
+          ]
+        },
+        {
+          "title": [
+            "How much does the first option matter?",
+            "把复测放在第一项影响多大？"
+          ],
+          "note": [
+            "Counts over 120 snapshots. Each order gets a separate forward pass per distinct input. A tied raw ballot selects the first option.",
+            "统计 120 个快照。每种不同输入按两个选项顺序分别前向。单轮平票时，原始票取首项。"
+          ],
+          "columns": [
+            [
+              "Input",
+              "输入"
+            ],
+            [
+              "Rescan second",
+              "复测在后时选它"
+            ],
+            [
+              "Rescan first",
+              "复测在前时选它"
+            ],
+            [
+              "Split",
+              "分歧"
+            ],
+            [
+              "Any tie",
+              "含平票"
+            ],
+            [
+              "Strict fallback",
+              "严格回退"
+            ],
+            [
+              "Split after single-order fits",
+              "单序各自校准后分歧"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "Full JEPA peak",
+                "完整 JEPA 峰值"
+              ],
+              0,
+              91,
+              91,
+              17,
+              91,
+              0
+            ],
+            [
+              [
+                "Visible drift",
+                "可见表面位移"
+              ],
+              0,
+              61,
+              61,
+              6,
+              61,
+              1
+            ],
+            [
+              [
+                "Earlier views only",
+                "仅早期腕图与估计"
+              ],
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "caption": [
+            "Strict agreement rejects any tie or split and keeps the old target. Swapping the two scores leaves their mean unchanged. This symmetry alone cannot guarantee good decisions.",
+            "严格同票遇到平票或分歧便沿用旧目标。调换两个分数不改变均值，但这种对称性不能保证决策正确。"
+          ]
+        },
+        {
+          "title": [
+            "Does the average beat a single order?",
+            "双序平均优于只看一个顺序吗？"
+          ],
+          "note": [
+            "Each cell shows successes / immediate checks. Each single-order fit uses the same 36 development cases and threshold search as the fitted mean.",
+            "每格为成功次数 / 立即复测次数。两个单序策略分别使用与双序平均相同的 36 个开发案例和阈值搜索方法。"
+          ],
+          "columns": [
+            [
+              "Input",
+              "输入"
+            ],
+            [
+              "Reuse first",
+              "沿用在前"
+            ],
+            [
+              "Rescan first",
+              "复测在前"
+            ],
+            [
+              "Fit · reuse first",
+              "校准 · 沿用在前"
+            ],
+            [
+              "Fit · rescan first",
+              "校准 · 复测在前"
+            ],
+            [
+              "Fit · mean",
+              "校准 · 双序均值"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "Full JEPA peak",
+                "完整 JEPA 峰值"
+              ],
+              "96 / 0",
+              "115 / 91",
+              "120 / 120",
+              "120 / 120",
+              "120 / 120"
+            ],
+            [
+              [
+                "Visible drift",
+                "可见表面位移"
+              ],
+              "96 / 0",
+              "120 / 61",
+              "120 / 92",
+              "120 / 91",
+              "120 / 92"
+            ],
+            [
+              [
+                "Earlier views only",
+                "仅早期腕图与估计"
+              ],
+              "96 / 0",
+              "96 / 0",
+              "120 / 120",
+              "120 / 120",
+              "120 / 120"
+            ]
+          ],
+          "caption": [
+            "These policies replay the same measured votes. A single order would need one forward and the mean would need two if run online.",
+            "这些策略回放同一批实测投票。若在线运行，单序需要一次前向，双序均值需要两次。"
+          ]
+        },
+        {
+          "title": [
+            "How do the physical outcomes compare?",
+            "与固定动作和简单规则相比，物理结局如何？"
+          ],
+          "note": [
+            "Offline replay of fresh votes on 240 MuJoCo branches. Rescues and extra checks are relative to reusing the target at tick 72.",
+            "新采集的投票离线匹配 240 条 MuJoCo 分支。挽回和多余复测均以第 72 帧沿用旧目标为参照。"
+          ],
+          "columns": [
+            [
+              "Rule",
+              "规则"
+            ],
+            [
+              "Success",
+              "成功"
+            ],
+            [
+              "Rescan now",
+              "立即复测"
+            ],
+            [
+              "Rescued",
+              "挽回"
+            ],
+            [
+              "Lost",
+              "误伤"
+            ],
+            [
+              "Checks on successes",
+              "本可成功仍复测"
+            ],
+            "U"
+          ],
+          "rows": [
+            [
+              [
+                "Reuse now",
+                "此刻沿用"
+              ],
+              "96/120",
+              0,
+              0,
+              0,
+              0,
+              "0.69004"
+            ],
+            [
+              [
+                "Rescan now",
+                "此刻复测"
+              ],
+              "120/120",
+              120,
+              24,
+              0,
+              96,
+              "0.90224"
+            ],
+            [
+              [
+                "Drift > 8 mm",
+                "位移 > 8 mm"
+              ],
+              "118/120",
+              56,
+              22,
+              0,
+              34,
+              "0.89647"
+            ],
+            [
+              [
+                "Fitted drift rule",
+                "校准位移规则"
+              ],
+              "120/120",
+              73,
+              24,
+              0,
+              49,
+              "0.91224"
+            ],
+            [
+              [
+                "JEPA > 1×",
+                "JEPA > 1 倍"
+              ],
+              "120/120",
+              86,
+              24,
+              0,
+              62,
+              "0.90941"
+            ],
+            [
+              [
+                "Fitted JEPA rule",
+                "校准 JEPA 规则"
+              ],
+              "120/120",
+              58,
+              24,
+              0,
+              34,
+              "0.91574"
+            ],
+            [
+              [
+                "Peak · strict agreement",
+                "峰值 · 严格同票"
+              ],
+              "96/120",
+              0,
+              0,
+              0,
+              0,
+              "0.69004"
+            ],
+            [
+              [
+                "Peak · mean > 0.5",
+                "峰值 · 均值 > 0.5"
+              ],
+              "96/120",
+              0,
+              0,
+              0,
+              0,
+              "0.69004"
+            ],
+            [
+              [
+                "Peak · fitted mean",
+                "峰值 · 校准均值"
+              ],
+              "120/120",
+              120,
+              24,
+              0,
+              96,
+              "0.90224"
+            ],
+            [
+              [
+                "Drift · fitted mean",
+                "位移 · 校准均值"
+              ],
+              "120/120",
+              92,
+              24,
+              0,
+              68,
+              "0.90807"
+            ],
+            [
+              [
+                "Earlier views · fitted mean",
+                "旧腕图 · 校准均值"
+              ],
+              "120/120",
+              120,
+              24,
+              0,
+              96,
+              "0.90224"
+            ]
+          ],
+          "caption": [
+            "Fitted sensor thresholds use the same development utility. Drift 4.061 mm, JEPA 8.695×. U excludes GPU wait.",
+            "传感器阈值用同一开发集效用拟合。位移 4.061 mm，JEPA 8.695 倍。效用 U 未计 GPU 等待。"
+          ]
+        },
+        {
+          "title": [
+            "What changes at new forces?",
+            "换推力会怎样？"
+          ],
+          "note": [
+            "Each cell shows successes followed by immediate checks. The 0.4, 0.55 and 1.35 N pulses were absent from calibration.",
+            "每格依次为成功次数与立即复测次数。校准时没用过 0.4、0.55、1.35 N 的推力。"
+          ],
+          "columns": [
+            [
+              "Force (N)",
+              "推力 (N)"
+            ],
+            [
+              "Reuse now",
+              "此刻沿用"
+            ],
+            [
+              "Drift > 8 mm",
+              "位移 > 8 mm"
+            ],
+            [
+              "JEPA > 1×",
+              "JEPA > 1 倍"
+            ],
+            [
+              "Peak · fitted mean",
+              "峰值 · 校准均值"
+            ],
+            [
+              "Drift · fitted mean",
+              "位移 · 校准均值"
+            ]
+          ],
+          "rows": [
+            [
+              0,
+              "24 / 0",
+              "24 / 0",
+              "24 / 0",
+              "24 / 24",
+              "24 / 1"
+            ],
+            [
+              0.4,
+              "24 / 0",
+              "24 / 0",
+              "24 / 16",
+              "24 / 24",
+              "24 / 19"
+            ],
+            [
+              0.55,
+              "24 / 0",
+              "24 / 10",
+              "24 / 22",
+              "24 / 24",
+              "24 / 24"
+            ],
+            [
+              0.7,
+              "10 / 0",
+              "22 / 22",
+              "24 / 24",
+              "24 / 24",
+              "24 / 24"
+            ],
+            [
+              1.35,
+              "14 / 0",
+              "24 / 24",
+              "24 / 24",
+              "24 / 24",
+              "24 / 24"
+            ]
+          ],
+          "caption": [
+            "All rows share the same 24 unseen layouts. The strongest pulse exceeds the 1.06 N maximum in development.",
+            "各行共用相同的 24 个新布局。最强推力超过开发面板的 1.06 N 上限。"
+          ]
+        },
+        {
+          "title": [
+            "What did the GPU measure?",
+            "GPU 实际做了多少次推理？"
+          ],
+          "note": [
+            "360 uses shared 256 distinct two-order requests on NVIDIA A800 80GB PCIe. One prompt per forward, BF16.",
+            "360 次使用共用 256 个不同的双序请求。在 NVIDIA A800 80GB PCIe 上以 BF16 串行前向。"
+          ],
+          "columns": [
+            [
+              "Forwards",
+              "实测前向"
+            ],
+            [
+              "Reused",
+              "复用"
+            ],
+            [
+              "Median ms",
+              "中位毫秒"
+            ],
+            [
+              "p95 ms",
+              "p95 毫秒"
+            ],
+            [
+              "> 40 ms",
+              "超过 40 毫秒"
+            ],
+            [
+              "Peak MiB",
+              "分配峰值 MiB"
+            ],
+            [
+              "Reserved MiB",
+              "保留峰值 MiB"
+            ]
+          ],
+          "rows": [
+            [
+              512,
+              104,
+              6091.1,
+              7313.0,
+              "256/256",
+              10488.75,
+              10534.0
+            ]
+          ],
+          "caption": [
+            "Times count prompt preparation and synchronized inference for a pair. They exclude loading, two warmups and transport. The 40 ms tick is a reference for this offline comparison.",
+            "双序计时包含提示处理与同步推理，不含加载、两次预热和传输。40 毫秒的控制周期仅供离线比较参考。"
+          ]
+        }
+      ]
+    },
+    "panda": {
+      "title": [
+        "Grasp",
+        "抓杯"
+      ],
+      "cards": [
+        {
+          "title": [
+            "Forces seen in training",
+            "训练见过的推力"
+          ],
+          "note": [
+            "One grasp boundary, two complete physical continuations. Higher utility favors a timely, successful grasp with fewer checks.",
+            "同一个抓杯决定点展开两条完整物理轨迹。成功、用时较短、复测较少的决策效用更高。"
+          ],
+          "columns": [
+            [
+              "Method",
+              "方法"
+            ],
+            [
+              "Success",
+              "成功"
+            ],
+            [
+              "Rescans",
+              "复测"
+            ],
+            [
+              "Rescued",
+              "挽回"
+            ],
+            [
+              "Checks on successes",
+              "原本会成功仍复测"
+            ],
+            "U"
+          ],
+          "rows": [
+            [
+              [
+                "Reuse",
+                "沿用旧杯位"
+              ],
+              "161/216",
+              0,
+              0,
+              0,
+              "0.62421"
+            ],
+            [
+              [
+                "Rescan",
+                "复测杯位"
+              ],
+              "216/216",
+              216,
+              55,
+              161,
+              "0.90244"
+            ],
+            [
+              [
+                "Drift > 8 mm",
+                "位移 > 8 mm"
+              ],
+              "214/216",
+              104,
+              53,
+              51,
+              "0.90483"
+            ],
+            [
+              "JEPA > 1×",
+              "216/216",
+              149,
+              55,
+              94,
+              "0.91022"
+            ],
+            [
+              "JEPA > 6.551×",
+              "216/216",
+              103,
+              55,
+              48,
+              "0.91593"
+            ],
+            [
+              [
+                "Drift value",
+                "位移价值"
+              ],
+              "216/216",
+              109,
+              55,
+              54,
+              "0.91515"
+            ],
+            [
+              [
+                "Drift + JEPA",
+                "位移 + JEPA"
+              ],
+              "216/216",
+              92,
+              55,
+              37,
+              "0.91688"
+            ],
+            [
+              [
+                "Depth features",
+                "深度特征"
+              ],
+              "216/216",
+              76,
+              55,
+              21,
+              "0.91666"
+            ],
+            [
+              [
+                "Depth + JEPA",
+                "深度 + JEPA"
+              ],
+              "216/216",
+              78,
+              55,
+              23,
+              "0.91721"
+            ]
+          ],
+          "caption": [
+            "Depth + JEPA minus depth alone. ΔU 0.00054 with a paired 95% interval of -0.00012 … 0.00121. The two panels reuse the same held-out layouts.",
+            "深度加 JEPA 减去单用深度的效用差为 0.00054，配对 95% 区间为 -0.00012 … 0.00121。两组推力使用相同的留出布局。"
+          ]
+        },
+        {
+          "title": [
+            "New forces at the same station",
+            "同一工位的新推力"
+          ],
+          "note": [
+            "One grasp boundary, two complete physical continuations. Higher utility favors a timely, successful grasp with fewer checks.",
+            "同一个抓杯决定点展开两条完整物理轨迹。成功、用时较短、复测较少的决策效用更高。"
+          ],
+          "columns": [
+            [
+              "Method",
+              "方法"
+            ],
+            [
+              "Success",
+              "成功"
+            ],
+            [
+              "Rescans",
+              "复测"
+            ],
+            [
+              "Rescued",
+              "挽回"
+            ],
+            [
+              "Checks on successes",
+              "原本会成功仍复测"
+            ],
+            "U"
+          ],
+          "rows": [
+            [
+              [
+                "Reuse",
+                "沿用旧杯位"
+              ],
+              "129/192",
+              0,
+              0,
+              0,
+              "0.53650"
+            ],
+            [
+              [
+                "Rescan",
+                "复测杯位"
+              ],
+              "192/192",
+              192,
+              63,
+              129,
+              "0.90201"
+            ],
+            [
+              [
+                "Drift > 8 mm",
+                "位移 > 8 mm"
+              ],
+              "191/192",
+              115,
+              62,
+              53,
+              "0.90617"
+            ],
+            [
+              "JEPA > 1×",
+              "192/192",
+              155,
+              63,
+              92,
+              "0.90685"
+            ],
+            [
+              "JEPA > 6.551×",
+              "192/192",
+              116,
+              63,
+              53,
+              "0.91227"
+            ],
+            [
+              [
+                "Drift value",
+                "位移价值"
+              ],
+              "191/192",
+              123,
+              62,
+              61,
+              "0.90500"
+            ],
+            [
+              [
+                "Drift + JEPA",
+                "位移 + JEPA"
+              ],
+              "190/192",
+              101,
+              61,
+              40,
+              "0.90057"
+            ],
+            [
+              [
+                "Depth features",
+                "深度特征"
+              ],
+              "187/192",
+              80,
+              58,
+              22,
+              "0.88316"
+            ],
+            [
+              [
+                "Depth + JEPA",
+                "深度 + JEPA"
+              ],
+              "189/192",
+              89,
+              60,
+              29,
+              "0.89527"
+            ]
+          ],
+          "caption": [
+            "Depth + JEPA minus depth alone. ΔU 0.01211 with a paired 95% interval of -0.01758 … 0.04192. The two panels reuse the same held-out layouts.",
+            "深度加 JEPA 减去单用深度的效用差为 0.01211，配对 95% 区间为 -0.01758 … 0.04192。两组推力使用相同的留出布局。"
+          ]
+        },
+        {
+          "title": [
+            "Does a wider training grid help?",
+            "扩大训练推力覆盖有用吗？"
+          ],
+          "note": [
+            "Separate study with equal training counts and new layouts. This table excludes the no-pulse controls.",
+            "独立补充实验使用相同训练样本量和新布局。此表单列有扰动的情况。"
+          ],
+          "columns": [
+            [
+              "Method",
+              "方法"
+            ],
+            [
+              "Success",
+              "成功"
+            ],
+            [
+              "Rescans",
+              "复测"
+            ],
+            "U"
+          ],
+          "rows": [
+            [
+              [
+                "Fixed grid",
+                "固定推力"
+              ],
+              "568/576",
+              230,
+              "0.89743"
+            ],
+            [
+              [
+                "Randomized",
+                "随机推力"
+              ],
+              "568/576",
+              293,
+              "0.89675"
+            ],
+            [
+              "JEPA > 1×",
+              "576/576",
+              437,
+              "0.90795"
+            ]
+          ],
+          "caption": [
+            "Randomized minus fixed ΔU -0.00068. Paired 95% interval -0.01481 … 0.01521.",
+            "随机推力对固定推力的 ΔU 为 -0.00068，配对 95% 区间为 -0.01481 … 0.01521。"
+          ]
+        }
+      ]
+    },
+    "piano": {
+      "title": [
+        "Piano",
+        "钢琴"
+      ],
+      "cards": [
+        {
+          "title": [
+            "Did the intended notes sound?",
+            "按下的音符真的响了吗？"
+          ],
+          "note": [
+            "24 held-out scores × 22 conditions. 528 starts and 10,560 episodes. Each F1 uses physical onsets.",
+            "留出 24 首曲子，每首 22 种条件，共 528 个配对初态、10,560 次演奏。F1 依据真实琴键起音计算。"
+          ],
+          "columns": [
+            [
+              "Method",
+              "方法"
+            ],
+            [
+              "Main F1",
+              "主测试 F1"
+            ],
+            [
+              "Later block",
+              "换阻塞位"
+            ],
+            [
+              "New tempo",
+              "换节距"
+            ],
+            [
+              "Lost command",
+              "丢指令"
+            ],
+            [
+              "Main passes",
+              "主测试通过"
+            ],
+            [
+              "p95 ms",
+              "p95 毫秒"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "Expert",
+                "限时补弹专家"
+              ],
+              "0.98925",
+              "0.98925",
+              "0.98925",
+              "0.98485",
+              "144/144",
+              "0.008"
+            ],
+            [
+              [
+                "Sheet rule",
+                "按谱按键"
+              ],
+              "0.98421",
+              "0.98421",
+              "0.98421",
+              "0.98485",
+              "144/144",
+              "0.002"
+            ],
+            [
+              "MLP",
+              "0.98925",
+              "0.98904",
+              "0.96988",
+              "0.99169",
+              "432/432",
+              "0.083"
+            ],
+            [
+              "GRU",
+              "0.98925",
+              "0.98903",
+              "0.98739",
+              "0.98397",
+              "432/432",
+              "0.210"
+            ],
+            [
+              [
+                "Score GRU",
+                "只读谱 GRU"
+              ],
+              "0.98421",
+              "0.98421",
+              "0.94270",
+              "0.98485",
+              "432/432",
+              "0.208"
+            ],
+            [
+              [
+                "GRU · feedback masked",
+                "GRU · 反馈屏蔽"
+              ],
+              "0.98663",
+              "0.98557",
+              "0.96199",
+              "0.98946",
+              "431/432",
+              "0.216"
+            ],
+            [
+              "LeRobot ACT",
+              "0.98925",
+              "0.98869",
+              "0.98600",
+              "0.98432",
+              "432/432",
+              "1.214"
+            ],
+            [
+              "MLP + DAgger",
+              "0.98925",
+              "0.98925",
+              "0.98917",
+              "0.99021",
+              "432/432",
+              "0.083"
+            ]
+          ],
+          "caption": [
+            "Main tempos are 240 and 400 ms per note. The transfer block moves to note nine. New tempos are 320 and 480 ms. Learned results pool three fit seeds. ACT timing excludes queued actions.",
+            "主测试节距为 240、400 毫秒。位置迁移将阻塞改到第九音，节距迁移改用 320、480 毫秒。学习策略汇总三个训练种子。ACT 推理耗时不含队列取值。"
+          ]
+        },
+        {
+          "title": [
+            "Which changes carried over?",
+            "哪些改进能迁移？"
+          ],
+          "note": [
+            "Paired differences in note F1. DAgger adds expert labels on states visited by the MLP.",
+            "按起音 F1 配对求差。DAgger 用专家重新标注 MLP 亲自到达的状态。"
+          ],
+          "columns": [
+            [
+              "Condition",
+              "条件"
+            ],
+            [
+              "Comparison",
+              "对比"
+            ],
+            "ΔF1",
+            [
+              "95% interval",
+              "95% 区间"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "Training tempos",
+                "训练节距"
+              ],
+              "GRU − rule",
+              "0.00504",
+              "0.00504 … 0.00504"
+            ],
+            [
+              [
+                "Training tempos",
+                "训练节距"
+              ],
+              "DAgger − MLP",
+              "0.00000",
+              "0.00000 … 0.00000"
+            ],
+            [
+              [
+                "Later block",
+                "移到第九音"
+              ],
+              "GRU − rule",
+              "0.00482",
+              "0.00438 … 0.00504"
+            ],
+            [
+              [
+                "Later block",
+                "移到第九音"
+              ],
+              "DAgger − MLP",
+              "0.00021",
+              "0.00000 … 0.00042"
+            ],
+            [
+              [
+                "New tempos",
+                "新节距"
+              ],
+              "GRU − rule",
+              "0.00318",
+              "0.00216 … 0.00413"
+            ],
+            [
+              [
+                "New tempos",
+                "新节距"
+              ],
+              "DAgger − MLP",
+              "0.01929",
+              "0.01527 … 0.02313"
+            ],
+            [
+              [
+                "Lost command",
+                "丢指令"
+              ],
+              "GRU − rule",
+              "-0.00088",
+              "-0.00197 … 0.00000"
+            ],
+            [
+              [
+                "Lost command",
+                "丢指令"
+              ],
+              "DAgger − MLP",
+              "-0.00147",
+              "-0.00231 … -0.00074"
+            ]
+          ],
+          "caption": [
+            "Intervals resample entire scores. Different training seeds do not create new songs.",
+            "区间按整首乐曲重采样。多个训练种子不会增加曲目数。"
+          ]
+        }
+      ]
+    },
+    "piano_rl": {
+      "title": [
+        "G1 · PPO",
+        "G1 · 强化学习"
+      ],
+      "cards": [
+        {
+          "title": [
+            "Should the robot press again after a missed command?",
+            "上一帧指令丢失，还要再按吗？"
+          ],
+          "note": [
+            "24 previously studied held-out families, 384 stress cases, 2688 fresh MuJoCo episodes. F1 uses measured physical contacts.",
+            "24 个已研究的留出家族，384 个压力条件，2688 个新 MuJoCo 回合。F1 依据实测琴键起音。"
+          ],
+          "columns": [
+            [
+              "Method",
+              "方法"
+            ],
+            [
+              "Passed",
+              "通过"
+            ],
+            "F1",
+            [
+              "Clean",
+              "正常"
+            ],
+            [
+              "Jam",
+              "阻塞"
+            ],
+            [
+              "Dropped",
+              "丢指令"
+            ],
+            [
+              "Mixed",
+              "混合"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "Frozen GRU",
+                "冻结 GRU"
+              ],
+              "279/384",
+              "0.93034",
+              "0.99935",
+              "0.92244",
+              "0.88344",
+              "0.91614"
+            ],
+            [
+              [
+                "Expert",
+                "规则专家"
+              ],
+              "288/384",
+              "0.93460",
+              "1.00000",
+              "0.93333",
+              "0.88889",
+              "0.91619"
+            ],
+            [
+              [
+                "Age rule",
+                "时钟规则"
+              ],
+              "380/384",
+              "0.97198",
+              "0.99935",
+              "0.92244",
+              "0.99966",
+              "0.96646"
+            ],
+            [
+              [
+                "Contact rule",
+                "接触规则"
+              ],
+              "380/384",
+              "0.97215",
+              "0.99935",
+              "0.92244",
+              "1.00000",
+              "0.96682"
+            ],
+            [
+              [
+                "GRU + PPO",
+                "GRU + PPO"
+              ],
+              "1140/1152",
+              "0.97215",
+              "0.99935",
+              "0.92244",
+              "1.00000",
+              "0.96682"
+            ]
+          ],
+          "caption": [
+            "PPO minus GRU ΔF1 +0.04181 [+0.04091, +0.04276]. 95% interval resamples families after pooling seeds. The rule baselines have the same opportunities.",
+            "PPO 相对 GRU 的 ΔF1 为 +0.04181 [+0.04091, +0.04276]。先汇总训练种子，再按家族重采样计算 95% 区间。规则对照有相同的决定机会。"
+          ]
+        },
+        {
+          "title": [
+            "What did the gate actually change?",
+            "干预真正改变了什么？"
+          ],
+          "note": [
+            "One decision per key slot at most. Keep the frozen requests, or suppress that key until the next slot.",
+            "每格最多决策一次。可保留原策略，也可停止本键的后续请求，直到下一格。"
+          ],
+          "columns": [
+            [
+              "Method",
+              "方法"
+            ],
+            [
+              "Opportunities",
+              "机会"
+            ],
+            [
+              "Release",
+              "取消"
+            ],
+            [
+              "Edited ticks",
+              "改写帧"
+            ],
+            [
+              "Clean-slot edits",
+              "未施扰格取消"
+            ],
+            [
+              "F1 up",
+              "F1 提高"
+            ],
+            [
+              "F1 down",
+              "F1 降低"
+            ],
+            [
+              "CPU p95 ms",
+              "CPU p95 毫秒"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "Frozen GRU",
+                "冻结 GRU"
+              ],
+              1121,
+              0,
+              0,
+              0,
+              0,
+              0,
+              "0.194"
+            ],
+            [
+              [
+                "Age rule",
+                "时钟规则"
+              ],
+              1121,
+              546,
+              941,
+              0,
+              191,
+              1,
+              "0.222"
+            ],
+            [
+              [
+                "Contact rule",
+                "接触规则"
+              ],
+              1121,
+              543,
+              936,
+              0,
+              191,
+              0,
+              "0.216"
+            ],
+            [
+              [
+                "GRU + PPO",
+                "GRU + PPO"
+              ],
+              3363,
+              1629,
+              2808,
+              0,
+              573,
+              0,
+              "0.217"
+            ]
+          ],
+          "caption": [
+            "Each fitted seed runs every condition. F1 wins and losses compare with the frozen GRU. Timers include the GRU on every scored tick. Aggregate counts pool the actors.",
+            "每个训练种子运行所有条件，逐例与原 GRU 比较 F1。计时包含各帧 GRU，计数按全部种子汇总。"
+          ]
+        },
+        {
+          "title": [
+            "Can a clock alone tell both faults apart?",
+            "只读时钟能区分两种故障吗？"
+          ],
+          "note": [
+            "Defer the gate to age two. A two-tick blockade needs another press. A drop after a measured strike risks a duplicate.",
+            "将最早决策推迟到第 2 个偏移帧。前两帧被阻塞时需要补按，已触发后丢指令时再按可能重复。"
+          ],
+          "columns": [
+            [
+              "Method",
+              "方法"
+            ],
+            [
+              "Age 2",
+              "偏移 2 帧"
+            ],
+            [
+              "Jam releases",
+              "阻塞取消"
+            ],
+            [
+              "Drop releases",
+              "丢指令取消"
+            ],
+            [
+              "Jam F1",
+              "阻塞 F1"
+            ],
+            [
+              "Drop F1",
+              "丢指令 F1"
+            ]
+          ],
+          "rows": [
+            [
+              "GRU",
+              "48/48",
+              0,
+              0,
+              "0.99874",
+              "0.96479"
+            ],
+            [
+              [
+                "Age rule",
+                "时钟规则"
+              ],
+              "48/48",
+              24,
+              24,
+              "0.96522",
+              "0.99747"
+            ],
+            [
+              [
+                "Contact rule",
+                "接触规则"
+              ],
+              "48/48",
+              0,
+              24,
+              "0.99874",
+              "0.99747"
+            ],
+            [
+              "PPO",
+              "144/144",
+              0,
+              72,
+              "0.99874",
+              "0.99747"
+            ],
+            [
+              [
+                "PPO · edge masked",
+                "PPO · 屏蔽接触记忆"
+              ],
+              "144/144",
+              72,
+              72,
+              "0.96522",
+              "0.99747"
+            ]
+          ],
+          "caption": [
+            "A separate timing diagnostic reuses the same families. Masking removes one input from the PPO head only.",
+            "单独的时机诊断使用相同的留出家族。屏蔽只在推理时去掉 PPO 头的一个输入。"
+          ]
+        }
+      ]
+    },
+    "amma": {
+      "title": [
+        "AMMA",
+        "AMMA 调度"
+      ],
+      "cards": [
+        {
+          "title": [
+            "Depth features → add JEPA",
+            "深度特征 → 按需加入 JEPA"
+          ],
+          "note": [
+            "A local predictor can request a fresh 19-error window. Each of the three budgeted methods can buy at most one window in each shuffled block of four.",
+            "本地预测器可申请现场计算最近 19 个预测误差。三种限额方法各自在打乱顺序的每四例中最多调用一次。"
+          ],
+          "columns": [
+            [
+              "Method",
+              "方法"
+            ],
+            [
+              "Success",
+              "成功"
+            ],
+            [
+              "Calls",
+              "调用"
+            ],
+            [
+              "Late",
+              "超时"
+            ],
+            [
+              "Rescans",
+              "复测"
+            ],
+            [
+              "Net U",
+              "净效用"
+            ],
+            [
+              "p95 ms",
+              "p95 毫秒"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "Never",
+                "不调用"
+              ],
+              "623/624",
+              0,
+              0,
+              225,
+              "0.91509",
+              "0.176"
+            ],
+            [
+              [
+                "Always",
+                "每次调用"
+              ],
+              "622/624",
+              624,
+              0,
+              224,
+              "0.91253",
+              "1.630"
+            ],
+            [
+              [
+                "First of four",
+                "四例取首例"
+              ],
+              "623/624",
+              156,
+              0,
+              220,
+              "0.91495",
+              "1.169"
+            ],
+            [
+              [
+                "Small |ΔU|",
+                "小决策差值"
+              ],
+              "623/624",
+              113,
+              0,
+              231,
+              "0.91478",
+              "1.099"
+            ],
+            [
+              [
+                "AMMA · gain",
+                "AMMA · 预期收益"
+              ],
+              "623/624",
+              95,
+              0,
+              222,
+              "0.91508",
+              "1.068"
+            ]
+          ],
+          "caption": [
+            "AMMA vs never. 5 action changes, ΔU -0.00001, paired 95% interval -0.00023 … 0.00026. Across 128 offline reorderings the call count ranged from 92 to 109.",
+            "AMMA 相比不调用改变了 5 次动作，ΔU 为 -0.00001，配对 95% 区间为 -0.00023 … 0.00026。另做 128 次离线重排，调用数为 92 至 109。"
+          ]
+        },
+        {
+          "title": [
+            "Drift alone → add JEPA",
+            "仅位移 → 按需加入 JEPA"
+          ],
+          "note": [
+            "A local predictor can request a fresh 19-error window. Each of the three budgeted methods can buy at most one window in each shuffled block of four.",
+            "本地预测器可申请现场计算最近 19 个预测误差。三种限额方法各自在打乱顺序的每四例中最多调用一次。"
+          ],
+          "columns": [
+            [
+              "Method",
+              "方法"
+            ],
+            [
+              "Success",
+              "成功"
+            ],
+            [
+              "Calls",
+              "调用"
+            ],
+            [
+              "Late",
+              "超时"
+            ],
+            [
+              "Rescans",
+              "复测"
+            ],
+            [
+              "Net U",
+              "净效用"
+            ],
+            [
+              "p95 ms",
+              "p95 毫秒"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "Never",
+                "不调用"
+              ],
+              "624/624",
+              0,
+              0,
+              311,
+              "0.91535",
+              "0.128"
+            ],
+            [
+              [
+                "Always",
+                "每次调用"
+              ],
+              "623/624",
+              624,
+              0,
+              275,
+              "0.91372",
+              "1.574"
+            ],
+            [
+              [
+                "First of four",
+                "四例取首例"
+              ],
+              "624/624",
+              156,
+              0,
+              306,
+              "0.91524",
+              "1.057"
+            ],
+            [
+              [
+                "Small |ΔU|",
+                "小决策差值"
+              ],
+              "624/624",
+              94,
+              0,
+              313,
+              "0.91510",
+              "1.034"
+            ],
+            [
+              [
+                "AMMA · gain",
+                "AMMA · 预期收益"
+              ],
+              "623/624",
+              87,
+              0,
+              282,
+              "0.91450",
+              "0.976"
+            ]
+          ],
+          "caption": [
+            "AMMA vs never. 29 action changes, ΔU -0.00085, paired 95% interval -0.00482 … 0.00130. Across 128 offline reorderings the call count ranged from 77 to 94.",
+            "AMMA 相比不调用改变了 29 次动作，ΔU 为 -0.00085，配对 95% 区间为 -0.00482 … 0.00130。另做 128 次离线重排，调用数为 77 至 94。"
+          ]
+        },
+        {
+          "title": [
+            "What if we spent the same calls at random?",
+            "同样的次数，随机调用会怎样？"
+          ],
+          "note": [
+            "Post-hoc allocation replay with the measured call costs, late responses and outcomes.",
+            "按记录的调用代价、超时与物理结果，事后重新分配调用机会。"
+          ],
+          "columns": [
+            [
+              "Input",
+              "输入"
+            ],
+            [
+              "Reference",
+              "分配方式"
+            ],
+            [
+              "Calls",
+              "调用"
+            ],
+            [
+              "Expected U",
+              "期望 U"
+            ],
+            [
+              "AMMA − expected",
+              "AMMA − 期望"
+            ],
+            [
+              "Central 95% of gaps",
+              "差值中间 95%"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "Depth features",
+                "深度特征"
+              ],
+              [
+                "Random blocks",
+                "随机选四例组"
+              ],
+              95,
+              "0.914701",
+              "0.000382",
+              "-0.000033 … 0.002012"
+            ],
+            [
+              [
+                "Depth features",
+                "深度特征"
+              ],
+              [
+                "Same blocks",
+                "固定四例组"
+              ],
+              95,
+              "0.914559",
+              "0.000523",
+              "-0.000071 … 0.002005"
+            ],
+            [
+              [
+                "Drift",
+                "位移"
+              ],
+              [
+                "Random blocks",
+                "随机选四例组"
+              ],
+              87,
+              "0.915125",
+              "-0.000622",
+              "-0.001077 … 0.001056"
+            ],
+            [
+              [
+                "Drift",
+                "位移"
+              ],
+              [
+                "Same blocks",
+                "固定四例组"
+              ],
+              87,
+              "0.915051",
+              "-0.000547",
+              "-0.001236 … 0.000993"
+            ]
+          ],
+          "caption": [
+            "10,000 random schedules on the fixed stream. The range describes allocation variability only. No additional physical trials.",
+            "在固定次序下重放 10,000 次。范围只表示调用位置随机性，没有增加独立物理样本。"
+          ]
+        }
+      ]
+    },
+    "planner": {
+      "title": [
+        "Qwen & DeepSeek",
+        "Qwen 与 DeepSeek"
+      ],
+      "cards": [
+        {
+          "title": [
+            "Full depth features",
+            "完整深度特征"
+          ],
+          "note": [
+            "64 new layouts × 13 pushes. Each gated method gets at most one JEPA call per shuffled block of four. Preparation includes two requests per table and measured waiting.",
+            "64 个新布局，各 13 档推力。每种调度方法在打乱的每四例中至多调用一次 JEPA。制表成本含两次请求与实际等待。"
+          ],
+          "columns": [
+            [
+              "Method",
+              "方法"
+            ],
+            [
+              "Success",
+              "成功"
+            ],
+            [
+              "JEPA calls",
+              "JEPA 次数"
+            ],
+            [
+              "Rescans",
+              "复测"
+            ],
+            [
+              "Run U",
+              "运行 U"
+            ],
+            [
+              "Prep / case",
+              "每例制表成本"
+            ],
+            [
+              "Net U",
+              "净效用"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "Local",
+                "本地"
+              ],
+              "827/832",
+              0,
+              389,
+              "0.906740",
+              "0.000000",
+              "0.906740"
+            ],
+            [
+              [
+                "Always",
+                "每次调用"
+              ],
+              "817/832",
+              832,
+              361,
+              "0.892464",
+              "0.000000",
+              "0.892464"
+            ],
+            [
+              [
+                "Empirical table",
+                "统计表"
+              ],
+              "818/832",
+              113,
+              346,
+              "0.895104",
+              "0.000000",
+              "0.895104"
+            ],
+            [
+              "deepseek-v4.1-flash",
+              "827/832",
+              0,
+              389,
+              "0.906740",
+              "0.000037",
+              "0.906703"
+            ],
+            [
+              "qwen3.8-27b",
+              "827/832",
+              0,
+              389,
+              "0.906740",
+              "0.000062",
+              "0.906678"
+            ],
+            [
+              "qwen3.8-flash-next",
+              "819/832",
+              111,
+              349,
+              "0.896430",
+              "0.000029",
+              "0.896401"
+            ],
+            [
+              [
+                "qwen3-32b · fallback",
+                "qwen3-32b · 回退"
+              ],
+              "827/832",
+              0,
+              389,
+              "0.906740",
+              "0.000031",
+              "0.906709"
+            ],
+            [
+              [
+                "qwen3-8b · fallback",
+                "qwen3-8b · 回退"
+              ],
+              "827/832",
+              0,
+              389,
+              "0.906740",
+              "0.000029",
+              "0.906711"
+            ],
+            [
+              "qwen2.5-14B",
+              "827/832",
+              0,
+              389,
+              "0.906740",
+              "0.000041",
+              "0.906699"
+            ]
+          ],
+          "caption": [
+            "qwen3.8-27b minus local, including preparation. ΔU -0.000062. Paired layout interval -0.00006 … -0.00006. A fallback row measures local decisions with the failed plan cost.",
+            "qwen3.8-27b 相比本地的净 ΔU 为 -0.000062，按布局配对的区间为 -0.00006 … -0.00006。回退行衡量本地行为并计入规划失败的成本。"
+          ]
+        },
+        {
+          "title": [
+            "Displacement only",
+            "仅位移"
+          ],
+          "note": [
+            "64 new layouts × 13 pushes. Each gated method gets at most one JEPA call per shuffled block of four. Preparation includes two requests per table and measured waiting.",
+            "64 个新布局，各 13 档推力。每种调度方法在打乱的每四例中至多调用一次 JEPA。制表成本含两次请求与实际等待。"
+          ],
+          "columns": [
+            [
+              "Method",
+              "方法"
+            ],
+            [
+              "Success",
+              "成功"
+            ],
+            [
+              "JEPA calls",
+              "JEPA 次数"
+            ],
+            [
+              "Rescans",
+              "复测"
+            ],
+            [
+              "Run U",
+              "运行 U"
+            ],
+            [
+              "Prep / case",
+              "每例制表成本"
+            ],
+            [
+              "Net U",
+              "净效用"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "Local",
+                "本地"
+              ],
+              "831/832",
+              0,
+              560,
+              "0.908712",
+              "0.000000",
+              "0.908712"
+            ],
+            [
+              [
+                "Always",
+                "每次调用"
+              ],
+              "830/832",
+              832,
+              461,
+              "0.908989",
+              "0.000000",
+              "0.908989"
+            ],
+            [
+              [
+                "Empirical table",
+                "统计表"
+              ],
+              "831/832",
+              141,
+              497,
+              "0.910778",
+              "0.000000",
+              "0.910778"
+            ],
+            [
+              "deepseek-v4.1-flash",
+              "831/832",
+              141,
+              497,
+              "0.910778",
+              "0.000059",
+              "0.910719"
+            ],
+            [
+              "qwen3.8-27b",
+              "831/832",
+              141,
+              497,
+              "0.910778",
+              "0.000060",
+              "0.910718"
+            ],
+            [
+              "qwen3.8-flash-next",
+              "830/832",
+              207,
+              510,
+              "0.908512",
+              "0.000028",
+              "0.908483"
+            ],
+            [
+              [
+                "qwen3-32b · fallback",
+                "qwen3-32b · 回退"
+              ],
+              "831/832",
+              0,
+              560,
+              "0.908712",
+              "0.000033",
+              "0.908679"
+            ],
+            [
+              [
+                "qwen3-8b · fallback",
+                "qwen3-8b · 回退"
+              ],
+              "831/832",
+              0,
+              560,
+              "0.908712",
+              "0.000028",
+              "0.908684"
+            ],
+            [
+              "qwen2.5-14B",
+              "831/832",
+              120,
+              508,
+              "0.910430",
+              "0.000033",
+              "0.910398"
+            ]
+          ],
+          "caption": [
+            "qwen3.8-27b minus local, including preparation. ΔU 0.002006. Paired layout interval 0.00159 … 0.00242. A fallback row measures local decisions with the failed plan cost.",
+            "qwen3.8-27b 相比本地的净 ΔU 为 0.002006，按布局配对的区间为 0.00159 … 0.00242。回退行衡量本地行为并计入规划失败的成本。"
+          ]
+        },
+        {
+          "title": [
+            "What if we call the model during motion?",
+            "如果在运动中直接询问模型？"
+          ],
+          "note": [
+            "Eight new starts per model. At tick 60 each endpoint received the same numeric cues. The arm locked its action at tick 72.",
+            "两种模型各用 8 个相同的新初态。在第 60 帧接收相同数值观测，机械臂在第 72 帧锁定动作。"
+          ],
+          "columns": [
+            [
+              "Endpoint",
+              "模型"
+            ],
+            [
+              "Valid",
+              "有效返回"
+            ],
+            [
+              "Used ≤480 ms",
+              "480 毫秒内采纳"
+            ],
+            [
+              "p50 ms",
+              "中位毫秒"
+            ],
+            [
+              "p95 ms",
+              "p95 毫秒"
+            ],
+            [
+              "Success",
+              "成功"
+            ]
+          ],
+          "rows": [
+            [
+              "deepseek-v4.1-flash",
+              "8/8",
+              0,
+              "2017.5",
+              "8446.7",
+              "8/8"
+            ],
+            [
+              "qwen3.8-27b",
+              "8/8",
+              0,
+              "1791.1",
+              "8501.5",
+              "8/8"
+            ]
+          ],
+          "caption": [
+            "A late answer cannot change the command. The live workbench can use the saved plans above without any API access.",
+            "迟到答复无法改写动作。抓杯工作台可以读取上方已存的调度计划并重新仿真，全程无需 API。"
+          ]
+        },
+        {
+          "title": [
+            "Does the preferred Qwen depend on order?",
+            "调度顺序会改变 Qwen 的排名吗？"
+          ],
+          "note": [
+            "Wins on 2,000 reshuffles of the same 216 validation cases. Rows vary how many uses share the cost of preparing a plan. The original selection excludes that fee.",
+            "对同一批 216 个验证案例重排 2,000 次，比较每个合格模型获胜的次数。各行改变分摊制表成本的使用次数。原定选型不计制表费。"
+          ],
+          "columns": [
+            [
+              "Uses per plan",
+              "分摊次数"
+            ],
+            [
+              "Original order",
+              "原顺序第一名"
+            ],
+            "qwen3.8-27b",
+            "qwen3.8-flash-next",
+            "qwen2.5-14B"
+          ],
+          "rows": [
+            [
+              [
+                "Excluded",
+                "不计"
+              ],
+              "qwen3.8-27b",
+              1030,
+              962,
+              8
+            ],
+            [
+              216,
+              "qwen3.8-flash-next",
+              387,
+              1575,
+              38
+            ],
+            [
+              832,
+              "qwen3.8-27b",
+              895,
+              1093,
+              12
+            ]
+          ],
+          "caption": [
+            "Separate transfer replay for qwen3.8-27b, displacement only. Net ΔU vs local ranged from 0.001413 to 0.002220. These are order effects on recorded outcomes. No models were rerun or reselected.",
+            "迁移集另行重排，仅给位移时，qwen3.8-27b 相对本地的净 ΔU 范围为 0.001413 至 0.002220。这里重复使用已有结果，没有重新推理或重新选型。"
+          ]
+        }
+      ]
+    },
+    "rua": {
+      "title": [
+        "Fast-RUA",
+        "Fast-RUA"
+      ],
+      "cards": [
+        {
+          "title": [
+            "Can the advisor answer in time?",
+            "模型能赶在机械臂下降前回答吗？"
+          ],
+          "note": [
+            "Both ballot orders had 480 ms. 0/96 full responses arrived on time. Each late or disputed call keeps the local action.",
+            "双序投票共用 480 毫秒。完整答复中 0/96 按时返回。超时或意见不一致时保留本地动作。"
+          ],
+          "columns": [
+            [
+              "Method",
+              "方法"
+            ],
+            [
+              "Success",
+              "成功"
+            ],
+            [
+              "Calls",
+              "调用"
+            ],
+            [
+              "Late",
+              "超时"
+            ],
+            [
+              "RUA decisions",
+              "RUA 决策"
+            ],
+            [
+              "Net U",
+              "净效用"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "Local only",
+                "仅本地"
+              ],
+              "96/96",
+              0,
+              0,
+              0,
+              "0.91616"
+            ],
+            [
+              [
+                "Always ask",
+                "每次咨询"
+              ],
+              "96/96",
+              96,
+              96,
+              0,
+              "0.91016"
+            ],
+            [
+              [
+                "AMMA · gain",
+                "AMMA · 预期收益"
+              ],
+              "96/96",
+              0,
+              0,
+              0,
+              "0.91616"
+            ],
+            [
+              [
+                "Wait · diagnostic",
+                "等待 · 诊断"
+              ],
+              "80/96",
+              96,
+              "—",
+              44,
+              "0.69780"
+            ]
+          ],
+          "caption": [
+            "The last row reuses eventual replies and charges for additional waiting. It cannot change any live command.",
+            "末行复用最终收到的答复，另计超出窗口的等待时间。诊断不会改写已下发的指令。"
+          ]
+        },
+        {
+          "title": [
+            "Where was time spent?",
+            "耗时在哪里？"
+          ],
+          "note": [
+            "Serial, warmed local model. Peak allocated GPU memory 10.24 GiB. Times are in milliseconds.",
+            "使用预热的本地模型串行投票。进程峰值分配显存 10.24 GiB。时间单位为毫秒。"
+          ],
+          "columns": [
+            [
+              "Timer",
+              "计时范围"
+            ],
+            "p50",
+            "p95",
+            [
+              "Max",
+              "最大值"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "Model pair",
+                "模型双序"
+              ],
+              "5284.81",
+              "6306.84",
+              "6551.96"
+            ],
+            [
+              [
+                "Full call",
+                "整次调用"
+              ],
+              "5287.67",
+              "6310.28",
+              "6555.78"
+            ],
+            [
+              [
+                "Action locked",
+                "动作锁定"
+              ],
+              "480.88",
+              "481.00",
+              "481.34"
+            ]
+          ],
+          "caption": [
+            "Call and lock timers start when frame 60 is available. The next 12 simulated steps run at 25 Hz. GPU contention can affect this measurement.",
+            "整次调用和锁定动作从第 60 帧观测就绪起计时，随后 12 帧按 25 Hz 推进。共享 GPU 负载会影响结果。"
+          ]
+        }
+      ]
+    }
+  },
+  "charts": {
+    "vla_inputs": {
+      "table": 1,
+      "columns": [
+        3,
+        1,
+        2,
+        4
+      ],
+      "reference": 3
+    },
+    "vla": {
+      "table": 0,
+      "columns": [
+        3,
+        2,
+        5,
+        6,
+        4,
+        1
+      ],
+      "reference": 1
+    },
+    "pi": {
+      "table": 0,
+      "columns": [
+        2,
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "reference": 0
+    },
+    "jepa": {
+      "table": 0,
+      "columns": [
+        2,
+        1,
+        3,
+        4,
+        5
+      ],
+      "reference": 1
+    },
+    "forecast": {
+      "table": 0,
+      "columns": [
+        1,
+        3,
+        4
+      ],
+      "reference": 0
+    },
+    "rua_lab": {
+      "table": 0,
+      "columns": [
+        3,
+        2,
+        4,
+        5,
+        6,
+        1
+      ],
+      "reference": 0
+    },
+    "rua_cal": {
+      "table": 3,
+      "columns": [
+        2,
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "reference": 5
+    },
+    "panda": {
+      "table": 1,
+      "columns": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "reference": 1
+    },
+    "piano": {
+      "table": 0,
+      "columns": [
+        3,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "reference": 2
+    },
+    "piano_rl": {
+      "table": 0,
+      "columns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "reference": 0
+    },
+    "amma": {
+      "table": 0,
+      "columns": [
+        2,
+        1,
+        4,
+        5,
+        3,
+        6
+      ],
+      "reference": 0
+    },
+    "planner": {
+      "table": 1,
+      "columns": [
+        3,
+        2,
+        1,
+        4,
+        5,
+        6
+      ],
+      "reference": 0
+    },
+    "rua": {
+      "table": 0,
+      "columns": [
+        3,
+        2,
+        1,
+        4,
+        5
+      ],
+      "reference": 0
+    }
+  }
+}

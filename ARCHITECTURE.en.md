@@ -4,6 +4,28 @@
 
 EasyEmbodied Lab studies decisions in simulation. Sections 1 and 2 describe runnable code and its dependencies. Sections 3 and 4 propose a shared interface. Section 5 separates recorded results from experiments to test them. The final sections cover reproducibility, additional tasks and the limits of simulation.
 
+## Current implementation decision
+
+The [ecosystem and reuse plan](docs/ecosystem.md) supersedes the packaging and interface sketches below. Start with LeRobot and LIBERO for research, First Lab for offline lessons, and the native Panda and piano controllers for physical counterfactuals. AMMA is optional. Keep model loading, standard datasets and evaluation with the upstream frameworks.
+
+### What actually runs
+
+Use [the runnable guide](docs/experiments.md) and [the measured support and limitations](docs/results.md) for current behavior. The shell entry is `python -m easyembodied`. [The CLI](easyembodied/__main__.py) loads a JSON preset and delegates to the existing task loop. Core selection, records, reports and the first lesson run with the standard library. There is no required planner or model service.
+
+| Binding | Controller or model | Decision interface | Limits |
+|---|---|---|---|
+| [lesson](easyembodied/lesson.py) | First Lab baselines, stored votes, user `choose` | One decision per recorded grasp, `grasp.choice` | No new physics or model inference. Recordings include the capped ratio |
+| [panda](easyembodied/panda.py) | Native controller, depth rule, State-JEPA, matching vote or [trained value head](docs/intervention.md) | `cup.check` at a task event. Off, monitoring and control have the same choices | One decision before descent. A fresh RUA call requires the separate advisor study |
+| [piano](easyembodied/piano.py) | Expert, score rule, [MLP, GRU, ACT or DAgger student](docs/pianobc.md) | `key.intent5` at 25 Hz before actuator blocking | Right hand over five keys. PD drives joints. Score physical note edges |
+| [AMMA study](easyembodied/amma) | Optional query gate and a local Fast-RUA child | Early advice at tick 60, terminal choice at tick 72 | The [workbench](docs/phase4.md) runs CPU policies and displays recorded advisor receipts separately |
+| [Independent studies](docs/phase4.md) | Native Fast-RUA, V-JEPA, SmolVLA, OpenPI or PPO runners | Matched observations, commands, physical branches or training decisions, depending on the study | Run separately, then export read-only bilingual results. AMMA is optional. |
+| [libero](easyembodied/smolvla.py) | [Pretrained SmolVLA](docs/lerobot-libero.md), upstream processors and `eval_policy` | Native Gymnasium wrapper at 20 Hz with a queued seven-dimensional relative action | Separate CPU environment. No local menu policy or recovery in the benchmark |
+| [External CartPole](examples/cartpole.py) | Two local baselines and an external feedback policy | `cart.push` at 50 Hz, native Gymnasium reset and step | Demonstrates extension through an explicit trusted file |
+
+[Task and Run](easyembodied/config.py) bind a task name, embodiment, native backend, action contract, control frequency, compatible methods, devices and validated parameters. The adapter lists available fields for that configuration. A local policy declares the compatible port, required inputs and frequency. `begin_episode()` clears optional local memory. JSON cannot name executable files. LeRobot policies keep their native interfaces. A new task can provide its own `TASK` through `--adapter`. The main dispatch never inspects robot type or model weights.
+
+[Records](easyembodied/records.py) preserve the observation, decision, source, chosen action, outcomes, optional time series and provenance. Comparisons operate on common cases. Keep aggregate metrics separate from verified trajectory identity. The [report](easyembodied/report.html) visualizes completed experiments. [Studio](docs/studio.md) supports live interaction. [The gallery](tools/gallery.py) indexes local reports. Dataset collection uses [native LeRobot writers](easyembodied/data.py), with a separate manifest for family assignment and pairing. A task that depends on a different simulator can leave these implementations untouched.
+
 ## 1. Trace one decision across three entry points
 
 Start with `shift-447`. A cup moves after the wrist views were captured. The state predictor raises an alert, but both orders of the Fast-RUA menu select the old target. Is the failure in perception, the vote, the rule that accepts the vote, or the grasp itself?
@@ -42,7 +64,7 @@ The [model guide](MODEL_GUIDE.en.md) walks through `shift-1`, where a split vote
 
 ## 3. Proposed architecture
 
-The diagram describes a possible common interface across the existing tools. The shared runner, append-only event log and hardware adapter are design proposals. The code paths above work independently.
+The diagram sketches a broader AMMA experiment. The [current scheduler](docs/amma.md) covers one grasp boundary, optional prediction and early advice. Online replanning, a shared actuator scheduler across tasks and hardware deployment remain open. The directory sketches below are historical.
 
 ```mermaid
 flowchart TD

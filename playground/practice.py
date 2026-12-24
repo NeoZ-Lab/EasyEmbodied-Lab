@@ -23,6 +23,11 @@ def catalog():
     return {k:dict(task=v[0],seed=v[1],title=v[2],text=v[3]) for k,v in LESSONS.items()}
 
 
+def cup_due(w):
+    """Decide from the task clock even if prediction and stored advice are absent."""
+    return w.current=="grasp" and w.phase_age==21 and w.attempts["grasp"]==1
+
+
 def question(w):
     if not hasattr(w,"answers") or w.terminal or w.mode=="manual":return
     if hasattr(w,"ask"):return w.ask()
@@ -31,14 +36,26 @@ def question(w):
         if tag in prior:return None
         return dict(id=tag,frame=w.frame,title=label,info=info,choices=choices,**extra)
     if w.scene=="home":
-        if w.current=="grasp" and w.phase_age==21 and w.attempts["grasp"]==1 and "cup" not in prior:
-            data=evidence(w)
-            if not data:return
-            cache=lookup(w)
-            return ask("cup","要在下降前再看一次吗？",
-                       f"上次杯位测量在 {data['image_ages'][1]*40} ms 前。最近 19 帧预测偏差峰值为阈值的 {data['peak']:.2f} 倍。",
-                       {"reuse":"沿用测量","inspect":"复测杯位","rule":"按 JEPA 阈值"},
-                       advice=cache,age=data["image_ages"])
+        if cup_due(w) and "cup" not in prior:
+            choices={"reuse":"沿用测量","inspect":"复测杯位"}
+            views=[v for v in (w.first_view,w.optic) if v and v["kind"]=="cup"]
+            # A saved decision can be resumed in a tab with no camera history.
+            wrist=[dict(rgb=v["rgb"],size=v["size"]) for v in views]
+            ages=[w.frame-v["tick"] for v in views]
+            captured=[w.frame-v.get("capture_tick",v["tick"]+1) for v in views]
+            when=getattr(w,"estimate_tick",None)
+            age=w.frame-when if when is not None else None
+            info=f"上次杯位测量在 {age*40} ms 前。" if age is not None else "杯位测量时刻未知。"
+            extra={}
+            data=evidence(w) if w.use_prediction else None
+            if data:
+                choices["rule"]="按 JEPA 阈值"
+                extra["advice"]=lookup(w)
+                raw=list(getattr(w,"raw_recent",()))[-19:]
+                if len(raw)==19:
+                    info+=f"最近 19 帧预测偏差峰值为阈值的 {max(raw):.2f} 倍。"
+            return ask("cup","要在下降前再看一次吗？",info,choices,age=ages,
+                       capture_age=captured,estimate_age=age,wrist=wrist,**extra)
         if w.current=="verify" and w.violations and w.secured and w.attempts["verify"]==1:
             return ask("door","撤手时柜门又开了，怎么做？",
                        "杯子已经放好。门的位置发生变化，最后会同时检查杯子、柜门与撤手状态。",

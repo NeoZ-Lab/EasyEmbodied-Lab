@@ -1,0 +1,12 @@
+{
+  "task": "piano",
+  "embodiment": "g1",
+  "methods": ["auto", "direct", "retry"],
+  "seed": 0,
+  "device": "cpu",
+  "parameters": {
+    "melody": "0123432102431210",
+    "steps": [8],
+    "conditions": ["clean", "delay2", "delay6"]
+  }
+}

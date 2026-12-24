@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="ZZH">
+<meta name="theme-color" content="#0c493f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<link rel="icon" href="data:,">
+<title>V-JEPA · Panda</title>
+<style>
+:root{--paper:#f6f6f0;--ink:#153832;--dim:#546c65;--line:#d6e1d9;--shade:#e7f3ea;--jade:#006d55;--rust:#ac4826;--warm:#fff0dd;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{font:15px/1.5 "Segoe UI",system-ui,"Noto Sans SC",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+body,h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.2;text-wrap:balance}
+a{color:var(--jade);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;color:inherit;cursor:pointer;padding:8px 14px;border:1px solid var(--line);background:#fff;border-radius:9px;font-weight:600}
+button:hover{border-color:#5d9284;background:#f5fcf7}
+button[aria-pressed=true]{color:var(--jade);border-color:#b3d8c5;background:var(--shade)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #2883bb;outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+.wrap{max-width:1170px;padding-inline:clamp(16px,4vw,54px);margin-inline:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.row,.brand{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.bar{min-height:68px}
+.brand{font-size:18px;font-weight:750;letter-spacing:-.5px}
+.brand svg{height:34px;width:34px}
+nav{margin-right:auto;margin-left:18px}
+nav a,#credit{color:var(--dim);font-size:14px}
+#lang{padding:6px 11px;color:var(--jade);font-size:14px}
+main{padding-block:29px}
+.eyebrow{color:var(--jade);font:700 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+h1{font-size:clamp(27px,3.3vw,42px);letter-spacing:-.042em;margin:8px 0 10px}
+h2{font-size:21px;letter-spacing:-.025em}
+h3{font-size:17px}
+p{color:var(--dim);line-height:1.6}
+.intro{max-width:89ch}
+.sheet{background:white;border:1px solid var(--line);border-radius:18px;margin-top:20px;padding:clamp(14px,2vw,24px);box-shadow:0 3px 6px #15383203}
+.toolbar{margin-bottom:16px}
+.small,.toolbar button,.modes button,.jumps button{font-size:13px}
+.toolbar button,.modes button,.jumps button{padding:7px 11px}
+.subtle{color:var(--dim)}
+#counter{font:600 14px var(--mono)}
+#view{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+figure{min-width:0}
+canvas{width:100%;display:block;aspect-ratio:1;border-radius:12px;image-rendering:pixelated;background:#e6eae1}
+figcaption{display:flex;justify-content:space-between;align-items:center;gap:2px;font:13px var(--mono);margin-top:8px;color:var(--dim)}
+figcaption b{color:var(--ink)}
+#visualNote{margin:15px 0 0;font-size:14px}
+#pick,.strip{border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
+#pick button{min-width:140px}
+#pick button:first-child{border-color:#8cac9d;color:var(--jade)}
+.primary,.primary:hover{background:var(--jade);color:white;border-color:var(--jade)}
+#pick .link{border-color:transparent;color:var(--dim);font-size:13px;min-width:auto}
+.modes{gap:7px;margin-top:12px}
+#result{scroll-margin-top:16px}
+.halves{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.branch{border-radius:12px;padding:14px 16px;background:var(--shade);color:var(--jade)}
+.branch.bad{background:var(--warm);color:var(--rust)}
+.branch b{font-size:18px}
+.branch .small{margin-top:7px}
+.tip{margin-top:11px;max-width:100ch}
+#modelRows{margin:14px 0}
+.score{display:grid;grid-template-columns:minmax(120px,1fr) 3fr 68px 108px 90px;align-items:center;gap:13px;padding:9px 10px;border-radius:9px;font-size:14px}
+.score.hot{background:#f1f7f3;font-weight:680}
+.track{display:block;position:relative;background:#e1e9e3;height:10px;border-radius:8px}
+.track::after{content:"";display:block;position:absolute;left:50%;top:-4px;height:18px;border-left:1px dashed #49685c}
+.track i{display:block;height:100%;border-radius:8px;background:#429e86}
+.score.bad .track i{background:#d37843}
+.score.bad span:last-child{color:var(--rust)}
+.score span:last-child{color:var(--jade)}
+.score span:nth-child(3){font:14px var(--mono);text-align:right}
+.jumps{gap:8px;margin-top:12px}
+#forces{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:13px}
+#forces button{padding:10px 2px;border-radius:8px;font-size:13px}
+#forces button[aria-pressed=true]{outline:2px solid var(--jade);outline-offset:1px}
+#forces button span{display:block;color:var(--dim);font-weight:450;font-size:12px;margin-top:4px}
+#forces .bad span{color:var(--rust)}
+#forces button:not(.bad) span{color:var(--jade)}
+@media(max-width:860px){#forces{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:360px){#forces{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#how{background:#103e37;color:#fff;padding:23px 25px}
+#how p{color:#d6e9e0;font-size:14px}
+#how h3{color:#a8f0cf;margin:8px 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:15px}
+.steps strong{font:600 14px var(--mono);color:#b1cebf}
+#results{margin-top:26px}
+#results>h2{margin-bottom:8px}
+.study{margin-top:16px}
+.study p{font-size:14px;margin:8px 0 0}
+.scroll{overflow:auto;border-radius:9px;border:1px solid var(--line);margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;white-space:nowrap;border-bottom:1px solid var(--line);padding:9px 12px}
+th{background:#edf3ee;font-size:13px;color:var(--dim);font-weight:600}
+td:first-child,th:first-child{text-align:left}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f5faf6}
+footer{padding-block:24px;color:var(--dim);font-size:13px}
+@media(max-width:800px){
+  .bar{padding-block:12px;gap:9px}.brand{font-size:16px}.brand svg{width:30px;height:30px}
+  nav{order:4;width:100%;margin:0}#credit{margin-left:auto;font-size:12px}
+  #view{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr;gap:13px}
+  .score{grid-template-columns:1fr 2fr 60px 74px 68px;gap:8px;font-size:13px}
+  #pick button{min-width:100px}.toolbar .row{gap:7px}.halves{gap:10px}
+}
+@media(max-width:540px){
+  main{padding-block:20px}.toolbar button,.modes button,.jumps button{padding:6px 8px}
+  .toolbar{gap:9px}.toolbar>.row:last-child{width:100%;justify-content:space-between}
+  .sheet{margin-top:14px}.row{gap:9px}.brand{font-size:15px;gap:7px}
+  .score{grid-template-columns:1.5fr 62px 72px 62px;gap:5px;padding:9px 6px}
+  .track{grid-row:2;grid-column:1/-1;height:7px;margin:5px 0}.track::after{height:13px;top:-3px}
+  .score span:nth-child(3){font-size:12px;text-align:left}
+  .branch{padding:11px}.branch b{font-size:16px}.branch .small{font-size:12px}
+  #pick .row:last-child{gap:4px}.halves{grid-template-columns:1fr}.steps{gap:8px}
+  #pick .link{padding-inline:8px}.sheet h2{font-size:19px}
+  figcaption{font-size:12px}#counter{font-size:13px}.study p,#visualNote{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap row bar">
+<div class="brand"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#0c493f"/><g stroke="#91e9c6" stroke-width="2.2"><circle cx="16" cy="18" r="9"/><path d="M24 15h3a3 3 0 0 1 0 6h-3"/></g><circle cx="16" cy="18" r="5" fill="#d5fbe6"/></svg>EasyEmbodied Lab</div>
+<nav class="row"><a href="#task" id="tryLink"></a><a href="#how" id="howLink"></a><a href="#results" id="resultsLink"></a></nav>
+<span id="credit">Author ZZH</span><button id="lang">中文</button>
+</div></header>
+<main class="wrap" id="task">
+<div class="eyebrow" id="eyebrow"></div><h1 id="heading"></h1><p id="intro" class="intro"></p>
+<section class="sheet" id="case">
+ <div class="toolbar row between">
+  <div class="row"><b id="counter"></b><button id="prev"></button><button id="next"></button></div>
+  <div class="row"><span class="small subtle" id="camera"></span><button id="change" aria-pressed="false"></button></div>
+ </div>
+ <div id="view"></div><p id="visualNote"></p>
+ <div id="pick" class="row between"><h2 id="question"></h2>
+ <div class="row"><button id="reuse"></button><button class="primary" id="inspect"></button><button class="link" id="reveal"></button></div></div>
+ <div id="result" hidden>
+  <div class="row between strip"><h2 id="outcome"></h2><span id="identity" class="small subtle"></span></div>
+  <div id="branches" class="halves" aria-live="polite"></div><p class="tip" id="explanation"></p>
+  <h2 id="modelTitle" class="strip"></h2><p class="tip" id="modelNote"></p>
+  <div class="row modes" id="modes"></div><div id="modelRows"></div>
+  <p id="difference" class="small"></p>
+  <div class="jumps row" id="jumps"></div>
+  <h3 id="forceTitle" class="strip"></h3><p id="forceTip" class="small tip"></p><div id="forces"></div>
+ </div>
+</section>
+<section id="how" class="sheet"></section>
+<section id="results"></section>
+<noscript>Enable JavaScript to explore the recordings. 请启用 JavaScript 查看仿真记录。</noscript>
+</main>
+<footer class="wrap row between"><span id="foot"></span><a href="#task" id="top"></a></footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+
+"use strict";
+const data=JSON.parse(document.getElementById("data").textContent);
+const $=id=>document.getElementById(id);
+const t=(en,cn)=>zh?cn:en;
+const loc=x=>Array.isArray(x)?t(x[0],x[1]):x;
+let zh=new URLSearchParams(location.search).get("lang")==="zh";
+let at=0,choice=null,view="video",changed=false,stamp=0;
+const current=()=>data.cases[at];
+const actName=a=>a==="reuse"?t("Reuse","沿用"):t("Rescan","复测");
+const action=(c,k)=>c.scores[k]>=.5?"inspect":"reuse";
+const wrong=(c,k)=>c.paths.reuse.ok===(action(c,k)==="inspect");
+const names=()=>({
+ video:t("Early video","提前四帧"),last:t("Last frame × 4","末帧重复四次"),
+ reversed:t("Reversed","倒序"),late:t("Later window","看到分叉时刻"),
+ pixels:t("RGB pixels","RGB 像素"),motion:t("RGB change","画面变化幅度"),depth:t("Depth motion","深度位移")
+});
+function text(id,value){$(id).textContent=value}
+function frameNote(){
+ if(changed)return t("Viewer aid only. The first image is unchanged. Amber marks pixels that differ from it. V-JEPA always received the original RGB.",
+ "仅作观察辅助。第一帧保留原图，之后各帧用橙色标出与第一帧不同的像素。V-JEPA 始终读取原始画面。");
+ return ({
+ video:t("These four images span 360 ms. Look at the cup rim and the edges of the tray. The latest image is 480 ms before the choice.",
+ "四帧覆盖 360 毫秒。留意杯沿和托盘边缘，最后一帧距选择时刻还有 480 毫秒。"),
+ last:t("Repeat the image at tick 60. The refitted probe can still use the final positions of the cup and tray.",
+ "把第 60 帧重复四次。单独训练的探针仍能看到杯子和托盘的最终位置。"),
+ reversed:t("Reverse the four early images without refitting the probe. A change in score tests sensitivity to this edit.",
+ "把提前看到的四帧倒序排列，探针保持不变。比较分数可以看出模型对这次改动是否敏感。"),
+ late:t("A separate probe sees up to tick 72. It gets the full observation window and leaves no time for inference before the decision.",
+ "另一个探针看到第 72 帧。它获得了更长的观测窗口，分叉前已没有推理时间。")
+ })[view]
+}
+function draw(){
+ const ticks=data.views[view],id=++stamp,size=data.size;
+ $("view").innerHTML=ticks.map((frame,i)=>`<figure><canvas id="f${i}" width="${size}" height="${size}" role="img" aria-label="${t("Frame","帧")} ${frame}"></canvas><figcaption><b>${t("Tick ","第 ")}${frame}${t(""," 帧")}</b><span>${frame===72?0:"−"+(72-frame)*40} ms</span></figcaption></figure>`).join("");
+ const tile=new Image();
+ tile.onload=()=>{
+  if(id!==stamp)return;
+  let first;
+  ticks.forEach((frame,i)=>{
+   const ctx=$("f"+i).getContext("2d");
+   ctx.drawImage(tile,data.ticks.indexOf(frame)*size,0,size,size,0,0,size,size);
+   if(!changed)return;
+   const img=ctx.getImageData(0,0,size,size),p=img.data;
+   if(i===0){first=p;return}
+   for(let j=0;j<p.length;j+=4){
+    const diff=p[j]!==first[j]||p[j+1]!==first[j+1]||p[j+2]!==first[j+2];
+    if(diff){p[j]=252;p[j+1]=164;p[j+2]=75}
+    else{const l=(p[j]+p[j+1]+p[j+2])/14;p[j]=15+l;p[j+1]=46+l;p[j+2]=46+l}
+   }
+   ctx.putImageData(img,0,0);
+  })
+ };
+ tile.src="data:image/png;base64,"+current().png;
+ text("visualNote",frameNote());
+ $("change").setAttribute("aria-pressed",String(changed));
+ text("change",changed?t("Show RGB","显示原图"):t("Highlight changes","标出变化"));
+}
+function lesson(){
+ const c=current(),ok=c.paths.reuse.ok,check=c.paths.inspect.ok;
+ text("outcome",t("Two paths from the same state","同一状态下的两条实测轨迹"));
+ text("identity",t("Reset ","布局 ")+c.seed+" · "+c.force+" N · "+c.start);
+ $("branches").innerHTML=["reuse","inspect"].map(k=>{
+   const p=c.paths[k];
+   return `<div class="branch ${p.ok?"":"bad"}"><div class="row between"><b>${actName(k)}${choice===k?t(" · you"," · 你的选择"):""}</b><b>${p.ok?t("Succeeded","成功"):t("Failed","失败")}</b></div><div class="small">${t("Ended at tick ","结束于第 ")}${p.end}${t(""," 帧")} · ${p.seconds.toFixed(2)} s</div></div>`
+ }).join("");
+ const relation=check?(ok?t("Both paths succeeded. The extra check was optional here.","两条路径都成功了，这次可以省去复测。"):
+ t("A fresh scan rescued this task.","这次复测挽回了原本会失败的任务。")):(ok?t("The fresh scan turned success into failure.","这次复测反而让原本能完成的任务失败了。"):t("Both paths failed.","两条路径都失败了。"));
+ text("explanation",relation+" "+t("Success requires placing the cup upright, closing the door and withdrawing the arm. A failed run may stop early.",
+ "成功需要放稳杯子、关好柜门并撤回机械臂。失败的轨迹可能提前结束。"));
+ text("modelTitle",t("Which model anticipated the outcome?","哪个模型预判对了？"));
+ text("modelNote",t("Each score estimates failure if the old measurement is reused. At 0.5 or above, the robot requests a rescan. Choose a video input below to see its frames.",
+ "每个分数预测沿用旧杯位时的失败风险，达到 0.5 就请求复测。点击下方不同视频输入可查看对应的四帧。"));
+ $("modes").innerHTML=Object.keys(data.views).sort((a,b)=>Object.keys(names()).indexOf(a)-Object.keys(names()).indexOf(b))
+  .map(k=>`<button type="button" data-view="${k}" aria-pressed="${k===view}">${names()[k]}</button>`).join("");
+ $("modelRows").innerHTML=Object.entries(names()).map(([k,label])=>{
+    const error=wrong(c,k),score=c.scores[k];
+    return `<div class="score ${k===view?"hot":""} ${error?"bad":""}"><span>${label}</span><div class="track"><i style="width:${100*score}%"></i></div><span>${score.toFixed(4)}</span><span>${actName(action(c,k))}</span><span>${error?t("Incorrect","误判"):t("Correct","正确")}</span></div>`
+ }).join("");
+ const same=action(c,"video")===action(c,"last");
+ text("difference",(same?t("Early and repeated frames led to the same choice.","提前四帧和重复末帧给出了相同动作。"):t("Using four distinct frames changed the choice relative to using the last frame alone.","使用四个不同的画面后，动作与只看末帧时不同。"))+" "+t("A wrong forecast can still lead to success if it prompts an unnecessary scan.","多余的复测也可能成功，因此误判次数与任务失败次数不同。"));
+ text("forceTitle",t("Same starting layout, different pushes","保持布局不变，换一种推力"));
+ text("forceTip",t("Each tile shows whether reusing the old measurement worked. Select a force to inspect its recorded case. The probes never see this value.",
+ "下方标注沿用旧杯位的实测结果。点选任意推力可查看相同初始布局的另一组记录。探针不读取推力值。"));
+ $("forces").replaceChildren();
+ const siblings=data.cases.map((r,i)=>({r,i})).filter(x=>x.r.seed===c.seed).sort((a,b)=>a.r.force-b.r.force);
+ for(const {r,i} of siblings){
+   const b=document.createElement("button"),result=document.createElement("span");
+   b.className=r.paths.reuse.ok?"":"bad";b.textContent=r.force+" N";
+   b.setAttribute("aria-pressed",String(i===at));
+   result.textContent=r.paths.reuse.ok?t("Succeeded","沿用成功"):t("Failed","沿用失败");
+   b.append(result);b.onclick=()=>go(i,"reveal");$("forces").append(b)
+ }
+ const tests=[
+  [t("Missed failure","找一次漏报"),r=>!r.paths.reuse.ok&&action(r,"video")==="reuse"],
+  [t("Extra check","找一次多余复测"),r=>r.paths.reuse.ok&&action(r,"video")==="inspect"],
+  [t("Different from last frame","找与末帧动作不同的例子"),r=>action(r,"video")!==action(r,"last")],
+  [t("Same choice","找动作相同的例子"),r=>action(r,"video")===action(r,"last")],
+  [t("Pixels won","找像素胜出的例子"),r=>r.paths[action(r,"pixels")].ok&&!r.paths[action(r,"video")].ok],
+  [t("V-JEPA won","找 V-JEPA 胜出的例子"),r=>!r.paths[action(r,"pixels")].ok&&r.paths[action(r,"video")].ok]
+ ];
+ $("jumps").replaceChildren();
+ for(const [label,filter] of tests){
+   const n=data.cases.length;
+   let i=(at+1)%n;
+   while(i!==at&&!filter(data.cases[i]))i=(i+1)%n;
+   if(!filter(data.cases[i]))continue;
+   const b=document.createElement("button");b.textContent=label;b.onclick=()=>go(i,"reveal");$("jumps").append(b);
+ }
+}
+
+function trial(){
+ text("counter",t("Case ","场景 ")+String(at+1).padStart(3,"0")+" / "+data.cases.length);
+ $("result").hidden=choice===null;$("pick").hidden=choice!==null;
+ if(choice===null){
+   for(const k of ["branches","identity","modelRows","jumps","difference","explanation","modes","forces"])$(k).replaceChildren();
+ }else lesson();
+ draw();
+}
+function go(index,pick=null){
+ at=(index+data.cases.length)%data.cases.length;choice=pick;view="video";changed=false;
+ trial();if($("case").getBoundingClientRect().top<0)$("case").scrollIntoView();
+}
+function explain(){
+ const steps=[
+ [t("The input","观察"),t("A fixed overhead camera uses MuJoCo rays and scene colours. The arm is hidden. The early probe sees RGB at ticks 51, 54, 57 and 60. No force values, layout ID or future poses enter it.",
+ "固定俯视相机通过 MuJoCo 射线和场景颜色成像，画面屏蔽机械臂。提前预测的探针只读第 51、54、57、60 帧 RGB，不读取推力、布局编号或未来位姿。")],
+ [t("The representation","表征"),t("Frozen V-JEPA 2.1 ViT-g/384 encodes the clip. We average 576 spatial tokens in each of two time bins. A linear probe maps the resulting 2,816 numbers to a score clipped to [0, 1].",
+ "冻结的 V-JEPA 2.1 ViT-g/384 编码四帧片段。两个时间段各对 576 个空间标记取均值，拼成 2,816 个数。线性探针将其映射成分数，再截到 [0, 1]。")],
+ [t("The test","检验"),t("We trained on 80 layouts and chose the ridge penalty on 24 more. We saved the predictions for 48 new layouts before simulating both branches from tick 72 with the same controller.",
+ "80 个布局训练，另 24 个布局选择正则强度。锁定 48 个新布局的全部预测后，在第 72 帧展开两条物理分支。两条分支使用相同的后续控制器。")]
+ ];
+ $("how").innerHTML=`<h2>${t("From four images to a decision","从四帧画面到一次决定")}</h2><div class="steps">${steps.map(([head,body],i)=>`<div><strong>0${i+1}</strong><h3>${head}</h3><p>${body}</p></div>`).join("")}</div>`;
+ $("results").innerHTML=`<h2>${t("All held-out cases","全部留出场景")}</h2><p>${t("Each method faces the same physical fork. Compare forecast error and full task success separately. Scores and actions are frozen.",
+ "每种方法都面对同一个物理分叉。预测误差与整段任务成功率分开比较。分数和动作均已锁定。")}</p>`+
+ data.study.cards.map(item=>`<article class="sheet study"><h3>${loc(item.title)}</h3><p>${loc(item.note)}</p><div class="scroll" tabindex="0"><table><thead><tr>${item.columns.map(x=>`<th scope="col">${loc(x)}</th>`).join("")}</tr></thead><tbody>${item.rows.map(row=>`<tr>${row.map(x=>`<td>${loc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p>${loc(item.caption)}</p></article>`).join("");
+}
+function paint(){
+ document.documentElement.lang=zh?"zh-CN":"en";
+ document.title=t("V-JEPA · Should Panda look again?","V-JEPA · Panda 需要再看一次吗？");
+ text("tryLink",t("Try a case","试一题"));text("howLink",t("How it works","算法原理"));text("resultsLink",t("Results","全部结果"));
+ text("credit",t("Author ZZH","作者 ZZH"));text("lang",t("中文","English"));
+ text("eyebrow",t("V-JEPA 2.1  /  Panda  /  Recorded simulation","V-JEPA 2.1  /  Panda  /  仿真记录"));
+ text("heading",t("Should Panda check the cup again?","抓杯前，要再看一次吗？"));
+ text("intro",t("Panda has measured the cup. The tray may have moved since then. Look at these four frames and decide whether to trust the old position before the gripper descends.",
+ "Panda 已经测过杯子的位置。托盘可能在这之后移动。观察四帧画面，在夹爪下降前决定是否沿用旧杯位。"));
+ text("camera",t("Overhead RGB · 144 × 144","俯视 RGB · 144 × 144"));
+ text("prev",t("← Previous","← 上一题"));text("next",t("Next →","下一题 →"));
+ text("question",t("What would you do?","你会怎么做？"));
+ text("reuse",t("Reuse position","沿用旧杯位"));text("inspect",t("Scan again","复测杯位"));
+ text("reveal",t("Show both","直接揭晓"));
+ text("foot",t("Author ZZH · Offline replay of recorded predictions and paired MuJoCo outcomes.","作者 ZZH · 离线回看已保存的预测和 MuJoCo 配对结果。"));
+ text("top",t("Back to the task ↑","返回题目 ↑"));
+ trial();explain();
+}
+$("prev").onclick=()=>go(at-1);$("next").onclick=()=>go(at+1);
+$("lang").onclick=()=>{zh=!zh;paint()};
+$("change").onclick=()=>{changed=!changed;draw()};
+for(const k of ["reuse","inspect","reveal"])$(k).onclick=()=>{choice=k;trial();$("result").scrollIntoView({block:"nearest"})};
+$("modes").onclick=e=>{const key=e.target.dataset.view;if(!key)return;view=key;changed=false;trial();$("view").scrollIntoView({block:"start"})};
+paint();
+</script>
+</body>
+</html>

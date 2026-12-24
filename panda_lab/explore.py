@@ -21,11 +21,11 @@ def validate(seed, forces):
         raise ValueError("Each tray force must be finite and between 0 and 1.5 N")
 
 
-def tray_world(magnitude):
+def tray_world(magnitude, *, base=None):
     """Keep the simulator's direction and pulse schedule, changing only its strength."""
     from playground.arm import Manipulate
 
-    class TrayExperiment(Manipulate):
+    class TrayExperiment(base or Manipulate):
         def forces(self):
             super().forces()
             applied = self.d.qfrc_applied

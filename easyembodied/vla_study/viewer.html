@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+  <title>SmolVLA · LIBERO</title>
+  <style>__CSS__</style>
+</head>
+<body>
+  <header><div class="wrap row">
+    <span class="logo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+      <rect width="28" height="28" rx="7" fill="#006857"/>
+      <path d="M5 20 10 11 16 17 23 7" stroke="#fff" stroke-width="2" stroke-linejoin="round" fill="none"/>
+      <circle cx="23" cy="7" r="2.5" fill="#adf2cc"/>
+    </svg>SmolVLA <span>× LIBERO</span></span>
+    <span class="tag" data-t="Recorded simulation|仿真记录"></span>
+    <span class="credit" data-t="Author ZZH|作者 ZZH"></span><button id="lang">中文</button>
+  </div></header>
+  <main class="wrap">
+    <div id="lead">
+      <h1 data-t="How many commands before the robot looks again?|执行几步后，机器人再看一次？"></h1>
+      <p id="intro"></p>
+    </div>
+    <section class="paper">
+      <div id="choose" class="row">
+        <label><span data-t="Task and start|任务与初态"></span><select id="case"></select></label>
+        <div class="segment row"><span data-t="Compare with k = 10|对照 k = 10"></span>
+          <button id="k5">k = 5</button><button id="k25">k = 25</button>
+        </div>
+        <button id="split" data-t="Next split outcome|下一组胜负不同的初态"></button>
+      </div>
+      <div id="instruction" class="row"><strong id="task"></strong><span id="budget"></span></div>
+      <div class="two" id="sides"></div>
+      <div class="two" id="plots">
+        <figure>
+          <label><strong data-t="Command sent to simulator|发给模拟器的命令"></strong>
+            <select id="command"><option>X</option><option>Y</option><option>Z</option>
+              <option>Rx</option><option>Ry</option><option>Rz</option><option data-t="Gripper|夹爪"></option>
+            </select>
+          </label>
+          <canvas id="aPlot" role="img" aria-label="Command trajectory"></canvas>
+        </figure>
+        <figure>
+          <label><strong data-t="Measured tool position · mm|实测末端位置 · 毫米"></strong>
+            <select id="position"><option>X</option><option>Y</option><option selected>Z</option></select>
+          </label>
+          <canvas id="pPlot" role="img" aria-label="Measured position trajectory"></canvas>
+        </figure>
+      </div>
+      <div id="transport" class="row">
+        <button id="prev" aria-label="Previous">−</button><button id="next" aria-label="Next">+</button>
+        <output id="time" for="tick"></output>
+        <input type="range" min="0" step="1" id="tick" aria-label="Simulation tick">
+        <button id="first" data-t="First different command|首次动作差异"></button>
+        <button id="end" data-t="Last frame|终帧"></button>
+      </div>
+      <div id="details" class="two" aria-live="polite"></div>
+      <div id="gaps" class="row"></div>
+      <p id="explain"></p>
+      <details>
+        <summary data-t="All seven command values|查看七个命令分量"></summary>
+        <div class="scroll"><table id="values"></table></div>
+        <p data-t="X, Y and Z are relative control inputs. Rx, Ry and Rz control orientation. A value outside [−1, 1] describes the sent command. The trace does not measure motor saturation.|X、Y、Z 是相对位置控制输入，Rx、Ry、Rz 用于控制姿态。超出 [−1, 1] 指发送的命令超出声明范围。记录中没有电机饱和测量。"></p>
+      </details>
+    </section>
+    <h2 data-t="All paired starts|全部配对初态"></h2>
+    <section class="paper matrix">
+      <h3 data-t="Inspect a start|选择一个初态"></h3>
+      <p data-t="Choose a start to compare trajectories. Steps to success are listed in order for k = 5, 10 and 25. A dash marks a timeout.|点击任一初态查看配对轨迹。三个数字依次表示 k = 5、10、25 的完成步数，横线表示超时。"></p>
+      <div id="matrix"></div>
+    </section>
+    <div id="tables"></div>
+    <footer>
+      <p id="source"></p><p id="checks"></p>
+      <details><summary data-t="Protocol and provenance|实验方案与来源"></summary><pre id="provenance"></pre></details>
+    </footer>
+  </main>
+  <script type="application/json" id="record">__DATA__</script>
+  <script>__JS__</script>
+</body>
+</html>

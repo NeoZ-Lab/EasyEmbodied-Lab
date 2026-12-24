@@ -4,17 +4,11 @@ import argparse
 import json
 from dataclasses import asdict
 
-from .evaluation import HZ, IDS, run, summarize
+from .evaluation import HZ, IDS, run, start_group, summarize
 from .my_policy import choose
 from .policy import Ballot, combine
 
 DISPLAY = ("mine", "mixed", "jepa", "no_jepa", "mask", "geometry")
-
-
-def start_group(key):
-    """Keep related starts together for any later grouped analysis."""
-    family, index = key.split("-")
-    return f"g1-start-{int(index) // 5}" if family == "g1" else f"panda-start-{index}"
 
 
 def inspect_case(key, obs, choices, paths):
@@ -116,7 +110,7 @@ def main(argv=None):
     if args.json:
         print(json.dumps(report, indent=2, allow_nan=False))
         return
-    print("EasyEmbodied Lab  |  ZZH  |", "离线分析仿真实录" if zh else "Offline analysis of simulation records")
+    print("EasyEmbodied Lab  |  " + ("作者 ZZH" if zh else "Author ZZH") + "  |", "离线分析仿真实录" if zh else "Offline analysis of simulation records")
     if args.case:
         print_case(report, zh)
     else:

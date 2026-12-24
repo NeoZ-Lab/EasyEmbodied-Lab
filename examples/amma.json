@@ -1,0 +1,21 @@
+{
+  "calibration": [5000, 5072],
+  "evaluation": [5200, 5248],
+  "forces_n": [0, 0.12, 0.25, 0.4, 0.55, 0.7, 0.85, 1.06, 1.4],
+  "unseen_n": [0.21, 0.36, 0.75, 1.25],
+  "shuffle_seed": 811,
+  "query_quota": 0.25,
+  "decision_ms": 40,
+  "call_price": 0.001,
+  "second_price": 0.004,
+  "bin_mm": 2,
+  "prior": 8,
+  "bootstrap": 4000,
+  "rua": {
+    "calibration": [5400, 5416],
+    "evaluation": [5500, 5516],
+    "forces_n": [0, 0.25, 0.55, 0.7, 0.85, 1.06],
+    "lead_ticks": 12,
+    "call_price": 0.005
+  }
+}

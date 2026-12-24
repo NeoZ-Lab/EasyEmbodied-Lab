@@ -1,0 +1,8 @@
+{
+  "task": "cartpole",
+  "embodiment": "cart",
+  "methods": ["right", "angle"],
+  "seed": 0,
+  "device": "cpu",
+  "parameters": {"episodes": 4}
+}

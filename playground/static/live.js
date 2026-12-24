@@ -34,6 +34,7 @@ const describe={
   piano:"绿色为左手，橙色为右手。按键行程达标才发声，可跟着下落的音符弹奏。"
 };
 const SPEED=[.25,.5,1,1.5,2];
+const cupPrediction={control:"提供建议与阈值选项",monitor:"仅监控 · 选择后显示",off:"关闭 · 不运行预测"};
 const badges={auto:"反馈",manual:"手动",direct:"直行",fixed:"预选",retry:"追弹",duet:"跟弹"};
 
 function modes(id,conf,challenge){
@@ -104,7 +105,9 @@ function template(conf,id,opts){
     '<div class="fields"><label><span>'+(piano?"曲目":"情境")+'</span><select id="challenge">'+options(setups[id],opts.challenge)+'</select></label>'+
     '<label><span>策略</span><select id="policy">'+options(modes(id,conf,opts.challenge),opts.mode)+'</select></label>'+
     '<label class="seedRow"><span>初态</span><div class="seedField"><input id="seed" aria-label="初态编号" type="number" min="0" max="9999" step="1" value="'+opts.seed+'">'+
-    iconBtn("nextSeed","下一初态","shuffle")+'</div></label></div>'+
+    iconBtn("nextSeed","下一初态","shuffle")+'</div></label>'+
+    (id==="home"?'<label id="cupMode" hidden><span>State-JEPA</span><select id="cupPrediction" aria-describedby="cupModeHint">'+
+      options(cupPrediction,opts.prediction)+'</select><small id="cupModeHint">切换后用相同初态重新运行至决策点。</small></label>':"")+'</div>'+
     '<div class="steps" id="steps"></div></section>'+
     (walk?editPanel:"")+
     '<section class="panel intervene"><div class="panelHead"><h3>'+(piano?"演奏控制":"现场干预")+'</h3>'+button("hand","手动接管","hand","sm")+'</div>'+
@@ -146,6 +149,9 @@ class Live {
     const allowed=modes(id,conf,challenge);
     this.opts={seed,challenge,mode:Object.hasOwn(allowed,q.get("mode"))?q.get("mode"):Object.keys(allowed)[0],speed:1};
     this.opts.challenge=(this.opts.mode==="coach"&&!q.has("task"))?conf.practice[id].task:challenge;
+    if(id==="home"&&this.opts.mode==="coach"){
+      this.opts.prediction=Object.hasOwn(cupPrediction,q.get("prediction"))?q.get("prediction"):"control";
+    }
     this.playToChoice=id==="home"&&q.get("at")==="choice"&&!this.entry&&this.opts.mode==="coach";
     this.skipAtStart=q.get("at")==="choice"&&!this.entry&&this.opts.mode==="coach"&&id==="g1"?
       counter.featured(conf).find(x=>x.task===challenge)?.at:null;
@@ -223,6 +229,10 @@ class Live {
       if(this.opts.mode==="coach"&&this.opts.challenge==="normal")this.opts.challenge=$("#challenge").value=this.conf.practice[this.id].task;
       this.connect(false);
       $("#policy").blur();
+    };
+    if($("#cupPrediction"))$("#cupPrediction").onchange=()=>{
+      $("#cupPrediction").blur();
+      this.connect(true);
     };
     $("#challenge").onchange=()=>{
       const was=this.hall||this.team;
@@ -334,6 +344,7 @@ class Live {
   }
   updateURL(){
     const url=new URLSearchParams({seed:this.opts.seed,mode:this.opts.mode,task:this.opts.challenge});
+    if(this.opts.prediction)url.set("prediction",this.opts.prediction);
     if(this.lite)url.set("view","lite");
     if(this.hall&&this.opts.grid)url.set("grid",this.opts.grid.join("."));
     if(this.piano&&this.opts.challenge==="custom")url.set("phrase",[this.phrase.step,...this.phrase.columns].join("."));
@@ -370,6 +381,12 @@ class Live {
     this.requestAt=null;
     const epoch=++this.epoch;
     this.clearKeys();
+    if(this.id==="home"){
+      const coach=this.opts.mode==="coach";
+      $("#cupMode").hidden=!coach;
+      if(coach)this.opts.prediction=$("#cupPrediction").value;
+      else delete this.opts.prediction;
+    }
     this.practice.reset();
     this.roles.reset(this.id,this.opts.challenge,this.opts.seed);
     $("#telemetry").hidden=true;
@@ -420,6 +437,11 @@ class Live {
         if(msg.type==="warning"){toast(msg.text);return}
         if(msg.type==="ready"){
           this.info=msg.info;
+          if(this.info.prediction && this.opts.prediction!==this.info.prediction){
+            this.opts.prediction=$("#cupPrediction").value=this.info.prediction;
+            this.updateURL();
+            toast("预测器不可用，已关闭 JEPA。仍可选择沿用或复测。");
+          }
           if(this.rendering)await this.rendering;
           if(epoch!==this.epoch||this.disposed)return;
           if(this.viewer&&this.geometry!==this.info.geometry){
@@ -652,7 +674,7 @@ class Live {
       }
       if(obs){
         $("#sense strong").textContent=(obs.kind==="cup"?"腕部":"顶视")+" · "+obs.label;
-        $("#sense span").textContent=(obs.tick*.04).toFixed(2)+" s   ·   "+obs.pixels+" 点";
+        $("#sense span").textContent=((obs.capture_tick??obs.tick)*.04).toFixed(2)+" s   ·   "+obs.pixels+" 点";
         view.title="最近一次采样，目标表面位置 (m) "+obs.at.join(", ")+"。合成分割已遮罩机械臂。";
       }
     }
@@ -667,8 +689,9 @@ class Live {
     $("#telemetry small").textContent=pred.horizon*40+" ms · "+(s.finger?.frame?"闭爪后冻结":jepa);
     $("#telemetry output").textContent=ratioText(pred)||(s.finger?"等待闭爪":"预热");
     widget.classList.toggle("hot",pred.alarm);
-    const c=$("#telemetry canvas").getContext("2d"),a=pred.recent;
-    const x=i=>284-(a.length-1-i)*4.76,y=v=>46-20*Math.min(2.15,v);
+    const c=$("#telemetry canvas").getContext("2d"),a=pred.raw_recent??pred.recent;
+    const ceiling=pred.raw_recent?Math.max(2.15,...a):2.15;
+    const x=i=>284-(a.length-1-i)*4.76,y=v=>46-43*Math.min(1,v/ceiling);
     c.clearRect(0,0,286,50);
     c.save();c.setLineDash([6,5]);c.strokeStyle="#9eaea4";c.beginPath();c.moveTo(0,y(1));c.lineTo(286,y(1));c.stroke();c.restore();
     c.lineWidth=2.8;c.lineCap="round";

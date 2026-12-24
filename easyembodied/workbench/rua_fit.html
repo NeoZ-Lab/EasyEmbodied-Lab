@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Fast-RUA · Threshold lab · EasyEmbodied Lab</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162d32;--muted:#52696b;--line:#d8e0d8;--green:#007058;--mint:#e1f4eb;--blue:#4655a6;--pale:#eef0fc;--orange:#994113;--apricot:#ffe7d4}
+body{margin:0;color:var(--ink);background:#f6f6f1;font:15px/1.5 Inter,"Segoe UI","Noto Sans SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1152px;padding:0 24px;margin:auto}
+h1,h2,h3,p,figure{margin:0}
+h1{text-wrap:balance;line-height:1.12;font-size:clamp(28px,3.15vw,42px);letter-spacing:-.035em;margin:20px 0 10px}
+h2{font-size:19px;line-height:1.25;letter-spacing:-.015em}
+h3{font-size:15px}
+small,.small{font-size:13px;line-height:1.45}
+p,small,.muted{color:var(--muted)}
+button,input,summary{font:inherit;color:inherit;cursor:pointer}
+button{border:1px solid var(--line);border-radius:9px;padding:7px 12px;background:white;font-size:14px;font-weight:600;line-height:1.3}
+button:hover{border-color:#829699}
+:focus-visible{outline:3px solid #975132;outline-offset:3px}
+.flex,header,footer{display:flex;align-items:center;gap:10px;justify-content:space-between}
+header,footer{padding:16px 0;border-bottom:1px solid var(--line);font-size:14px}
+footer{border-top:1px solid var(--line);border-bottom:0;margin:24px 0;color:var(--muted)}
+.brand{font-weight:750;letter-spacing:-.03em;font-size:17px;display:flex;gap:10px;align-items:center}
+.logo{background:var(--green);color:white;padding:1px 6px;border-radius:7px}
+.badge{font-size:12px;font-weight:650;background:var(--mint);color:#125c4a;padding:5px 9px;border-radius:20px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:19px 0 13px}
+nav button{text-align:left;padding:11px 15px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;min-width:0}
+nav button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+nav small{font-weight:500;font-size:12px}
+nav button[aria-pressed=true] small{color:#e0fff1}
+.pair{display:grid;grid-template-columns:minmax(320px, .91fr) minmax(0,1.5fr);gap:14px}
+.panel,details{background:white;border-radius:16px;border:1px solid var(--line);padding:19px;min-width:0}
+.stack{display:flex;flex-direction:column;gap:12px;min-width:0}
+.locked{background:var(--mint);border-color:#c5e5d6}
+.locked h2,.locked strong,.fixed{color:#00604c}
+.locked p{color:#254c45}
+.locked .meta{border-top:1px solid #bdddcf;margin-top:11px;padding-top:10px;font-size:13px}
+.value{font-weight:740;letter-spacing:-.03em;font-size:22px;white-space:nowrap}
+.locked p,.try p,.map p{margin-top:7px}
+.try{flex:1}
+.try h2,.try .value,.manual{color:var(--blue)}
+.tickline{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:-3px 5px 8px}
+#distribution{display:block;width:calc(100% - 16px);margin:10px 8px 0;height:50px;border-bottom:1px solid var(--line)}
+input[type=range]{accent-color:var(--blue);width:100%;margin:0;height:25px;display:block}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.presets button{color:var(--blue);font-size:12px;background:#f7f8ff;border-color:#d9def7;padding:6px 9px}
+.presets button:hover{border-color:var(--blue)}
+#change{margin-top:11px;font-weight:650;background:var(--pale);color:#394587;padding:8px 10px;border-radius:8px}
+.map{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.matrix{display:grid;grid-template-columns:40px repeat(24,minmax(0,1fr));gap:3px;align-items:center}
+.matrix span{font-size:11px;text-align:center;white-space:nowrap;color:var(--muted)}
+.matrix .force{text-align:right;padding-right:4px}
+.matrix .head{font-size:10px;letter-spacing:-.025em}
+.cell,.key{border:0;display:grid;place-items:center;background:#e4ebe9;color:#324849;border-radius:4px;font-size:14px;line-height:1;font-weight:750}
+.cell{min-width:0;width:100%;height:26px;padding:0}
+.cell[aria-pressed=true],.cell:hover,.cell:focus-visible{outline:2px solid #0b212a;outline-offset:1px;z-index:1}
+.key{width:16px;height:16px;font-size:12px;display:inline-grid}
+.extra{background:#b9c3f4;color:#25346e}
+.hit{background:var(--green);color:white}
+.miss{background:var(--apricot);color:var(--orange)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#415859}
+.legend span{display:flex;gap:5px;align-items:center}
+.sample{border:1px solid #dfe5e0;border-radius:11px;padding:11px 13px;background:#f8faf8}
+.sample .flex{flex-wrap:wrap;gap:4px}
+#math{overflow-wrap:anywhere;margin:5px 0 9px;font-size:13px}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.paths div{background:white;border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+.paths .picked{border:1px solid var(--blue);background:var(--pale);color:#334384}
+.paths b,.paths small{display:block}
+.paths b{font-size:13px}
+.browse{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.browse small{margin-right:auto;flex:1 1 270px}
+.browse button{white-space:nowrap;font-size:13px}
+#change span{display:block}
+footer{flex-wrap:wrap}
+.compare,details{margin-top:14px}
+table{margin:12px 0 8px;border-collapse:collapse;width:100%;font-size:14px;text-align:right}
+td,th{padding:10px 11px;border-bottom:1px solid #e3e9e3}
+thead th{font-size:12px;font-weight:550;color:var(--muted);vertical-align:bottom}
+th:first-child{text-align:left}
+tbody .fixed{background:var(--mint)}
+tbody .manual{background:var(--pale)}
+tbody tr:last-child>*{border:0}
+.summary{margin-top:10px}
+details p{margin-top:9px}
+summary{font-weight:650}
+code{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:970px){
+ .pair{grid-template-columns:1fr}
+ .stack{display:grid;grid-template-columns:1fr 1.3fr;align-items:start}
+ nav button{display:grid}
+ .cell{height:30px}
+}
+@media(max-width:720px){
+ main{padding:0 13px}
+ header{padding:12px 0}
+ header .badge{display:none}
+ .brand{font-size:15px;gap:6px}
+ .browse small{flex-basis:100%}
+ .browse button{flex:1}
+ footer{font-size:12px}
+ nav{gap:5px}
+ nav button{padding:9px 7px;font-size:13px;align-content:start}
+ nav small{font-size:11px}
+ .panel,details{padding:14px;border-radius:13px}
+ .stack{display:flex;align-items:stretch}
+ .matrix{grid-template-columns:34px repeat(24,minmax(0,1fr));gap:2px}
+ .matrix .head{font-size:9px}
+ .matrix .head:not(.major){visibility:hidden}
+ .cell{border-radius:3px;font-size:11px;height:29px}
+ .matrix .force{font-size:10px;padding-right:2px}
+ .legend{gap:4px 8px}
+ .sample{padding:10px}
+ .value{font-size:19px}
+ h2{font-size:17px}
+ .sample h3{font-size:14px}
+ .paths div{padding:6px 7px}
+ .paths small{font-size:12px}
+ table,tbody,tr{display:block}
+ thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ tbody tr{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:7px 0;background:#f6f8f7;border-radius:10px;padding:10px}
+ tbody th{grid-column:1/-1}
+ td,th{display:block;text-align:left;padding:0;border:0}
+ td:before{display:block;content:attr(data-title);font-size:11px;color:var(--muted)}
+}
+@media(max-width:400px){
+ .stack,.pair{gap:10px}
+ .matrix{gap:3px 1px}
+ .paths{grid-template-columns:1fr}
+ .paths div{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
+ .brand .logo{display:none}
+ .brand{white-space:nowrap;font-size:13px;gap:4px}
+ #lang{white-space:nowrap;padding:6px 8px;font-size:12px}
+ header{gap:4px}
+ nav button{font-size:12px;padding:8px 6px}
+ nav small{font-size:10px}
+ .panel,details{padding:11px}
+ .cell{font-size:10px}
+ .legend{display:grid;grid-template-columns:1fr 1fr}
+}
+</style>
+<main>
+<header>
+ <div class="brand"><span class="logo" aria-hidden="true">E</span> EasyEmbodied Lab <span class="muted">/ Fast-RUA</span></div>
+ <div class="flex"><span class="badge" data-zh="离线回放">Offline replay</span><button id="lang" lang="zh-CN">简体中文</button></div>
+</header>
+<h1 data-zh="分数决定了何时复测吗？">Does the score decide when to inspect?</h1>
+<p data-zh="这里回放 120 个机械臂拿杯快照。每个快照都已从相同起点模拟了沿用旧估计和重新测量两种选择。拖动阈值只会重算分支选择，无需运行模型或仿真。">Replay 120 cup-handling decisions. Each snapshot has two simulated outcomes from the same start, reusing an estimate or inspecting again. Moving the threshold selects recorded branches without running the model or simulator.</p>
+<nav aria-label="Model input">
+ <button data-arm="uncapped"><span data-zh="完整 JEPA 峰值">Full JEPA peak</span><small></small></button>
+ <button data-arm="surface"><span data-zh="杯面位移">Surface drift</span><small></small></button>
+ <button data-arm="blind"><span data-zh="隐藏两项信号">Signals hidden</span><small></small></button>
+</nav>
+<div class="pair">
+ <div class="stack">
+  <section class="panel locked">
+   <div class="flex"><h2 data-zh="开发集锁定阈值">Locked on development</h2><strong class="value" id="locked"></strong></div>
+   <p id="diagnosis"></p>
+   <p class="meta" id="dev"></p>
+  </section>
+  <section class="panel try">
+   <div class="flex"><h2><label for="cut" data-zh="事后探索阈值">Post-hoc threshold</label></h2><output class="value" id="cutValue" for="cut"></output></div>
+   <p class="small" data-zh="柱高表示各分数段的快照数。交换选项顺序做两次评分，复测分数的均值严格高于阈值才复测。">Bars count snapshots by score. Average the inspection scores from both option orders. Inspect only above the cut.</p>
+   <svg id="distribution" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+   <input id="cut" type="range" min="0" max="1" step="0.001" value="0.5">
+   <div class="tickline" aria-hidden="true"><span>0</span><span>0.25</span><span>0.5</span><span>0.75</span><span>1</span></div>
+   <div class="presets"><button id="match"></button><button id="median" data-zh="试试中位数">Try median</button><button id="reset" data-zh="重置 0.5">Reset 0.5</button></div>
+   <p id="change" role="status" class="small"><span id="counts"></span><span id="delta"></span></p>
+  </section>
+ </div>
+ <section class="panel map">
+  <div>
+   <h2 data-zh="探索结果 · 每格一个快照">Exploration · One tile per snapshot</h2>
+   <p id="range" class="small"></p>
+  </div>
+  <figure>
+   <div class="matrix" id="matrix" role="group" aria-label="Snapshots"></div>
+  </figure>
+  <div class="legend">
+   <span><i class="key hit">✓</i><span id="hit"></span></span>
+   <span><i class="key miss">×</i><span id="miss"></span></span>
+   <span><i class="key extra">+</i><span id="extra"></span></span>
+   <span><i class="key">·</i><span id="skip"></span></span>
+  </div>
+  <div class="sample">
+   <div class="flex"><h3 id="case"></h3><small id="decision"></small></div>
+   <p id="math"></p>
+   <div class="paths">
+    <div id="reuse"><b data-zh="沿用估计">Reuse</b><small></small></div>
+    <div id="inspect"><b data-zh="重新测量">Inspect</b><small></small></div>
+   </div>
+  </div>
+  <div class="browse">
+   <small data-zh="列为布局，行为推力（N）。点选格子或使用方向键。">Columns are layouts, rows are forces in N. Pick a tile or use arrow keys.</small>
+   <button id="nearest" data-zh="最接近阈值">Closest score</button>
+   <button id="next" data-zh="下一个">Next</button>
+  </div>
+ </section>
+</div>
+<section class="panel compare">
+ <h2 data-zh="同一组测试快照上的决策对照">Compare policies on the same test snapshots</h2>
+ <p class="summary small" data-zh="覆盖表示挽回的失败数，分母是沿用估计会失败的全部快照。额外复测表示沿用估计也会成功。最后一列以始终复测为参照。">Coverage counts rescued failures among all failed reuse attempts. Extra checks are inspections where reuse also succeeded. The last column compares mean utility against always inspecting.</p>
+ <table>
+  <thead><tr><th data-zh="决策规则">Rule</th><th data-zh="复测次数">Checks</th><th data-zh="挽回覆盖">Coverage</th><th data-zh="额外复测">Extra checks</th><th data-zh="任务成功">Success</th><th data-zh="平均效用">Mean U</th><th data-zh="相对全测 ΔU">ΔU vs inspect</th></tr></thead>
+  <tbody id="compare"></tbody>
+ </table>
+ <p id="finding"></p>
+</section>
+<details>
+ <summary data-zh="证据来源、阈值选择及效用计算">Evidence, threshold selection and physical utility</summary>
+ <p data-zh="Fast-RUA-4B-SFT 在第 72 帧读取两张较早的腕部图、图像年龄与先前估计。完整峰值条件加入截至当时最大的 JEPA 误差与阈值之比，位移条件加入固定深度相机在第 54 到 72 帧观测的杯面水平位移。隐藏条件不提供这两项。">At tick 72, Fast-RUA-4B-SFT received two older wrist images, their ages and a previous estimate. The peak condition added the largest observed JEPA error-to-threshold ratio so far. Drift used horizontal cup-surface displacement from the fixed depth camera between ticks 54 and 72. The hidden condition withheld both.</p>
+ <p data-zh="复测偏好分数是两个选项间的相对概率，不能当成任务成功率。先把沿用排在前面，再把复测排在前面，取两次复测分数的算术平均。使用未舍入的数值比较，相等时沿用估计。">Each score measures relative preference for inspection among two options. It does not estimate task success. The two ballots put reuse first and inspection first, respectively. Compare the unrounded arithmetic mean with the cut. Ties reuse the estimate.</p>
+ <p data-zh="先在 12 个开发布局的 36 例上考察相邻不同分数的中点、最大值和 −1。选取平均物理效用最高的阈值，同分时依次优先少复测、较高阈值。随后在 24 个全新布局上测试。蓝色探索结果使用已见测试数据，仅供教学，不能作为新验证结果。">On 36 examples across 12 development layouts, the search tried midpoints of consecutive distinct scores, the maximum and −1. It maximized mean physical utility, breaking ties by fewer checks, then higher thresholds. Testing used 24 fresh layouts. The blue exploratory results reuse this test set and cannot serve as fresh validation.</p>
+ <p data-zh="每次任务的物理效用 U 以成功记 1、失败记 0，再扣每秒 0.004（失败按 64 秒）、每次立即复测 0.025、每次重新对齐 0.005、每次违规 0.04。这里未计模型等待成本。">Physical utility U starts at 1 for success or 0 for failure. Subtract 0.004 per second (64 seconds on failure), 0.025 for an immediate check, 0.005 per realignment and 0.04 per violation. Model waiting time is excluded.</p>
+ <p data-zh="导出时核对两轮文件摘要、原始投票、配对分支、已锁定阈值与报告汇总。以下依次是开发和测试 replay.jsonl 的 SHA-256。">Export cross-checked file hashes, raw ballots, paired branches, locked fits and reported totals. SHA-256 digests below identify development and test replay.jsonl in order.</p>
+ <p><code id="hashes"></code></p>
+</details>
+<footer><span data-zh="EasyEmbodied Lab · 作者 ZZH">EasyEmbodied Lab · Author ZZH</span><span data-zh="Fast-RUA · 记录回放">Fast-RUA · Recorded replay</span></footer>
+</main>
+<script type="application/json" id="evidence"><!--EVIDENCE--></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const {fits,nDev,rows,hashes} = JSON.parse($("evidence").textContent);
+const size = rows.length, needed = rows.filter(r => !r.ok[0]).length;
+const layouts = [...new Set(rows.map(r => r.layout))], width = layouts.length;
+const buttons = Array.from(document.querySelectorAll("nav button"));
+let zh = new URLSearchParams(location.search).get("lang") === "zh";
+let arm = "uncapped", cut = 0.5, selected = rows.findIndex(r => !r.ok[0]);
+const t = (en,cn) => zh ? cn : en;
+const score = (row,key=arm) => (row.scores[key][0] + row.scores[key][1]) / 2;
+const sign = n => (n>0 ? "+" : "") + n.toFixed(6);
+const format = n => n===-1 ? "−1" : String(Number(n.toFixed(6)));
+const nameOf = action => action ? t("inspect","复测") : t("reuse","沿用");
+const categories = ["hit","miss","extra","skip"];
+function evaluate(threshold,key=arm){
+ const result = {hit:0,miss:0,extra:0,skip:0,checks:0,ok:0,u:0,kind:[],actions:[]};
+ for (const r of rows){
+  const action = Number(score(r,key) > threshold);
+  const tag = r.ok[0] ? (action ? "extra":"skip") : (action ? "hit":"miss");
+  result.actions.push(action);
+  result.kind.push(tag);
+  result[tag]++;
+  result.checks += action;
+  result.ok += Number(r.ok[action]);
+  result.u += r.u[action];
+ }
+ result.u /= rows.length;
+ return result;
+}
+const all = evaluate(-1), none = evaluate(1);
+const fixed = Object.fromEntries(Object.keys(fits).map(k => [k,evaluate(fits[k].threshold,k)]));
+const labels = () => ({
+ hit:t("Rescued","挽回失败"),miss:t("Missed","漏掉复测"),
+ extra:t("Extra check","额外复测"),skip:t("Safe reuse","沿用成功")
+});
+const titles = document.querySelectorAll("[data-zh]");
+for (const node of titles) node.dataset.en = node.textContent;
+function language(){
+ document.documentElement.lang = zh ? "zh-CN":"en";
+ document.title = t("Fast-RUA · Threshold lab","Fast-RUA · 阈值实验") + " · EasyEmbodied Lab";
+ for (const node of titles) node.textContent = t(node.dataset.en,node.dataset.zh);
+ $("lang").textContent = t("简体中文","English");
+ $("lang").lang = zh ? "en":"zh-CN";
+ document.querySelector("nav").setAttribute("aria-label",t("Model input","模型输入"));
+ $("matrix").setAttribute("aria-label",t("Snapshots by layout and force","按布局和推力排列的快照"));
+ $("hashes").textContent = hashes.join("  /  ");
+ for (const btn of buttons){
+  const n = fixed[btn.dataset.arm].checks;
+  btn.querySelector("small").textContent = t("Locked · "+n+" checks","锁定后复测 "+n+" 次");
+ }
+ refresh();
+}
+function select(i,focus=false){
+ const cells = $("matrix").querySelectorAll("button");
+ cells[selected].setAttribute("aria-pressed","false");
+ cells[selected].tabIndex = -1;
+ selected = i;
+ cells[i].setAttribute("aria-pressed","true");
+ cells[i].tabIndex = 0;
+ if (focus) cells[i].focus();
+ const r = rows[i], [p,q] = r.scores[arm], s = score(r), action = Number(s>cut);
+ $("case").textContent = t("Layout ","布局 ")+r.layout+" · "+r.force+" N";
+ $("decision").textContent = t("Locked ","锁定 ")+nameOf(fixed[arm].actions[i])+" · "+t("Trial ","探索 ")+nameOf(action);
+ $("math").textContent = "("+p.toFixed(9)+" + "+q.toFixed(9)+") / 2 ≈ "+s.toFixed(9)
+                         +" "+(action ? ">" : s===cut ? "=" : "<")+" "+Number(cut.toFixed(9));
+ $("math").title = "("+p+" + "+q+") / 2 = "+s;
+ for (const [a,id] of ["reuse","inspect"].entries()){
+  $(id).classList.toggle("picked", a===action);
+  $(id).querySelector("small").textContent = (r.ok[a] ? t("Success","成功"):t("Failure","失败"))+" · U "+r.u[a].toFixed(5);
+ }
+}
+function matrix(){
+ const grid = $("matrix");
+ grid.append(document.createElement("span"));
+ for (const [i,layout] of layouts.entries()){
+  const label = document.createElement("span");
+  label.className = "head" + (i%5===0 ? " major":"");
+  label.textContent = i%5===0 ? layout : "·";
+  grid.append(label);
+ }
+ for (const [i,r] of rows.entries()){
+  if (i%width===0){
+   const label = document.createElement("span");
+   label.className = "force";
+   label.textContent = r.force+" N";
+   grid.append(label);
+  }
+  const cell = document.createElement("button");
+  cell.tabIndex = -1;
+  cell.setAttribute("aria-pressed","false");
+  cell.onclick = () => select(i);
+  cell.onkeydown = e => {
+   const delta = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-width,ArrowDown:width}[e.key];
+   if (delta){
+    e.preventDefault();
+    select((i+delta+size)%size,true);
+   }
+  };
+  grid.append(cell);
+ }
+}
+function histogram(scores){
+ const svg = $("distribution"), bins = new Array(100).fill(0);
+ for (const value of scores) bins[Math.min(99,Math.floor(value*100))]++;
+ const peak = Math.max(...bins);
+ svg.replaceChildren();
+ function bar(x,w,h,color){
+  const rect = document.createElementNS(svg.namespaceURI,"rect");
+  for (const [k,v] of Object.entries({x,y:100-h,width:w,height:h,fill:color})) rect.setAttribute(k,v);
+  svg.append(rect);
+ }
+ bar(cut*1000,1000*(1-cut),100,"#f1f3ff");
+ bins.forEach((n,i) => {
+  if (n) bar(i*10,9,Math.max(5,n/peak*92),"#809497");
+ });
+ bar(Math.min(996,Math.max(0,cut*1000-2)),4,100,"#4655a6");
+}
+function table(trial){
+ const body = $("compare"), headings = document.querySelectorAll("thead th");
+ body.replaceChildren();
+ const entries = [
+  [t("Locked","开发集锁定")+" · "+format(fits[arm].threshold),fixed[arm],"fixed"],
+  [t("Post-hoc","事后探索")+" · "+format(cut),trial,"manual"],
+  [t("Fixed cut · 0.5","固定阈值 · 0.5"),evaluate(.5),""],
+  [t("Constant · Inspect","常量 · 始终复测"),all,""],
+  [t("Constant · Reuse","常量 · 始终沿用"),none,""]
+ ];
+ for (const [label,result,cls] of entries){
+  const tr = body.insertRow();
+  tr.className = cls;
+  const th = document.createElement("th");
+  th.scope = "row";
+  th.textContent = label;
+  tr.append(th);
+  const values = [result.checks,result.hit+" / "+needed,result.extra,result.ok+" / "+size,
+                  result.u.toFixed(6),sign(result.u-all.u)];
+  values.forEach((value,i) => {
+   const td = tr.insertCell();
+   td.dataset.title = headings[i+1].textContent;
+   td.textContent = value;
+  });
+ }
+}
+function refresh(){
+ const lock = fits[arm], original = fixed[arm], trial = evaluate(cut);
+ const scores = rows.map(r => score(r)).sort((a,b) => a-b);
+ for (const btn of buttons) btn.setAttribute("aria-pressed", String(btn.dataset.arm===arm));
+ $("locked").textContent = format(lock.threshold);
+ $("locked").title = String(lock.threshold);
+ $("diagnosis").textContent = lock.threshold===-1 && evaluate(.5).checks===0 ?
+   t("Every score exceeds −1. The locked rule always inspects. At 0.5 it always reuses. Two constant actions explain the entire difference.",
+     "所有分数都高于 −1，锁定规则会始终复测。改用 0.5 时全部沿用。两种常量动作就能复现全部差异。"):
+   t("The cut separates the scores. It skips "+(size-original.checks)+" checks while rescuing "+original.hit+" of "+needed+" cases that failed on reuse.",
+     "阈值把分数分成了两组。与始终复测相比，少测 "+(size-original.checks)+" 次。沿用估计会失败的 "+needed+" 例中，挽回了 "+original.hit+" 例。");
+ $("dev").textContent = t("Development · ","开发集 · ")+lock.checks+" / "+nDev+t(" checked · mean U "," 次复测 · 平均 U ")+lock.utility.toFixed(6);
+ $("cutValue").textContent = format(cut);
+ $("cutValue").title = String(cut);
+ $("cut").setAttribute("aria-valuetext",format(cut));
+ $("match").textContent = lock.threshold<0 ? t("Inspect all · 0","全部复测 · 0"):t("Use locked cut","使用锁定阈值");
+ $("range").textContent = t("Scores span ","分数范围 ")+scores[0].toFixed(4)+" – "+scores[size-1].toFixed(4)
+    +t(" · "+new Set(scores).size+" distinct values. "," · "+new Set(scores).size+" 个不同取值。")
+    +(arm==="blind" ? t("Each layout repeats one score at all five forces.","每个布局在五种推力下得分相同。"):
+      t("Some scores occur in both successful and failed reuse cases.","有些分数同时出现在沿用成功和沿用失败的样本中。"));
+ const changed = trial.actions.filter((a,i) => a!==original.actions[i]).length;
+ $("counts").textContent = t(trial.checks+" checks · "+trial.hit+" / "+needed+" rescued",
+                            "复测 "+trial.checks+" 次 · 挽回 "+trial.hit+" / "+needed);
+ $("delta").textContent = t("Vs locked · "+changed+" changed · ΔU ","相对锁定规则 · "+changed+" 次动作改变 · ΔU ")+sign(trial.u-original.u);
+ const legend = labels();
+ for (const k of categories) $(k).textContent = legend[k]+" "+trial[k];
+ const cells = $("matrix").querySelectorAll("button");
+ cells.forEach((cell,i) => {
+  const tag = trial.kind[i], r = rows[i];
+  cell.className = "cell "+tag;
+  cell.textContent = {hit:"✓",miss:"×",extra:"+",skip:"·"}[tag];
+  cell.title = [r.layout,r.force+" N",score(r).toFixed(9),legend[tag]].join(" · ");
+  cell.setAttribute("aria-label",cell.title);
+ });
+ $("finding").textContent = trial.checks===size ?
+  t("Every case is inspected. This threshold makes the same choices as constant inspection.",
+    "每个快照都选择复测。这个阈值与始终复测的动作完全一致。"):
+  trial.checks===0 ?
+  t("Every estimate is reused. This threshold makes the same choices as constant reuse.",
+    "每个快照都沿用估计。这个阈值与始终沿用的动作完全一致。"):
+  t("Compared with always inspecting, this trial skips "+(size-trial.checks)+" checks and misses "+trial.miss+" rescues.",
+    "相对始终复测，这次探索少测了 "+(size-trial.checks)+" 次，漏掉了 "+trial.miss+" 次挽回失败的机会。");
+ histogram(scores);
+ select(selected);
+ table(trial);
+}
+function use(value){
+ cut = value;
+ $("cut").value = String(value);
+ refresh();
+}
+$("cut").step = "any";
+$("cut").oninput = e => use(Number(Number(e.target.value).toFixed(4)));
+$("match").onclick = () => use(Math.max(0,fits[arm].threshold));
+$("reset").onclick = () => use(.5);
+$("median").onclick = () => {
+ const values = rows.map(r => score(r)).sort((a,b)=>a-b);
+ use((values[size/2-1]+values[size/2])/2);
+};
+$("nearest").onclick = () => {
+ const distances = rows.map(r => Math.abs(score(r)-cut));
+ select(distances.indexOf(Math.min(...distances)));
+};
+$("next").onclick = () => select((selected+1)%size);
+for (const b of buttons) b.onclick = () => {arm=b.dataset.arm;refresh();};
+$("lang").onclick = () => {
+ zh = !zh;
+ language();
+ const url = new URL(location.href);
+ url.searchParams.set("lang",zh?"zh":"en");
+ try{ history.replaceState(null,"",url); }catch{ /* Some local file viewers block history changes. */ }
+};
+matrix();
+language();
+</script>
+</html>

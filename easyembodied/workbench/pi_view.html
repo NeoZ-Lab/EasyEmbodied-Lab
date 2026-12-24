@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="ZZH">
+<link rel="icon" href="data:,">
+<title>EasyEmbodied Lab · OpenPI</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#183339;--muted:#52686a;--line:#d9e2df;--a:#006c56;--b:#4c51a9;--ta:#def3e9;--tb:#ebeafb;--ochre:#97461a;--sand:#fbead8}
+body{margin:0;background:#f5f6f2;color:var(--ink);font:15px/1.47 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header>div,main,footer{max-width:1170px;margin:auto;padding:0 clamp(14px,3.2vw,32px)}
+header>div,.row,footer,.rail,.rail>div{display:flex;align-items:center;gap:8px 13px;flex-wrap:wrap}
+header>div{padding-block:12px}
+header b{font-size:19px;font-weight:780;letter-spacing:-.6px}
+header small,footer,figcaption,.small,.eyebrow,#credit{font-size:13px;color:var(--muted)}
+.end{margin-left:auto}
+.badge{background:var(--ta);color:var(--a);padding:5px 9px;font-size:12px;border-radius:7px;font-weight:680}
+h1,h2,h3,p,figure{margin:0}
+h1{margin-top:22px;font-size:clamp(23px,3.1vw,32px);letter-spacing:-.8px;line-height:1.2;text-wrap:balance}
+h2{font-size:18px;letter-spacing:-.35px}
+h3{font-size:16px;line-height:1.3}
+p{font-size:14px;color:var(--muted);margin-top:7px}
+button,select{font:inherit;border:1px solid var(--line);border-radius:8px;cursor:pointer;min-height:36px;padding:7px 12px;font-size:14px;font-weight:600;background:white;color:var(--ink);max-width:100%}
+button:hover,select:hover{border-color:var(--a);background:#f3faf5}
+button[aria-pressed=true]{background:var(--a);border-color:var(--a);color:#fff}
+:focus-visible{outline:3px solid #7dc9b8;outline-offset:3px}
+.card,.rail,.lane{border:1px solid var(--line);border-radius:15px;background:white;min-width:0}
+.card,.lane{padding:16px 18px}
+#selectors{display:grid;gap:12px;grid-template-columns:1.2fr .7fr 1.15fr 1fr;margin-block:17px 12px;padding:12px 16px}
+label{font-size:13px;color:var(--muted);min-width:0}
+select{width:100%;display:block;margin-top:4px;min-width:0;text-overflow:ellipsis;padding-inline:9px}
+.rail{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:0;background:#153e40;color:#fff;padding:15px 4px;border:0}
+.rail>div{align-content:start;display:grid;gap:2px;padding:0 20px;min-width:0}
+.rail>div+div{border-left:1px solid #ffffff35}
+.rail small{color:#c6e3dc;font-size:13px}
+.rail b{font-size:clamp(18px,2vw,23px);letter-spacing:-.35px;line-height:1.25}
+.rail b em{font-size:.83em;color:#a8ead5;font-style:normal;white-space:nowrap}
+#timing{margin:9px 2px 16px}
+#imagesHead{margin-top:11px}
+.group{display:inline-flex;gap:5px;flex-wrap:wrap}
+.group button{font-size:13px;padding:5px 10px;min-height:32px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lane{padding:12px 14px 14px;--tone:var(--a);--wash:var(--ta)}
+.lane.b{--tone:var(--b);--wash:var(--tb)}
+.lane h3{color:var(--tone)}
+.lane .row{gap:8px}
+.tag{border-radius:7px;display:inline-grid;place-items:center;font-weight:740;color:white;min-width:25px;height:25px;font-size:14px;background:var(--tone)}
+.pics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(118px,.94fr);gap:10px;margin-top:10px}
+figure{min-width:0}
+img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:10px;background:#edf0ec}
+figcaption{margin-top:4px;text-align:center;font-size:12.5px}
+.outcome{background:var(--wash);border-radius:10px;padding:12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;line-height:1.3;min-width:0;align-self:start;aspect-ratio:.94;width:100%}
+.outcome b{font-size:18px;color:var(--tone)}
+.outcome.fail{background:#fff1e4}
+.outcome.fail b{color:var(--ochre)}
+.outcome span,.outcome small{font-size:13px;color:var(--muted)}
+#inputNote{margin:8px 0 11px;color:#38574f}
+#readings{margin-top:14px}
+#cmdInfo{min-height:2.9em}
+#cursor,#gap{font-size:15px;font-weight:730;color:var(--a)}
+#commands{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+th,td{padding:5px 4px;text-align:right;border-top:1px solid #edf1ee;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:var(--muted);font-weight:600}
+td.num{font:13px ui-monospace,"DejaVu Sans Mono",monospace}
+#commands tr.focus{background:#f1f6f2}
+#commands .an{color:var(--a)}#commands .bn{color:var(--b)}
+.meter{width:32%;text-align:center}
+.scale{height:16px;position:relative;background:linear-gradient(to right,#f0f3f2 49.6%,#9daea9 49.6%,#9daea9 50.4%,#f0f3f2 50.4%);border-radius:3px}
+.scale i{width:0;position:absolute;height:5px;background:var(--a);top:2px;border-radius:2px}
+.scale i+i{background:var(--b);top:9px}
+#curve{width:100%;display:block;touch-action:pan-y;cursor:crosshair;margin-top:6px}
+#curve text{font:11px system-ui,sans-serif;fill:#587073}
+#scrub{width:100%;cursor:pointer;accent-color:var(--a);margin:4px 0}
+#quick{margin-block:7px 9px}
+#context{border-left:3px solid #96cdbc;padding:1px 0 1px 10px;margin-top:12px;font-size:13px}
+#context:empty{display:none}
+#atlas{margin-top:14px}
+#cases{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:12px}
+#cases button{padding:9px 8px;display:grid;text-align:left;gap:5px}
+#cases button.selected{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a)}
+#cases strong{font-size:14px}
+#cases span{font-weight:500;font-size:13px;color:var(--muted)}
+#cases .changed{color:var(--ochre);font-weight:700}
+details{margin-top:14px}
+summary{cursor:pointer;font-size:14px;font-weight:660}
+code{overflow-wrap:anywhere;font:12px ui-monospace,monospace}
+footer{padding-block:17px 28px;justify-content:space-between}
+@media(max-width:970px){
+ .pics{grid-template-columns:1fr 1fr}.outcome{grid-column:1/-1;flex-direction:row;aspect-ratio:auto;justify-content:start;flex-wrap:wrap;align-items:center;padding:9px 10px;gap:6px 9px}
+ .outcome b{font-size:15px}
+ #readings{grid-template-columns:minmax(0,1fr)}
+ #cmdInfo{min-height:0}
+ #cases{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #selectors{grid-template-columns:1fr 1fr}
+ #curve{max-height:240px}
+}
+@media(max-width:660px){
+ .pair{grid-template-columns:minmax(0,1fr);gap:10px}
+ header>div{gap:6px 8px}header b{font-size:16px}header small{display:none}#credit{font-size:12px}
+ h1{margin-top:18px}h2{font-size:17px}
+ #lang{min-height:32px;padding:4px 10px}
+ .card,.lane{padding:13px}
+ #selectors{padding:10px;gap:8px}
+ select{font-size:13px;padding-inline:5px}
+ .rail{grid-template-columns:1fr 1fr;gap:10px 0;padding:12px 0}
+ .rail>div{padding:0 12px}.rail>div:last-child{grid-column:1/-1;border:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+ .rail small{font-size:12px}.rail b{font-size:17px}.rail b em{display:none}
+ #imagesHead .end{margin-left:0}
+ #cases{grid-template-columns:1fr 1fr}
+ #commands{font-size:12px}td.num{font-size:11.5px}th,td{padding:6px 2px}
+ .meter{width:26%}
+ #quick button{padding-inline:8px}
+}
+@media(max-width:380px){header .badge{display:none}.meter{width:19%}.card,.lane{padding:11px}td.num{font-size:10.5px}#selectors{grid-template-columns:1fr 1fr}.row{gap:6px}.lane h3{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div>
+ <b>EasyEmbodied Lab</b><small>OpenPI · LIBERO Spatial</small>
+ <span id="record" class="badge"></span><span class="end" id="credit"></span><button id="lang"></button>
+</div></header>
+<main>
+ <h1 id="title"></h1><p id="brief"></p>
+ <section class="card" id="selectors">
+  <label><span id="taskLabel"></span><select id="task"></select></label>
+  <label><span id="seedLabel"></span><select id="seed"></select></label>
+  <label><span id="compareLabel"></span><select id="compare"></select></label>
+  <label><span id="fixedLabel"></span><select id="fixed"></select></label>
+ </section>
+ <section class="rail" aria-live="polite">
+  <div><small id="firstLabel"></small><b id="first"></b></div>
+  <div><small id="fiveLabel"></small><b id="five"></b></div>
+  <div><small id="endLabel"></small><b id="verdict"></b></div>
+ </section>
+ <p id="timing"></p>
+ <div class="row" id="imagesHead"><h2 id="inputTitle"></h2><div class="end group">
+  <button id="reset"></button><button id="mask"></button>
+ </div></div>
+ <p id="inputNote"></p>
+ <section class="pair" id="views"></section>
+ <template id="side">
+  <article class="lane">
+   <div class="row"><span class="tag"></span><h3></h3><span class="end small ident"></span></div>
+   <div class="pics">
+    <figure><img width="256" height="256" alt=""><figcaption></figcaption></figure>
+    <figure><img width="256" height="256" alt=""><figcaption></figcaption></figure>
+    <div class="outcome"><small></small><b></b><span></span><span></span></div>
+   </div>
+  </article>
+ </template>
+ <section id="readings" class="pair">
+  <article class="card">
+   <div class="row"><h2 id="cmdTitle"></h2><span class="end" id="cursor"></span></div>
+   <p id="cmdInfo"></p>
+   <table id="commands"><thead><tr>
+    <th id="part"></th><th class="an">A</th><th class="meter" aria-label="−1 / 0 / +1">−1 · 0 · +1</th>
+    <th class="bn">B</th><th>B − A</th>
+   </tr></thead><tbody></tbody></table>
+   <p class="small" id="units"></p>
+  </article>
+  <article class="card">
+   <div class="row"><h2 id="curveTitle"></h2><span class="end" id="gap"></span></div>
+   <p id="curveInfo"></p>
+   <svg id="curve" viewBox="0 0 460 173" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+   <label><span id="scrubLabel"></span><input type="range" min="1" step="1" id="scrub"></label>
+   <div id="quick" class="group">
+    <button id="jumpFirst"></button><button id="jumpMask"></button><button id="jumpClear"></button><button id="jumpEnd"></button>
+   </div>
+   <p id="observation" class="small"></p>
+   <p id="context"></p>
+  </article>
+ </section>
+ <section class="card" id="atlas">
+  <div class="row"><h2 id="more"></h2><b id="totals" class="end"></b></div>
+  <p id="scope"></p><div id="cases"></div>
+ </section>
+ <details class="card"><summary id="auditTitle"></summary><p id="protocol"></p><p id="caution"></p><p id="source"></p></details>
+ <footer><span id="footer"></span><span id="proof"></span></footer>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const db=JSON.parse($("data").textContent), params=new URLSearchParams(location.search);
+const [start,stop]=db.steps;
+const choose=(key,values)=>values.includes(params.get(key))?params.get(key):values[0];
+let zh=choose("lang",["en","zh"])==="zh", task=choose("task",["4","5"]),seed=choose("seed",["42","43","44"]);
+let field=choose("compare",["model","mask"]),cond=choose("condition",["none","occlude"]),policy=choose("policy",["pi05","pi05-jepa"]);
+let tick=field==="model"?0:start,step=tick+1,match,A,B;
+const tr=(en,cn)=>zh?cn:en;
+const label=(id,en,cn)=>{$(id).textContent=tr(en,cn)};
+const names=["π₀.₅","π₀.₅-JEPA"];
+const cam=i=>i%2?tr("Masked","前视遮挡"):tr("Clear","无遮挡");
+const fixed=n=>Math.abs(n)<.00005?"0.0000":(n>0?"+":"−")+Math.abs(n).toFixed(4);
+const mm=n=>n.toFixed(2)+tr(" mm"," 毫米");
+const selection=()=>field==="model"?(cond==="none"?0:1):(policy==="pi05"?2:3);
+function options(id,entries,selected){
+ const select=$(id);
+ select.replaceChildren(...entries.map(([v,l])=>new Option(l,v)));
+ select.value=selected;
+}
+function controls(){
+ document.documentElement.lang=zh?"zh-CN":"en";
+ document.title=tr("OpenPI · Matched starts","OpenPI · 同起点动作对照")+" | EasyEmbodied Lab";
+ label("record","Recorded trials","实测记录");
+ label("credit","Author ZZH","作者 ZZH");
+ label("lang","中文","EN");
+ label("title","Same start. When do the commands diverge?","相同起点，动作从哪一步开始不同？");
+ label("brief","Compare two checkpoints or change just the front camera. These are saved LIBERO simulations. No model runs in this page.",
+       "换一个检查点，或只遮挡前视相机。页面读取已保存的 LIBERO 仿真记录，不进行在线推理。");
+ label("taskLabel","Move the bowl from","取碗任务");
+ label("seedLabel","Start","起点编号");
+ label("compareLabel","Change","改变什么");
+ label("fixedLabel",field==="model"?"Keep view fixed":"Keep policy fixed",field==="model"?"固定相机条件":"固定检查点");
+ options("task",[["4",tr("T4 · Top drawer","T4 · 顶层抽屉")],["5",tr("T5 · Ramekin","T5 · 小盅上方")]],task);
+ options("seed",["42","43","44"].map(n=>[n,n]),seed);
+ options("compare",[["model",tr("Checkpoint","检查点")],["mask",tr("Front view","前视遮挡")]],field);
+ if(field==="model")options("fixed",[["none",cam(0)],["occlude",cam(1)]],cond);
+ else options("fixed",[["pi05",names[0]],["pi05-jepa",names[1]]],policy);
+ label("firstLabel","First different command","指令首次不同");
+ label("fiveLabel","Tool gap five commands later","从分歧起执行五步后的末端间距");
+ label("endLabel","Final outcome","任务结局");
+ label("inputTitle","What did each policy see?","模型看到了什么？");
+ label("reset","At reset · 0","初始 · 第 0 步");
+ label("mask","At step 20","对照 · 第 20 步");
+ label("cmdTitle","Applied commands","实际执行的指令");
+ label("part","Axis","分量");
+ label("units","Control inputs range from −1 to +1. The table follows the slider. The photos stay at their labelled capture step.",
+       "指令范围为 −1 到 +1，无毫米单位。表格随滑块更新，静帧仍对应图下注明的采集时刻。");
+ label("curveTitle","Distance between tool positions","两次运行的末端位置差");
+ label("jumpFirst","First difference","首次分歧");
+ label("jumpMask","20 → 21","20 → 21");
+ label("jumpClear","40 → 41","40 → 41");
+ label("jumpEnd","Last shared step","共同终点");
+ label("more","Compare all six starts","查看全部六个起点");
+ label("auditTitle","What was matched? What can this test tell us?","如何配对？这项测试能说明什么？");
+ label("protocol","Same initial images, eight robot coordinates, task prompt and sampling keys. At 20 Hz each checkpoint plans ten commands, applies up to five and replans. The camera mask spans steps 20–39 and affects four planning inputs. The wrist camera remains clear. Native success ends the rollout, with a limit of 220 steps.",
+       "起点两路画面、8 维机器人状态、任务指令和采样键均一致。仿真频率 20 Hz，每次规划十步，至多执行前五步再重规划。前视遮挡持续第 20–39 步，共影响四次决策输入。腕视不遮挡。首次满足原生成功条件就停止，最多运行 220 步。");
+ label("caution","Only six public starts were repeated under two camera conditions. Training settings also differ, including batch size. The auxiliary action head cannot attend directly to JEPA query tokens. This comparison cannot isolate the effect of the JEPA objective or establish broad superiority.",
+       "只有六个公开起点，每个在两种相机条件下重复。训练设置还有批量大小等差异，辅助版的动作头也不能直接关注 JEPA 查询词元。无法把结果单独归因于 JEPA 训练目标，也不能据此判断普遍优劣。");
+ $("source").textContent=tr("Original task prompt · ","原始任务指令 · ")+db.prompts[task];
+ const code=document.createElement("code");
+ code.textContent="pi-study-evidence.zip · SHA-256 "+db.evidence;
+ $("source").append(document.createElement("br"),code);
+ label("footer","EasyEmbodied Lab · Author ZZH","EasyEmbodied Lab · 作者 ZZH");
+ label("proof",db.frames.toLocaleString("en-US")+" frames checked by CPU replay","CPU 重放已核对 "+db.frames+" 帧");
+}
+function selectionChanged(change){
+ const c=db.cases[task+"-"+seed];
+ match=c.comparisons[selection()]; A=c.episodes[match.a]; B=c.episodes[match.b];
+ if(change){tick=match.first;step=tick+1}
+ controls();
+ const first=match.first, both=A.success&&B.success;
+ label("first","Step "+(first+1),"第 "+(first+1)+" 步");
+ const timing=document.createElement("em");
+ timing.textContent=" · "+first+" → "+(first+1);
+ $("first").append(timing);
+ $("five").textContent=mm(match.distance[first+5]);
+ label("verdict",both?"Both succeeded":B.success?"Only B succeeded":A.success?"Only A succeeded":"Both failed",
+       both?"都成功":B.success?"仅 B 成功":A.success?"仅 A 成功":"都失败");
+ if(field==="model")label("timing",
+   "Both policies start with identical inputs. Once they move differently, later camera images may differ too.",
+   "两个检查点从相同输入出发，首条指令就有差异。随后动作不同，机器人走到的位置和相机看到的画面都可能不同。");
+ else label("timing",
+   "Both runs use "+names[selection()-2]+". Their first 20 commands match. At step 20, only B gets a grey patch on its front image. Its next command changes.",
+   "两次都用 "+names[selection()-2]+"，前 20 步指令相同。第 20 步观测时，只有 B 的前视图中央被遮挡，随后发出的指令改变。");
+ const peak=strongest(first+1);
+ const firstChange=document.createElement("b");
+ firstChange.textContent=tr("Largest change at the first split · "+peak.name+" "+fixed(peak.a)+" → "+fixed(peak.b)+". ",
+       "首次分歧时，"+peak.name+" 指令变化最大，"+fixed(peak.a)+" → "+fixed(peak.b)+"。");
+ $("timing").prepend(firstChange);
+ $("scrub").max=match.distance.length-1;
+ const masked=field==="mask"||cond==="occlude";
+ label("curveInfo",masked?"The shaded window marks the front mask at steps 20–39. The line stops when either trial ends.":"The line tracks the measured 3D tool gap after each step and stops when either trial ends.",
+       masked?"橙色区域标出第 20–39 步前视遮挡窗口。曲线到较早结束的回合为止。":"曲线显示每步结束后两个末端的三维间距，到较早结束的回合为止。");
+ if(match.mask){
+  const m=match.mask;
+  label("context","At mask onset, the five-command XYZ RMS difference is "+m.xyz_rms.toFixed(4)+". These five commands were issued at step 20.",
+        "遮挡开始时，五步 XYZ 指令的均方根差为 "+m.xyz_rms.toFixed(4)+"。这组指令由第 20 步观测触发。");
+ }else{
+  label("context","Try changing the front view while holding a checkpoint fixed. The shared history then extends to step 20.",
+        "试着把“改变什么”切到“前视遮挡”。固定检查点后，可比较从同一段历史出发的第 21 步。");
+ }
+ updateViews();inspect(step);atlas();link();
+}
+function link(){
+ const u=new URL(location.href);
+ for(const [name,v] of Object.entries({lang:zh?"zh":"en",task,seed,compare:field,condition:cond,policy}))u.searchParams.set(name,v);
+ try{history.replaceState(null,"",u)}catch{}
+}
+function updateViews(){
+ $("reset").setAttribute("aria-pressed",tick===0);
+ $("mask").setAttribute("aria-pressed",tick===start);
+ if(tick===0) label("inputNote","Initial front and wrist images, physical state and sampling key match. The goal is to place the black bowl on the plate.",
+                       "起始前视、腕视、物理状态和采样键均相同。任务目标是把黑碗放到盘子上。");
+ else if(field==="mask")label("inputNote","At 1.00 s the wrist image, state and sampling key still match. Compare the two front images.",
+       "仿真第 1.00 秒，两侧腕视、物理状态和采样键仍相同。请对比两张前视图。");
+ else label("inputNote","At 1.00 s, each checkpoint has already moved the arm. This is a later observation, after the first different command.",
+       "仿真第 1.00 秒，两侧已经分别执行过动作。此刻的画面是首条指令分歧之后的观测。");
+ $("views").replaceChildren();
+ [A,B].forEach((episode,i)=>{
+   const node=$("side").content.firstElementChild.cloneNode(true),id=i?match.b:match.a,tag=i?"B":"A";
+   if(i)node.classList.add("b");
+   node.querySelector(".tag").textContent=tag;
+   node.querySelector("h3").textContent=names[Math.floor(id/2)]+" · "+(id%2?tr("Mask 20–39","20–39 步遮挡"):cam(0));
+   node.querySelector(".ident").textContent=tr("Key ","采样键 ")+episode.views[tick].key;
+   node.querySelectorAll("figure").forEach((f,j)=>{
+      const label=j?tr("Wrist","腕视"):tr("Front","前视");
+      const firstImage=A.views[tick].images[j],image=episode.views[tick].images[j];
+      const changed=i&&image!==firstImage;
+      const img=f.querySelector("img");
+      img.alt=tag+" · "+label+" · t="+tick;
+      img.src="data:image/png;base64,"+db.images[image];
+      f.querySelector("figcaption").textContent=label+" · t="+tick+
+       (changed?tr(" · differs"," · 不同"):i?tr(" · same"," · 相同"):"");
+   });
+   const outcome=node.querySelector(".outcome");
+   if(!episode.success)outcome.classList.add("fail");
+   outcome.querySelector("small").textContent=tr("Final result","最终结果");
+   outcome.querySelector("b").textContent=episode.success?tr("Success","放置成功"):tr("Time limit","未完成");
+   const s=outcome.querySelectorAll("span");
+   s[0].textContent=episode.steps+tr(" steps"," 步");
+   s[1].textContent=(episode.steps/20).toFixed(2)+tr(" s simulated"," 秒仿真时间");
+   $("views").append(node);
+ });
+}
+function axisNames(){
+ return zh?["平移 X","平移 Y","平移 Z","旋转 X","旋转 Y","旋转 Z","夹爪"]:["Move X","Move Y","Move Z","Rotate X","Rotate Y","Rotate Z","Grip"];
+}
+function strongest(s){
+ const x=A.commands[s-1],y=B.commands[s-1],delta=x.map((v,i)=>Math.abs(v-y[i]));
+ const maximum=Math.max(...delta),k=delta.indexOf(maximum);
+ return {maximum,k,name:axisNames()[k],a:x[k],b:y[k]};
+}
+function inspect(value){
+ step=Math.min(match.distance.length-1,Math.max(1,Number(value)));
+ $("scrub").value=step;
+ $("cursor").textContent=(step-1)+" → "+step;
+ $("gap").textContent=mm(match.distance[step]);
+ label("scrubLabel","Inspect shared step "+step+" of "+(match.distance.length-1)+" · "+(step/20).toFixed(2)+" s",
+       "查看共同步数 "+step+" / "+(match.distance.length-1)+" · "+(step/20).toFixed(2)+" 秒");
+ const x=A.commands[step-1],y=B.commands[step-1];
+ const axes=axisNames(),{maximum,k}=strongest(step);
+ if(maximum===0)label("cmdInfo","No command differs on this step. Jump to the first difference to see what changes.",
+       "这一步的七个指令分量都相同。跳到首次分歧，查看变化。");
+ else label("cmdInfo","Biggest change on this step · "+axes[k]+" goes from "+fixed(x[k])+" in A to "+fixed(y[k])+" in B.",
+       "这一步变化最大的是"+axes[k]+"，A 为 "+fixed(x[k])+"，B 为 "+fixed(y[k])+"。");
+ const body=$("commands").tBodies[0];body.replaceChildren();
+ axes.forEach((name,i)=>{
+   const row=body.insertRow();
+   if(maximum&&i===k)row.className="focus";
+   row.insertCell().textContent=name;
+   const number=(v,style)=>{const td=row.insertCell();td.textContent=fixed(v);td.className="num "+style};
+   number(x[i],"an");
+   const holder=row.insertCell(),scale=document.createElement("div");
+   holder.className="meter";scale.className="scale";holder.append(scale);
+   for(const v of [x[i],y[i]]){
+    const fill=document.createElement("i");
+    fill.style.left=50+50*Math.min(v,0)+"%";
+    fill.style.width=50*Math.abs(v)+"%";
+    scale.append(fill);
+   }
+   number(y[i],"bn");number(y[i]-x[i],"");
+ });
+ const d=A.xyz[step].map((x,i)=>B.xyz[step][i]-x);
+ const vec=d.map(n=>Math.abs(n)<.005?"0.00":(n>0?"+":"−")+Math.abs(n).toFixed(2)).join(", ");
+ label("observation","Measured XYZ offset of B from A after step "+step+" · ("+vec+") mm.",
+       "第 "+step+" 步完成后，B 相对 A 的实测末端 XYZ 偏移为 ("+vec+") 毫米。");
+ draw();
+}
+function draw(){
+ const values=match.distance,n=values.length-1,peak=Math.ceil(Math.max(...values)/10)*10||10;
+ const x=i=>39+395*i/n,y=d=>138-111*d/peak;
+ const band=field==="mask"||cond==="occlude";
+ let svg="";
+ if(band)svg+='<rect x="'+x(start)+'" y="25" width="'+(x(stop)-x(start))+'" height="113" rx="3" fill="#fbe7ce"/>'+
+  '<text x="'+x(30)+'" y="17" text-anchor="middle" style="fill:#974619">'+tr("Mask","遮挡")+'</text>';
+ for(const d of [0,peak/2,peak]){
+   svg+='<path d="M39 '+y(d)+' H434" stroke="#cedbd7" stroke-dasharray="'+(d?"3 4":"0")+'"/>'+
+    '<text text-anchor="end" x="33" y="'+(y(d)+4)+'">'+d+'</text>';
+ }
+ svg+='<text x="12" y="13">mm</text>';
+ for(const t of [0,20,40,n])svg+='<text x="'+x(t)+'" y="155" text-anchor="middle">'+t+'</text>';
+ const pts=values.map((v,i)=>x(i).toFixed(2)+","+y(v).toFixed(2)).join(" ");
+ svg+='<polygon points="39,138 '+pts+' 434,138" fill="#00735e" opacity=".08"/>'+
+  '<polyline points="'+pts+'" fill="none" stroke="#00735e" stroke-width="2.1" stroke-linejoin="round"/>'+
+  '<path d="M'+x(step)+' 25 V138" stroke="#575dbc" stroke-width="1.5"/>'+
+  '<circle cx="'+x(step)+'" cy="'+y(values[step])+'" r="4.6" fill="#5157b6" stroke="white" stroke-width="1.6"/>';
+ $("curve").innerHTML=svg;
+ $("curve").setAttribute("aria-label",tr("Tool position gap in millimetres after each shared step.","逐步末端位置差，单位为毫米。"));
+}
+function atlas(){
+ const stats=db.totals;
+ $("totals").textContent=names[0]+" "+stats.first+"/"+stats.n+"   ·   "+names[1]+" "+stats.second+"/"+stats.n;
+ label("scope","Arrows show π₀.₅ → π₀.₅-JEPA. Only two of 12 paired outcomes changed. Training settings differ too, so these results cannot isolate JEPA. Pick a cell to compare the checkpoints.",
+       "箭头表示 π₀.₅ → π₀.₅-JEPA。12 组成对结局中有两组改变。训练设置也有差异，不能单独归因于 JEPA。点击下方起点对比两个检查点。");
+ $("cases").replaceChildren();
+ Object.entries(db.cases).forEach(([key,c])=>{
+  const [t,s]=key.split("-"),button=document.createElement("button"),head=document.createElement("strong");
+  head.textContent="T"+t+" · "+s;button.append(head);
+  if(t===task&&s===seed){button.className="selected";button.setAttribute("aria-current","true")}
+  let focus=0;
+  for(let f=0;f<2;f++){
+   const a=c.episodes[f],b=c.episodes[f+2],cell=document.createElement("span");
+   if(a.success!==b.success){cell.className="changed";focus=f}
+   const mark=q=>q.success?tr("OK","成"):tr("Fail","败");
+   cell.textContent=cam(f)+"  "+mark(a)+" → "+mark(b);
+   button.append(cell);
+  }
+  button.onclick=()=>{
+   task=t;seed=s;field="model";cond=focus?"occlude":"none";
+   selectionChanged(true);$("selectors").scrollIntoView({block:"start"});
+  };
+  $("cases").append(button);
+ });
+}
+$("task").onchange=e=>{task=e.target.value;selectionChanged(true)};
+$("seed").onchange=e=>{seed=e.target.value;selectionChanged(true)};
+$("compare").onchange=e=>{field=e.target.value;selectionChanged(true)};
+$("fixed").onchange=e=>{
+ if(field==="model")cond=e.target.value;else policy=e.target.value;
+ selectionChanged(true);
+};
+$("lang").onclick=()=>{zh=!zh;selectionChanged(false)};
+function camera(t){tick=t;updateViews();inspect(tick+1)}
+$("reset").onclick=()=>camera(0);
+$("mask").onclick=()=>camera(start);
+$("scrub").oninput=e=>inspect(e.target.value);
+$("jumpFirst").onclick=()=>camera(match.first);
+$("jumpMask").onclick=()=>camera(start);
+$("jumpClear").onclick=()=>inspect(stop+1);
+$("jumpEnd").onclick=()=>inspect(match.distance.length-1);
+$("curve").onclick=e=>{
+ const svg=$("curve"),point=svg.createSVGPoint();
+ point.x=e.clientX;point.y=e.clientY;
+ const local=point.matrixTransform(svg.getScreenCTM().inverse());
+ inspect(Math.round((local.x-39)*(match.distance.length-1)/395));
+};
+selectionChanged(true);
+</script>
+</body>
+</html>

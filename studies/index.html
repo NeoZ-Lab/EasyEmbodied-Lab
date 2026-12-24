@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ZZH">
+<meta name="theme-color" content="#f6f6f1">
+<title>EasyEmbodied Lab · Policy comparison</title>
+<link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}
+:root{--bg:#f6f6f1;--ink:#162d32;--meta:#53696c;--line:#d8e0d8;--teal:#007058;--teal2:#d9f1e5;--blue:#4655a6;--blue2:#e8ebfb;--fire:#a34417;--apricot:#fde9d8;--a:#007058;--b:#4655a6}
+[hidden]{display:none!important}
+html{font-family:Inter,"Segoe UI","Noto Sans SC",ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:14px}
+body,h1,h2,h3,p,figure{margin:0}
+button,select,input{font:inherit;color:inherit;min-width:0}
+button,select,.control{border:1px solid var(--line);padding:7px 11px;border-radius:8px;background:white;font-weight:550;line-height:1.25;transition:background-color .15s}
+button,select,input[type=range],label:has(input[type=checkbox]),summary{cursor:pointer}
+input[type=range]{accent-color:var(--teal);padding:0;margin:0;min-width:50px;width:100%}
+button:disabled{opacity:.46;cursor:default}
+button:enabled:hover,select:hover,.control:hover{background:#f2f7f3;border-color:#97aaa1}
+button.on,.on:enabled:hover{background:var(--teal2);color:var(--teal);border-color:#cae6d9}
+button.primary{background:var(--teal);color:white;border-color:var(--teal);padding:9px 16px;font-size:14px;font-weight:680}
+button.primary:enabled:hover{background:#025d4a;color:white}
+:focus-visible{outline:3px solid #2196c8;outline-offset:2px}
+button svg,summary svg,.icon{display:inline-block;vertical-align:-.22em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;width:17px;height:17px}
+button svg+span{margin-left:6px}
+.wrap{max-width:1370px;margin:auto;padding-inline:clamp(16px,4.6vw,72px)}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,.tools,nav,#home,.row,.tags,.picker,#controls,#transport,footer{display:flex;align-items:center}
+.bar{gap:16px;min-height:67px;justify-content:space-between}
+#home{color:var(--ink);gap:9px;font-size:19px;font-weight:780;letter-spacing:-.65px;text-decoration:none}
+nav{gap:4px}
+nav a{display:flex;align-items:center;gap:7px;border-radius:8px;padding:9px 14px;text-decoration:none;font-weight:540;color:var(--meta)}
+nav a.active{background:#e4f3eb;color:#005d48;font-weight:690}
+nav a:hover{color:#005d48}
+.tools{gap:16px;color:var(--meta);font-size:13px}
+#lang{color:var(--teal)}
+main{min-height:86vh}
+#intro{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding-block:22px 16px}
+h1{font-size:clamp(22px,2.05vw,32px);line-height:1.2;letter-spacing:-.035em;font-weight:740;text-wrap:balance}
+h2{font-size:18px;letter-spacing:-.018em}
+h3{font-size:15px}
+p,.help,details{color:var(--meta);line-height:1.55}
+#intro p{font-size:14px;margin-top:7px;max-width:78ch}
+.tags{gap:6px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:5px;background:#e8eee9;padding:5px 8px;font-weight:640;font-size:12px;color:#425c58;white-space:nowrap}
+.badge.ok{background:#dbf1e4;color:var(--teal)}
+.badge.bad{background:var(--apricot);color:var(--fire)}
+.dot{width:7px;height:7px;background:currentColor;display:inline-block;border-radius:50%}
+#status:not(:empty){background:#ffeddb;border:1px solid #f5c498;color:#853b16;border-radius:10px;margin-top:12px;padding:12px}
+#design,#player,.paper,.card{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 2px 4px #08282705}
+#design{padding:13px 17px;margin-bottom:14px}
+#settings,.choices,.pair,.stats{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#settings{justify-content:space-between}
+#settings label,.field,.micro,#settings select,.picker,.jump,.ctrl{font-size:13px}
+label,.muted,.micro{color:var(--meta)}
+label{display:flex;align-items:center;gap:7px}
+input[type=checkbox]{margin:0;accent-color:var(--teal)}
+label input,select{color:var(--ink)}
+input[type=number]{width:89px}
+input[type=text]{width:175px;font-family:ui-monospace,monospace;font-size:13px;letter-spacing:1px}
+#score:not(:empty){padding-top:12px;display:flex;align-items:stretch;gap:4px;flex-wrap:wrap}
+#score .tone{position:relative;flex:1;min-width:26px;height:40px;border-radius:6px;padding:3px 0;background:#f3f6f2;border:1px solid #e7eee7;font-size:14px;font-weight:640;line-height:1}
+#score .tone small{display:block;font-size:10px;font-weight:500;margin-bottom:3px;color:var(--meta)}
+#score .tone.group{margin-left:6px}
+#score .tone.blocked{color:#a6440f;background:var(--apricot);border-color:#f7d5b8}
+#score .tone.here{outline:2px solid var(--teal);outline-offset:-2px}
+#score .tone:hover{background:#deeee6}
+#score .tone:disabled{opacity:1}
+#controls{padding:10px 16px;gap:10px 18px;font-size:13px}
+.end{margin-left:auto}
+.ctrl{border:0;background:#f3f5f3;padding:7px 9px}
+.ctrl.on{background:#dbece6}
+.segments{display:flex;gap:3px;flex-wrap:wrap}
+#lanes,.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#lanes{gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.side{--accent:var(--a);--tint:var(--teal2);min-width:0;background:white}
+.side.b{--accent:var(--b);--tint:var(--blue2)}
+.label{width:25px;height:25px;border-radius:6px;display:inline-grid;place-items:center;background:var(--accent);color:white;font-size:13px;font-weight:730;flex:none}
+.picker{gap:8px;padding:11px 16px;flex-wrap:wrap;min-height:55px}
+.picker select{max-width:calc(100% - 35px);border:1px solid transparent;font-size:15px;color:var(--accent);font-weight:700;letter-spacing:-.015em;padding:5px;cursor:pointer}
+.picker select:hover{border-color:var(--line)}
+.picker label{font-size:12px}
+.stage{height:clamp(210px,20.4vw,305px);background:#e3ebe7;position:relative;overflow:hidden;isolation:isolate}
+.plane,.stageCanvas{display:block;width:100%;height:100%}
+.render,.plane{position:absolute;inset:0}
+.layer{position:absolute;left:13px;top:12px;pointer-events:none;display:flex;gap:6px}
+.layer span,.watermark{box-shadow:0 1px 6px #223f3a0a;border-radius:5px;font-size:11px;font-weight:640}
+.layer span{background:#ffffffe6;padding:5px 8px;color:#29423d}
+.watermark{position:absolute;bottom:9px;left:10px;color:#103e39a6;background:#ffffff91;padding:3px 6px;pointer-events:none;animation:water 26s linear infinite alternate}
+@keyframes water{to{left:calc(100% - 100px)}}
+@media(prefers-reduced-motion:reduce){.watermark{animation:none}}
+.readout{padding:11px 16px;min-height:96px}
+.readout strong{font-size:17px;color:var(--accent)}
+.stats{font-size:13px;gap:8px 13px;line-height:1.6;font-variant-numeric:tabular-nums}
+.stats b{font-size:15px}
+.readout p{font-size:12.5px;margin-top:5px}
+#transport{gap:10px;padding:13px 16px 12px}
+#transport button{display:inline-flex;flex-shrink:0;white-space:nowrap;align-items:center;justify-content:center;min-height:34px}
+#transport .primary{min-width:90px;padding:8px 10px}
+#transport select{padding:7px 5px}
+.time{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:12px;font-weight:630;white-space:nowrap}
+#trace{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#trace:not(:empty){border-top:1px solid var(--line)}
+.trace{padding:15px 17px;border-radius:0 0 15px 15px;min-width:0}
+.trace + .trace{border-left:1px solid var(--line)}
+.trace h3,.signal{color:var(--accent)}
+.trace p,.card p,.paper p{margin:7px 0}
+.signal{height:50px;width:100%;display:block;margin:8px 0}
+.mini{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:9px}
+.prob{padding:6px 5px;border:1px solid var(--line);border-radius:7px;position:relative;overflow:hidden;font-size:12px}
+.prob>em{position:absolute;inset:0;top:auto;background:var(--tint)}
+.prob>span{position:relative;display:block;text-align:center;font-variant-numeric:tabular-nums}
+.table{overflow:auto;margin-top:10px;border-radius:8px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+td,th{padding:8px 12px;border-bottom:1px solid #e6ebe7}
+th{background:#f5f8f5;color:#47625c;font-weight:570}
+tr:last-child td{border:0}
+td:first-child,th:first-child{text-align:left}
+tbody tr:hover{background:#f7faf9}
+code,pre{font:12px ui-monospace,Consolas,monospace}
+code{overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:12px;background:#f5f8f5;border-radius:7px;max-height:320px;overflow:auto}
+.card,.paper{margin-top:16px;padding:18px 20px}
+.paper .row,.trace .row{justify-content:space-between;gap:12px;flex-wrap:wrap}
+summary{font-weight:650;color:var(--ink);margin:11px 0 7px}
+#study .paper{margin:0 0 16px}
+#study .segments{margin:0 0 14px}
+.tagline{font-size:12px;letter-spacing:.05em;font-weight:710;color:var(--teal)}
+.explain{margin-top:9px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.cams{display:flex;gap:8px;text-align:center;flex-shrink:0;font-size:12px;color:var(--meta)}
+.cams canvas{width:75px;height:75px;display:block;image-rendering:pixelated;image-rendering:crisp-edges;margin-bottom:4px;border-radius:6px}
+.explain p{flex:1;min-width:200px}
+footer{color:var(--meta);justify-content:space-between;gap:12px;font-size:12px;padding-block:26px}
+main.pending #lanes,main.pending #trace,main.pending #explain{opacity:.48;pointer-events:none}
+main.pending #player{cursor:progress}
+.skeleton{height:clamp(280px,25vw,350px);background:linear-gradient(100deg,#ecf2ee,#f8faf9,#ecf2ee);display:grid;place-items:center;color:#506763}
+@media(max-width:1070px){.choices{gap:8px}#settings label{font-size:12px}#settings{gap:9px}#settings select{padding-inline:6px}.bar{gap:10px}nav a{padding:8px}.tools{gap:8px}.picker{min-height:75px;align-content:center}.stage{height:230px}}
+@media(max-width:840px){.wrap{padding-inline:17px}.bar{flex-wrap:wrap;padding-block:10px;gap:8px}.bar nav{order:4;width:100%;justify-content:space-around}.tools{margin-left:auto}#controls,#transport{flex-wrap:wrap}.time{order:2}#transport input{flex:1;min-width:120px}#score .tone{min-width:0}#settings{align-items:stretch}#settings label{flex:1;min-width:max-content}#settings .choices{flex-wrap:wrap;flex:1;min-width:220px}#settings .primary{align-self:center}.stats{gap:6px 10px}.stage{height:200px}.picker,.readout{padding:9px 12px}.picker select{font-size:13px}.readout{min-height:116px}#intro{align-items:flex-start;flex-wrap:wrap;gap:8px}}
+@media(max-width:660px){#home{font-size:16px}#home svg{width:28px;height:28px}.tools{font-size:11px}nav a{font-size:12px;gap:4px;padding:8px 6px}.wrap{padding-inline:12px}#intro{padding-block:14px 12px}#intro p{font-size:13px}#design{padding:11px}#settings .primary{width:100%}#score{display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}#score .tone.group{margin-left:1px}#trace,.split{grid-template-columns:minmax(0,1fr)}.trace + .trace{border-left:0;border-top:1px solid var(--line)}#controls{padding:9px 10px;gap:6px;font-size:11px}#controls .end{margin:0}#controls button{font-size:12px}#controls label{font-size:11px}#controls select{font-size:12px;padding:6px}#transport{gap:8px;padding:10px}#transport input{order:5;flex-basis:100%}#transport button{min-height:30px;padding:5px 8px}#transport .primary{min-width:36px}.time{margin-left:auto}.readout,.picker{padding:8px}.picker{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px;min-height:80px;align-content:space-between}.picker select{max-width:100%;padding-inline:0}.picker label,.picker .badge{grid-column:1/-1;justify-self:start;margin:0}.stage{height:150px}.label{font-size:12px;width:21px;height:21px}.layer{left:6px;top:6px}.layer span{font-size:10px;padding:4px 6px}.stats b{font-size:13px}.stats{font-size:12px;gap:3px 7px}.readout{min-height:122px}.readout strong{font-size:14px}.readout p{font-size:11px}.trace{padding:12px}.tagline{font-size:11px}.paper,.card{padding:13px}.micro{font-size:12px}.watermark{font-size:9px}.explain p{min-width:165px}footer{flex-wrap:wrap}input[type=text]{width:153px;font-size:11px}#transport button span{display:none}}
+@media(max-width:360px){#credit{display:none}.bar nav{justify-content:space-between}nav a{font-size:11px}.picker select{font-size:12px}.stage{height:135px}#transport{gap:6px}#transport button{padding:4px}}
+
+#compare{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:13px;color:var(--meta);padding:0 16px 12px}
+#compare button{padding:5px 10px;border:1px solid #d2e7db;color:#005f4c;background:#f7fcf9}
+#compare button:hover{background:#deeee6}
+#settings label{white-space:nowrap}
+#settings output{min-width:46px;font-variant-numeric:tabular-nums}
+#settings .tags{min-width:0}
+@media(max-width:660px){
+ #score:not(:empty){display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+ #settings .tags{display:grid;grid-template-columns:minmax(90px,1fr) minmax(120px,1.6fr);width:100%}
+ #settings #force{width:auto;flex:1}
+ .stage .watermark{padding-inline:4px}
+ #compare{padding-inline:9px;font-size:12px}
+ #compare button{font-size:12px;padding:4px 6px}
+}
+
+#calls .flight{display:flex;gap:23px;align-items:center;margin:17px 0 20px}
+.rail{min-width:0;flex:1}
+.race{background:linear-gradient(to right,#e7ece9 var(--sent),var(--teal) var(--sent),var(--teal) var(--arrive),#e7ece9 var(--arrive));position:relative;border-radius:8px;height:11px;margin:19px 0 14px}
+.race::before,.race::after{content:"";position:absolute;top:-7px;height:25px;width:3px;left:var(--lock);background:var(--fire);border-radius:4px}
+.race::after{background:var(--teal);width:13px;height:13px;top:-3px;left:var(--arrive);transform:translateX(-50%);border:2px solid white;border-radius:50%;box-shadow:0 0 0 1px var(--teal)}
+.events,.what{display:flex;gap:9px;flex-wrap:wrap;justify-content:space-between;align-items:center;color:var(--meta);font-size:13px}
+.events b{color:var(--ink);font-variant-numeric:tabular-nums}
+.events span:nth-child(2) b{color:var(--fire)}
+.events span:last-child b{color:var(--teal)}
+.ballots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ballots section{background:#f2f6f3;border:1px solid #e1e9e4;border-radius:10px;padding:14px}
+.ballots section:last-child{background:#e7f4f0}
+#calls .what{margin-top:16px}
+#calls label{font-size:13px}
+#calls output{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:670;min-width:66px}
+#calls input{flex:1;min-width:130px}
+#study .segments{flex-wrap:wrap}
+@media(max-width:850px){.ballots{grid-template-columns:1fr}#calls .flight{flex-wrap:wrap;gap:12px}.rail{min-width:min(325px,100%)}#calls .events{display:grid;grid-template-columns:1fr 1fr;gap:6px}.events b{display:block}}
+@media(max-width:660px){#settings .tags:has(#repeat) #apply{grid-column:1/-1}#study .paper{padding:15px 12px}#calls .what label{width:100%}#calls .what input{flex:1 0 100%}}
+#labs,.lesson{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;font-size:13px}
+#labs{padding-block:10px;border-bottom:1px solid var(--line)}
+#labs a,.lesson a{color:var(--teal);text-decoration:none;border-radius:6px;font-weight:620;padding:6px 10px;line-height:1.2;background:#e2f0e8}
+#labs a:hover,.lesson a:hover{background:#cdeade;text-decoration:underline}
+#labs span,.lesson span{margin-left:auto;color:var(--meta);font-size:12px}
+.lesson{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 17px;margin-bottom:14px}
+.lesson a:first-child{background:#03604e;color:white;padding:10px 14px}
+#study .segments{gap:6px}
+#study .row{flex-wrap:wrap}
+#study h2{overflow-wrap:anywhere}
+@media(max-width:660px){
+ #labs,.lesson{gap:6px;font-size:12px}
+ #labs strong{width:100%}
+ #labs a,.lesson a{padding:5px 7px}
+ #labs span,.lesson span{margin-left:0;width:100%;font-size:11px}
+ #settings .tags:has(#planned) #apply{grid-column:auto}
+ #settings .tags:has(#repeat):has(#apply) #apply{grid-column:1/-1}
+ #settings .tags:has(#repeat):not(:has(#apply)) {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #settings .tags button{overflow-wrap:anywhere}
+}
+.scrollnote{display:block;font-size:12px;color:var(--meta);margin-top:6px;text-align:right}
+.table:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.choices:has(#melody){gap:11px}
+#settings .tags:has(#dropped),#settings .tags:has(#blocked){margin-left:auto}
+@media(min-width:1100px){#settings:has(#dropped),#settings:has(#blocked){gap:8px}#settings .choices:has(#melody) select{padding-inline:7px}}
+@media(max-width:660px){#settings .tags:has(#dropped):has(#apply) #apply,#settings .tags:has(#blocked):has(#apply) #apply{grid-column:auto}}
+#downloads{margin:16px auto 0;background:white;border:1px solid var(--line);border-radius:15px;padding:18px}
+#downloads .lesson{padding:10px 0;border:0;margin:0}
+#downloads p{margin:8px 0 12px}
+#downloads .archive{display:grid;gap:9px;grid-template-columns:minmax(160px,1fr) repeat(2,minmax(188px,auto));padding:10px 0;border-top:1px solid #dfe7e0;align-items:center}
+#downloads .archive a{color:var(--teal);font-size:14px;text-decoration:none;font-weight:650;padding:6px}
+#downloads .archive a:hover{text-decoration:underline}
+#downloads a small{opacity:.82;font-weight:500;font-size:12px;margin-left:3px;white-space:nowrap}
+#downloads details{margin:10px 0 0}
+@media(max-width:660px){#downloads{padding:14px}#downloads .archive{grid-template-columns:1fr 1fr;gap:0}#downloads .archive b{grid-column:1/-1}#downloads .archive a{padding:6px 0;font-size:12px}#downloads .archive a small{display:block;margin:0}}
+#labs #live-vla{background:var(--teal);color:white;font-weight:675;padding:8px 13px}
+#labs #live-vla+strong{margin-left:5px}
+@media(max-width:660px){#labs #live-vla+strong{width:auto;margin-left:0}}
+#study-chart .row{justify-content:space-between;gap:12px}
+#study-chart label{color:var(--meta);font-size:13px}
+#study-chart select{margin-left:6px;max-width:210px;color:var(--ink)}
+#study-chart .chart-legend{margin:16px 10px 5px;font-size:12px;font-weight:650;color:var(--meta)}
+#chart-bars{display:grid;gap:3px}
+.stat-line{display:grid;grid-template-columns:minmax(160px,22%) 1fr 94px 134px;align-items:center;gap:12px;border-color:transparent;text-align:left;font-size:14px;overflow-wrap:anywhere}
+.stat-line[aria-pressed=true]{color:#025447;background:#eaf5ef;border-color:#abd7c5}
+.stat-line strong,.stat-line small{text-align:right;font-variant-numeric:tabular-nums}
+.stat-line small{font-size:13px;color:var(--meta)}
+.stat-line i{display:block;height:12px;background:#e8edeb;border-radius:4px}
+.stat-line b{display:block;border-radius:4px;height:100%;background:var(--blue)}
+.stat-line[aria-pressed=true] b{background:var(--teal)}
+@media(max-width:730px){
+ .stat-line{grid-template-columns:1fr auto minmax(72px,auto);gap:6px;font-size:12px;padding:8px}
+ .stat-line i{grid-row:2;grid-column:1/-1;height:8px}
+ .stat-line small{font-size:11px}
+ #study-chart .chart-legend{font-size:11px}
+}
+@media(max-width:440px){
+ .bar nav[hidden]+.tools #credit{display:inline}
+ .bar nav[hidden]+.tools{gap:7px;font-size:11px}
+ .bar:has(nav[hidden]) #home{font-size:15px;gap:5px}
+ .bar:has(nav[hidden]) #home svg{width:24px;height:24px}
+ .bar nav[hidden]+.tools button{padding-inline:7px}
+}
+</style>
+<script type="importmap">{"imports":{"three":"/vendor/build/three.module.js"}}</script>
+</head>
+<body>
+<header><div class="bar wrap">
+<a id="home" href="#piano"><svg viewBox="0 0 40 40" width="36" height="36" fill="none" aria-hidden="true">
+<rect width="40" height="40" rx="11" fill="#123c36"/><path d="M7 14L20 7L33 14L20 21Z" fill="#8ce1c2"/>
+<path d="M8 20L20 26L32 20M8 26L20 32L32 26" stroke="#effff4" stroke-linejoin="round" stroke-width="2.6"/>
+</svg>EasyEmbodied Lab</a>
+<nav id="tabs"></nav>
+<div class="tools"><span id="credit">Author ZZH</span><button id="lang">中文</button></div>
+</div></header>
+<main class="wrap">
+<div id="status" role="status" aria-live="polite"></div>
+<aside id="labs" hidden></aside>
+<section id="intro"></section>
+<section id="board">
+<form id="design">
+<div id="settings"></div>
+<div id="score"></div>
+</form>
+<div id="player">
+<div id="controls"></div>
+<div id="lanes"></div>
+<div id="transport"></div>
+<div id="compare"></div>
+<div id="trace"></div>
+</div>
+<section id="explain"></section>
+</section>
+<section id="study" hidden></section>
+<section id="downloads" hidden></section>
+<noscript>Enable JavaScript to inspect the paired simulations.</noscript>
+</main>
+<footer class="wrap"><b>EasyEmbodied Lab</b><span id="foot"></span></footer>
+<script type="application/json" id="frozen">{"catalog":{"examples":{},"initial":{},"lessons":{},"methods":{},"packs":{},"scores":[],"seeds":{},"study":{"author":"ZZH","charts":{"amma":{"columns":[2,1,4,5,3,6],"reference":0,"table":0},"forecast":{"columns":[1,3,4],"reference":0,"table":0},"jepa":{"columns":[2,1,3,4,5],"reference":1,"table":0},"panda":{"columns":[1,2,3,4,5],"reference":1,"table":1},"pi":{"columns":[2,1,3,4,5,6],"reference":0,"table":0},"piano":{"columns":[3,1,2,4,5,6],"reference":2,"table":0},"piano_rl":{"columns":[1,2,3,4,5,6],"reference":0,"table":0},"planner":{"columns":[3,2,1,4,5,6],"reference":0,"table":1},"rua":{"columns":[3,2,1,4,5],"reference":0,"table":0},"rua_cal":{"columns":[2,1,3,4,5,6],"reference":5,"table":3},"rua_lab":{"columns":[3,2,4,5,6,1],"reference":0,"table":0},"vla":{"columns":[3,2,5,6,4,1],"reference":1,"table":0},"vla_inputs":{"columns":[3,1,2,4],"reference":3,"table":1}},"groups":{"amma":{"cards":[{"caption":["AMMA vs never. 5 action changes, ΔU -0.00001, paired 95% interval -0.00023 … 0.00026. Across 128 offline reorderings the call count ranged from 92 to 109.","AMMA 相比不调用改变了 5 次动作，ΔU 为 -0.00001，配对 95% 区间为 -0.00023 … 0.00026。另做 128 次离线重排，调用数为 92 至 109。"],"columns":[["Method","方法"],["Success","成功"],["Calls","调用"],["Late","超时"],["Rescans","复测"],["Net U","净效用"],["p95 ms","p95 毫秒"]],"note":["A local predictor can request a fresh 19-error window. Each of the three budgeted methods can buy at most one window in each shuffled block of four.","本地预测器可申请现场计算最近 19 个预测误差。三种限额方法各自在打乱顺序的每四例中最多调用一次。"],"rows":[[["Never","不调用"],"623/624",0,0,225,"0.91509","0.176"],[["Always","每次调用"],"622/624",624,0,224,"0.91253","1.630"],[["First of four","四例取首例"],"623/624",156,0,220,"0.91495","1.169"],[["Small |ΔU|","小决策差值"],"623/624",113,0,231,"0.91478","1.099"],[["AMMA · gain","AMMA · 预期收益"],"623/624",95,0,222,"0.91508","1.068"]],"title":["Depth features → add JEPA","深度特征 → 按需加入 JEPA"]},{"caption":["AMMA vs never. 29 action changes, ΔU -0.00085, paired 95% interval -0.00482 … 0.00130. Across 128 offline reorderings the call count ranged from 77 to 94.","AMMA 相比不调用改变了 29 次动作，ΔU 为 -0.00085，配对 95% 区间为 -0.00482 … 0.00130。另做 128 次离线重排，调用数为 77 至 94。"],"columns":[["Method","方法"],["Success","成功"],["Calls","调用"],["Late","超时"],["Rescans","复测"],["Net U","净效用"],["p95 ms","p95 毫秒"]],"note":["A local predictor can request a fresh 19-error window. Each of the three budgeted methods can buy at most one window in each shuffled block of four.","本地预测器可申请现场计算最近 19 个预测误差。三种限额方法各自在打乱顺序的每四例中最多调用一次。"],"rows":[[["Never","不调用"],"624/624",0,0,311,"0.91535","0.128"],[["Always","每次调用"],"623/624",624,0,275,"0.91372","1.574"],[["First of four","四例取首例"],"624/624",156,0,306,"0.91524","1.057"],[["Small |ΔU|","小决策差值"],"624/624",94,0,313,"0.91510","1.034"],[["AMMA · gain","AMMA · 预期收益"],"623/624",87,0,282,"0.91450","0.976"]],"title":["Drift alone → add JEPA","仅位移 → 按需加入 JEPA"]},{"caption":["10,000 random schedules on the fixed stream. The range describes allocation variability only. No additional physical trials.","在固定次序下重放 10,000 次。范围只表示调用位置随机性，没有增加独立物理样本。"],"columns":[["Input","输入"],["Reference","分配方式"],["Calls","调用"],["Expected U","期望 U"],["AMMA − expected","AMMA − 期望"],["Central 95% of gaps","差值中间 95%"]],"note":["Post-hoc allocation replay with the measured call costs, late responses and outcomes.","按记录的调用代价、超时与物理结果，事后重新分配调用机会。"],"rows":[[["Depth features","深度特征"],["Random blocks","随机选四例组"],95,"0.914701","0.000382","-0.000033 … 0.002012"],[["Depth features","深度特征"],["Same blocks","固定四例组"],95,"0.914559","0.000523","-0.000071 … 0.002005"],[["Drift","位移"],["Random blocks","随机选四例组"],87,"0.915125","-0.000622","-0.001077 … 0.001056"],[["Drift","位移"],["Same blocks","固定四例组"],87,"0.915051","-0.000547","-0.001236 … 0.000993"]],"title":["What if we spent the same calls at random?","同样的次数，随机调用会怎样？"]}],"title":["AMMA","AMMA 调度"]},"forecast":{"cards":[{"caption":["V-JEPA minus pixels was +0.62 mm, paired 95% interval [0.45, 0.79]. Resample layouts. The last two methods use an additional segmented depth view. No grasp or policy benefit was tested.","V-JEPA 减去像素基线的平均误差为 +0.62 毫米，按布局配对重采样的 95% 区间为 [0.45, 0.79]。末两行使用额外的分割深度视角。实验未评估抓取或策略收益。"],"columns":[["Method","方法"],["Mean mm","平均误差 mm"],["95% CI","95% 区间"],["Median","中位数"],"p95"],"note":["40 new Panda layouts × 8 tray forces. Predict the change in the measured XY centroid between ticks 60 and 72. Only ticks 51, 54, 57 and 60 are available at prediction. Lower error is better.","40 个全新 Panda 布局，每个测试 8 档托盘推力。只用第 51、54、57、60 帧预测第 60 到 72 帧的可见杯面中心 XY 变化。误差越小越好。"],"rows":[[["V-JEPA · four frames","V-JEPA · 四帧"],"3.22","[3.02, 3.43]","3.12","6.34"],[["RGB pixels","RGB 像素"],"2.60","[2.43, 2.80]","2.52","4.99"],[["V-JEPA · last ×4","V-JEPA · 末帧 ×4"],"3.10","[2.90, 3.32]","2.89","6.49"],[["V-JEPA · reverse","V-JEPA · 倒序"],"8.09","[7.63, 8.56]","7.39","17.85"],[["RGB tracker · learned","颜色跟踪 · 学习"],"3.19","[2.99, 3.42]","3.09","6.78"],[["RGB tracker · constant speed","颜色跟踪 · 恒速"],"6.91","[6.52, 7.48]","6.72","16.68"],[["No motion","零位移"],"5.97","[5.70, 6.25]","4.43","14.19"],[["Training mean","训练均值"],"6.19","[5.79, 6.59]","5.40","14.63"],[["Depth · learned","深度 · 学习"],"3.74","[3.41, 4.11]","3.06","9.72"],[["Depth · constant speed","深度 · 恒速"],"8.34","[7.69, 9.03]","7.67","18.34"]],"title":["Where will the visible cup surface move in 480 ms?","480 毫秒后，观测到的杯面会移动多少？"]},{"caption":["All values are mean Euclidean errors in mm. The RGB tracker uses the known cup liner colour. Constant-speed extrapolation extends the motion from tick 51 to 60.","误差为二维欧氏距离的平均值，单位为毫米。RGB 跟踪器利用杯底的已知颜色。恒速法外推第 51 到 60 帧的运动。"],"columns":[["Force N","推力 N"],["Motion mm","位移 mm"],"V-JEPA",["Pixels","像素"],["RGB speed","颜色恒速"],["Depth speed","深度恒速"]],"note":["Each row averages 40 layouts. Only 0 and 1.06 N were included in the training grid. The zero forecast's error equals the measured displacement length.","每行对 40 个布局取平均。表内仅 0 和 1.06 牛在训练中出现。零位移预测的误差等于实际测得的位移长度。"],"rows":[["0.0","0.06","0.88","1.65","0.08","0.14"],["0.58","3.27","2.47","2.96","4.29","5.66"],["0.665","4.89","3.61","2.22","5.94","8.09"],["0.69","4.88","3.50","2.53","6.45","8.86"],["0.72","6.10","3.51","2.85","6.59","9.36"],["0.78","7.48","3.65","3.04","7.12","10.07"],["0.94","10.60","4.51","3.21","10.03","10.34"],["1.06","10.51","3.61","2.36","14.80","14.24"]],"title":["At which forces did forecasts miss?","哪些推力下预测偏差大？"]}],"title":["V-JEPA · Forecast","V-JEPA · 位移预测"]},"jepa":{"cards":[{"caption":["Lower Brier means lower squared prediction error. V-JEPA minus pixels +0.0048 [-0.0042, +0.0147], with a 95% interval resampling layouts. Success uses the measured branch.","Brier 是预测均方误差，越低越好。V-JEPA 减像素为 +0.0048 [-0.0042, +0.0147]，括号内为按布局重采样的 95% 区间。成功数来自实测分支。"],"columns":[["Method","方法"],"Brier ↓",["Task success","任务成功"],["Rescans","复测"],["Rescued","挽回"],["Harmed","退步"]],"note":["48 held-out Panda layouts, 384 paired trials. Predict failure if the robot keeps the old cup measurement. Rescan at scores of 0.5 or more.","Panda 仿真留出 48 个新布局，共 384 个配对场景。模型提前 480 毫秒预测沿用旧杯位是否会导致任务失败，分数达到 0.5 就复测。"],"rows":[[["V-JEPA · early","V-JEPA · 提前预测"],"0.0712","362/384",184,169,0],[["RGB pixels","RGB 像素"],"0.0664","374/384",196,181,0],[["RGB change","RGB 变化幅度"],"0.0809","360/384",177,167,0],[["Depth displacement","深度位移"],"0.2388","287/384",139,94,0],[["Training failure rate","训练集失败率"],"0.2578","193/384",0,0,0],[["Always reuse","始终沿用"],"—","193/384",0,0,0],[["Always rescan","始终复测"],"—","384/384",384,191,0]],"title":["Can four frames predict a missed task?","四帧画面能预判任务失败吗？"]},{"caption":["Frozen ViT-g/384 on NVIDIA A800 80GB PCIe. Warm single-clip p95 127.3 ms over 20 calls. Offline comparison without enforcing a robot deadline.","冻结 ViT-g/384，在 NVIDIA A800 80GB PCIe 上预热后单片段测 20 次，p95 为 127.3 毫秒。离线评估未执行实时截止限制。"],"columns":[["View","画面"],"Brier ↓",["Correct forecasts","预测正确"],["Actions changed vs early","相比提前预测改动动作"],["Task success","任务成功"]],"note":["The early window ends 480 ms before the decision. Reverse it with the same probe, or refit using the last frame alone or a later window.","提前预测只用第 51、54、57、60 帧。倒序输入沿用同一探针。末帧重复和看到第 72 帧的两组分别重训探针。"],"rows":[[["V-JEPA · early","V-JEPA · 提前预测"],"0.0712","347/384",0,"362/384"],[["V-JEPA · last × 4","V-JEPA · 末帧重复四次"],"0.1689","305/384",54,"327/384"],[["V-JEPA · reversed","V-JEPA · 倒序输入"],"0.2334","259/384",144,"327/384"],[["V-JEPA · until fork","V-JEPA · 看到分叉时刻"],"0.0458","370/384",29,"380/384"]],"title":["How much does timing matter?","输入时序影响多大？"]},{"caption":["Across 288 trials at six unseen forces, V-JEPA minus pixels in Brier was +0.0079 [-0.0030, +0.0198]. One simulated workcell.","六种新推力共 288 例，V-JEPA 减像素的 Brier 差为 +0.0079 [-0.0030, +0.0198]。仅覆盖一个仿真工位。"],"columns":[["Force (N)","推力（牛）"],["Cases","场景"],["Reuse wins","沿用成功"],["Rescan wins","复测成功"],["Pixel wins","像素成功"],["V-JEPA wins","V-JEPA 成功"],["V-JEPA rescans","V-JEPA 复测"]],"note":["Each row reuses the same test layouts. Task success includes placing the cup and closing the door. Only 0 and 1.06 N appeared in training.","每行使用同一批留出布局。成功要求完成放杯、关门等整段任务。表内仅 0 和 1.06 牛在训练中出现。"],"rows":[["0.0",48,48,48,48,48,0],["0.58",48,48,48,48,48,0],["0.665",48,34,48,48,45,22],["0.69",48,15,48,48,48,34],["0.72",48,14,48,48,48,37],["0.78",48,0,48,48,36,36],["0.94",48,0,48,38,41,41],["1.06",48,34,48,48,48,14]],"title":["Which tray forces were difficult?","哪些推力下更容易失败？"]}],"title":["V-JEPA","V-JEPA"]},"panda":{"cards":[{"caption":["Depth + JEPA minus depth alone. ΔU 0.00054 with a paired 95% interval of -0.00012 … 0.00121. The two panels reuse the same held-out layouts.","深度加 JEPA 减去单用深度的效用差为 0.00054，配对 95% 区间为 -0.00012 … 0.00121。两组推力使用相同的留出布局。"],"columns":[["Method","方法"],["Success","成功"],["Rescans","复测"],["Rescued","挽回"],["Checks on successes","原本会成功仍复测"],"U"],"note":["One grasp boundary, two complete physical continuations. Higher utility favors a timely, successful grasp with fewer checks.","同一个抓杯决定点展开两条完整物理轨迹。成功、用时较短、复测较少的决策效用更高。"],"rows":[[["Reuse","沿用旧杯位"],"161/216",0,0,0,"0.62421"],[["Rescan","复测杯位"],"216/216",216,55,161,"0.90244"],[["Drift > 8 mm","位移 > 8 mm"],"214/216",104,53,51,"0.90483"],["JEPA > 1×","216/216",149,55,94,"0.91022"],["JEPA > 6.551×","216/216",103,55,48,"0.91593"],[["Drift value","位移价值"],"216/216",109,55,54,"0.91515"],[["Drift + JEPA","位移 + JEPA"],"216/216",92,55,37,"0.91688"],[["Depth features","深度特征"],"216/216",76,55,21,"0.91666"],[["Depth + JEPA","深度 + JEPA"],"216/216",78,55,23,"0.91721"]],"title":["Forces seen in training","训练见过的推力"]},{"caption":["Depth + JEPA minus depth alone. ΔU 0.01211 with a paired 95% interval of -0.01758 … 0.04192. The two panels reuse the same held-out layouts.","深度加 JEPA 减去单用深度的效用差为 0.01211，配对 95% 区间为 -0.01758 … 0.04192。两组推力使用相同的留出布局。"],"columns":[["Method","方法"],["Success","成功"],["Rescans","复测"],["Rescued","挽回"],["Checks on successes","原本会成功仍复测"],"U"],"note":["One grasp boundary, two complete physical continuations. Higher utility favors a timely, successful grasp with fewer checks.","同一个抓杯决定点展开两条完整物理轨迹。成功、用时较短、复测较少的决策效用更高。"],"rows":[[["Reuse","沿用旧杯位"],"129/192",0,0,0,"0.53650"],[["Rescan","复测杯位"],"192/192",192,63,129,"0.90201"],[["Drift > 8 mm","位移 > 8 mm"],"191/192",115,62,53,"0.90617"],["JEPA > 1×","192/192",155,63,92,"0.90685"],["JEPA > 6.551×","192/192",116,63,53,"0.91227"],[["Drift value","位移价值"],"191/192",123,62,61,"0.90500"],[["Drift + JEPA","位移 + JEPA"],"190/192",101,61,40,"0.90057"],[["Depth features","深度特征"],"187/192",80,58,22,"0.88316"],[["Depth + JEPA","深度 + JEPA"],"189/192",89,60,29,"0.89527"]],"title":["New forces at the same station","同一工位的新推力"]},{"caption":["Randomized minus fixed ΔU -0.00068. Paired 95% interval -0.01481 … 0.01521.","随机推力对固定推力的 ΔU 为 -0.00068，配对 95% 区间为 -0.01481 … 0.01521。"],"columns":[["Method","方法"],["Success","成功"],["Rescans","复测"],"U"],"note":["Separate study with equal training counts and new layouts. This table excludes the no-pulse controls.","独立补充实验使用相同训练样本量和新布局。此表单列有扰动的情况。"],"rows":[[["Fixed grid","固定推力"],"568/576",230,"0.89743"],[["Randomized","随机推力"],"568/576",293,"0.89675"],["JEPA > 1×","576/576",437,"0.90795"]],"title":["Does a wider training grid help?","扩大训练推力覆盖有用吗？"]}],"title":["Grasp","抓杯"]},"pi":{"cards":[{"caption":["Rows overlap. These two step-29999 releases have different training settings, including batch size. This small comparison cannot isolate the effect of JEPA.","各分组有重叠。两份第 29999 步检查点的训练设置还涉及批量大小等差异。样本很少，无法把差异单独归因于 JEPA。"],"columns":[["Group","分组"],"π₀.₅","π₀.₅-JEPA",["JEPA only","仅 JEPA 成功"],["Base only","仅基线成功"],["Both","均成功"],["Neither","均失败"]],"note":["24 native LIBERO rollouts. Six public starts each run clear and masked with both policies. All matched starts share both camera images, state, prompt and action sampling keys.","在 LIBERO 中重新闭环运行 24 回合。6 个公开起点分别测试无遮挡和前视遮挡。两模型的起始双路图像、状态、指令与采样键一致。"],"rows":[[["All","合计"],"10/12","12/12",2,0,10,0],[["Clear","无遮挡"],"5/6","6/6",1,0,5,0],[["Masked","前视遮挡"],"5/6","6/6",1,0,5,0],[["Drawer","抽屉取碗"],"5/6","6/6",1,0,5,0],[["Ramekin","小盅上取碗"],"5/6","6/6",1,0,5,0]],"title":["Which checkpoint placed the bowl?","哪个检查点把碗放到了盘子上？"]},{"caption":["Medians over six starts. XYZ is in normalized command units. Visual and query columns show cosine distances for pooled features. Only the auxiliary release has query tokens. Gains and losses compare final outcomes with the clear view.","差值取 6 个起点的中位数。XYZ 使用归一化指令单位。视觉差与查询差为池化表征的余弦距离，仅辅助版有查询。新增成功和失败均与无遮挡结局配对。"],"columns":[["Policy","模型"],["Changed","指令变化"],["XYZ RMS","XYZ 均方根差"],["Visual Δ","视觉差"],["Query Δ","查询差"],["Gained","新增成功"],["Lost","新增失败"]],"note":["The front image is masked at steps 20–39. At step 20, replay confirms identical history, wrist image, state and sampling key. Compare the next five queued commands within each policy.","第 20–39 步遮住前视画面中央。重放确认第 20 步前历史相同，此时腕图、状态和采样键也相同。表中比较同一模型接下来排入队列的五步指令。"],"rows":[["π₀.₅","6/6","0.1141","0.02641","—",1,1],["π₀.₅-JEPA","6/6","0.0666","0.02349","0.00009",0,0]],"title":["How did the same policy respond to a blocked view?","同一模型怎样应对前视遮挡？"]},{"caption":["Peak is JAX allocator use. Clipping counts all proposed components. CPU replay verified 2,873 frames from stored commands. Simulation imposed no real-time deadline.","峰值为 JAX 分配器用量。截断统计包括提议的全部动作分量。CPU 按已执行指令重放并核对 2,873 帧。仿真未规定实时截止时间。"],"columns":[["Policy","模型"],["Calls","调用"],["Steps","物理步"],"p50 ms","p95 ms",["Peak MiB","峰值 MiB"],["Clipped","截断分量"]],"note":["One A800, one checkpoint at a time. The controller replans after five commands out of ten. Time includes probe return and transport. Each first call is excluded from p50 and p95.","单张 A800 依次加载两个检查点。每次生成十步指令，执行前五步后重规划。延迟包含探针返回与通信，分位数排除每个模型的首次调用。"],"rows":[["π₀.₅",311,1532,"198.6","203.4",6591,"2214/21770"],["π₀.₅-JEPA",267,1317,"221.9","312.3",6605,"1759/18690"]],"title":["How much inference ran?","实际调用了多少次模型？"]}],"title":["OpenPI · LIBERO","OpenPI · LIBERO"]},"piano":{"cards":[{"caption":["Main tempos are 240 and 400 ms per note. The transfer block moves to note nine. New tempos are 320 and 480 ms. Learned results pool three fit seeds. ACT timing excludes queued actions.","主测试节距为 240、400 毫秒。位置迁移将阻塞改到第九音，节距迁移改用 320、480 毫秒。学习策略汇总三个训练种子。ACT 推理耗时不含队列取值。"],"columns":[["Method","方法"],["Main F1","主测试 F1"],["Later block","换阻塞位"],["New tempo","换节距"],["Lost command","丢指令"],["Main passes","主测试通过"],["p95 ms","p95 毫秒"]],"note":["24 held-out scores × 22 conditions. 528 starts and 10,560 episodes. Each F1 uses physical onsets.","留出 24 首曲子，每首 22 种条件，共 528 个配对初态、10,560 次演奏。F1 依据真实琴键起音计算。"],"rows":[[["Expert","限时补弹专家"],"0.98925","0.98925","0.98925","0.98485","144/144","0.008"],[["Sheet rule","按谱按键"],"0.98421","0.98421","0.98421","0.98485","144/144","0.002"],["MLP","0.98925","0.98904","0.96988","0.99169","432/432","0.083"],["GRU","0.98925","0.98903","0.98739","0.98397","432/432","0.210"],[["Score GRU","只读谱 GRU"],"0.98421","0.98421","0.94270","0.98485","432/432","0.208"],[["GRU · feedback masked","GRU · 反馈屏蔽"],"0.98663","0.98557","0.96199","0.98946","431/432","0.216"],["LeRobot ACT","0.98925","0.98869","0.98600","0.98432","432/432","1.214"],["MLP + DAgger","0.98925","0.98925","0.98917","0.99021","432/432","0.083"]],"title":["Did the intended notes sound?","按下的音符真的响了吗？"]},{"caption":["Intervals resample entire scores. Different training seeds do not create new songs.","区间按整首乐曲重采样。多个训练种子不会增加曲目数。"],"columns":[["Condition","条件"],["Comparison","对比"],"ΔF1",["95% interval","95% 区间"]],"note":["Paired differences in note F1. DAgger adds expert labels on states visited by the MLP.","按起音 F1 配对求差。DAgger 用专家重新标注 MLP 亲自到达的状态。"],"rows":[[["Training tempos","训练节距"],"GRU − rule","0.00504","0.00504 … 0.00504"],[["Training tempos","训练节距"],"DAgger − MLP","0.00000","0.00000 … 0.00000"],[["Later block","移到第九音"],"GRU − rule","0.00482","0.00438 … 0.00504"],[["Later block","移到第九音"],"DAgger − MLP","0.00021","0.00000 … 0.00042"],[["New tempos","新节距"],"GRU − rule","0.00318","0.00216 … 0.00413"],[["New tempos","新节距"],"DAgger − MLP","0.01929","0.01527 … 0.02313"],[["Lost command","丢指令"],"GRU − rule","-0.00088","-0.00197 … 0.00000"],[["Lost command","丢指令"],"DAgger − MLP","-0.00147","-0.00231 … -0.00074"]],"title":["Which changes carried over?","哪些改进能迁移？"]}],"title":["Piano","钢琴"]},"piano_rl":{"cards":[{"caption":["PPO minus GRU ΔF1 +0.04181 [+0.04091, +0.04276]. 95% interval resamples families after pooling seeds. The rule baselines have the same opportunities.","PPO 相对 GRU 的 ΔF1 为 +0.04181 [+0.04091, +0.04276]。先汇总训练种子，再按家族重采样计算 95% 区间。规则对照有相同的决定机会。"],"columns":[["Method","方法"],["Passed","通过"],"F1",["Clean","正常"],["Jam","阻塞"],["Dropped","丢指令"],["Mixed","混合"]],"note":["24 previously studied held-out families, 384 stress cases, 2688 fresh MuJoCo episodes. F1 uses measured physical contacts.","24 个已研究的留出家族，384 个压力条件，2688 个新 MuJoCo 回合。F1 依据实测琴键起音。"],"rows":[[["Frozen GRU","冻结 GRU"],"279/384","0.93034","0.99935","0.92244","0.88344","0.91614"],[["Expert","规则专家"],"288/384","0.93460","1.00000","0.93333","0.88889","0.91619"],[["Age rule","时钟规则"],"380/384","0.97198","0.99935","0.92244","0.99966","0.96646"],[["Contact rule","接触规则"],"380/384","0.97215","0.99935","0.92244","1.00000","0.96682"],[["GRU + PPO","GRU + PPO"],"1140/1152","0.97215","0.99935","0.92244","1.00000","0.96682"]],"title":["Should the robot press again after a missed command?","上一帧指令丢失，还要再按吗？"]},{"caption":["Each fitted seed runs every condition. F1 wins and losses compare with the frozen GRU. Timers include the GRU on every scored tick. Aggregate counts pool the actors.","每个训练种子运行所有条件，逐例与原 GRU 比较 F1。计时包含各帧 GRU，计数按全部种子汇总。"],"columns":[["Method","方法"],["Opportunities","机会"],["Release","取消"],["Edited ticks","改写帧"],["Clean-slot edits","未施扰格取消"],["F1 up","F1 提高"],["F1 down","F1 降低"],["CPU p95 ms","CPU p95 毫秒"]],"note":["One decision per key slot at most. Keep the frozen requests, or suppress that key until the next slot.","每格最多决策一次。可保留原策略，也可停止本键的后续请求，直到下一格。"],"rows":[[["Frozen GRU","冻结 GRU"],1121,0,0,0,0,0,"0.194"],[["Age rule","时钟规则"],1121,546,941,0,191,1,"0.222"],[["Contact rule","接触规则"],1121,543,936,0,191,0,"0.216"],[["GRU + PPO","GRU + PPO"],3363,1629,2808,0,573,0,"0.217"]],"title":["What did the gate actually change?","干预真正改变了什么？"]},{"caption":["A separate timing diagnostic reuses the same families. Masking removes one input from the PPO head only.","单独的时机诊断使用相同的留出家族。屏蔽只在推理时去掉 PPO 头的一个输入。"],"columns":[["Method","方法"],["Age 2","偏移 2 帧"],["Jam releases","阻塞取消"],["Drop releases","丢指令取消"],["Jam F1","阻塞 F1"],["Drop F1","丢指令 F1"]],"note":["Defer the gate to age two. A two-tick blockade needs another press. A drop after a measured strike risks a duplicate.","将最早决策推迟到第 2 个偏移帧。前两帧被阻塞时需要补按，已触发后丢指令时再按可能重复。"],"rows":[["GRU","48/48",0,0,"0.99874","0.96479"],[["Age rule","时钟规则"],"48/48",24,24,"0.96522","0.99747"],[["Contact rule","接触规则"],"48/48",0,24,"0.99874","0.99747"],["PPO","144/144",0,72,"0.99874","0.99747"],[["PPO · edge masked","PPO · 屏蔽接触记忆"],"144/144",72,72,"0.96522","0.99747"]],"title":["Can a clock alone tell both faults apart?","只读时钟能区分两种故障吗？"]}],"title":["G1 · PPO","G1 · 强化学习"]},"planner":{"cards":[{"caption":["qwen3.8-27b minus local, including preparation. ΔU -0.000062. Paired layout interval -0.00006 … -0.00006. A fallback row measures local decisions with the failed plan cost.","qwen3.8-27b 相比本地的净 ΔU 为 -0.000062，按布局配对的区间为 -0.00006 … -0.00006。回退行衡量本地行为并计入规划失败的成本。"],"columns":[["Method","方法"],["Success","成功"],["JEPA calls","JEPA 次数"],["Rescans","复测"],["Run U","运行 U"],["Prep / case","每例制表成本"],["Net U","净效用"]],"note":["64 new layouts × 13 pushes. Each gated method gets at most one JEPA call per shuffled block of four. Preparation includes two requests per table and measured waiting.","64 个新布局，各 13 档推力。每种调度方法在打乱的每四例中至多调用一次 JEPA。制表成本含两次请求与实际等待。"],"rows":[[["Local","本地"],"827/832",0,389,"0.906740","0.000000","0.906740"],[["Always","每次调用"],"817/832",832,361,"0.892464","0.000000","0.892464"],[["Empirical table","统计表"],"818/832",113,346,"0.895104","0.000000","0.895104"],["deepseek-v4.1-flash","827/832",0,389,"0.906740","0.000037","0.906703"],["qwen3.8-27b","827/832",0,389,"0.906740","0.000062","0.906678"],["qwen3.8-flash-next","819/832",111,349,"0.896430","0.000029","0.896401"],[["qwen3-32b · fallback","qwen3-32b · 回退"],"827/832",0,389,"0.906740","0.000031","0.906709"],[["qwen3-8b · fallback","qwen3-8b · 回退"],"827/832",0,389,"0.906740","0.000029","0.906711"],["qwen2.5-14B","827/832",0,389,"0.906740","0.000041","0.906699"]],"title":["Full depth features","完整深度特征"]},{"caption":["qwen3.8-27b minus local, including preparation. ΔU 0.002006. Paired layout interval 0.00159 … 0.00242. A fallback row measures local decisions with the failed plan cost.","qwen3.8-27b 相比本地的净 ΔU 为 0.002006，按布局配对的区间为 0.00159 … 0.00242。回退行衡量本地行为并计入规划失败的成本。"],"columns":[["Method","方法"],["Success","成功"],["JEPA calls","JEPA 次数"],["Rescans","复测"],["Run U","运行 U"],["Prep / case","每例制表成本"],["Net U","净效用"]],"note":["64 new layouts × 13 pushes. Each gated method gets at most one JEPA call per shuffled block of four. Preparation includes two requests per table and measured waiting.","64 个新布局，各 13 档推力。每种调度方法在打乱的每四例中至多调用一次 JEPA。制表成本含两次请求与实际等待。"],"rows":[[["Local","本地"],"831/832",0,560,"0.908712","0.000000","0.908712"],[["Always","每次调用"],"830/832",832,461,"0.908989","0.000000","0.908989"],[["Empirical table","统计表"],"831/832",141,497,"0.910778","0.000000","0.910778"],["deepseek-v4.1-flash","831/832",141,497,"0.910778","0.000059","0.910719"],["qwen3.8-27b","831/832",141,497,"0.910778","0.000060","0.910718"],["qwen3.8-flash-next","830/832",207,510,"0.908512","0.000028","0.908483"],[["qwen3-32b · fallback","qwen3-32b · 回退"],"831/832",0,560,"0.908712","0.000033","0.908679"],[["qwen3-8b · fallback","qwen3-8b · 回退"],"831/832",0,560,"0.908712","0.000028","0.908684"],["qwen2.5-14B","831/832",120,508,"0.910430","0.000033","0.910398"]],"title":["Displacement only","仅位移"]},{"caption":["A late answer cannot change the command. The live workbench can use the saved plans above without any API access.","迟到答复无法改写动作。抓杯工作台可以读取上方已存的调度计划并重新仿真，全程无需 API。"],"columns":[["Endpoint","模型"],["Valid","有效返回"],["Used ≤480 ms","480 毫秒内采纳"],["p50 ms","中位毫秒"],["p95 ms","p95 毫秒"],["Success","成功"]],"note":["Eight new starts per model. At tick 60 each endpoint received the same numeric cues. The arm locked its action at tick 72.","两种模型各用 8 个相同的新初态。在第 60 帧接收相同数值观测，机械臂在第 72 帧锁定动作。"],"rows":[["deepseek-v4.1-flash","8/8",0,"2017.5","8446.7","8/8"],["qwen3.8-27b","8/8",0,"1791.1","8501.5","8/8"]],"title":["What if we call the model during motion?","如果在运动中直接询问模型？"]},{"caption":["Separate transfer replay for qwen3.8-27b, displacement only. Net ΔU vs local ranged from 0.001413 to 0.002220. These are order effects on recorded outcomes. No models were rerun or reselected.","迁移集另行重排，仅给位移时，qwen3.8-27b 相对本地的净 ΔU 范围为 0.001413 至 0.002220。这里重复使用已有结果，没有重新推理或重新选型。"],"columns":[["Uses per plan","分摊次数"],["Original order","原顺序第一名"],"qwen3.8-27b","qwen3.8-flash-next","qwen2.5-14B"],"note":["Wins on 2,000 reshuffles of the same 216 validation cases. Rows vary how many uses share the cost of preparing a plan. The original selection excludes that fee.","对同一批 216 个验证案例重排 2,000 次，比较每个合格模型获胜的次数。各行改变分摊制表成本的使用次数。原定选型不计制表费。"],"rows":[[["Excluded","不计"],"qwen3.8-27b",1030,962,8],[216,"qwen3.8-flash-next",387,1575,38],[832,"qwen3.8-27b",895,1093,12]],"title":["Does the preferred Qwen depend on order?","调度顺序会改变 Qwen 的排名吗？"]}],"title":["Qwen & DeepSeek","Qwen 与 DeepSeek"]},"rua":{"cards":[{"caption":["The last row reuses eventual replies and charges for additional waiting. It cannot change any live command.","末行复用最终收到的答复，另计超出窗口的等待时间。诊断不会改写已下发的指令。"],"columns":[["Method","方法"],["Success","成功"],["Calls","调用"],["Late","超时"],["RUA decisions","RUA 决策"],["Net U","净效用"]],"note":["Both ballot orders had 480 ms. 0/96 full responses arrived on time. Each late or disputed call keeps the local action.","双序投票共用 480 毫秒。完整答复中 0/96 按时返回。超时或意见不一致时保留本地动作。"],"rows":[[["Local only","仅本地"],"96/96",0,0,0,"0.91616"],[["Always ask","每次咨询"],"96/96",96,96,0,"0.91016"],[["AMMA · gain","AMMA · 预期收益"],"96/96",0,0,0,"0.91616"],[["Wait · diagnostic","等待 · 诊断"],"80/96",96,"—",44,"0.69780"]],"title":["Can the advisor answer in time?","模型能赶在机械臂下降前回答吗？"]},{"caption":["Call and lock timers start when frame 60 is available. The next 12 simulated steps run at 25 Hz. GPU contention can affect this measurement.","整次调用和锁定动作从第 60 帧观测就绪起计时，随后 12 帧按 25 Hz 推进。共享 GPU 负载会影响结果。"],"columns":[["Timer","计时范围"],"p50","p95",["Max","最大值"]],"note":["Serial, warmed local model. Peak allocated GPU memory 10.24 GiB. Times are in milliseconds.","使用预热的本地模型串行投票。进程峰值分配显存 10.24 GiB。时间单位为毫秒。"],"rows":[[["Model pair","模型双序"],"5284.81","6306.84","6551.96"],[["Full call","整次调用"],"5287.67","6310.28","6555.78"],[["Action locked","动作锁定"],"480.88","481.00","481.34"]],"title":["Where was time spent?","耗时在哪里？"]}],"title":["Fast-RUA","Fast-RUA"]},"rua_cal":{"cards":[{"caption":["Full peak, fitted minus 0.5. ΔU +0.21220, paired 95% interval [0.21114, 0.21325] by layout. An always-rescan result needs no model at deployment.","完整峰值组，拟合阈值减去 0.5 的 ΔU 为 +0.21220，按布局配对的 95% 区间为 [0.21114, 0.21325]。每次复测的策略无需部署模型。"],"columns":[["Input","输入"],["Cutoff","阈值"],["Dev checks","开发集复测"],["Fixed 0.5 passes","固定 0.5 成功"],["Fitted checks","拟合后复测"],["Fitted passes","拟合后成功"]],"note":["Fit once on 36 earlier cases. Test on 24 new layouts × 5 forces. Average two rescan preference scores, then compare with a fixed or fitted cutoff.","只用先前 36 例拟合。在 24 个新布局、每个布局 5 档推力上测试。把两轮复测偏好分数取平均，再与固定或拟合阈值比较。"],"rows":[[["Full JEPA peak","完整 JEPA 峰值"],["Always rescan","每次复测"],"36/36","96/120",120,"120/120"],[["Visible drift","可见表面位移"],"0.2596","24/36","100/120",92,"120/120"],[["Earlier views only","仅早期腕图与估计"],["Always rescan","每次复测"],"36/36","96/120",120,"120/120"]],"title":["Did the fitted rule learn when to rescan?","校准后学会了何时复测吗？"]},{"caption":["Strict agreement rejects any tie or split and keeps the old target. Swapping the two scores leaves their mean unchanged. This symmetry alone cannot guarantee good decisions.","严格同票遇到平票或分歧便沿用旧目标。调换两个分数不改变均值，但这种对称性不能保证决策正确。"],"columns":[["Input","输入"],["Rescan second","复测在后时选它"],["Rescan first","复测在前时选它"],["Split","分歧"],["Any tie","含平票"],["Strict fallback","严格回退"],["Split after single-order fits","单序各自校准后分歧"]],"note":["Counts over 120 snapshots. Each order gets a separate forward pass per distinct input. A tied raw ballot selects the first option.","统计 120 个快照。每种不同输入按两个选项顺序分别前向。单轮平票时，原始票取首项。"],"rows":[[["Full JEPA peak","完整 JEPA 峰值"],0,91,91,17,91,0],[["Visible drift","可见表面位移"],0,61,61,6,61,1],[["Earlier views only","仅早期腕图与估计"],0,0,0,0,0,0]],"title":["How much does the first option matter?","把复测放在第一项影响多大？"]},{"caption":["These policies replay the same measured votes. A single order would need one forward and the mean would need two if run online.","这些策略回放同一批实测投票。若在线运行，单序需要一次前向，双序均值需要两次。"],"columns":[["Input","输入"],["Reuse first","沿用在前"],["Rescan first","复测在前"],["Fit · reuse first","校准 · 沿用在前"],["Fit · rescan first","校准 · 复测在前"],["Fit · mean","校准 · 双序均值"]],"note":["Each cell shows successes / immediate checks. Each single-order fit uses the same 36 development cases and threshold search as the fitted mean.","每格为成功次数 / 立即复测次数。两个单序策略分别使用与双序平均相同的 36 个开发案例和阈值搜索方法。"],"rows":[[["Full JEPA peak","完整 JEPA 峰值"],"96 / 0","115 / 91","120 / 120","120 / 120","120 / 120"],[["Visible drift","可见表面位移"],"96 / 0","120 / 61","120 / 92","120 / 91","120 / 92"],[["Earlier views only","仅早期腕图与估计"],"96 / 0","96 / 0","120 / 120","120 / 120","120 / 120"]],"title":["Does the average beat a single order?","双序平均优于只看一个顺序吗？"]},{"caption":["Fitted sensor thresholds use the same development utility. Drift 4.061 mm, JEPA 8.695×. U excludes GPU wait.","传感器阈值用同一开发集效用拟合。位移 4.061 mm，JEPA 8.695 倍。效用 U 未计 GPU 等待。"],"columns":[["Rule","规则"],["Success","成功"],["Rescan now","立即复测"],["Rescued","挽回"],["Lost","误伤"],["Checks on successes","本可成功仍复测"],"U"],"note":["Offline replay of fresh votes on 240 MuJoCo branches. Rescues and extra checks are relative to reusing the target at tick 72.","新采集的投票离线匹配 240 条 MuJoCo 分支。挽回和多余复测均以第 72 帧沿用旧目标为参照。"],"rows":[[["Reuse now","此刻沿用"],"96/120",0,0,0,0,"0.69004"],[["Rescan now","此刻复测"],"120/120",120,24,0,96,"0.90224"],[["Drift > 8 mm","位移 > 8 mm"],"118/120",56,22,0,34,"0.89647"],[["Fitted drift rule","校准位移规则"],"120/120",73,24,0,49,"0.91224"],[["JEPA > 1×","JEPA > 1 倍"],"120/120",86,24,0,62,"0.90941"],[["Fitted JEPA rule","校准 JEPA 规则"],"120/120",58,24,0,34,"0.91574"],[["Peak · strict agreement","峰值 · 严格同票"],"96/120",0,0,0,0,"0.69004"],[["Peak · mean > 0.5","峰值 · 均值 > 0.5"],"96/120",0,0,0,0,"0.69004"],[["Peak · fitted mean","峰值 · 校准均值"],"120/120",120,24,0,96,"0.90224"],[["Drift · fitted mean","位移 · 校准均值"],"120/120",92,24,0,68,"0.90807"],[["Earlier views · fitted mean","旧腕图 · 校准均值"],"120/120",120,24,0,96,"0.90224"]],"title":["How do the physical outcomes compare?","与固定动作和简单规则相比，物理结局如何？"]},{"caption":["All rows share the same 24 unseen layouts. The strongest pulse exceeds the 1.06 N maximum in development.","各行共用相同的 24 个新布局。最强推力超过开发面板的 1.06 N 上限。"],"columns":[["Force (N)","推力 (N)"],["Reuse now","此刻沿用"],["Drift > 8 mm","位移 > 8 mm"],["JEPA > 1×","JEPA > 1 倍"],["Peak · fitted mean","峰值 · 校准均值"],["Drift · fitted mean","位移 · 校准均值"]],"note":["Each cell shows successes followed by immediate checks. The 0.4, 0.55 and 1.35 N pulses were absent from calibration.","每格依次为成功次数与立即复测次数。校准时没用过 0.4、0.55、1.35 N 的推力。"],"rows":[[0,"24 / 0","24 / 0","24 / 0","24 / 24","24 / 1"],[0.4,"24 / 0","24 / 0","24 / 16","24 / 24","24 / 19"],[0.55,"24 / 0","24 / 10","24 / 22","24 / 24","24 / 24"],[0.7,"10 / 0","22 / 22","24 / 24","24 / 24","24 / 24"],[1.35,"14 / 0","24 / 24","24 / 24","24 / 24","24 / 24"]],"title":["What changes at new forces?","换推力会怎样？"]},{"caption":["Times count prompt preparation and synchronized inference for a pair. They exclude loading, two warmups and transport. The 40 ms tick is a reference for this offline comparison.","双序计时包含提示处理与同步推理，不含加载、两次预热和传输。40 毫秒的控制周期仅供离线比较参考。"],"columns":[["Forwards","实测前向"],["Reused","复用"],["Median ms","中位毫秒"],["p95 ms","p95 毫秒"],["> 40 ms","超过 40 毫秒"],["Peak MiB","分配峰值 MiB"],["Reserved MiB","保留峰值 MiB"]],"note":["360 uses shared 256 distinct two-order requests on NVIDIA A800 80GB PCIe. One prompt per forward, BF16.","360 次使用共用 256 个不同的双序请求。在 NVIDIA A800 80GB PCIe 上以 BF16 串行前向。"],"rows":[[512,104,6091.1,7313.0,"256/256",10488.75,10534.0]],"title":["What did the GPU measure?","GPU 实际做了多少次推理？"]}],"title":["Fast-RUA · Calibration","Fast-RUA 阈值校准"]},"rua_lab":{"cards":[{"caption":["Counts use all 36 snapshots. A tied ballot takes the first option in the raw count. Any tie or split triggers fallback to reuse.","票数按全部 36 个快照统计。原始计数中，单轮打平先取首项。任意一轮打平或两轮分歧都回退到沿用。"],"columns":[["Input","模型输入"],["Distinct inputs","不同输入"],["Rescan · second","复测在后时选它"],["Rescan · first","复测在前时选它"],["Agree","同票"],["Any tie","含平票"],["Fallback","回退"]],"note":["12 new layouts × 3 forces. All prompts use the same two old wrist views and target per snapshot. The surface prompt omits JEPA.","12 个新布局，各 3 档推力。同一快照的四组提示共用两张旧腕图和旧目标。表面位移组隐藏 JEPA。"],"rows":[[["No forecast","隐藏预测"],12,0,0,"36/36",0,0],[["Peak capped at 6","峰值截到 6"],24,0,27,"9/36",5,27],[["Full peak","完整峰值"],36,0,24,"12/36",6,24],[["Surface drift","近期表面位移"],36,0,22,"14/36",2,22]],"title":["Does the order of the choices matter?","调换选项顺序，模型还选同一个动作吗？"]},{"caption":["Full peak minus no forecast, paired success difference +0.0 pp. Layout bootstrap 95% interval [0.0, 0.0] pp. U excludes GPU wait.","完整峰值与隐藏预测的配对成功率差为 +0.0 个百分点。按布局重采样的 95% 区间为 [0.0, 0.0] 个百分点。效用 U 未扣除 GPU 等待。"],"columns":[["Method","方法"],["Success","成功"],["Rescan now","立即复测"],["Later checks","后续复测"],["Rescued","挽回"],["Lost","误伤"],["Rescans on successes","本可成功仍复测"],"U"],"note":["Fresh GPU votes scored offline on 72 MuJoCo continuations from 36 paired starts. Rescues and losses are relative to reusing the old estimate at tick 72.","新跑的 GPU 投票离线匹配 36 个快照的 72 条 MuJoCo 分支。挽回与误伤均以第 72 帧沿用旧杯位为参照。"],"rows":[[["No forecast","隐藏预测"],"24/36",0,7,0,0,0,"0.5299"],[["Peak capped at 6","峰值截到 6"],"24/36",0,7,0,0,0,"0.5299"],[["Full peak","完整峰值"],"24/36",0,7,0,0,0,"0.5299"],[["Surface drift","近期表面位移"],"24/36",0,7,0,0,0,"0.5299"],[["Reuse now","此刻沿用"],"24/36",0,7,0,0,0,"0.5299"],[["Rescan now","此刻复测"],"36/36",36,0,12,0,24,"0.9019"],[["Drift > 8 mm","位移 > 8 mm"],"36/36",24,0,12,0,12,"0.9102"],["JEPA > 1×","36/36",24,0,12,0,12,"0.9102"]],"title":["Did asking for a rescan change the outcome?","复测改变了结局吗？"]},{"caption":["Pair times include prompt preparation and synchronized inference. Loading, two warmups and transport are excluded. One control tick is 40 ms.","双序耗时包含提示处理与推理同步，不含加载、两次预热及传输。一个控制周期为 40 毫秒。"],"columns":[["Forwards","前向次数"],["Median ms","中位毫秒"],["p95 ms","p95 毫秒"],["> 40 ms","超过 40 毫秒"],["Peak MiB","峰值 MiB"],["Reserved MiB","保留 MiB"]],"note":["144 uses, 96 distinct requests, 48 reuses. Timed once per distinct request, serial BF16 on NVIDIA A800 80GB PCIe.","144 次使用中有 96 个不同请求，复用 48 次。每个不同请求计时一次，在 NVIDIA A800 80GB PCIe 上串行运行 BF16。"],"rows":[[192,5065.1,7222.4,"96/96",10488.75,10534.0]],"title":["How long did the votes take?","双序投票花了多久？"]}],"title":["Fast-RUA · Inputs","Fast-RUA 输入消融"]},"vla":{"cards":[{"caption":["At 20 Hz, nominal planning frequency is 20/k. Times show the median for fresh plans and the synchronized select_action mean across all commands, including queue reads. The simulator waits for the shared GPU.","仿真时钟为 20 Hz，名义重规划频率为 20/k。单次推理耗时取中位数。每步耗时按同步计时的 select_action 总耗时除以控制步数，含队列取值。仿真会等待共享 GPU。"],"columns":["k",["Plan Hz","重规划 Hz"],["Success","成功"],["Inferences","推理"],["Steps","控制步"],["ms/plan","毫秒/次推理"],["ms/step","毫秒/步"]],"note":["SmolVLA ran on CUDA for 12 LIBERO starts. Each inference proposed 50 commands. The controller used the first k before replanning at the next observation.","SmolVLA 在 GPU 上完成了 12 个 LIBERO 初态的配对实验。每次推理给出 50 条命令，控制器执行前 k 条后根据新观测重新规划。"],"rows":[[5,"4","8/12",539,2681,434.56,84.52],[10,"2","8/12",268,2640,423.18,41.3],[25,"0.8","8/12",113,2673,348.77,17.91]],"title":["How often should the robot look again?","机器人隔几步再看一次？"]},{"caption":["The four tasks are a small fixed sample. The results do not estimate success across LIBERO.","这里只选了四个固定任务，无法据此估计整个 LIBERO 的成功率。"],"columns":[["Suite","套件"],["Limit","上限"],"k = 5","k = 10","k = 25"],"note":["Task 0 from each suite, with fixed initial states 0, 1 and 2. Every condition used the full native deadline.","每个套件取第 0 个任务，使用固定初态 0、1、2。三种条件都使用原生步数上限。"],"rows":[["Spatial",280,"2/3","2/3","2/3"],["Object",280,"2/3","2/3","3/3"],["Goal",300,"3/3","3/3","2/3"],["10",520,"1/3","1/3","1/3"]],"title":["Where did the robot succeed?","哪些任务做到了？"]}],"title":["SmolVLA","SmolVLA"]},"vla_inputs":{"cards":[{"caption":["The policy proposes 50 actions. Its default queue keeps ten. Alternate commands stay offline.","策略预测 50 步，默认队列保留前 10 步。消融动作只离线比较，未送入仿真。"],"columns":[["Input change","输入变化"],["First","首步"],["10th only","仅第 10 步"],["First 10","前 10 步"],["All 50","全 50 步"]],"note":["8 starts, 24 frames, four tasks. Mean absolute change across seven command components.","4 个任务的 8 个初态，共 24 帧。比较七维动作指令的平均绝对差。"],"rows":[[["Exact replay","同输入重放"],"0.0000","0.0000","0.0000","0.0000"],[["Empty text","清空指令"],"0.0826","0.0858","0.0800","0.0945"],[["New prompt","轮换指令"],"0.0777","0.0906","0.0872","0.1140"],[["Black front","前视置黑"],"0.0496","0.0914","0.0716","0.0745"],[["Black wrist","腕视置黑"],"0.2035","0.1883","0.2038","0.1980"],[["Both black","双视置黑"],"0.1404","0.2099","0.1860","0.2310"],[["Resample only ×3","仅换噪声 ×3"],"0.0199","0.0118","0.0143","0.0119"]],"title":["How far do commands move?","动作指令改变了多少？"]},{"caption":["Three resamples share each frame. Frames are averaged within a start. No success rate is inferred.","同一帧的三次噪声重采样先取平均，再按初态内各帧、各初态取平均。不能据此判断成功率。"],"columns":[["Input change","输入变化"],["First","首步"],["10th only","仅第 10 步"],["First 10","前 10 步"],["All 50","全 50 步"]],"note":["Share of commands that switch between positive and nonpositive gripper values.","第七维指令在正值与非正值之间切换的比例。"],"rows":[[["Exact replay","同输入重放"],"0.00%","0.00%","0.00%","0.00%"],[["Empty text","清空指令"],"4.17%","8.33%","3.75%","4.33%"],[["New prompt","轮换指令"],"4.17%","4.17%","5.00%","5.92%"],[["Black front","前视置黑"],"0.00%","12.50%","7.08%","4.83%"],[["Black wrist","腕视置黑"],"37.50%","33.33%","37.08%","26.00%"],[["Both black","双视置黑"],"12.50%","33.33%","28.33%","29.83%"],[["Resample only ×3","仅换噪声 ×3"],"0.00%","0.00%","0.00%","0.22%"]],"title":["When does the gripper switch sides of zero?","夹爪指令何时跨过零点？"]}],"title":["SmolVLA · one frame, different inputs","SmolVLA · 同一帧改变输入"]}},"sources":{}},"winner":null},"runs":{}}</script>
+<script type="module">// Simulation is executed once per request. The transport only moves through measured states.
+const $ = s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const stored=JSON.parse($("#frozen").textContent);
+const params=new URLSearchParams(location.search);
+let lang=params.get("lang")==="zh"?"zh":"en";
+const t=(a,b)=>lang==="zh"?b:a;
+const esc=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const ui={
+ piano:["G1 piano","G1 钢琴"],panda:["Panda grasp","Panda 抓杯"],study:["Evidence","实测结果"],
+ gru:["GRU · 8 frames","GRU · 8 帧"],mlp:["MLP · 1 frame","MLP · 单帧"],score_gru:["GRU · score only","GRU · 仅读谱"],
+ clock:["GRU-17 + clock","GRU-17 + 时钟"],rule:["GRU-17 + contact / time","GRU-17 + 触键与时钟"],
+ rule_keep:["Contact rule · keep","触键规则 · 保留"],rule_release:["Contact rule · release","触键规则 · 松开"],
+ clock_keep:["Clock · keep","时钟规则 · 保留"],clock_release:["Clock · release","时钟规则 · 松开"],
+ ppo:["GRU-17 + PPO","GRU-17 + PPO"],gru17:["GRU-17 · fixed","固定 GRU-17"],ppo_keep:["PPO · keep","PPO · 保留"],ppo_release:["PPO · release","PPO · 松开"],
+ dropped:["PPO · lost command","PPO · 丢指令"],blocked:["PPO · jam","PPO · 阻塞"],
+ guard:["GRU + rearticulation","GRU + 重复音松键"],release_guard:["Release rule","松键规则"],
+ dagger:["MLP + DAgger","MLP + DAgger"],chunk:["LeRobot ACT","LeRobot ACT"],act:["ACT inference","ACT 推理"],
+ score:["Sheet music rule","按谱按键"],auto:["Expert · timed retry","专家 · 限时补弹"],retry:["Keep retrying","持续追弹"],
+ direct:["Skip on miss","漏音就跳过"],warmup:["Warm-up","热身"],queue:["Queued command","队列动作"],
+ joint:["Value · depth + JEPA","价值 · 深度 + JEPA"],surface:["Value · depth","价值 · 深度特征"],
+ depth:["Value · drift","价值 · 位移"],jepa:["Value · JEPA","价值 · JEPA"],
+ pair:["Value · drift + JEPA","价值 · 位移 + JEPA"],visual:["Drift > 8 mm","位移超过 8 mm"],
+ threshold:["JEPA > 1×","JEPA 超过 1 倍"],reuse:["Reuse","沿用旧杯位"],inspect:["Rescan","复测杯位"],
+ amma:["AMMA · depth","AMMA · 深度"],amma_pair:["AMMA · drift","AMMA · 位移"],
+ cut_jepa:["Calibrated JEPA","标定 JEPA"],L:["Local action","本地动作"],J:["JEPA + learned value","JEPA + 价值头"],T:["JEPA + threshold","JEPA + 阈值"],
+ failure:["Failure case","看失败例"],gate:["Adaptive call","按需调度"],planned:["Planner call","规划调度"],repeat:["Repeated note","重复音"],other:["Second phrase","另一乐句"],
+ agreed:["Use the timely consensus","采纳按时到达的一致票"],conflict:["Split vote","分票"],tie:["Tied ballot","平票"],invalid:["Invalid reply","无效答复"],
+ pay:["Gain exceeds price","预计收益超过成本"],save:["Keep local choice","保留本地判断"],expired:["Deadline missed","超时，保留本地判断"],
+ wide:["3D overview","三维全景"],close:["Near field","近景"],top:["Overhead","俯视"],diagram:["Sensor view","传感器视图"],
+};
+function L(k){
+  if(typeof k==="string"&&k.startsWith("plan/")){
+    const [,base,name]=k.split("/");
+    return (name==="empirical"?t("Table","统计表"):name)+" · "+(base==="depth"?t("drift","位移"):t("depth","深度"));
+  }
+  return ui[k]?t(...ui[k]):String(k);
+}
+const marks={
+ piano:"M3 5h18v14H3z M7 5v14 M12 5v14 M17 5v14 M6 6h2v7H6z M16 6h2v7h-2z",
+ panda:"M3 21h13 M6 21l1-7 6-6 M12 5l3 3 3-3-3-3z M15 8l4 4 M18 16l-2-2 4-4 2 2 M5 13l3 3",
+ study:"M3 4v16h18 M7 15l4-6 3 3 6-8",play:"M7 4l12 8-12 8z", pause:"M8 5v14 M16 5v14",
+ reset:"M4 6v5h5 M5 10a8 8 0 1 1 1 8",prev:"M6 5v14 M18 5L9 12l9 7z",next:"M18 5v14 M6 5l9 7-9 7z",
+ cue:"M4 12h16 M12 4v16 M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0",file:"M12 3v12 M7 10l5 5 5-5 M4 16v5h16v-5",
+};
+const icon=k=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${marks[k]}"/></svg>`;
+const fmt=(n,d=2)=>n==null||!Number.isFinite(n)?"—":n.toFixed(d);
+const signed=n=>(n>0?"+":"")+fmt(n,4);
+const notes=["C","D","E","F","G"];
+const tag=(msg,cl="")=>`<span class="badge ${cl}">${esc(msg)}</span>`;
+const opts=(arr,value,label=L)=>arr.map(k=>`<option value="${esc(k)}" ${k===value?"selected":""}>${esc(label(k))}</option>`).join("");
+const btn=(id,ic,label,cl="")=>`<button class="${cl}" id="${id}" title="${label}" aria-label="${label}" type="button">${icon(ic)}${cl.includes("withText")?`<span>${label}</span>`:""}</button>`;
+const pick=(id,label,items,value,convert=L)=>`<label>${label}<select id="${id}">${opts(items,value,convert)}</select></label>`;
+const JSONview=obj=>`<pre>${esc(JSON.stringify(obj,null,2))}</pre>`;
+const disabled=stored?"disabled":"";
+let catalog,task,cfg,run,tab,selected,frame=0,last=0,speed=1,camera="wide";
+let loading=false,version=0,playing=false,raf,players=[];
+const rendered={};
+const tasks=()=>["piano","panda"].filter(k=>Object.hasOwn(catalog.initial,k));
+const isMusic=()=>task==="piano";
+const playingSide=(s)=>s.frames[Math.min(frame,s.frames.length-1)];
+const section=()=>location.hash.substring(1).split("/")[0];
+const deep=(v)=>JSON.parse(JSON.stringify(v));
+
+function clean(){
+  stop();version++;
+  players.forEach(v=>v?.dispose());
+  players=[];
+}
+function intro(){
+  if(task==="study"&&catalog.study.charts){
+    $("#intro").innerHTML=`<div><h1>${t("Compare simulation results","仿真实验对照")}</h1>
+      <p>${t("Choose a study and a metric. Click a bar to change the reference. These are measured summaries. No model runs in this view.",
+      "选择实验和指标，点击任意条形切换比较基准。这里展示实测汇总，不会调用模型。")}</p></div>`+
+      tag(t("Recorded · simulation","已记录 · 仅仿真"));
+    return;
+  }
+  const data={
+    piano:[t("Can the robot get back on beat?","错过一个音，还能跟上节拍吗？"),
+      t("Two policies play the same 16 notes. Trace a late key back to its command.","两条策略弹奏同一段 16 音短曲。找到迟到的琴键，查看触发它的按键指令。")],
+    panda:[t("Is a second look worth it?","要为这次抓杯再看一眼吗？"),
+      t("One decision just before descent. Compare each choice with the other physical branch from the same snapshot.","下降前只做一次决定。从同一快照运行两个物理分支，比较实际效果和干预代价。")],
+    study:[t("What changed in the paired trials?","配对实验里哪些结果发生了变化？"),
+      t("Frozen policies, paired starts and measured outcomes. A repeated run is still the same starting condition.","固定策略并按初态配对，保留失败和不确定性。重复运行不重复计数。")]
+  }[task];
+  const source=task==="study"?t("Recorded study","实测记录"):stored?t("Recorded simulation","仿真实录"):t("New MuJoCo run","现场运行 MuJoCo");
+  $("#intro").innerHTML=`<div><h1>${data[0]}</h1><p>${data[1]}</p></div><div class="tags">${tag(source,task==="study"||stored?"":"ok")}${task==="study"?"":tag("25 Hz")}</div>`;
+}
+const order=["piano","piano_rl","panda","jepa","forecast","rua_lab","rua_cal","vla","vla_inputs","pi","amma","planner","rua"];
+function subjects(){
+  return {jepa:"V-JEPA 2.1",forecast:t("Forecast","位移预测"),rua_lab:"Fast-RUA",rua_cal:t("Calibration","阈值校准"),
+    vla:"SmolVLA",vla_inputs:t("Camera test","遮挡测试"),pi:"π0.5",piano_rl:t("Piano PPO","钢琴 PPO")};
+}
+function researchLinks(){
+  const row=$("#labs"),groups=catalog.study?.groups;
+  if(catalog.study?.charts){row.hidden=true;return}
+  const keys=Object.keys(subjects()).filter(k=>groups?.[k]);
+  row.hidden=!keys.length&&!catalog.live_vla;
+  if(row.hidden)return;
+  const live=catalog.live_vla?`<a id="live-vla" href="live-vla.html?lang=${lang}">${t("Run SmolVLA live","现场运行 SmolVLA")} ↗</a>`:"";
+  row.innerHTML=live+(keys.length?`<strong>${t("GPU studies · recorded","GPU 实验 · 已记录")}</strong>`+
+    keys.map(k=>`<a href="#study/${k}">${subjects()[k]}</a>`).join(""):"");
+}
+function heading(){
+  document.documentElement.lang=lang==="zh"?"zh-CN":"en";
+  document.title="EasyEmbodied Lab · "+L(task);
+  $("#credit").textContent=t("Author ZZH","作者 ZZH");
+  $("#lang").textContent=t("中文","English");
+  $("#home").href="#"+(tasks()[0]||"study");
+  const names=[...tasks(),...(catalog.study?["study"]:[])];
+  $("#tabs").hidden=names.length===1&&!!catalog.study?.charts;
+  $("#tabs").innerHTML=names.map(k=>`<a href="#${k}" class="${k===task?"active":""}" ${k===task?'aria-current="page"':""}>${icon(k)}${L(k)}</a>`).join("");
+  downloads();
+  $("#foot").textContent=t("Simulation only · Author ZZH","仅限仿真 · 作者 ZZH");
+  researchLinks();
+  $("#board").hidden=task==="study";
+  $("#study").hidden=task!=="study";
+  intro();
+}
+function score(){
+  $("#score").innerHTML=!isMusic()?"":Array.from(cfg.case.melody,(n,i)=>
+    `<button type="button" class="tone ${i&&!(i%4)?"group":""} ${i===cfg.case.slot&&(cfg.case.block||cfg.case.drop!=null)?"blocked":""}" data-index="${i}" title="${t("Change note","换音")} ${i+1}" ${disabled}><small>${i+1}</small>${notes[+n]}</button>`).join("");
+  $$(".tone").forEach(el=>el.onclick=()=>{
+    const a=[...cfg.case.melody],j=+el.dataset.index;
+    a[j]=String((+a[j]+1)%5);
+    cfg.case.melody=a.join("");$("#melody").value=cfg.case.melody;score();stale();$$(".tone")[j].focus();
+  });
+}
+function fields(){
+  const c=cfg.case;
+  const form=isMusic()?
+    `<label>${t("Notes","琴谱")}<input class="control" id="melody" aria-label="${t("16 keys, 0 to 4","16 个音，数字 0 至 4")}" type="text" inputmode="numeric" minlength="16" maxlength="16" pattern="[0-4]{16}" value="${c.melody}" required></label>
+    ${pick("step",t("Beat","节距"),[6,8,10,12],c.step,n=>n*40+" ms")}
+    ${pick("slot",t("Target","第几音"),Array.from({length:16},(_,i)=>i),c.slot,n=>"#"+(n+1))}
+    ${pick("block",t("Disturbance","扰动"),[...Array.from({length:11},(_,i)=>i),-1,-2,-3,-4],c.drop==null?c.block:-1-c.drop,n=>n<0?t("Drop","丢帧")+" +"+(-1-n):n?t("Jam","阻塞")+" "+n*40+" ms":t("None","无"))}
+    ${pick("seed",t("Fit seed","训练种子"),[17,41,83].filter(z=>cfg.methods.every(k=>!catalog.seeds[k]||catalog.seeds[k].includes(z))),cfg.seed)}`:
+    `<label>${t("Layout","布局")}<input class="control" id="seed" type="number" min="0" max="9999" step="1" value="${c.seed}" required></label>
+    <label>${t("Tray pulse","托盘推力")}<input type="range" min="0" max="1.5" step="0.001" value="${c.force}" id="force"><output id="value">${fmt(c.force,3)} N</output></label>`;
+  const labels=isMusic()?[c.melody==="1300443014204304"?"other":"repeat",selected==="dropped"?"blocked":"dropped"]:["failure","gate","planned"];
+  const choices=labels.filter(name=>Object.hasOwn(catalog.examples,name));
+  const actions=choices.map(name=>{
+    const id=name==="failure"?"example":name==="other"?"repeat":name;
+    return `<button class="ctrl" type="button" id="${id}" data-case="${name}">${name==="planned"?esc(catalog.winner):L(name)}</button>`;
+  }).join("");
+  const reset=`<button class="ctrl" type="button" id="example">${t("Next score","换一首")}</button>`;
+  const apply=`<button class="primary" id="apply">${icon("reset")}<span></span></button>`;
+  const recorded=`<button type="button" data-case="" class="ctrl">${t("First pair","回到首例")}</button>`;
+  $("#settings").innerHTML=`<div class="choices">${form}</div><div class="tags">${stored?recorded:isMusic()?reset:""}${actions}${stored?"":apply}</div>`;
+  $$("[data-case]").forEach(el=>el.onclick=()=>{
+    selected=el.dataset.case||null;
+    cfg=deep(selected?catalog.examples[selected]:catalog.initial[task]);
+    const url=new URL(location.href);url.hash=task+(selected?"/"+selected:"");history.replaceState({},"",url);
+    fields();execute();
+  });
+  score();
+  if(stored){$$(".choices input,.choices select").forEach(e=>e.disabled=true);return}
+  $("#design").oninput=()=>{
+    if(isMusic()){
+      if($("#melody").validity.valid)c.melody=$("#melody").value;
+      c.slot=+$("#slot").value;c.step=+$("#step").value;
+      const fault=+$("#block").value;c.block=Math.max(0,fault);
+      if(fault<0)c.drop=-1-fault;else delete c.drop;
+      cfg.seed=+$("#seed").value;
+      score();
+    }else{
+      c.force=+$("#force").value;$("#value").textContent=fmt(c.force,3)+" N";
+      c.seed=+$("#seed").value;
+    }
+    stale();
+  };
+  $("#design").onsubmit=e=>{e.preventDefault();execute()};
+  if(isMusic())$("#example").onclick=()=>{
+    const a=catalog.scores;c.melody=a[(a.indexOf(c.melody)+1)%a.length];
+    fields();execute();
+  };
+}
+function alertText(text=""){$("#status").textContent=text}
+function stale(){
+  stop();
+  if(!stored)alertText(t("Inputs changed. Run both lanes to update the traces below.","设置已修改。请重新运行两路以更新下方轨迹。"));
+}
+function busy(yes){
+  loading=yes;
+  $("main").classList.toggle("pending",yes);
+  if(stored)$$("[data-case]").forEach(e=>e.disabled=yes);
+  if($("#apply")){
+    $("#apply span").textContent=yes?t("Simulating…","仿真中…"):t("Run both","运行两路");
+    $$("#settings input,#settings select,#design button").forEach(e=>e.disabled=yes);
+  }
+}
+async function execute(){
+  if(loading||!$("#design").reportValidity())return;
+  stop();alertText();busy(true);
+  const mark=version;
+  if(!run)$("#lanes").innerHTML=[1,2].map(()=>`<div class="skeleton">${t("Running matched simulations…","正在运行配对仿真…")}</div>`).join("");
+  try{
+    let data=stored?.runs[selected||task];
+    if(!data){
+      const response=await fetch("/api/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(cfg)});
+      if(!response.ok)throw new Error("HTTP "+response.status);
+      data=await response.json();
+    }
+    if(mark!==version)return;
+    rendered[task]=run=data;
+    frame=run.focus;busy(false);display();
+  }catch(e){
+    if(mark===version){
+      busy(false);
+      alertText(t("Could not run this pair. Check inputs and local model files. ","运行失败，请检查输入和本地模型。")+e.message);
+    }
+  }
+}
+function mount(){
+  clean();loading=false;alertText();
+  task=Object.hasOwn(catalog.initial,section()) || (section()==="study" && catalog.study)?section():(tasks()[0]||"study");
+  heading();
+  if(task==="study"){tab=location.hash.split("/")[1]||tab;study();return}
+  const key=location.hash.split("/")[1];
+  selected=Object.hasOwn(catalog.examples,key)&&catalog.examples[key].task===task?key:null;
+  run=selected?null:rendered[task];
+  cfg=deep(selected?catalog.examples[selected]:run?.settings||catalog.initial[task]);
+  frame=run?.focus||0;
+  for(const key of ["lanes","controls","transport","compare","trace","explain"])$("#"+key).replaceChildren();
+  fields();busy(false);
+  if(run)display();else execute();
+}
+
+function display(){
+  clean();
+  last=Math.max(...run.sides.map(s=>s.frames.length-1));
+  const webgl=!!catalog.packs[run.info.id];
+  $("#controls").innerHTML=`<div class="segments" id="angles">${(webgl?["wide","close","top","diagram"]:["diagram"]).map(v=>`<button type="button" class="ctrl" data-angle="${v}">${L(v)}</button>`).join("")}</div>
+    <span class="muted end">${stored?t("Recording","已录制"):t("Run","本次仿真")} · ${fmt(run.elapsed_ms/1000,2)} s</span>
+    ${btn("save","file",t("Save JSON","导出 JSON"),"ctrl")}`;
+  $("#lanes").innerHTML=run.sides.map((s,i)=>{
+    const choices=stored?[s.method]:catalog.methods[task].filter(k=>!isMusic()||!catalog.seeds[k]||catalog.seeds[k].includes(cfg.seed));
+    const canMute=isMusic()&&i===0&&catalog.seeds[s.method]&&!["score_gru","ppo","clock","rule"].includes(s.method);
+    return `<article class="side ${i?"b":"a"}">
+      <div class="picker"><span class="label">${"AB"[i]}</span><select id="pick${i}" aria-label="${t("Method","策略")} ${"AB"[i]}" ${disabled}>${opts(choices,s.method)}</select>
+      ${canMute?`<label class="end"><input type="checkbox" id="mute" ${disabled} ${s.muted?"checked":""}>${t("Mute feedback","屏蔽反馈")}</label>`:
+        tag(s.decision?.planner?t("Saved plan","已存计划"):s.model?t("Trained","已训练"):t("Rule","规则"))}</div>
+      <div class="stage"><canvas class="plane" role="img" aria-label="${t("Measured motion","实测运动")} ${"AB"[i]}"></canvas>
+        <div class="render"></div><div class="layer"></div>
+        <div class="watermark">${t("Author ZZH","作者ZZH")}</div>
+      </div>
+      <div class="readout"></div>
+    </article>`;
+  }).join("");
+  $("#trace").innerHTML=run.sides.map((_,i)=>`<section class="trace side ${i?"b":"a"}"></section>`).join("");
+  $("#transport").innerHTML=btn("play","play",t("Play","播放"),"primary withText")+
+    btn("back","prev",t("Previous frame","上一帧"))+btn("next","next",t("Next frame","下一帧"))+
+    `<input type="range" min="0" max="${last}" step="1" value="${frame}" id="seek" aria-label="${t("Frame","帧")}">
+     <output id="counter" class="time"></output><select id="speed" aria-label="${t("Speed","速度")}">${opts([.25,.5,1,2],speed,v=>v+"×")}</select>`+
+    btn("focus","cue",isMusic()?run.case.drop!=null?t("Drop","丢帧点"):run.case.block?t("Jam","阻塞点"):t("Cue","定位点"):t("Choice","决定点"),"jump withText");
+  const [a,b]=run.sides.map(s=>s.frames);
+  function jump(label,tick){
+    const button=document.createElement("button");button.className="ctrl";
+    button.textContent=label+" #"+tick;button.onclick=()=>seek(tick);
+    $("#compare").appendChild(button);
+  }
+  $("#compare").replaceChildren();
+  if(isMusic()){
+    const first=k=>a.findIndex((f,i)=>i&&i<b.length&&String(f[k])!==String(b[i][k]));
+    const cue=first("intent"),contact=first("onsets");
+    const amend=a.findIndex((f,i)=>f.source==="release_guard"||b[i]?.source==="release_guard");
+    const event=a.findIndex((f,i)=>f.gate||b[i]?.gate);
+    if(event>0)jump(run.sides.some(v=>v.method==="ppo")?t("PPO decision","PPO 决定"):t("Retry decision","补按决定"),event);
+    if(amend>0)jump(t("Rule override","规则改写"),amend);
+    if(cue>0&&cue!==amend)jump(t("First request difference","首次按键分歧"),cue);
+    if(contact>0)jump(t("First different onset","首次起音分歧"),contact);
+    if(event<0&&cue<0&&a.length===b.length)$("#compare").textContent=t("Both policies requested the same keys on every tick.","两条策略逐帧发出了完全相同的按键请求。");
+  }else{
+    const first=a.findIndex((f,i)=>i<b.length&&f.checks!==b[i].checks);
+    if(first>0)jump(t("First different action","首次动作分歧"),first);
+    else $("#compare").textContent=t("Both policies chose the same action.","两条策略选择了同一个动作。");
+  }
+  if(!stored){
+    for(const i of [0,1])$("#pick"+i).onchange=e=>{
+      cfg.methods[i]=e.target.value;
+      if(isMusic()&&(!catalog.seeds[cfg.methods[0]]||["score_gru","ppo","clock","rule"].includes(cfg.methods[0])))cfg.mute=false;
+      execute();
+    };
+    if($("#mute"))$("#mute").onchange=e=>{cfg.mute=e.target.checked;execute()};
+  }
+  $("#save").onclick=()=>{
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(run)],{type:"application/json"}));
+    a.download="EasyEmbodied-"+task+"-"+run.fingerprint.slice(0,10)+".json";a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+  };
+  $("#seek").oninput=e=>seek(+e.target.value);
+  $("#speed").onchange=e=>{stop();speed=+e.target.value};
+  $("#focus").onclick=()=>seek(run.focus);
+  $("#next").onclick=()=>seek(frame+1);$("#back").onclick=()=>seek(frame-1);
+  $("#play").onclick=toggle;
+  $$("[data-angle]").forEach(b=>b.onclick=()=>view(b.dataset.angle));
+  guidance();showFrame(frame);
+  if(webgl){
+    view(camera);
+  }else view("diagram",false);
+}
+function view(v,remember=true){
+  if(remember)camera=v;
+  if(v==="diagram"&&run)run.sides.forEach((s,i)=>diagram($$(".plane")[i],playingSide(s),s,i));
+  $$("[data-angle]").forEach(b=>b.classList.toggle("on",b.dataset.angle===v));
+  $$(".render").forEach((el,i)=>{
+    el.hidden=v==="diagram"||!players[i];
+    if(!el.hidden){players[i].resize();players[i].view(v,false);players[i].draw(playingSide(run.sides[i]),true)}
+  });
+  if(v!=="diagram"&&!players.length&&remember)boot3D(version);
+}
+let rendering=-1;
+async function boot3D(at){
+  if(rendering===at)return;
+  rendering=at;
+  try{
+    const {Stage}=await import("/viewer.js");
+    if(version!==at)return;
+    const stages=$$(".render");
+    for(const [i,host] of stages.entries()){
+      if(at!==version)return;
+      host.hidden=false;
+      const v=new Stage(host,{view:camera});
+      players[i]=v;
+      await v.open(run.info,catalog.packs[run.info.id].sha);
+      if(at!==version)return;
+      v.draw(playingSide(run.sides[i]),true);
+      host.hidden=camera==="diagram";
+    }
+  }catch(e){
+    if(at!==version)return;
+    view("diagram",false);
+    $$("[data-angle]").forEach(b=>b.hidden=b.dataset.angle!=="diagram");
+    players.forEach(x=>x?.dispose());players=[];
+  }
+}
+function stop(){
+  playing=false;cancelAnimationFrame(raf);
+  if($("#play")){
+    $("#play").innerHTML=icon("play")+"<span>"+t("Play","播放")+"</span>";
+    $("#play").title=t("Play","播放");$("#play").setAttribute("aria-label",$("#play").title);
+  }
+}
+function toggle(){
+  if(!run||loading)return;
+  if(playing){stop();return}
+  if(frame>=last)seek(0);
+  playing=true;
+  $("#play").innerHTML=icon("pause")+"<span>"+t("Pause","暂停")+"</span>";
+  $("#play").title=t("Pause","暂停");$("#play").setAttribute("aria-label",$("#play").title);
+  const begin=performance.now(),previous=frame;
+  function advance(now){
+    if(!playing)return;
+    const next=Math.min(last,previous+Math.floor((now-begin)*speed/40));
+    if(next>frame){showFrame(next)}
+    if(frame<last)raf=requestAnimationFrame(advance);else stop();
+  }
+  raf=requestAnimationFrame(advance);
+}
+function seek(n){stop();showFrame(Math.min(last,Math.max(0,n)))}
+function showFrame(n){
+  const back=n<frame;
+  frame=n;
+  $("#seek").value=n;
+  $("#counter").textContent=`#${n} / ${last} · ${fmt(n*.04)} s`;
+  $("#back").disabled=!n;$("#next").disabled=n>=last;
+  if(isMusic())$$(".tone").forEach((b,j)=>b.classList.toggle("here",j===Math.floor((n-32)/run.case.step)));
+  const outputs=$$(".readout"),layers=$$(".layer"),planes=$$(".plane"),traces=$$(".trace");
+  for(const [i,s] of run.sides.entries()){
+    const f=playingSide(s);
+    if(players[i]&&camera!=="diagram")players[i].draw(f,back);
+    if(!players[i]||camera==="diagram"||$$('.render')[i].hidden)diagram(planes[i],f,s,i);
+    const phase=frame>f.f?t("Finished","已结束"):isMusic()?
+      f.onsets?.length?t("Onset","触发起音"):f.f<32?t("Warm-up","热身"):t("Playing","演奏"):
+      frame<run.focus?t("Approach","接近"):frame===run.focus?t("Decision","决定点"):L(s.decision.action);
+    layers[i].innerHTML=`<span>#${f.f} · ${phase}</span>`;
+    outputs[i].innerHTML=readout(s,f);
+    traces[i].innerHTML=isMusic()?pianoTrace(s,f):cupTrace(s);
+  }
+  if($("#raw")?.open)raw();
+}
+
+const noteSet=a=>a?.flatMap((x,i)=>x?[notes[i]]:[]).join("+")||"—";
+const heard=f=>f.onsets?.map(n=>notes[[72,74,76,77,79].indexOf(n)]).join("+")||"—";
+function readout(s,f){
+  const r=s.result;
+  const ok=tag(r.ok?t("Passed","通过"):t("Failed","未通过"),r.ok?"ok":"bad");
+  if(isMusic()){
+    return `<div class="stats"><strong>F1 ${fmt(r.f1,4)}</strong> ${ok}<span>${t("Hits","命中")} <b>${r.tp}/16</b></span><span>${t("Extra","误音")} <b>${r.fp}</b></span></div>
+    <p>${t("Request","请求")} <b>${noteSet(f.intent)}</b>　→　${t("Sent","下发")} <b>${noteSet(f.applied)}</b>　→　${t("Onset","起音")} <b>${heard(f)}</b></p>
+    <p>${t("Mean onset error","平均起音误差")} ${fmt(r.timing,1)} ms　·　${t("Re-entry","重新合拍")} ${r.reentry==null?"—":r.reentry+" ms"}</p>`;
+  }
+  const d=s.decision;
+  return `<div class="stats"><strong>${L(d.action)}</strong> ${ok}<span>${t("End","终止")} <b>#${r.end}</b></span><span>U <b>${fmt(r.utility,4)}</b></span></div>
+  <p>${t("Wrist checks","复测")} <b>${r.checks}</b>　·　${t("Realignments","重新瞄准")} <b>${r.realigns}</b>　·　${t("Simulated","仿真时长")} <b>${fmt(r.seconds)} s</b></p>
+  <p>${d.queried?t("State-JEPA evaluated","已运行 State-JEPA")+" · "+fmt(d.query_ms,3)+" ms":t("State-JEPA skipped","未运行 State-JEPA")}　·　${t("Decision","决策")} ${fmt(d.ms,3)} ms</p>`;
+}
+function pianoTrace(s,f){
+  const k=f.input,src=f.source||"warmup",i=k?.current;
+  const signal=k?`#${k.tick} → #${f.f}`:"—";
+  const prob=notes.map((n,i)=>{
+    const val=f.scores?.[i]??f.intent?.[i]??0;
+    return `<div class="prob"><em style="height:${Math.min(100,Math.max(0,val*100))}%"></em><span>${n}5</span>
+      <span>${f.scores?fmt(val,3):f.intent?.[i]??"—"}</span></div>`;
+  }).join("");
+  const ppo=s.method==="ppo",g=f.gate;
+  const control=s.method==="clock"||s.method==="rule";
+  const rule=control?(s.method==="clock"?t("Cancel at phase 2 or later.","第 2 帧偏移起取消补按。"):
+    t("Cancel after a contact or if phase exceeds 2.","本格已触键或帧偏移大于 2 时取消补按。"))+
+    (g?" "+t("Phase ","帧偏移 ")+g.phase+" → "+L(src):""):"";
+  const choice=g?t(g.seen?"Contact seen":"No contact yet",g.seen?"本格已触键":"尚未触键")+" · "+t("P(release)","取消概率")+" "+fmt(g.release_probability,4)+" → "+L(f.source):
+    src==="ppo_release"?t("An earlier PPO decision is still holding this key up.","本格前面的 PPO 决定仍在抑制重复按键。"):
+    t("GRU-17 proposes presses. PPO only decides on a possible retry.","固定 GRU-17 提议按键，出现补按机会时 PPO 才会决定。");
+  const logit=f.scores?(ppo||control?"GRU-17 · ":"")+t("Press scores","按键分数")+" ≥ "+fmt(s.threshold,2):t("Binary request","二值按键");
+  return `<div class="row"><h3>${L(src)}</h3><span class="micro">${signal}　${f.ms==null?"":fmt(f.ms,3)+" ms"}</span></div>
+    <p class="micro">${t("Target","目标音")} ${i==null?"—":notes[i]+"5"}　·　${logit}</p>
+    <div class="mini">${prob}</div>
+    <p class="micro">${control?esc(rule):ppo?esc(choice):src==="release_guard"?t("The GRU held the repeated key. The rule released it for the next beat.","GRU 请求继续按住重复琴键，规则在换拍前将它松开。"):s.muted?t("Physical feedback replaced by its training mean. The previous command is still known.","以训练均值替代物理反馈，保留上一拍的请求。"):src==="queue"?t("Taken from the last ACT chunk. No new network call.","取自上一次 ACT 动作块，本帧未重新推理。"):
+      s.method==="score_gru"||s.method==="score"?t("Score and clock only. No physical feedback.","只读谱面和时钟，不读取物理反馈。"):
+      s.model?t("The low-level PD controller still moves the fingers.","低层仍由 PD 控制器驱动手指。"):t("The controller selects presses without a learned policy.","规则控制器自行选择要按的键。")}</p>`;
+}
+function graph(d){
+  if(!d.queried)return `<p class="micro">${t("No prediction call. No residuals to display.","没有调用预测器，本路没有误差曲线。")}</p>`;
+  const vals=d.signals.map(s=>s.ratio),max=Math.max(1.2,...vals)*1.07,pt=v=>50-46*v/max;
+  return `<svg class="signal" viewBox="0 0 380 54" preserveAspectRatio="none" role="img" aria-label="State-JEPA"><path d="M0 ${pt(1)}H380" stroke="#c37136" stroke-dasharray="5 3"/>
+  <polyline fill="none" stroke="currentColor" stroke-width="2" points="${vals.map((v,j)=>j*380/(vals.length-1)+","+pt(v)).join(" ")}"/></svg>
+  <p class="micro">${t("Frames 54–72 · peak error","第 54–72 帧 · 误差峰值")} <b>${fmt(d.ratio,3)}×</b> · ${t("dashed line at 1×","虚线为 1 倍阈值")}</p>`;
+}
+function cupTrace(s){
+  const d=s.decision,o=d.output;
+  return `<div class="row"><h3>${t("Final say","实际决策")} · ${L(d.source)}</h3><span class="micro">#72 → #73</span></div>
+    <p class="micro">${o?.delta==null?t("Fixed rule","固定规则"):t("Predicted ΔU","预测 ΔU")+" <b>"+signed(o.delta)+"</b>"}　·　${t("Realized ΔU","实测 ΔU")} <b>${signed(run.label.delta)}</b></p>
+    ${d.planner?`<p class="micro"><b>${esc(d.planner)}</b> · ${t("saved table","已存调度表")} #${d.slot+1} → ${L(d.reason)}<br>${t("Local","本地")} ${signed(d.cheap.delta)} · ${L(d.cheap.action)} → ${L(d.action)} · ${t("no API","无 API 调用")}</p>`:""}
+    ${d.gain!=null?`<p class="micro">${t("Estimated gain of a JEPA query","调用 JEPA 预计收益")} ${signed(d.gain)}　·　${t("Price","价格")} ${fmt(d.fee,5)}　·　${esc(L(d.reason))}</p>`:""}
+    ${graph(d)}`;
+}
+function diagram(canvas,f,s,i){
+  const c=canvas.getContext("2d"),w=canvas.width=720,h=canvas.height=340;
+  const hue=i?"#4758ad":"#00725b";
+  c.fillStyle=i?"#eef0f7":"#e6f0ea";c.fillRect(0,0,w,h);
+  c.strokeStyle="#b2c3bd55";c.lineWidth=1;
+  for(let v=0;v<w;v+=30){c.beginPath();c.moveTo(v,0);c.lineTo(v,h);c.stroke()}
+  for(let v=0;v<h;v+=30){c.beginPath();c.moveTo(0,v);c.lineTo(w,v);c.stroke()}
+  function box(x,y,w,h,r,color){c.fillStyle=color;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+  function circle(x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+  function label(x,y,msg,color="#28413e",font=18){c.fillStyle=color;c.textAlign="center";c.font="600 "+font+"px system-ui";c.fillText(msg,x,y)}
+  if(isMusic()){
+    box(85,91,550,200,14,"#223c39");
+    for(let j=0;j<5;j++){
+      const x=101+j*104,y=106,active=f.keys.includes(j+5);
+      box(x,y,101,168,6,active?hue:"#fefef9");
+      label(x+50,249,notes[j]+"5",active?"white":"#526965",23);
+      if(f.intent?.[j])circle(x+50,69,12,f.applied[j]?hue:"#c85424");
+      if(f.applied?.[j])box(x+31,184,38,10,5,active?"white":hue);
+    }
+    for(const j of [1,2,4])box(101+j*104-25,105,49,97,6,"#213334");
+  }else{
+    const center=run.observation.estimated_mm;
+    const u=([x,y])=>[360-534*y,304-442*x];
+    const cup=u(f.cup),hand=u(f.tip),a=u(center.map(v=>v/1000));
+    c.setLineDash([6,5]);c.strokeStyle="#6f8282";c.lineWidth=2;
+    c.beginPath();c.arc(...a,21,0,2*Math.PI);c.stroke();c.setLineDash([]);
+    c.strokeStyle=hue;c.lineWidth=2.6;c.beginPath();
+    for(const sample of s.frames.slice(0,f.f+1))c.lineTo(...u(sample.tip));
+    c.stroke();
+    circle(...cup,19,"#be5e21");circle(...cup,12,"#ffe5ba");
+    for(const v of [-1,1])box(hand[0]-20,hand[1]+v*(9+232*f.gap)-4,40,8,4,hue);
+    label(360,321,t("Top view   ·   cup height ","俯视图　·　杯高 ")+fmt(f.cup[2]*100,1)+" cm");
+  }
+}
+function wrist(views=run.observation.wrist_rgb332,size=run.observation.size){
+  $$(task==="study"?"#calls canvas":"#explain .cams canvas").forEach((canvas,i)=>{
+    const raw=atob(views[i]),ctx=canvas.getContext("2d"),n=canvas.width=canvas.height=size;
+    const image=ctx.createImageData(n,n);
+    for(let j=0;j<raw.length;j++){
+      const q=raw.charCodeAt(j);
+      image.data.set([(q>>5)*255/7,((q>>2)&7)*255/7,(q&3)*85,255],4*j);
+    }
+    ctx.putImageData(image,0,0);
+  });
+}
+function raw(){
+  const values=run.sides.map(s=>{
+    const {pose,...measurement}=playingSide(s);
+    return {method:s.method,model:s.model,base:s.base_model,actor_seed:s.actor_seed,measurement,decision:s.decision,result:s.result};
+  });
+  const {wrist_rgb332,...sensors}=run.observation||{};
+  $("#values").innerHTML=JSONview({fingerprint:run.fingerprint,settings:run.settings,
+    observation:isMusic()?undefined:sensors,lanes:values});
+}
+function guidance(){
+  const notes=t("Digits 0–4 are C5 through G5. Change a note in the strip or edit all 16 digits. The block affects both controllers equally. The timeline shows physical key contacts.",
+    "0–4 对应 C5 到 G5。可以点上方每个格子换音，也可以改整段 16 位曲谱。两路都受相同阻塞。时间轴显示实际琴键触发。");
+  const learn=isMusic()&&run.sides.some(s=>s.method==="ppo")?t(" The seed for PPO selects its actor. The GRU-17 base stays fixed. Drop +2 removes one command two control ticks after the scheduled press."," 种子控制 PPO 的权重，底层按键模型固定为 GRU-17。「丢帧 +2」在计划按键后两个控制步移除一次命令。"):"";
+  const guide=stored?t("This file replays a completed run. Use the Python workbench for new simulations.","此文件回放一次已完成的实验。如需更改设置重新仿真，请启动 Python 工作台。"):
+    t("Changing a policy runs a new pair. Play and scrubbing revisit the completed simulation.","切换策略会重新仿真两路。播放和拖动时间轴查看刚才完成的仿真。");
+  const cup=t("The two wrist views predate the decision. An overhead depth sensor measured ","决定前的两张腕图已经有延迟。另一台俯视深度相机测得杯面位移 ")+
+      fmt(run.observation?.displacement_mm,2)+t(" mm of cup drift. ΔU is the utility of rescanning minus reusing. A positive value favors a rescan. The Flash prior is recorded. Each scheduler starts with one available call. No network or Fast-RUA request.",
+      " 毫米。ΔU 为复测效用减去沿用效用，正值支持复测。Flash 使用已存预案。每次调度从一次可用额度开始。此处不联网，也不调用 Fast-RUA。");
+  const cams=isMusic()?"":`<div class="cams">${run.observation.wrist_age.map(age=>`<figure><canvas></canvas><figcaption>−${age*40} ms</figcaption></figure>`).join("")}</div>`;
+  $("#explain").innerHTML=`<article class="paper"><div class="row"><h2>${t("Read the experiment","如何读这次实验")}</h2><code>${t("Paired","配对")} · ${run.fingerprint.slice(0,14)}</code></div>
+   <div class="explain">${cams}<p>${isMusic()&&!stored?notes:isMusic()?t("One hand, five keys. Inspect the measured key onsets.","单手五键。查看实测起音。"):cup}${learn} ${guide}</p></div>
+   <details id="raw"><summary>${t("Inspect model input, action source and outcome","研究模式 · 查看模型输入、动作来源和结局")}</summary><div id="values"></div></details>
+   </article>`;
+  if(!isMusic())wrist();
+  $("#raw").ontoggle=raw;
+}
+
+let receiptIndex=-1;
+function receipts(records){
+  if(receiptIndex<0)receiptIndex=Math.max(0,records.findIndex(x=>x.diagnostic!==x.executed));
+  const r=records[receiptIndex],ok=a=>r.actual[a]?t("success","成功"):t("failure","失败");
+  const label=x=>"#"+x.layout+" · "+fmt(x.force)+" N";
+  const yes=["reuse","inspect"].includes(r.verdict);
+  const menu=pick("receipt",t("Trial","试次"),records.map((_,i)=>i),receiptIndex,k=>label(records[k]));
+  const max=Math.max(r.deadline,r.received,r.locked)*1.04;
+  const percent=n=>(100*n/max).toFixed(3)+"%";
+  const answers=t("P(rescan) in each menu","两种菜单的复测偏好");
+  const tagTime=n=>fmt(n,1)+" ms";
+  const frames=r.ages.map(age=>`<figure><canvas></canvas><figcaption>−${age*40} ms</figcaption></figure>`).join("");
+  const act=code=>L(code)+" · "+ok(code);
+  const accepted=r.reason==="agreed";
+  $("#calls").innerHTML=`<div class="row"><h2>${t("Follow one call","追踪一次咨询")}</h2>${tag(t("Recorded · always ask","实测记录 · 每次咨询"))}${menu}</div>
+    <p class="micro">${t("The advisor sees the two wrist captures, their ages, an approach estimate and the peak from arrived JEPA predictions. Force and layout labels belong to the report.","模型只接收两张腕图、图龄、旧目标估计和已到达的 JEPA 误差峰值。布局和推力仅用于报告。")}</p>
+    <div class="flight">
+      <div class="cams">${frames}</div>
+      <div class="rail">
+        <div class="row"><strong>${t("JEPA at frame","JEPA 帧")} ${r.tick}　${fmt(r.peak,3)}×</strong>
+        <span class="micro">${t("Time from observation","观测后经过")} · ms</span></div>
+        <div class="race" style="--lock:${percent(r.deadline)};--sent:${percent(r.sent)};--arrive:${percent(r.received)}"></div>
+        <div class="events"><span>${t("Sent","发出")} <b>${tagTime(r.sent)}</b></span><span>${t("Cutoff","截止")} <b>${tagTime(r.deadline)}</b></span><span>${t("Locked","锁定动作")} <b>${tagTime(r.locked)}</b></span><span>${t("Reply","答复")} <b>${tagTime(r.received)}</b></span></div>
+      </div>
+    </div>
+    <div class="ballots"><section><h3>${t("Local value at frame 72","第 72 帧本地价值")}</h3>
+      <p>${t("Predicted ΔU","预测 ΔU")} ${signed(r.estimated)} · ${L(r.local)}</p>
+      <div class="micro">${t("Measured ΔU across both branches","两条物理分支的实测 ΔU")} ${signed(r.delta)}</div></section>
+    <section><h3>${t("Fast-RUA reply","Fast-RUA 答复")} · ${L(r.verdict)}</h3>
+      <p>${answers}　${r.votes.map(x=>fmt(100*x,1)+"%").join(" / ")}</p>
+      <div class="micro">${t("Menu probabilities do not predict grasp success.","选项偏好不能当成抓取成功率。")}</div></section>
+    <section><h3>${t("Executed","实际执行")} · ${act(r.executed)}</h3>
+      <p>${accepted?t("RUA agreed in time","双序及时达成一致"):L(r.reason)}</p>
+      <div class="micro">${t("Adaptive arm","自适应组")} · ${L(r.adaptive)} · ${t("Expected gain","预计收益")} ${signed(r.adaptive_gain)}</div></section></div>
+    <div class="what"><label for="allow">${t("Try another deadline · hypothetical","假设改变截止时间")} <output id="deadline"></output></label>
+       <input type="range" id="allow" min="0" max="${Math.ceil(max)}" value="${r.deadline}" step="1">
+       <button type="button" class="ctrl" id="late">${t("Wait for reply","等到答复")}</button><button type="button" class="ctrl" id="original">${t("Restore","恢复")}</button>
+    </div><p class="micro" id="whatif" aria-live="polite"></p>
+    <details><summary>${t("Evidence and model fingerprints","观测与模型摘要")}</summary>${JSONview({evidence:r.input_sha256,model:r.model_sha256})}</details>`;
+  wrist(r.views,r.size);
+  $("#receipt").onchange=e=>{receiptIndex=+e.target.value;receipts(records)};
+  const probe=$("#allow");
+  probe.oninput=()=>{
+    const due=+probe.value;
+    const could=yes&&r.received<=due;
+    $("#deadline").textContent=due+" ms";
+    $("#whatif").textContent=t("Using the saved reply and the same two physical outcomes, the hypothetical choice is ","只用已存答复与两条实测物理轨迹推算，假设选择为 ")+act(could?r.verdict:r.local)+" · "+
+      (could?t("advisor","咨询结果"):t("local action","本地建议"))+" · "+t("No new inference or simulation.","未重新推理或仿真。");
+  };
+  $("#late").onclick=()=>{probe.value=Math.ceil(r.received);probe.oninput()};
+  $("#original").onclick=()=>{probe.value=r.deadline;probe.oninput()};
+  probe.oninput();
+}
+
+function lessonLink(key){
+  const name=catalog.lessons?.[key];
+  const map={
+    jepa:t("Compare four frames with one repeated frame","比较四帧视频和重复的单帧"),
+    forecast:t("Predict the next 480 ms before revealing the outcome","亲手预测 480 毫秒后的杯面位置"),
+    vla_inputs:t("Remove a camera or change the instruction","遮住一台相机或换一条指令"),
+    rua_lab:t("Reverse the two choices and inspect both ballots","调换选项，查看两轮投票"),
+    vla:t("Scrub through the first different command","逐步查看首条不同的指令"),
+    piano_rl:t("Trace the retry decision","查看 PPO 是否允许补按"),
+    amma:t("Try an adaptive decision","试一例按需调度"),
+    planner:t("Compare the selected plan with local control","用入选计划对比本地控制"),
+    rua_cal:t("Inspect the threshold and compare rescan decisions","检查阈值与复测决策"),
+    pi:t("Compare two checkpoints or mask a camera","对照两套权重，或遮挡相机"),
+  };
+  let url=name?name+"?lang="+lang:"";
+  if(key==="rua_cal"&&!url&&catalog.lessons.rua_lab){
+    url=catalog.lessons.rua_lab+"?lang="+lang;
+    map.rua_cal=t("Revisit the original ballots","回看首轮投票");
+  }
+  if(key==="piano_rl"&&catalog.examples.dropped)url="#piano/dropped";
+  if(key==="amma"&&catalog.examples.gate)url="#panda/gate";
+  if(key==="planner"&&catalog.examples.planned)url="#panda/planned";
+  if(!url)return "";
+  const link=(to,label)=>`<a href="${esc(to)}">${label} →</a>`;
+  let extra="";
+  if(key==="vla_inputs")extra=link(url+"&case=libero_spatial-0-r4&t=30&v=wrist_black&axis=7&step=10",t("Hide wrist view","遮住腕部相机"));
+  if(key==="vla"){
+    extra=link(url+"&case=libero_object-0-r0&k=25&t=10",t("Object · k25 wins","物品 · k25 获胜"))+
+          link(url+"&case=libero_goal-0-r1&k=25&t=10",t("Goal · k25 loses","目标 · k25 失败"));
+  }
+  if(["vla","vla_inputs"].includes(key)&&catalog.live_vla)extra+=link("live-vla.html?lang="+lang,t("Live CPU probe","CPU 现场推理"));
+  if(key==="piano_rl"&&name&&url.startsWith("#"))extra+=link(name+"?lang="+lang,t("Explore recorded contacts","查看触键实录"));
+  return `<div class="lesson">${link(url,map[key])}${extra}<span>${url.startsWith("#")&&!stored?t("New CPU simulation","现场 CPU 仿真"):t("Interactive replay","交互回放")}</span></div>`;
+}
+function linkToFile(name,label){
+  const item=catalog.packages?.[name];
+  if(!item)return "";
+  const size=item.bytes<1024**2?Math.ceil(item.bytes/1024)+" KiB":fmt(item.bytes/1024**2,1)+" MiB";
+  return `<a href="/packages/${esc(name)}" download title="SHA-256 · ${esc(item.sha256)}">${esc(label)} ↓ <small>${size}</small></a>`;
+}
+function downloads(){
+  const p=catalog.packages,box=$("#downloads");
+  box.hidden=!p||!Object.keys(p).length;
+  if(box.hidden)return;
+  const code=t("Code","源码"),data=t("Evidence","实测证据");
+  const sets=order.filter(k=>p[k+"-source.zip"]);
+  const groups=catalog.study?.groups||{};
+  box.innerHTML=`<h2>${t("Take the lab with you","带走这组实验")}</h2>
+   <p>${t("Unpack one evidence ZIP and open OPEN.html to explore the recorded study. For a numerical check, unpack the matching source into the same folder and follow START.md. Fresh runs need separate models and assets.","单独解压一份实测证据，打开 OPEN.html 即可探索实验记录。需要复算时，将配套源码解压到同一目录，按照 START.md 操作。重新运行需另备模型和仿真资产。")}</p>
+   <div class="lesson">${linkToFile("EasyEmbodied-Lab-demos.zip",t("Offline demos","离线演示"))}${linkToFile("EasyEmbodied-Lab-policies.zip",t("CPU policies","CPU 策略"))}</div>
+   ${sets.map(k=>`<div class="archive"><b>${esc(groups[k]?t(...groups[k].title):k)}</b>${linkToFile(k+"-source.zip",code)}${linkToFile(k+"-evidence.zip",data)}</div>`).join("")}
+   <p class="micro">${t("Local evaluation copies. Original code MIT, original lessons and illustrations CC BY 4.0. No separate reuse grant for recorded observations, model outputs or weights. See the package notes for upstream terms.","本地评测副本。原创代码采用 MIT，原创教材和图例采用 CC BY 4.0。观测实录、模型输出和权重不另授复用许可。上游条款见包内说明。")}</p>
+   <details><summary>SHA-256</summary><pre>${Object.keys(p).sort().map(k=>esc(p[k].sha256+"  "+k)).join("\n")}</pre></details>`;
+}
+// Compare only columns explicitly identified as the same metric across rows.
+// A pair such as "120 / 58" denotes successes and checks, not a fraction.
+const choicesByStudy=new Map();
+function plotStudy(card,spec,local){
+  const target=$("#study-chart");
+  const columns=spec.columns;
+  const state=choicesByStudy.get(tab)||{column:columns[0],ref:spec.reference};
+  choicesByStudy.set(tab,state);
+  const number=v=>{
+    if(typeof v==="number")return v;
+    if(typeof v!=="string")return null;
+    if(/^\d+\/[1-9]\d*$/.test(v)){
+      const [n,d]=v.split("/").map(Number);return n/d;
+    }
+    if(/^\d+(\.\d+)?%$/.test(v))return parseFloat(v)/100;
+    return /^\d+(\.\d+)?$/.test(v)?Number(v):null;
+  };
+  const redraw=()=>{
+    const values=card.rows.map(r=>number(r[state.column]));
+    const ratio=card.rows.some(r=>/[%/]/.test(String(r[state.column])));
+    const extent=ratio?1:Math.max(...values,0)||1;
+    if(values[state.ref]==null)state.ref=values.findIndex(x=>x!=null);
+    const base=values[state.ref];
+    const difference=v=>{
+      if(v==null)return "—";
+      const n=(v-base)*(ratio?100:1);
+      const amount=Number(n.toFixed(ratio?2:6));
+      return (amount>0?"+":"")+amount+(ratio?t(" pp"," 个百分点"):"");
+    };
+    $("#chart-label").textContent=t("Difference from ","与基准的差值 · ")+
+      (Array.isArray(card.rows[state.ref][0])?t(...card.rows[state.ref][0]):card.rows[state.ref][0]);
+    $("#chart-bars").innerHTML=card.rows.map((row,i)=>{
+      const value=values[i],width=100*(value??0)/extent;
+      return `<button type="button" class="stat-line" aria-pressed="${state.ref===i}" ${value==null?"disabled":""}>
+        <span>${local(row[0])}</span><i aria-hidden="true"><b style="width:${width}%"></b></i>
+        <strong>${local(row[state.column])}</strong>
+        <small>${state.ref===i?t("Reference","基准"):difference(value)}</small></button>`;
+    }).join("");
+    $$("#chart-bars button").forEach((b,i)=>b.onclick=()=>{
+      state.ref=i;redraw();$$("#chart-bars button")[i].focus({preventScroll:true});
+    });
+  };
+  target.innerHTML=`<div class="row"><h2>${local(card.title)}</h2>
+    <label>${t("Metric","指标")} <select id="metric">${opts(columns,state.column,k=>local(card.columns[k]))}</select></label></div>
+    <p>${local(card.note)}</p><div class="row chart-legend"><span>${local(card.columns[0])}</span>
+    <span id="chart-label" aria-live="polite"></span></div><div id="chart-bars"></div>
+    <p class="micro">${local(card.caption)}</p>
+    <p class="micro">${t("Differences use the displayed values. Rates are compared in percentage points (pp).",
+      "差值用表中显示的数值计算。比例差用百分点表示。")}</p>`;
+  $("#metric").onchange=e=>{state.column=Number(e.target.value);redraw()};
+  redraw();
+}
+function study(){
+  const groups=catalog.study.groups;
+  const local=val=>esc(Array.isArray(val)?t(...val):val);
+  const keys=order.filter(k=>Object.hasOwn(groups,k));
+  if(!tab||!Object.hasOwn(groups,tab))tab=catalog.study.charts&&keys.includes("vla_inputs")?"vla_inputs":keys[0];
+  const group=groups[tab];
+  const chart=catalog.study.charts?.[tab];
+  $("#study").innerHTML=`<div class="segments">${keys.map(k=>
+    `<button data-grp="${esc(k)}" aria-pressed="${k===tab}" class="${k===tab?"on":""}">${k==="rua"?t("AMMA · RUA timing","AMMA · RUA 限时"):local(groups[k].title)}</button>`).join("")}</div>`+
+    lessonLink(tab)+
+    (chart?'<article class="paper" id="study-chart"></article>':"")+
+    (group.records?.length?'<article class="paper" id="calls"></article>':"")+
+    group.cards.map(card=>`<article class="paper"><div class="row"><h2>${local(card.title)}</h2>${tag(t("Recorded","实测记录"))}</div>
+      <p>${local(card.note)}</p>
+      <div class="table" role="region" tabindex="0" aria-label="${local(card.title)}"><table><thead><tr>${card.columns.map(x=>`<th scope="col">${local(x)}</th>`).join("")}</tr></thead>
+      <tbody>${card.rows.map(row=>`<tr>${row.map(cell=>`<td>${local(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+      ${card.caption?`<p class="micro">${local(card.caption)}</p>`:""}</article>`).join("");
+  if(chart)plotStudy(group.cards[chart.table],chart,local);
+  if(catalog.packages?.[tab+"-source.zip"]){
+    const link=document.createElement("button");link.className="ctrl";
+    link.textContent=t("Get code & data ↓","源码与证据 ↓");
+    link.onclick=()=>$("#downloads").scrollIntoView();
+    ($("#study .lesson")||$("#study .segments")).append(link);
+  }
+  if(group.records?.length)receipts(group.records);
+  $$("#study .table").forEach(el=>{
+    const info=document.createElement("span");info.className="scrollnote";
+    info.textContent=t("Scroll sideways for all columns →","横向滑动查看全部列 →");
+    el.after(info);
+    info.hidden=el.scrollWidth<=el.clientWidth+1;
+  });
+  $$("[data-grp]").forEach(b=>b.onclick=()=>{
+    tab=b.dataset.grp;
+    const url=new URL(location.href);url.hash="study/"+tab;history.replaceState({},"",url);
+    study();$("#study [data-grp].on").focus({preventScroll:true});
+  });
+}
+$("#lang").onclick=()=>{
+  lang=lang==="zh"?"en":"zh";
+  const url=new URL(location.href);
+  url.searchParams.set("lang",lang);
+  if(location.protocol!=="file:")history.replaceState({},"",url);
+  if(!catalog)return;
+  if(task==="study"){heading();study();return}
+  if(!run||loading){mount();return}
+  stop();heading();fields();busy(false);display();
+};
+window.addEventListener("resize",()=>{
+  if(task==="study")$$("#study .table").forEach(el=>{
+    if(el.nextElementSibling?.classList.contains("scrollnote"))el.nextElementSibling.hidden=el.scrollWidth<=el.clientWidth+1;
+  });
+});
+window.addEventListener("keydown",e=>{
+  if(loading||task==="study"||!run||e.altKey||e.ctrlKey||e.metaKey||e.target.closest("input,select,button,summary,a"))return;
+  if(e.key===" "){e.preventDefault();toggle()}
+  if(e.key==="ArrowRight"){e.preventDefault();seek(frame+1)}
+  if(e.key==="ArrowLeft"){e.preventDefault();seek(frame-1)}
+});
+try{
+  catalog=stored?.catalog||await (await fetch("/api/catalog")).json();
+  window.addEventListener("hashchange",mount);mount();
+}catch(e){alertText(t("Experiment data is unavailable.","无法读取实验数据。")+" "+e.message)}
+</script>
+</body>
+</html>

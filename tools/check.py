@@ -39,7 +39,7 @@ def headings(path):
 
 
 def check_links():
-    folders = ("docs", "first_lab", "panda_lab", "vla_lab", "learning", "demo", ".github", "inference", "playground/proof")
+    folders = ("docs", "first_lab", "panda_lab", "vla_lab", "learning", "demo", ".github", "inference", "playground/proof", ".agents")
     files = sorted(ROOT.glob("*.md"))
     files += [f for folder in folders for f in (ROOT / folder).rglob("*.md")]
     n = 0
@@ -160,10 +160,10 @@ def main():
     check_example()
     require(build_monitor.OUT.read_bytes() == build_monitor.build(), "Run python tools/build_monitor.py")
     print("Monitor   9 pairs · 106 checks · 3 requests · 6 votes", flush=True)
-    for directory in ("first_lab/tests", "panda_lab", "tools/tests"):
+    for directory in ("first_lab/tests", "panda_lab", "tools/tests", "easyembodied/tests"):
         # The default suite must never pick up a different simulator from another project.
         interpreter = [sys.executable, "-B", "-E"]
-        if not opts.physics or directory != "panda_lab":
+        if not opts.physics or directory not in ("panda_lab", "easyembodied/tests"):
             interpreter.append("-S")
         subprocess.run([*interpreter, "-m", "unittest", "discover", "-s", directory],
                        cwd=ROOT, check=True)

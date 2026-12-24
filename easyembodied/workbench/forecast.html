@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ZZH">
+<link rel="icon" href="data:,">
+<title>EasyEmbodied Lab · V-JEPA 2.1</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#183339;--quiet:#506466;--green:#00725b;--violet:#4b55b0;--orange:#b94b15;--line:#d8e1dc}
+body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#f5f6f2;color:var(--ink)}
+main,header>div,footer{max-width:1150px;padding:0 24px;margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+header>div,.row,footer{display:flex;align-items:center;gap:9px 14px;flex-wrap:wrap}
+header>div{padding-block:13px}
+header b{font-weight:780;letter-spacing:-.5px;font-size:19px}
+header small,footer,#credit{color:var(--quiet);font-size:13px}
+.pill{color:var(--green);font-weight:650;background:#ddf3e7;padding:4px 9px;border-radius:7px;font-size:12px}
+button,select{font:inherit;border:1px solid var(--line);color:var(--ink);background:#fff;border-radius:9px;cursor:pointer;font-size:14px;font-weight:590;padding:8px 12px;max-width:100%}
+button:hover,select:hover{border-color:var(--green)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #8dddc0;outline-offset:2px}
+.prime{background:#066952;border-color:#066952;color:white;padding:10px 18px}
+button:disabled{opacity:.6;cursor:default}
+.end,.row .end{margin-left:auto}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(23px,3vw,33px);line-height:1.24;letter-spacing:-.85px;margin:25px 0 6px}
+h2{font-size:18px;letter-spacing:-.3px}
+h3{font-size:14px;color:var(--quiet)}
+.grid{display:grid;grid-template-columns:1.18fr 1fr;gap:16px;align-items:start}
+.observe{grid-area:1/1}.predict{grid-area:1/2/3}.compare{grid-area:2/1}
+.card{border:1px solid var(--line);border-radius:15px;background:#fff;padding:18px;min-width:0}
+p,figcaption{color:var(--quiet);font-size:14px}
+p{margin-top:6px}
+#tools{margin:16px 0;padding:12px 16px}
+#frames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:16px 0 8px}
+canvas{display:block;width:100%;border-radius:9px;background:#edece8}
+figcaption{text-align:center;font-variant-numeric:tabular-nums;margin-top:4px}
+#plane{width:100%;max-height:425px;display:block;touch-action:none;cursor:crosshair}
+#plane.locked{cursor:default}
+#axis{margin-bottom:5px}
+.knobs{display:grid;grid-template-columns:auto 1fr 67px;gap:2px 9px;align-items:center}
+.knobs output{text-align:right;font:13px ui-monospace,monospace}
+input{width:100%;min-width:0;accent-color:var(--green)}
+#picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+label{font-size:13px;color:var(--quiet)}
+#picks select{display:block;width:100%;margin-top:5px}
+#compare{padding:11px 0;display:grid;gap:7px}
+.val{display:grid;align-items:center;grid-template-columns:1fr auto auto;gap:9px;padding:8px 12px;border-radius:9px;background:#f3f6f4;font-size:14px;font-variant-numeric:tabular-nums}
+.val strong{font-size:16px;color:var(--ink);text-align:right;min-width:75px}
+#result{padding:12px;border-radius:9px;background:#ebf2f0;line-height:1.6}
+#tested{margin:16px 0}
+#bars{margin:15px 0}
+.bar{display:grid;grid-template-columns:minmax(96px,170px) 1fr 73px;gap:12px;font-size:13px;align-items:center;margin-top:8px}
+.bar i{display:block;height:10px;border-radius:3px;background:#81938d}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+button,summary{cursor:pointer}
+#hashes{word-break:break-all;white-space:pre-wrap}
+details{padding-top:12px;font-size:13px}
+footer{padding:8px 24px 30px}
+@media(max-width:800px){.observe,.predict,.compare{grid-area:auto}.grid{grid-template-columns:minmax(0,1fr)}main,header>div,footer{padding-inline:12px}.card{padding:13px}#tools{padding:10px;gap:6px}header .pill{display:none}#picks{gap:6px}#frames{gap:4px}button,select{font-size:13px;padding:7px}#plane{max-height:354px}.val{font-size:12px;padding:8px 6px;gap:6px}.val strong{min-width:50px;font-size:13px}.bar{grid-template-columns:110px 1fr 58px;gap:6px}#credit{margin-left:auto;font-size:11px}header>div{gap:7px}header b{font-size:16px}.row{gap:7px}h2{font-size:16px}h1{margin-top:14px}}
+</style>
+</head>
+<body>
+<header><div><b>EasyEmbodied Lab</b><span class="pill">V-JEPA 2.1</span><span class="end" id="credit"></span><button id="lang"></button></div></header>
+<main>
+<h1 id="question"></h1><p id="prompt"></p>
+<div class="row card" id="tools">
+<button id="prev">←</button><select id="case"></select><button id="next">→</button>
+<button id="shuffle"></button><span class="pill end" id="source"></span></div>
+<div class="grid">
+<section class="card observe">
+<div class="row"><h2 id="observe"></h2><span class="end pill">25 Hz</span></div>
+<div id="frames"></div>
+<div class="row"><label id="format" for="view"></label><select id="view"></select></div>
+<p id="exposure"></p>
+</section>
+<section class="card predict">
+<div class="row"><h2 id="predict"></h2><span id="bound" class="pill end"></span></div>
+<p id="axis"></p>
+<svg id="plane" role="img" viewBox="0 0 400 400"></svg>
+<div class="knobs"><label for="x">Δx</label><input type="range" id="x" step="0.1" value="0"><output id="xmm"></output>
+<label for="y">Δy</label><input type="range" id="y" step="0.1" value="0"><output id="ymm"></output></div>
+<div class="row" style="margin-top:13px"><button class="prime" id="reveal"></button><button id="again"></button><button class="end" id="more"></button></div>
+</section>
+<section class="card compare">
+<h2 id="compareTitle"></h2>
+<div id="picks"></div>
+<div id="compare"></div><p id="result" aria-live="polite"></p>
+<div class="row" style="margin-top:14px"><button id="aWin"></button><button id="bWin"></button></div>
+</section>
+</div>
+<section class="card" id="tested"><div class="row"><h2 id="title"></h2><span id="n" class="end pill"></span></div><div id="bars"></div><p id="summary"></p><p id="caution"></p>
+<details><summary id="origin"></summary><div id="hashes"></div></details></section>
+</main>
+<footer><b>EasyEmbodied Lab</b><span id="footer"></span></footer>
+<script type="application/json" id="evidence">__DATA__</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id),D=JSON.parse(el("evidence").textContent),N=D.cases.length;
+const params=new URLSearchParams(location.search);
+let zh=params.get("lang")==="zh",idx=Math.max(0,Math.min(N-1,parseInt(params.get("case"),10)-1||0));
+let a="video",b="pixels",openTarget=false,x=0,y=0,wide=false;
+const tr=(a,b)=>zh?b:a,mm=v=>v.toFixed(2)+" mm",vec=p=>"("+p.map(k=>k.toFixed(2)).join(", ")+")";
+const text=(id,value)=>el(id).textContent=value;
+const titles=()=>({
+  video:"V-JEPA 2.1",last:tr("Last × 4","末帧 × 4"),reversed:tr("Reversed","倒序"),pixels:tr("Pixels","像素"),
+  track:tr("RGB tracking","RGB 追踪"),rgb_cv:tr("RGB velocity","RGB 恒速"),prior:tr("Training mean","训练均值"),
+  zero:tr("No movement","不动"),depth:tr("Depth · learned","深度 · 学习"),depth_cv:tr("Depth · velocity","深度 · 恒速")
+});
+const methods=Object.keys(titles()),A="#00725b",B="#5053b0",C="#bf4a18",M="#142c32";
+const sample=()=>D.cases[idx], dist=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+const err=(row,name)=>dist(row.vectors[name],row.target);
+const tickList=()=>a==="last"?[3,3,3,3]:a==="reversed"?[3,2,1,0]:[0,1,2,3];
+const extent=()=>wide||["depth_cv","rgb_cv"].some(k=>[a,b].includes(k))?40:20;
+let loading=0;
+function drawFilm(){
+  const id=++loading, pic=new Image(),frames=el("frames"),dim=D.size;
+  frames.replaceChildren();
+  for(const j of tickList()){
+    const f=document.createElement("figure"),c=document.createElement("canvas"),l=document.createElement("figcaption");
+    c.width=c.height=dim;l.textContent="#"+D.ticks[j];c.dataset.frame=j;
+    f.append(c,l);frames.append(f);
+  }
+  pic.onload=()=>{if(id===loading)for(const canvas of frames.querySelectorAll("canvas")){
+    canvas.getContext("2d").drawImage(pic,dim*Number(canvas.dataset.frame),0,dim,dim,0,0,dim,dim);
+  }};
+  pic.src="data:image/png;base64,"+sample().film;
+  text("exposure",["depth","depth_cv"].includes(a)?tr("A uses segmented depth history. These four RGB frames are shown for orientation.","A 使用分割深度历史。四张 RGB 图仅供定位。"):
+    ["prior","zero"].includes(a)?tr("A is a constant predictor and ignores these frames.","A 是常量预测器，不读取画面。"):
+    tr("These are the four RGB inputs for A. The images exclude the arm. The clock stops at tick 60.","上方是 A 实际读取的 RGB 输入，未渲染机械臂。观测截止第 60 帧。"));
+}
+function options(){
+  const names=titles();
+  for(const id of ["a","b"]){
+    const s=el(id);s.replaceChildren();
+    for(const k of methods)s.add(new Option(names[k],k));
+    s.value=id==="a"?a:b;
+    s.onchange=()=>{if(id==="a")a=s.value;else b=s.value;update()};
+  }
+  const f=el("view");f.replaceChildren();
+  for(const k of ["video","last","reversed"])f.add(new Option(names[k],k));
+  if(!["video","last","reversed"].includes(a))f.add(new Option(names[a],a));
+  f.value=a;f.onchange=()=>{a=f.value;update()};
+}
+function coordinate(v){return Math.max(-extent(),Math.min(extent(),Math.round(v*10)/10))}
+function chart(){
+  const cap=extent(),r=sample(),s=164/cap,plane=el("plane"),cx=v=>200+v*s,cy=v=>200-v*s;
+  x=coordinate(x);y=coordinate(y);
+  if(Math.abs(x)>20||Math.abs(y)>20)wide=true;
+  plane.classList.toggle("locked",openTarget);
+  let svg='<rect x="12" y="12" width="376" height="376" fill="#f5f7f5" rx="14"/>';
+  for(let i=-4;i<=4;i++){
+    const pos=cx(i*cap/4);
+    svg+=`<path d="M36 ${pos}H364M${pos} 36V364" stroke="${i?"#dce4df":"#81958f"}" fill="none"/>`;
+    if(!(i%2))svg+=`<g fill="#526863" font-family="system-ui" font-size="12" text-anchor="middle"><text x="${pos}" y="381">${i*cap/4}</text><text x="20" y="${pos+4}">${-i*cap/4}</text></g>`;
+  }
+  svg+='<g font-family="system-ui" fill="#506466" font-size="12"><text x="315" y="29">+y ↑</text><text x="335" y="191">+x →</text></g>';
+  const marker=(v,color,shape)=>{
+    const u=cx(v[0]),w=cy(v[1]);
+    svg+=`<path d="M200 200L${u} ${w}" stroke="${color}" stroke-width="2" fill="none" opacity=".75"/>`;
+    const shapes=[`<circle r="7" fill="white" stroke-width="3" stroke="${color}"/>`,
+      `<rect x="-5" y="-5" width="10" height="10" stroke-width="2" stroke="${color}" fill="none"/>`,
+      `<path d="M-7 0 H7 M0 -7V7" stroke="${color}" stroke-width="3"/>`,
+      `<path d="M-7 0L0 -7 7 0 0 7Z" stroke="white" stroke-width="1.5" fill="${color}"/>`];
+    svg+=`<g transform="translate(${u} ${w})">${shapes[shape]}</g>`;
+  };
+  if(openTarget){
+    marker(r.vectors[a],A,0);marker(r.vectors[b],B,1);
+    marker(r.target,C,3);
+  }
+  marker([x,y],M,2);
+  plane.innerHTML=svg;
+  for(const [key,v] of [["x",x],["y",y]]){
+    const k=el(key);k.min=-cap;k.max=cap;k.value=v;k.disabled=openTarget;
+    text(key+"mm",v.toFixed(1)+" mm");
+  }
+  text("bound","±"+cap+" mm");
+  text("reveal",openTarget?tr("Next case →","下一例 →"):tr("Reveal tick 72","揭晓第 72 帧"));
+  text("again",openTarget?tr("Try again","重新预测"):tr("Center","回到原点"));
+  const names=titles(),cells=[[M,"+ "+tr("Your guess","我的预测"),[x,y]]];
+  if(openTarget)cells.push([A,"○ "+names[a],r.vectors[a]],[B,"□ "+names[b],r.vectors[b]],[C,"◆ "+tr("Measured","实测"),r.target]);
+  el("compare").innerHTML=cells.map(([color,name,v])=>`<div class="val"><b style="color:${color}">${name}</b><span>${vec(v)}</span><strong>${color===C?"—":openTarget?mm(dist(v,r.target)):""}</strong></div>`).join("");
+  const gap=err(r,a)-err(r,b);
+  text("result",openTarget?
+    tr("Layout "+r.seed+" · "+r.force+" N. "+(gap===0?"Same error.":(gap<0?"A":"B")+" is closer by "+mm(Math.abs(gap))+"."),
+    "布局 "+r.seed+" · "+r.force+" N。"+(gap===0?"误差相同。":(gap<0?"A":"B")+" 少错 "+mm(Math.abs(gap))+"。")):
+    tr("Place your cross on the grid. The measured displacement and both model outputs stay hidden until you reveal them.",
+    "把十字放在你预测的位置。点击揭晓后才能看到实测位移和两路模型输出。"));
+  plane.setAttribute("aria-label",el("result").textContent+" "+vec([x,y]));
+}
+function show(i,expose=false){
+  idx=(i+N)%N;x=y=0;wide=false;openTarget=expose;update();
+}
+function find(better){
+  for(let j=1;j<=N;j++){
+    const k=(idx+j)%N,row=D.cases[k];
+    if((err(row,a)-err(row,b))*better<0){show(k,true);break}
+  }
+}
+function update(){
+  const url=new URL(location.href);url.searchParams.set("case",idx+1);url.searchParams.set("lang",zh?"zh":"en");
+  if(location.protocol!=="file:")history.replaceState({},"",url);
+  document.documentElement.lang=zh?"zh-CN":"en";
+  const name=titles(),scores=D.scores,max=Math.max(...Object.values(scores).map(t=>t.mean_mm));
+  const simple={
+    lang:tr("中文","English"),credit:tr("Author ZZH","作者 ZZH"),
+    question:tr("Where will the cup surface be in 480 ms?","480 毫秒后，杯面会移到哪里？"),
+    prompt:tr("Look at four camera frames, predict the change in the visible surface center and compare two estimators.","先看四帧相机观测，猜可见杯面中心的位移，再比较两个预测器。"),
+    source:tr("Recorded data · offline","实测记录 · 离线"),
+    observe:tr("1   Observe the motion","1　观察运动"),format:tr("Frame order for A","A 的输入顺序"),
+    predict:tr("2   Predict the displacement","2　预测位移"),
+    axis:tr("The origin is the surface center at tick 60. Click or use the sliders. Each grid cell is "+extent()/4+" mm.","原点为第 60 帧的杯面中心。点击网格或拖动滑块，每格 "+extent()/4+" 毫米。"),
+    compareTitle:tr("3   Compare endpoint errors","3　比较终点误差"),
+    aWin:tr("Find A closer","找 A 更准的例子"),bWin:tr("Find B closer","找 B 更准的例子"),
+    shuffle:tr("Random case","随机一例"),more:tr("Full panel ↓","完整结果 ↓"),
+    title:tr("Mean endpoint error · lower is better","平均终点误差 · 越小越好"),
+    n:tr("40 layouts × 8 pulses","40 个布局 × 8 档推力"),
+    summary:tr("The four-frame V-JEPA head averaged "+mm(D.primary.delta)+" more error than pixels. Paired 95% interval "+D.primary.ci95.map(mm).join(" to ")+". ",
+               "四帧 V-JEPA 比像素基线平均多错 "+mm(D.primary.delta)+"，配对 95% 区间为 "+D.primary.ci95.map(mm).join(" 至 ")+"。"),
+    caution:tr("Only observations through tick 60 entered the models. Separate depth baselines use additional sensing. The target is a measured surface centroid. The experiment did not run a grasp policy.","模型只能使用第 60 帧及以前的观测。深度基线另有传感器。预测目标为实测可见杯面中心。本实验未评估抓取策略。"),
+    origin:tr("Inspect recorded evidence","查看实测凭据"),footer:tr("Simulation only · Author ZZH","仅限仿真 · 作者 ZZH")
+  };
+  for(const key in simple)text(key,simple[key]);
+  const menu=el("case");
+  menu.replaceChildren();for(let k=0;k<N;k++)menu.add(new Option(tr("Case ","案例 ")+(k+1)+" / "+N,k));
+  menu.value=idx;menu.setAttribute("aria-label",tr("Case","案例"));
+  el("picks").innerHTML=`<label>A · ${tr("Estimator","预测器")}<select id="a"></select></label><label>B · ${tr("Estimator","预测器")}<select id="b"></select></label>`;
+  options();drawFilm();chart();
+  el("prev").ariaLabel=tr("Previous","上一例");el("next").ariaLabel=tr("Next","下一例");
+  el("aWin").disabled=!D.cases.some(v=>err(v,a)<err(v,b));
+  el("bWin").disabled=!D.cases.some(v=>err(v,a)>err(v,b));
+  el("bars").innerHTML=methods.slice().sort((i,j)=>scores[i].mean_mm-scores[j].mean_mm).map(k=>
+    `<div class="bar"><span>${name[k]}</span><i style="width:${100*scores[k].mean_mm/max}%;background:${k===a?A:k===b?B:"#b4c6bf"}"></i><b>${mm(scores[k].mean_mm)}</b></div>`).join("");
+  text("hashes",JSON.stringify({clip:sample().clip,measurement:D.evidence.measurement,forecasts:D.evidence.forecasts,
+    ...(openTarget?{layout:sample().seed,force:sample().force,xy_mm:sample().target,predictions:sample().vectors}:{})},null,2));
+}
+el("case").onchange=e=>show(+e.target.value);el("next").onclick=()=>show(idx+1);el("prev").onclick=()=>show(idx-1);
+el("shuffle").onclick=()=>show(idx+1+Math.floor(Math.random()*(N-1)));
+el("aWin").onclick=()=>find(1);el("bWin").onclick=()=>find(-1);
+el("lang").onclick=()=>{zh=!zh;update()};
+el("x").oninput=e=>{x=+e.target.value;chart()};el("y").oninput=e=>{y=+e.target.value;chart()};
+el("plane").onclick=e=>{
+  if(openTarget)return;
+  const s=el("plane"),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse());
+  x=coordinate((p.x-200)*extent()/164);y=coordinate((200-p.y)*extent()/164);chart();
+};
+el("reveal").onclick=()=>{if(openTarget)show(idx+1);else{openTarget=true;update()}};
+el("again").onclick=()=>{openTarget=false;x=y=0;wide=false;update()};
+el("more").onclick=()=>el("tested").scrollIntoView();
+update();
+</script>
+</body>
+</html>

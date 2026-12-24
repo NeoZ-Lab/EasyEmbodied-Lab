@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+  <title>SmolVLA · Input study</title>
+  <style>__CSS__</style>
+</head>
+<body>
+  <header><div class="wrap row">
+    <div class="wordmark"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+      <rect width="28" height="28" rx="7" fill="#006857"/><path d="M5 20 10 11 16 17 23 7" stroke="#fff" stroke-width="2" stroke-linejoin="round" fill="none"/>
+      <circle cx="23" cy="7" r="2.5" fill="#adf2cc"/>
+    </svg>SmolVLA <span>× LIBERO</span></div>
+    <span class="tag" data-t="Simulation · Open-loop|仿真 · 开环记录"></span>
+    <span class="credit" data-t="Author ZZH|作者 ZZH"></span>
+    <button id="lang">中文</button>
+  </div></header>
+  <main class="wrap">
+    <h1 data-t="What changes the next command?|什么输入会改变下一步动作？"></h1>
+    <p data-t="Freeze a simulator frame and vary one input. Only the original policy drove the robot. Alternate predictions stay offline.|固定一帧仿真观测，改变一个输入条件。只有原策略驱动了机器人，替代动作仅用于离线比较。"></p>
+    <section class="controls">
+      <label><span data-t="Task · start|任务 · 初态"></span><select id="case"></select></label>
+      <label><span data-t="Control tick|控制时刻"></span><select id="tick"></select></label>
+      <label><span data-t="Change|输入变化"></span><select id="variant"></select></label>
+      <label><span data-t="Command axis|动作分量"></span><select id="axis"></select></label>
+    </section>
+    <div class="split">
+      <section>
+        <h2 data-t="Inputs at this frame|本帧输入"></h2>
+        <div class="cams">
+          <figure><div><img id="front" width="256" height="256" alt=""></div><figcaption data-t="Front|前视"></figcaption></figure>
+          <figure><div><img id="wrist" width="256" height="256" alt=""></div><figcaption data-t="Wrist|腕视"></figcaption></figure>
+        </div>
+        <p class="muted" id="mask"></p>
+        <label id="peek" hidden><input type="checkbox" id="original"><span data-t="View original images only · predictions unchanged|对照原图 · 保持当前预测"></span></label>
+        <div class="text"><strong class="green" data-t="Original prompt|原指令"></strong><div id="baseText" lang="en"></div></div>
+        <div class="text"><strong class="blue" data-t="Comparison prompt|对照指令"></strong><div id="altText"></div></div>
+        <p id="noise"></p>
+      </section>
+      <section>
+        <h2 data-t="50 proposed commands|预测的 50 步动作"></h2>
+        <div class="row legend">
+          <span class="green" data-t="Original|原始输出"></span><span class="blue" data-t="Comparison|对照输出"></span>
+          <span data-t="Shaded · default queue, 1–10|阴影 · 默认队列第 1–10 步"></span>
+        </div>
+        <canvas id="plot" role="img"></canvas>
+        <label class="slider"><span id="current"></span><input id="step" type="range" min="1" max="50" value="1" step="1"></label>
+        <div id="point"></div>
+        <h3 data-t="Changes within this frame|这一帧的动作差异"></h3>
+        <div class="scroll" id="windows"></div>
+        <p data-t="MAE is the mean absolute difference. The first six axes control the arm. A flip crosses the positive vs nonpositive boundary of axis seven.|MAE 是平均绝对差。前六维控制机械臂，第七维夹爪指令在正值与非正值之间切换即记一次翻转。"></p>
+      </section>
+    </div>
+    <h2 class="subtitle" data-t="Across the recorded starts|所有初态的汇总"></h2>
+    <div class="split half" id="tables"></div>
+    <footer><p data-t="Changing a prompt can change token length. A black image keeps the camera present. Sensitivity here cannot predict task success.|换指令也会改变分词长度。置黑保留相机输入位置。这里的动作敏感度不能用来推断任务成功率。"></p><code id="hash"></code></footer>
+  </main>
+  <script id="records" type="application/json">__DATA__</script>
+  <script>__JS__</script>
+</body>
+</html>
