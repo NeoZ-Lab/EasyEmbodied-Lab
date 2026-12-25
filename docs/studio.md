@@ -6,6 +6,8 @@ The Linux host runs the simulation. Your browser shows what the robot is doing. 
 
 **Before you install Studio**, check whether you have the matching `studio-cpu-assets.tar.gz` archive (about 978 MiB). The repository includes the source. The installer checks for the archive locally and installs Python dependencies. The archive has no public download yet. If you don’t have it, the first four options below still work.
 
+For the [robot races](games.md), use **Games** in the Studio navigation or run `./studio games serve`. The [standalone game setup](games.md) and [recorded races](../demo/games/index.html) work independently of the Studio archive.
+
 ## Choose a starting point
 
 | Goal | Entry point from the repository root | Requirements and scope |

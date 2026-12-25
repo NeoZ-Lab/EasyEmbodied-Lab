@@ -10,6 +10,7 @@ ZZH created the experiments, controls, small simulation predictors, analysis too
 | --- | --- |
 | [Browser comparison](demo/index.html) and [README illustrations](docs/media) | Selected simulated poses and measurements. The lab’s [drawing code](demo/src/drawing.js) reconstructs simplified tools, cups and furniture. The GIFs and screenshots capture that viewer and the visual monitor. |
 | [Demo videos](README.md#demo-videos) and [offline player](demo/videos.html) | Edited renders of Studio simulation runs using the [camera paths](playground/static/director.js) and recorded poses. Piano audio follows simulated key presses. The clips include no robot meshes, controller weights or Studio archive. |
+| [Model Rush](docs/games.md) | Original obstacle courses, measured poses, contacts, timing and numbered choices. The [offline viewer](demo/games) includes decimated visual surfaces from the two pinned robot models with upstream notices in [geometry.js](demo/games/geometry.js). See [the converter](tools/build_race_meshes.py). Original OBJ/STL files, raw conversations, keys and third-party weights stay outside the checkout. |
 | [First Lab](first_lab/data) | Project-generated observation summaries, menu scores, choices and outcomes for Panda and G1. Outcomes live in a separate file. |
 | [Panda Lab](panda_lab/data) | A lab-trained numerical state predictor, thresholds, recorded votes, verification targets and an asset checksum manifest. The [force example](panda_lab/example.html) contains output from paired physics runs. |
 | [VLA study](vla_lab/README.md), [visual monitor](vla_lab/monitor.html) and [task 5 comparisons](docs/libero-task5.csv) | Derived numeric records, a local viewer and verification code. The study uses simulated LIBERO tasks. It excludes raw camera footage, external checkpoints and network credentials. |
@@ -51,6 +52,7 @@ ZZH 负责本项目的仿真实验、控制与分析工具、小型预测器、�
 
 - [演示页面](demo/index.html)和首页抓取对照动图按仿真实测位姿绘制，展示简化的工具、杯子与家具。[第一课](first_lab/data)保留观测摘要、投票和分支结果，结果独立存放。
 - [演示视频](README.zh-CN.md#演示视频)和[离线播放器](demo/videos.html)使用 Studio 仿真轨迹与[镜头脚本](playground/static/director.js)重新渲染的剪辑。钢琴声按仿真触键合成，视频中没有打包机器人网格、控制器权重和 Studio 资产包。
+- [男模女模向前冲](docs/games.zh-CN.md)包含原创赛道、仿真姿态、触发时刻和 API 模型选择的工具编号。[转换器](tools/build_race_meshes.py)从两套固定版本的机器人模型生成轻量显示网格，保留上游来源和许可，见 [geometry.js](demo/games/geometry.js)。原始 OBJ/STL 文件、对话原文、密钥和第三方权重不随仓库分发。
 - [Panda 数据](panda_lab/data)包含本项目训练的数值预测器、校准阈值、模型选择实录、复现对照和校验清单。[推力样例](panda_lab/example.html)来自同初态物理分支。机器人描述与网格由使用者另行获取。
 - [VLA 实验](vla_lab/README.md#中文)提供仿真衍生数据、页面和核验代码，未附原始视频、外部检查点或凭证。选用的 V-JEPA 视觉教师与浏览器的小型状态预测器用途不同。
 - [研究图表](studies/index.html)和[汇总表](studies/summary.json)为 ZZH 根据仿真实验编写的双语分析。未嵌入原始相机帧、逐步动作、第三方权重或 API 对话原文。

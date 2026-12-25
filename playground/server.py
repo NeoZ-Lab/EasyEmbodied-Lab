@@ -18,6 +18,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.datastructures import MutableHeaders
 from starlette.middleware.gzip import GZipMiddleware
+from easyembodied.games.server import install as install_games
 
 from .catalog import create, SCENES, ACTIONS
 from .common import ASSETS, ROOT, DT, HERE
@@ -114,6 +115,7 @@ class LocalHTTP:
 
 
 app.add_middleware(LocalHTTP)
+install_games(app)
 app.mount("/static",StaticFiles(directory=STATIC),name="static")
 app.mount("/vendor",StaticFiles(directory=ROOT/"vendor/three"),name="vendor")
 if dev_assets.DEV.is_dir():

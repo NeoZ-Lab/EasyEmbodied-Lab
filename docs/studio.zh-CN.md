@@ -6,6 +6,8 @@ Studio 在 Linux 主机上跑仿真，你用浏览器操作。比如在机械臂
 
 **安装前先看手里有没有资源包。** 完整版 Studio 需要版本匹配的 `studio-cpu-assets.tar.gz`，约 978 MiB。仓库里有源码，暂未提供这个包的公开下载。安装命令会检查本地资源并安装 Python 依赖。没有资源包也可以做下表前四项实验。
 
+从 Studio 导航栏点「游戏」，或用 `./studio games serve` 打开[男模女模向前冲](games.zh-CN.md)。[独立安装](games.zh-CN.md)和[离线观赛](../demo/games/index.html)都不需要 Studio 资源包。
+
 ## 选择入口
 
 | 目标 | 仓库根目录下的入口 | 条件与范围 |

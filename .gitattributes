@@ -15,6 +15,10 @@
 lab text eol=lf
 studio text eol=lf
 demo/index.html linguist-generated=true
+demo/games/clips.js linguist-generated=true
+demo/games/league.js linguist-generated=true
+demo/games/hard.js linguist-generated=true
+demo/games/geometry.js linguist-generated=true
 panda_lab/example.html linguist-generated=true
 vla_lab/analysis.html linguist-generated=true
 vla_lab/monitor.html linguist-generated=true

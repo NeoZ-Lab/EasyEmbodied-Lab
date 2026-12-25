@@ -13,6 +13,7 @@
 | 想改什么 | 去哪里找 |
 | --- | --- |
 | 离线抓杯演示或视频播放页 | [demo/](../demo) 和[视频播放页](../demo/videos.html)。六段视频仍放在 [docs/media/videos/](media/videos)。 |
+| [游戏](games.zh-CN.md) | [选手、工具、赛道](../easyembodied/games)、[同场物理仿真](../playground/race)和[游戏厅与离线回放](../demo/games) |
 | 学习路线、研究图表、示例配置 | [learning/](../learning)、[studies/](../studies) 和 [examples/](../examples) |
 | 入门规则、Panda 抓取或接管分析 | [first_lab/](../first_lab)、[panda_lab/](../panda_lab) 和 [vla_lab/](../vla_lab) |
 | 训练、评测或策略对照工作台 | [easyembodied/](../easyembodied)，LeRobot 接口也在这里。 |

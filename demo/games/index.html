@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="ZZH">
+<meta name="theme-color" content="#101f2d">
+<title>男模女模向前冲 · EasyEmbodied Lab</title>
+<link rel="stylesheet" href="arena.css">
+</head>
+<body>
+<header class="top">
+  <div class="shell">
+    <div class="brand"><svg viewBox="0 0 44 36" aria-hidden="true"><path d="M2 18 13 1h28l-5 8H18l-2 3h17l-5 8H11L9 23h17l-6 9H0l6-10Z" fill="currentColor"/><path d="M24 32 39 10h5L30 32Z" fill="#ff9c4b"/></svg>EasyEmbodied <b>Lab</b></div>
+    <span class="topline"></span><span class="section" data-t="games"></span>
+    <div class="right"><button id="guide" data-t="guide"></button><button id="lang">EN</button></div>
+  </div>
+</header>
+<main class="shell">
+  <div class="mast">
+    <div><div class="kicker"><i></i> ROBOT RACE <span>/</span> <b id="season">02</b></div><h1 data-t="title"></h1></div>
+    <div class="actions">
+      <select id="series" aria-label="Race series" hidden></select>
+      <select id="heat" aria-label="Heat" hidden></select>
+      <button id="compareCups" class="outline" hidden data-t="compareCups"></button>
+      <button id="load" class="outline" data-t="load"></button><input type="file" id="file" accept=".json,application/json" hidden>
+      <button id="setup" class="solid" data-t="setup"></button>
+    </div>
+  </div>
+  <div id="tracks" class="tracks" role="group" aria-label="Courses"></div>
+  <div class="layout">
+    <section class="theater">
+      <div id="stage">
+        <canvas id="world" aria-label="3D race"></canvas>
+        <canvas id="ink" aria-hidden="true"></canvas>
+        <div class="topHud"><div id="badge"></div><div id="stopwatch">00.000</div></div>
+        <div id="notice" role="status" hidden></div>
+        <div id="flag" hidden></div>
+        <div id="cameras" class="seg"></div>
+        <button id="full" aria-label="Fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg></button>
+        <div class="watermark" data-t="credit"></div>
+      </div>
+      <div class="transport">
+        <div class="timeline"><div id="markers"></div><input id="scrub" aria-label="Replay time" type="range" min="0" step="1" max="60000" value="0"></div>
+        <div class="controls">
+          <button class="circle" id="play"></button>
+          <button id="restart" class="icon" aria-label="Restart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+          <span id="time"></span><div class="spacer"></div>
+          <button id="finishReview" class="plain" data-t="photoFinish" hidden></button>
+          <button id="jump" class="plain" data-t="jump"></button>
+          <select id="speed" aria-label="Speed"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>1.5×</option><option>2×</option><option>4×</option></select>
+        </div>
+      </div>
+      <div id="turn" hidden></div>
+    </section>
+    <aside>
+      <div class="topRow"><h2 id="rankLabel" data-t="ranking"></h2><span id="distance"></span></div>
+      <div id="board"></div>
+      <div id="courseStrip"></div>
+      <div id="lastEvent"></div>
+      <div id="victory" hidden></div>
+      <button class="solid" id="nextRace" hidden></button>
+    </aside>
+  </div>
+  <div class="below">
+    <section class="review">
+      <div class="topRow"><h2 data-t="recap"></h2><button id="download" class="link" data-t="download"></button></div>
+      <div id="chapters"></div>
+      <div id="log"></div>
+    </section>
+    <section class="inspector">
+      <div class="topRow"><h2 data-t="choice"></h2><select id="driver" aria-label="Robot"></select></div>
+      <div id="detail"></div>
+    </section>
+  </div>
+  <section id="cup" hidden></section>
+  <footer><span>EasyEmbodied Lab <span data-t="credit"></span></span><span id="engine"></span></footer>
+</main>
+<dialog id="modal"><form method="dialog"><button id="close" aria-label="Close">×</button></form><div id="inner"></div></dialog>
+<noscript>This game requires JavaScript.</noscript>
+<script src="clips.js"></script>
+<script src="league.js"></script>
+<script src="hard.js"></script>
+<script src="renderer.js"></script>
+<script src="geometry.js"></script>
+<script src="robots.js"></script>
+<script src="labels.js"></script>
+<script src="obstacles.js"></script>
+<script src="coast.js"></script>
+<script src="stadium.js"></script>
+<script src="words.js"></script>
+<script src="arena.js"></script>
+</body>
+</html>

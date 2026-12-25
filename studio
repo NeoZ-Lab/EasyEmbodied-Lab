@@ -13,11 +13,27 @@ export UV_CACHE_DIR="$EMBODIED_DATA/cache/uv" UV_PYTHON_INSTALL_DIR="$EMBODIED_D
 export PYTHONNOUSERSITE=1
 export TMPDIR="$EMBODIED_DATA/tmp" XDG_CACHE_HOME="$EMBODIED_DATA/cache" XDG_CONFIG_HOME="$EMBODIED_DATA/config"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1
-unset EASYEMBODIED_FLASH_API_KEY EASYEMBODIED_FLASH_BASE_URL EASYEMBODIED_FLASH_CONNECT_IP EASYEMBODIED_FLASH_LOCAL_PROXY
+if [[ "${1:-}" != games || ( "${2:-}" != models && " $* " != *" --online "* ) ]]; then
+  unset EASYEMBODIED_FLASH_API_KEY EASYEMBODIED_FLASH_BASE_URL EASYEMBODIED_FLASH_CONNECT_IP EASYEMBODIED_FLASH_LOCAL_PROXY
+fi
 port="${STUDIO_PORT:-7861}"
 if [[ ! "$port" =~ ^[1-9][0-9]{0,4}$ ]] || ((port > 65535)); then echo "Invalid STUDIO_PORT" >&2; exit 2; fi
 name="easyembodied-lab-$port"
 py="$base/venv/bin/python"
+if [[ "${1:-}" == games ]]; then
+  shift
+  if [[ $# == 0 ]]; then set -- serve; fi
+  if [[ "${1:-}" == setup ]]; then
+    shift
+    exec bash tools/setup_games.sh "$@"
+  fi
+  if [[ -x "$EMBODIED_DATA/games/venv/bin/python" ]]; then
+    py="$EMBODIED_DATA/games/venv/bin/python"
+  elif [[ ! -x "$py" ]]; then
+    py=python3
+  fi
+  exec "$py" -Bu -m easyembodied.games "$@"
+fi
 # Reusing a port across checkouts must not start or stop a different lab.
 instance=""
 case "${1:-start}" in
@@ -89,5 +105,5 @@ case "${1:-start}" in
     done
     tail -15 "$base/logs/studio-$port.log"
     exit 1 ;;
-  *) echo "Usage  ./studio [start|status|restart|stop|doctor|test|evaluate|serve|setup|bake|portable|challenge|models|pack|evidence]"; exit 2 ;;
+  *) echo "Usage  ./studio [start|status|restart|stop|doctor|test|evaluate|serve|setup|bake|portable|challenge|models|pack|evidence|games]"; exit 2 ;;
 esac

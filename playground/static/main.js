@@ -10,6 +10,9 @@ import {modelEn} from "./modelEn.js";
 import {graspEn} from "./graspEn.js";
 import {sceneEn} from "./sceneEn.js";
 import {replayEn} from "./replayEn.js";
+document.addEventListener("lab-language",event=>{
+  $('#nav [data-page="games"]').href="/games/?lang="+event.detail;
+});
 initI18n(replayEn,graspEn,sceneEn,siteEn,modelEn);
 let conf,active=null,cycle=0,filter="全部";
 const start=async()=>{

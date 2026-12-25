@@ -1,0 +1,23 @@
+{
+  "go2_atomic/LICENSE": [1074, "426f322f5f91df17720339c3ec1bdb34dfad15e722ec5102f6699eb9a8199f78"],
+  "go2_atomic/go2_atomic_skills/assets/extracted/walker_actor.pt": [764947, "8551263e4aecb96f62d4f5cfda7c478521e3d8072b9dc2142df9cd21338a5dc7"],
+  "go2_atomic/go2_atomic_skills/assets/extracted/walker_norm.npz": [1370, "9c2ea520cbbd3a340b8459c8be754ee0a8c64cbaf68c929ab3a60b5236f3064a"],
+  "go2_atomic/go2_atomic_skills/assets/go2_mjcf/go2.xml": [11233, "077fc7f70ce2ddcfdab814aa0800efa2c974db6c98594b2f7663f779509fb912"],
+  "go2_atomic/go2_atomic_skills/assets/go2_mjcf/assets/base_0.obj": [1330465, "8cdc53719002a5ee737d867904e534a6d6fa930b616bdcc1b3131e577d4e46c0"],
+  "go2_atomic/go2_atomic_skills/assets/go2_mjcf/assets/base_1.obj": [811791, "39d2f4724ff64dd5a0640c308fd98902a2946660a8d033ec8dbf368fd5af0dd6"],
+  "go2_atomic/go2_atomic_skills/assets/go2_mjcf/assets/base_2.obj": [294090, "29cae463f95d678e4ede863c36c9b19b0d356b8340412add10670d70bdcc3095"],
+  "go2_atomic/go2_atomic_skills/assets/go2_mjcf/assets/base_3.obj": [379093, "f51ba43bf300e68957a0c1aa83eaf3e4926f4ac7e64a0d6c33ae5d21fcbcf5f6"],
+  "go2_atomic/go2_atomic_skills/assets/go2_mjcf/assets/base_4.obj": [7776234, "49ddec0129546e5dd2075d5beacf7f207baa2860aeff7626818e64d2efbf3821"],
+  "go2_atomic/go2_atomic_skills/assets/go2_mjcf/assets/calf_0.obj": [877174, "4a818cd563c5b7e2a271504442d05fd777d38cbaa028d4a10ad29c9f87bb355e"],
+  "go2_atomic/go2_atomic_skills/assets/go2_mjcf/assets/calf_1.obj": [326865, "51950c3a153ae3208592df86ea11c9d6756f8f645ebca5caf6910c61aeb03817"],
+  "go2_atomic/go2_atomic_skills/assets/go2_mjcf/assets/calf_mirror_0.obj": [876538, "6dc0406207a1c08a5953fd5962aca1a270fd06593d30d100205e05c1b32d4af2"],
+  "go2_atomic/go2_atomic_skills/assets/go2_mjcf/assets/calf_mirror_1.obj": [327261, "f84f5af90b914633165beb3a5493ee499169144c5797dcf04c6eb5842f74b31a"],
+  "go2_atomic/go2_atomic_skills/assets/go2_mjcf/assets/foot.obj": [1144729, "df9e78a7c0110d02557439010f2a5f11f0ec4fd907b32704145dbd6aa7affc0b"],
+  "go2_atomic/go2_atomic_skills/assets/go2_mjcf/assets/hip_0.obj": [2863864, "cc29932ab4d251ce3f72389ec4c1f757e44eee138b87e772b648c2bc76b506cd"],
+  "go2_atomic/go2_atomic_skills/assets/go2_mjcf/assets/hip_1.obj": [2767918, "3fd5bd9b2ef6abe622c0739d3c67eaa1679b19b47132951972c4892a779ea7cf"],
+  "go2_atomic/go2_atomic_skills/assets/go2_mjcf/assets/thigh_0.obj": [2841868, "bb3edfe6a7b04f4f4dff1ce7b05d426ddce941e276cc6372fb542055893c71ec"],
+  "go2_atomic/go2_atomic_skills/assets/go2_mjcf/assets/thigh_1.obj": [1491320, "3a631822f9f7d2114b1b79dcdff5abf95103630abb7d91d1f3b8b18117132ed2"],
+  "go2_atomic/go2_atomic_skills/assets/go2_mjcf/assets/thigh_mirror_0.obj": [2817674, "07abaedce761f1dd48647384ac14ba1959276bc78d5a2a62051e8f1c6093933b"],
+  "go2_atomic/go2_atomic_skills/assets/go2_mjcf/assets/thigh_mirror_1.obj": [1482261, "db984a3e983eabbc9b38183427cca9ab0bb3bdb049f9eab030e06edda36579d6"],
+  "unitree_rl_gym/deploy/pre_train/g1/motion.pt": [145745, "cf668f75b90d1abf73d2b87612a6e76bccc61ff7e083b63582d3f6aaa3c1759d"]
+}

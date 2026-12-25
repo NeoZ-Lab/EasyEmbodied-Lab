@@ -2,7 +2,7 @@
 
 **From simulation basics to frontier research** · Author **ZZH** · [简体中文](README.zh-CN.md)
 
-[Experiments](#experiments) · [Demo videos](#demo-videos) · [Try it](#try-it) · [Results](#results) · [Behind the decision](#behind-the-decision) · [Roadmap](#roadmap) · [Tutorials](#tutorials) · [100 learning repositories](#100-learning-repositories)
+[Experiments](#experiments) · [Games](#games) · [Demo videos](#demo-videos) · [Try it](#try-it) · [Results](#results) · [Behind the decision](#behind-the-decision) · [Roadmap](#roadmap) · [Tutorials](#tutorials) · [100 learning repositories](#100-learning-repositories)
 
 EasyEmbodied Lab lets you test robot policies in simulation. Try two actions from the same starting state and see which one helps the robot finish the task.
 
@@ -28,6 +28,16 @@ In the [Panda experiment](panda_lab/README.md), trusting the old position succee
 | [G1 piano retries](docs/piano-rl.md) | Drop a command or jam a key. Compare a frozen GRU, a PPO retry policy and a rule using contact and time. | GRU-17 passed **279/384** stress tests. With PPO it passed **380/384** per seed. The simple rule matched PPO’s actions across all three training seeds. |
 
 The [interactive charts](studies/index.html) show recorded results. To change the inputs or run the models yourself, follow the linked protocols. [Explore all eight independent GPU studies](docs/phase4.md#read-the-experiments-separately) · [Summary data](studies/summary.json)
+
+## Games
+
+**Model Rush · 男模女模向前冲** puts 2–12 robots on the same starting line. Ten models steer Go2 and G1 across ten courses. In the expert final two robots hit the treadles together and finished just **2 ms apart**.
+
+[![Named Go2 and G1 racers tackle moving bridges, a trolley and a two-hand lock.](docs/media/model-rush.webp)](demo/games/index.html)
+
+[Download the ZIP](https://github.com/NeoZ-Lab/EasyEmbodied-Lab/archive/refs/heads/main.zip), extract it and open `demo/games/index.html`. Select **EN**. The same ten API models finished **49/50** starts in the classic cup and **27/50** in the expert cup. Open **Finish judge** to step through the crossings and see what happens when every lane is reversed. [All 15 recordings work offline](demo/games/README.md).
+
+To drive a robot yourself or run new model races, use [the game guide](docs/games.md). The standalone CPU setup works without the full Studio archive.
 
 ## Demo videos
 

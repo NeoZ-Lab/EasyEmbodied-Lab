@@ -212,6 +212,7 @@ export const siteEn={
   "以相同初态重新开始": "Restart with the same initial conditions",
   "模型实录": "Recorded model",
   "任务库": "Tasks",
+  "游戏": "Games",
   "返回任务库": "Back to tasks",
   "双路对照": "Compare",
   "决策练习": "Practice",
