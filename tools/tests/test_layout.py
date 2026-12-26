@@ -37,17 +37,28 @@ class ProjectLayout(unittest.TestCase):
         html = player.read_text(encoding="utf-8")
         prefix = re.search(r"const path = film => '([^']+)'", html)[1]
         names = re.findall(r"file:'([^']+)'", html)
-        self.assertEqual(len(set(names)), 6)
+        self.assertEqual(names[0], "panda-rebot")
+        self.assertCountEqual(names, ["panda-rebot", "g1-refraction", "g1-four-octaves",
+                                     "go2-g1-gate", "g1-grip-check", "g1-cup-recovery", "panda-kitchen"])
         for name in names:
-            for ext in (".mp4", ".webp"):
+            for ext in (".mp4", ".webp", "-zh.webp"):
                 path = (player.parent / prefix / (name + ext)).resolve()
                 self.assertEqual(path.parent, CODE / "docs/media/videos")
                 self.assertTrue(path.is_file())
         for ref in re.findall(r'(?:href|src)="([^"]+)"', html):
             if not ref.startswith(("data:", "#")):
                 self.assertTrue((player.parent / ref).is_file(), ref)
-        for doc in ("README.md", "README.zh-CN.md"):
-            self.assertIn("(demo/videos.html)", (CODE / doc).read_text(encoding="utf-8"))
+        for doc, preview in (("README.md", "panda-rebot.webp"), ("README.zh-CN.md", "panda-rebot-zh.webp")):
+            body = (CODE / doc).read_text(encoding="utf-8")
+            self.assertIn("(demo/videos.html)", body)
+            lang = "-zh" if "-zh" in preview else ""
+            for name in names:
+                self.assertIn(f"(docs/media/videos/{name}{lang}.webp)", body)
+            self.assertIn(f"(docs/media/videos/{preview})", body)
+            self.assertNotRegex(body, r"docs/media/grasp-.*\.gif")
+            header = (CODE / "docs/media/videos" / preview).read_bytes()[:80]
+            self.assertEqual(header[:4], b"RIFF")
+            self.assertIn(b"ANIM", header)
 
     def test_launchers_and_native_modules(self):
         for path in ("lab", "studio", "libero_lab/setup_sim.sh", "inference/setup_models.sh",

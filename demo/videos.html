@@ -38,6 +38,20 @@ h2 { font-size:18px }
 #toggle { border-radius:9px; color:white; font-size:15px; font-weight:650; padding:9px 20px; background:var(--sea) }
 #toggle:hover { background:#064a45 }
 #note { color:var(--dim); margin:12px 0 16px; max-width:78ch }
+#match { margin:14px 0; padding:12px 16px; background:#e5f1ef; border:1px solid #b9d9d3; border-radius:12px }
+#match .row { gap:8px }
+#match input { width:100%; margin:12px 0 8px; height:24px; accent-color:var(--sea) }
+#match output { font-variant-numeric:tabular-nums; color:#065950; font-weight:650 }
+#match button { background:white; color:var(--ink); font:600 14px system-ui,sans-serif; padding:10px 14px;
+  border:1px solid #bad6d0; border-radius:8px; flex:1 }
+#match button[aria-pressed=true] { color:white; background:#07675e; border-color:#07675e }
+#match small { padding-top:5px; line-height:1.45 }
+@container (min-width:630px) {
+  #match:not([hidden]) { display:grid; grid-template-columns:1fr .98fr; column-gap:22px; align-items:center }
+  #match input { grid-area:2/1; margin:4px 0 0 }
+  #match .row:nth-of-type(2) { grid-column:2; grid-row:1/3 }
+  #match small { grid-column:1/3; margin:0; padding-top:6px }
+}
 #cues { display:flex; gap:8px; flex-wrap:wrap }
 #cues button { font-size:14px; padding:8px 11px; background:white; border-radius:8px; border:1px solid var(--line); text-align:left }
 time { font-variant-numeric:tabular-nums; color:var(--sea); font-size:13px; font-weight:650; margin-right:7px }
@@ -74,10 +88,22 @@ footer a { font-weight:600 }
 <div class="wrap">
 <main>
   <section aria-labelledby="title">
-    <video controls playsinline preload="auto" aria-labelledby="title" aria-describedby="note" src="../docs/media/videos/g1-refraction.mp4"></video>
+    <video controls playsinline preload="auto" aria-labelledby="title" aria-describedby="note" src="../docs/media/videos/panda-rebot.mp4"></video>
     <p id="status" role="alert"></p>
+    <div id="match" role="group" aria-labelledby="matchLabel" hidden>
+      <div class="row">
+        <label id="matchLabel" for="frame">Compare the two attempts</label>
+        <output id="clock" for="frame"></output>
+      </div>
+      <input type="range" id="frame" min="48" max="145" value="96" step="1">
+      <div class="row">
+        <button id="reuse" aria-pressed="false">A · First reading</button>
+        <button id="rescan" aria-pressed="false">B · New reading</button>
+      </div>
+      <small id="hint"></small>
+    </div>
     <p id="meta"></p>
-    <div class="row"><h1 id="title" aria-live="polite">Refraction</h1><button id="toggle">Play</button></div>
+    <div class="row"><h1 id="title" aria-live="polite">The tray slips</h1><button id="toggle">Play</button></div>
     <p id="note"></p>
     <div id="cues" role="group" aria-label="Jump to a moment"></div>
     <noscript>Enable JavaScript for the playlist, or open the MP4 files in docs/media/videos directly.</noscript>
@@ -88,7 +114,7 @@ footer a { font-weight:600 }
       <label><input type="checkbox" id="next" checked><span id="automatic">Play next</span></label>
     </div>
     <ol></ol>
-    <a id="direct" href="../docs/media/videos/g1-refraction.mp4">Open MP4</a>
+    <a id="direct" href="../docs/media/videos/panda-rebot.mp4">Open MP4</a>
   </aside>
 </main>
 <footer><span id="by">EasyEmbodied Lab · Author ZZH</span><a id="lab" href="index.html">Try a grasp experiment →</a></footer>
@@ -96,6 +122,13 @@ footer a { font-weight:600 }
 <script>
 // Cue times are seconds in the published cuts, including the freeze at the grip decision.
 const films = [
+  {
+    file:'panda-rebot', robot:'Panda + reBot', length:16,
+    name:['The tray slips','托盘滑动后，怎么抓杯？'],
+    note:['Franka Emika Panda is on the left and Seeed reBot Arm B601-DM on the right. Each arm starts its two attempts from its own MuJoCo checkpoint. Watch what happens to the jaw above the rim when the tray moves 34 mm. Both controllers use inverse kinematics and a simulated range scan.',
+          '左边是 Franka Emika Panda，右边是 Seeed reBot Arm B601-DM。两台机械臂分别从各自的同一份 MuJoCo 快照重试。托盘移动约 34 毫米后，留意夹指落在杯口内侧还是外侧。控制器用逆运动学定位，用模拟测距判断杯位。'],
+    cues:[[1.08,'Tray moves','托盘滑动'],[3.84,'A · First reading','A · 沿用旧位置'],[7.12,'B · Measure again','B · 重新测量'],[10.44,'Lift','抬杯'],[14.48,'Release','松爪']]
+  },
   {
     file:'g1-refraction', robot:'G1', length:22, music:true,
     name:['Refraction','折光'],
@@ -142,6 +175,12 @@ const films = [
 const $ = s => document.querySelector(s)
 const movie = $('video')
 const path = film => '../docs/media/videos/' + film.file
+// The published 25 Hz cut pauses at frame 48. A resumes at film frame 65 with
+// simulation frame 49. B starts at film frame 178 with simulation frame 48.
+const fork = {reuse:16, rescan:130}
+let branch = 'reuse'
+const slider = $('#frame')
+const thumbnails = []
 const time = t => '0:' + String(Math.floor(t)).padStart(2, '0')
 let zh = new URLSearchParams(location.search).get('lang') === 'zh'
 let current = 0
@@ -152,7 +191,38 @@ function mark(element, selected) {
   if (selected) element.setAttribute('aria-current','true')
   else element.removeAttribute('aria-current')
 }
+function syncMatch() {
+  if ($('#match').hidden) return
+  const index = Math.floor(movie.currentTime * 25 + .0001)
+  const attempt = index < 178 ? 'reuse' : 'rescan'
+  const frame = index - fork[attempt]
+  const paired = index >= 48 && index <= 275
+  if (paired) {
+    branch = attempt
+    slider.value = String(Math.max(48, Math.min(145, frame)))
+  }
+  const seconds = (Number(slider.value) / 25).toFixed(2)
+  const label = (paired ? lang('Sim time ', '仿真时间 ') : lang('Jump to ', '跳到 ')) + seconds + lang(' s',' 秒')
+  $('#clock').value = label
+  slider.setAttribute('aria-valuetext',label)
+  for (const name of Object.keys(fork)) {
+    $('#' + name).setAttribute('aria-pressed', String(paired && branch === name))
+  }
+}
+function inspect(name) {
+  const frame = Number(slider.value)
+  movie.pause()
+  branch = name
+  // Aim at the middle of the frame so that both seeks decode the same physics tick.
+  movie.currentTime = (frame + fork[name] + .5) / 25
+  syncMatch()
+}
+slider.oninput = () => inspect(branch)
+$('#reuse').onclick = () => inspect('reuse')
+$('#rescan').onclick = () => inspect('rescan')
+
 function progress() {
+  syncMatch()
   const cues = films[current].cues
   const t = movie.currentTime
   Array.from($('#cues').children).forEach((button, i) =>
@@ -171,6 +241,7 @@ function play() {
 }
 function show() {
   const f = films[current]
+  $('#match').hidden = f.file !== 'panda-rebot'
   $('#title').textContent = tr(f.name)
   document.title = tr(f.name) + ' · EasyEmbodied Lab'
   $('#meta').textContent = [f.robot, lang('Simulation','仿真'), f.music ? lang('Piano audio','琴声') : lang('Silent','无声')].join('  /  ')
@@ -201,8 +272,16 @@ function choose(i) {
 }
 function translate() {
   document.documentElement.lang = lang('en','zh-CN')
+  thumbnails.forEach((image,i) => {
+    image.src = path(films[i]) + lang('.webp','-zh.webp')
+  })
   $('#language').textContent = lang('中文','English')
   $('#language').lang = lang('zh-CN','en')
+  $('#matchLabel').textContent = lang('Compare the jaws','对照夹指位置')
+  $('#reuse').textContent = lang('A · First reading','A · 沿用旧位置')
+  $('#rescan').textContent = lang('B · New reading','B · 重新测量')
+  $('#hint').textContent = lang('Drag to pause. Switch between A and B at the same instant. Try 3.84 s to see which finger enters the cup.',
+    '拖动滑块暂停，点 A、B 对照同一仿真时刻。试试 3.84 秒，看看夹指相对杯口的位置。')
   $('#series').textContent = lang('Simulation films','仿真短片')
   $('#automatic').textContent = lang('Play next','连续播放')
   $('#direct').textContent = lang('Open MP4','打开 MP4')
@@ -226,7 +305,7 @@ films.forEach((f,i) => {
   thumb.height = 108
   const image = new Image()
   image.onload = () => thumb.getContext('2d').drawImage(image,0,0,192,108)
-  image.src = path(f) + '.webp'
+  thumbnails.push(image)
   button.append(thumb, details)
   button.onclick = () => {
     choose(i)
@@ -244,7 +323,7 @@ movie.onended = () => {
   if ($('#next').checked && current + 1 < films.length) choose(current + 1)
 }
 movie.onpause = movie.onplay = movie.onerror = movie.onloadedmetadata = controls
-movie.ontimeupdate = progress
+movie.ontimeupdate = movie.onseeked = progress
 translate()
 </script>
 </body>

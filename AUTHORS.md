@@ -8,8 +8,8 @@ ZZH created the experiments, controls, small simulation predictors, analysis too
 
 | Material | Origin and scope |
 | --- | --- |
-| [Browser comparison](demo/index.html) and [README illustrations](docs/media) | Selected simulated poses and measurements. The lab’s [drawing code](demo/src/drawing.js) reconstructs simplified tools, cups and furniture. The GIFs and screenshots capture that viewer and the visual monitor. |
-| [Demo videos](README.md#demo-videos) and [offline player](demo/videos.html) | Edited renders of Studio simulation runs using the [camera paths](playground/static/director.js) and recorded poses. Piano audio follows simulated key presses. The clips include no robot meshes, controller weights or Studio archive. |
+| [Browser comparison](demo/index.html) and [model illustrations](docs/media) | The eight-case viewer and decision screenshots use selected simulated poses, measurements and [simplified drawings](demo/src/drawing.js). The two-arm video has its own [MuJoCo runs](docs/tray-shift.md). |
+| [Simulation films](README.md#demo-videos) and [offline player](demo/videos.html) | ZZH’s camera work, procedural sets, graphics and edits. The [renderer](tools/films) follows recorded body transforms. The tray experiment uses new runs on Panda and reBot. The six Studio edits retain their original motion, timing and two piano audio streams. [Production notes](docs/simulation-films.md). |
 | [Model Rush](docs/games.md) | Original obstacle courses, measured poses, contacts, timing and numbered choices. The [offline viewer](demo/games) includes decimated visual surfaces from the two pinned robot models with upstream notices in [geometry.js](demo/games/geometry.js). See [the converter](tools/build_race_meshes.py). Original OBJ/STL files, raw conversations, keys and third-party weights stay outside the checkout. |
 | [First Lab](first_lab/data) | Project-generated observation summaries, menu scores, choices and outcomes for Panda and G1. Outcomes live in a separate file. |
 | [Panda Lab](panda_lab/data) | A lab-trained numerical state predictor, thresholds, recorded votes, verification targets and an asset checksum manifest. The [force example](panda_lab/example.html) contains output from paired physics runs. |
@@ -25,6 +25,8 @@ Please credit the projects and model authors relevant to your experiment. Follow
 | Role | Upstream source | How it is used |
 | --- | --- | --- |
 | Physics and robot | [MuJoCo](https://github.com/google-deepmind/mujoco) · [Franka Emika Panda in MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/fb36886b3023db08c198264e1e9956ab202c3e3b/franka_emika_panda) | CPU dynamics. The optional installer fetches the robot XML, meshes and [license](https://github.com/google-deepmind/mujoco_menagerie/blob/fb36886b3023db08c198264e1e9956ab202c3e3b/franka_emika_panda/LICENSE) separately. |
+| [Second arm](examples/tray_shift) | [Seeed reBot Arm B601-DM](https://github.com/Seeed-Projects/reBot-DevArm/tree/d36bda5c5afeb87d420a72cbc38ee9ac15d27465/Rebot_Arm_description/DM) · [CERN-OHL-W-2.0 notice](https://github.com/Seeed-Projects/reBot-DevArm/blob/d36bda5c5afeb87d420a72cbc38ee9ac15d27465/Rebot_Arm_description/DM/mjcf/SOURCE_LICENSE.txt) | The explicit fetch command verifies the upstream coloured MJCF, its 41 distinct STL files and source licence. The example adds simulated servos and a fixed riser in memory. Upstream assets stay outside Git. |
+| Offline rendering | [Blender](https://www.blender.org/) · [FFmpeg](https://ffmpeg.org/) | Cycles renders the original body poses. The tools, model files, local frame caches and controller weights are not distributed in this repository. |
 | Learning and evaluation | [LeRobot](https://github.com/huggingface/lerobot/tree/v0.7.1) · [HF LIBERO](https://github.com/huggingface/lerobot-libero) · [Gymnasium](https://github.com/Farama-Foundation/Gymnasium) | Native data format, policy, processing, evaluation and simulator interfaces. See [the compatibility and license table](docs/ecosystem.md). |
 | External data and checkpoints | [LIBERO data](https://huggingface.co/datasets/lerobot/libero) · [SmolVLA](https://huggingface.co/lerobot/smolvla_libero) · [SmolVLM2](https://huggingface.co/HuggingFaceTB/SmolVLM2-500M-Video-Instruct) · [LIBERO assets](https://huggingface.co/datasets/lerobot/libero-assets) | The [download manifest](easyembodied/libero_pins.json) identifies revisions and digests. The asset repository has no separate dataset card license listed at review time. No such files are redistributed here. |
 | G1 piano | [Unitree RL Gym model](https://github.com/unitreerobotics/unitree_rl_gym/tree/276801e46c5d433564f24658bac64f254b7d2d4b/resources/robots/g1_description) | [The installer](tools/piano_assets.py) verifies a local copy or downloads the required subset and upstream notice. |
@@ -50,8 +52,9 @@ When adapting a lesson, you can write “Adapted from [EasyEmbodied Lab](https:/
 
 ZZH 负责本项目的仿真实验、控制与分析工具、小型预测器、交互界面和教学内容。当前结果只来自仿真。
 
-- [演示页面](demo/index.html)和首页抓取对照动图按仿真实测位姿绘制，展示简化的工具、杯子与家具。[第一课](first_lab/data)保留观测摘要、投票和分支结果，结果独立存放。
-- [演示视频](README.zh-CN.md#演示视频)和[离线播放器](demo/videos.html)使用 Studio 仿真轨迹与[镜头脚本](playground/static/director.js)重新渲染的剪辑。钢琴声按仿真触键合成，视频中没有打包机器人网格、控制器权重和 Studio 资产包。
+- [演示页面](demo/index.html)和模型截图使用简化的工具、杯子与家具。[第一课](first_lab/data)保留观测摘要、投票和分支结果，结果独立存放。首页的[双机移杯实验](docs/tray-shift.zh-CN.md)另行运行两套 MuJoCo 模型。
+- [演示视频](README.zh-CN.md#演示视频)和[离线播放器](demo/videos.html)使用 ZZH 制作的三维布景、镜头、图例和剪辑。[渲染工具](tools/films)根据实际记录的刚体位姿出图。六段 Studio 影片保留原始运动、剪辑时间和两段钢琴音轨。详见[制作说明](docs/simulation-films.zh-CN.md)。
+- [Seeed reBot Arm B601-DM](https://github.com/Seeed-Projects/reBot-DevArm/tree/d36bda5c5afeb87d420a72cbc38ee9ac15d27465/Rebot_Arm_description/DM) 使用上游彩色 MJCF、网格及[授权说明](https://github.com/Seeed-Projects/reBot-DevArm/blob/d36bda5c5afeb87d420a72cbc38ee9ac15d27465/Rebot_Arm_description/DM/mjcf/SOURCE_LICENSE.txt)。仿真中补充了位置伺服和固定底座。机器人文件按需下载，不随仓库分发。
 - [男模女模向前冲](docs/games.zh-CN.md)包含原创赛道、仿真姿态、触发时刻和 API 模型选择的工具编号。[转换器](tools/build_race_meshes.py)从两套固定版本的机器人模型生成轻量显示网格，保留上游来源和许可，见 [geometry.js](demo/games/geometry.js)。原始 OBJ/STL 文件、对话原文、密钥和第三方权重不随仓库分发。
 - [Panda 数据](panda_lab/data)包含本项目训练的数值预测器、校准阈值、模型选择实录、复现对照和校验清单。[推力样例](panda_lab/example.html)来自同初态物理分支。机器人描述与网格由使用者另行获取。
 - [VLA 实验](vla_lab/README.md#中文)提供仿真衍生数据、页面和核验代码，未附原始视频、外部检查点或凭证。选用的 V-JEPA 视觉教师与浏览器的小型状态预测器用途不同。

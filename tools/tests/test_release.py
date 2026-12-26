@@ -112,7 +112,8 @@ class PublicResults(unittest.TestCase):
             body = (ROOT / name).read_text(encoding="utf-8")
             self.assertIn("https://github.com/" + owner + "/archive/refs/heads/main.zip", body)
             links = set(re.findall(r"https://raw\.githubusercontent\.com/([^\s)]+\.mp4)", body))
-            self.assertEqual(len(links), 6)
+            self.assertEqual(len(links), 7)
+            self.assertIn(f"{owner}/main/docs/media/videos/panda-rebot.mp4", links)
             for link in links:
                 prefix = owner + "/main/"
                 self.assertTrue(link.startswith(prefix))

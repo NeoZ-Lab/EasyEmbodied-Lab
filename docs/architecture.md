@@ -12,7 +12,8 @@ Run [`./lab`](../lab) and [`./studio`](../studio) from the checkout. You can als
 
 | If you want to change… | Look in |
 | --- | --- |
-| The offline grasp demo or playlist | [demo/](../demo) and [the video player](../demo/videos.html). The six clips stay in [docs/media/videos/](media/videos). |
+| The offline grasp demo or playlist | [demo/](../demo) and [the video player](../demo/videos.html). The seven films and their previews are in [docs/media/videos/](media/videos). |
+| The two-arm tray task or the 3D sets | [CPU experiment](../examples/tray_shift), [simulation guide](tray-shift.md), [scene builders](../tools/films) and [rendering guide](simulation-films.md) |
 | [Games](games.md) | [Racers, tools and courses](../easyembodied/games), [shared MuJoCo world](../playground/race) and [live arena and offline replays](../demo/games) |
 | The learning path or experiment charts | [learning/](../learning), [studies/](../studies) and [the example configurations](../examples) |
 | A teaching rule, a Panda grasp or an intervention analysis | [first_lab/](../first_lab), [panda_lab/](../panda_lab) and [vla_lab/](../vla_lab) |

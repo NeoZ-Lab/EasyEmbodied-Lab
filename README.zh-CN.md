@@ -10,13 +10,15 @@ EasyEmbodied Lab 是一个开源的具身智能仿真实验平台。你可以让
 
 ## 平台实验
 
-机械臂记住了杯子的位置。就在夹爪落下前，托盘滑了一下。**照原来的位置抓，还是停下来再看一眼？**
+夹爪正要下落，托盘滑了约 **34 毫米**。**照原来的位置抓，还是停下来再量一次？**
 
-![从同一仿真状态分叉。左侧沿用旧杯位，杯子倾倒。右侧重新测量，杯子保持直立。](docs/media/grasp-zh.gif)
+[![左边是 Franka Emika Panda，右边是 Seeed reBot Arm B601-DM。两台沿用旧杯位都抓空，复测后都把杯子放上了杯垫。](docs/media/videos/panda-rebot-zh.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/panda-rebot.mp4)
 
-*两次抓取从同一个 MuJoCo 仿真状态开始。图中按记录的位置和姿态重现动作，做选择时暂停，后半段加速。[查看模型当时的判断](docs/media/decision-zh.png)。*
+[**观看双机对照 · 16 秒**](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/panda-rebot.mp4) · [用 CPU 复现实验](docs/tray-shift.zh-CN.md) · [自己渲染一帧](docs/simulation-films.zh-CN.md)
 
-在 [Panda 抓杯实验](panda_lab/README.md#中文)里，杯子滑动的 24 局中，照旧位置抓成功了 **17 局**。让 JEPA 根据预测误差提醒机械臂再看一眼，**24 局都成功了**。每次都复测也能全部成功。那能不能少测几次，仍然把杯子抓稳？
+左边是 **Franka Emika Panda**，右边是 **Seeed reBot Arm B601-DM**。留意杯口，第一次两台都把一根夹指伸进了杯子。各自回到同一个 MuJoCo 分叉点再量一次，两台都能把杯子提起来，放稳在杯垫上。预览为两倍速。
+
+**另一组 [Panda 抓杯实验](panda_lab/README.md#中文)**测了 24 次杯子移动的情况。照旧位置抓成功了 **17 次**。用 JEPA 的预测误差决定何时复测，**24 次都成功**。每次都复测也能全部成功。那么，有哪些复测可以省下来？[查看模型当时的输入和判断](docs/media/decision-zh.png)。
 
 | 实验 | 可以改什么 | 实际结果 |
 | --- | --- | --- |
@@ -45,16 +47,16 @@ EasyEmbodied Lab 是一个开源的具身智能仿真实验平台。你可以让
 
 | [**G1 自动弹奏《折光》** · 22 秒 ♫](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-refraction.mp4) | [**Go2 和 G1 配合过闸** · 17 秒](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/go2-g1-gate.mp4) |
 | :--- | :--- |
-| [![G1 双手沿键盘换位，从白键移到黑键](docs/media/videos/g1-refraction.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-refraction.mp4) | [![Go2 重新踩住踏板，G1 穿过闸门走向开关](docs/media/videos/go2-g1-gate.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/go2-g1-gate.mp4) |
+| [![G1 双手沿键盘换位，从白键移到黑键](docs/media/videos/g1-refraction-zh.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-refraction.mp4) | [![Go2 重新踩住踏板，G1 穿过闸门走向开关](docs/media/videos/go2-g1-gate-zh.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/go2-g1-gate.mp4) |
 | G5 晚了 80 毫秒，G1 还来得及补弹。下一次琴键卡得更久，它跳过 F♯4，赶上了下一拍。 | Go2 一松开踏板，闸门就落了下来。它退回去踩住踏板，等 G1 穿过闸门按下开关。 |
 | [**G1 夹爪卡住了** · 16 秒](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-grip-check.mp4) | [**G1 扶起倒下的杯子** · 25 秒](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-cup-recovery.mp4) |
-| [![受阻的夹爪继续闭合，夹住杯子后才抬离层板](docs/media/videos/g1-grip-check.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-grip-check.mp4) | [![G1 从侧面夹住横倒的杯身，转腕扶正](docs/media/videos/g1-cup-recovery.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-cup-recovery.mp4) |
+| [![受阻的夹爪继续闭合，夹住杯子后才抬离层板](docs/media/videos/g1-grip-check-zh.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-grip-check.mp4) | [![G1 从侧面夹住横倒的杯身，转腕扶正](docs/media/videos/g1-cup-recovery-zh.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-cup-recovery.mp4) |
 | 到 **0:06**，JEPA 发现夹爪状态和预测不符。Fast-RUA 建议多夹 0.72 秒，控制器检查夹爪和杯子的相对位置后采纳了建议。[看两次投票](docs/model-guide.zh-CN.md#八个例子逐个看) | 门把手挡住了手腕。G1 先把滑门移开，再从侧面夹住杯身，转动手腕把杯子扶正。 |
 | [**G1 自动弹奏《四个八度》** · 16 秒 ♫](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-four-octaves.mp4) | [**Panda 补关柜门** · 29 秒](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/panda-kitchen.mp4) |
-| [![两手从键盘两端向中间移动，换位弹奏黑白键](docs/media/videos/g1-four-octaves.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-four-octaves.mp4) | [![Panda 把杯子放稳，柜门弹开后只重新关门](docs/media/videos/panda-kitchen.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/panda-kitchen.mp4) |
+| [![两手从键盘两端向中间移动，换位弹奏黑白键](docs/media/videos/g1-four-octaves-zh.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-four-octaves.mp4) | [![Panda 把杯子放稳，柜门弹开后只重新关门](docs/media/videos/panda-kitchen-zh.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/panda-kitchen.mp4) |
 | 注意右下角的小键盘。G1 的双手沿键盘换位，从 E2 到 E6，49 个音高都弹到了。 | 托盘滑动后，JEPA 提醒机械臂重新测量。后来柜门弹开，Panda 只把门关好，没有再碰已经放稳的杯子。 |
 
-六段视频都录自仿真。抓杯片段在机器人做决定时定格两秒，扶杯片段剪短了。解压后打开 [`demo/videos.html`](demo/videos.html) 可以连续播放、切换中英文讲解，或直接跳到关键时刻。
+上面六段视频用 Studio 记录的位姿重新渲染。夹爪检查在决策时定格两秒，扶杯片段做了节选。解压后打开 [`demo/videos.html`](demo/videos.html)，可以看全部七段影片、跳到关键时刻或切换中英文。首页的托盘实验还能在仿真时间 **3.84 秒**切换 A 和 B，对照夹指位置。[查看场景制作说明](docs/simulation-films.zh-CN.md)。
 
 ## 打开演示
 

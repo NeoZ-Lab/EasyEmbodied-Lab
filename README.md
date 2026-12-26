@@ -10,13 +10,15 @@ EasyEmbodied Lab lets you test robot policies in simulation. Try two actions fro
 
 ## Experiments
 
-A robot arm is about to pick up a cup when the tray slips. **Should it reach for the last position it measured, or stop and look again?**
+The tray slides **34 mm** as the gripper approaches the cup. **Should the arm trust its first reading or measure again?**
 
-![The same simulated Panda grasp runs twice. The cup tips when the arm reuses an old position and stays upright after a rescan.](docs/media/grasp-en.gif)
+[![Franka Emika Panda on the left and Seeed reBot Arm B601-DM on the right. Both miss at the old position, then pick up the cup after a new scan.](docs/media/videos/panda-rebot.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/panda-rebot.mp4)
 
-*Both attempts start from the same MuJoCo snapshot. The animation uses recorded poses, pauses at the decision and speeds up the rest of the motion. [See what the models saw](docs/media/decision-en.png).*
+[**Watch both arms · 16 s**](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/panda-rebot.mp4) · [Run the comparison on CPU](docs/tray-shift.md) · [Render a frame](docs/simulation-films.md)
 
-In the [Panda experiment](panda_lab/README.md), trusting the old position succeeded in **17 of 24** trials with a moving cup. Using the JEPA error to decide when to look again succeeded in **24 of 24**. Checking every time also worked in all 24. How many checks could we have skipped?
+**Franka Emika Panda** is on the left and **Seeed reBot Arm B601-DM** on the right. Watch the rim. On the first attempt, each arm puts one finger inside the cup. From the same MuJoCo checkpoint for each arm, a fresh scan lets both lift the cup and set it on the coaster. The preview runs at 2× speed.
+
+In a **separate [Panda experiment](panda_lab/README.md)**, trusting the old position worked in **17 of 24** moving-cup trials. Using JEPA prediction error to decide when to look again worked in **24 of 24**. Checking every time also worked in all 24. How many checks could we have skipped? [See the model inputs and decisions](docs/media/decision-en.png).
 
 | Experiment | What you can change | What we observed |
 | --- | --- | --- |
@@ -54,7 +56,7 @@ Click a preview to open or download the MP4. In the two clips marked ♫, G1 rea
 | [![The two hands start far apart and meet in the middle of a piano keyboard](docs/media/videos/g1-four-octaves.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/g1-four-octaves.mp4) | [![Panda puts a cup on the coaster and closes a sliding cabinet after it bounces open](docs/media/videos/panda-kitchen.webp)](https://raw.githubusercontent.com/NeoZ-Lab/EasyEmbodied-Lab/main/docs/media/videos/panda-kitchen.mp4) |
 | Follow the lit keys as both hands cover all 49 pitches from E2 to E6. | JEPA triggers a rescan when the tray slips. After the door bounces open, Panda closes it without moving the cup. |
 
-All six clips show simulation. The grip check pauses for two seconds at the decision. We shortened the fallen-cup sequence. Open [`demo/videos.html`](demo/videos.html) in the extracted folder for continuous playback, chapter jumps and commentary in English and Chinese.
+The six clips above use recorded Studio poses. The grip check pauses for two seconds at the decision. We shortened the fallen-cup sequence. Open [`demo/videos.html`](demo/videos.html) in the extracted folder for all seven films, chapter jumps and commentary in English and Chinese. In the tray experiment, switch between A and B at **3.84 s** to compare finger positions. [How the scenes were made](docs/simulation-films.md).
 
 ## Try it
 
